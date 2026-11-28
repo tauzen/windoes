@@ -16,7 +16,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and an openly licensed font only. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
-- The boot splash (F019) awaits its rebased PR; the pixel UI font (F013) waits on the owner's font choice.
+- The pixel UI font (F013) waits on the owner's approval of a font and its licence.
 
 ## NOW
 
