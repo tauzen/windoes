@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-28
+landed: 2026-11-28
 ---
 
 # F017 · The Shut Down dialog dims the screen and uses 98 radio buttons
