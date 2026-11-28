@@ -27,6 +27,10 @@ All notable changes to this project are documented in this file.
 - Shut Down darkens the whole screen with the Windows 98 black checkerboard
   until the dialog closes. The focused option shows a dotted box around its
   label instead of the browser focus ring.
+- The boot splash is the Windows 98 startup screen: the image fills the screen
+  with square corners and a thin colour band scrolls along the bottom, standing
+  still with reduced motion. The progress bar and status text are gone; the
+  splash still stays until the shell assets have loaded.
 
 ### Added
 
