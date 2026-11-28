@@ -22,8 +22,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F019-the-boot-splash-fills-the-screen-with-a-scrolling-colour-band` (🟠 ACTIVE): The boot splash fills the screen with a scrolling colour band
-
 ## NEXT
 
 Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranked by visual gain per unit of work.
@@ -36,6 +34,7 @@ Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranke
 
 - `F021-desktop-icons-can-be-moved` (🟢 PROVEN): Desktop icons can be moved; landed 2026-11-28
 - `F020-message-boxes-use-our-own-98-style-icons-and-the-98-layout` (🟢 PROVEN): Message boxes use our own 98-style icons and the 98 layout; landed 2026-11-28
+- `F019-the-boot-splash-fills-the-screen-with-a-scrolling-colour-band` (🟢 PROVEN): The boot splash fills the screen with a scrolling colour band; landed 2026-11-28
 - `F018-the-blue-screen-is-laid-out-like-a-windows-9x-text-mode-screen` (🟢 PROVEN): The blue screen is laid out like a Windows 9x text-mode screen; landed 2026-11-28
 - `F017-the-shut-down-dialog-dims-the-screen-and-uses-98-radio-buttons` (🟢 PROVEN): The Shut Down dialog dims the screen and uses 98 radio buttons; landed 2026-11-28
 - `F016-desktop-icons-behave-like-windows-98-desktop-icons` (🟢 PROVEN): Desktop icons behave like Windows 98 desktop icons; landed 2026-11-28
@@ -43,5 +42,4 @@ Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranke
 - `F014-menus-look-and-behave-like-windows-98-menus` (🟢 PROVEN): Menus look and behave like Windows 98 menus; landed 2026-11-28
 - `F012-scrollbars-look-like-windows-98-scrollbars` (🟢 PROVEN): Scrollbars look like Windows 98 scrollbars; landed 2026-11-28
 - `F011-every-raised-and-sunken-edge-uses-the-windows-98-bevel` (🟢 PROVEN): Every raised and sunken edge uses the Windows 98 bevel; landed 2026-11-28
-- `F010-taskbar-buttons-show-windows-98-active-and-inactive-states` (🟢 PROVEN): Taskbar buttons show Windows 98 active and inactive states; landed 2026-11-28
-- 2026-11: 19 landed. spec/features/done/2026-11/
+- 2026-11: 20 landed. spec/features/done/2026-11/
