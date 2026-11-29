@@ -15,6 +15,9 @@ All notable changes to this project are documented in this file.
   regular and bold at the Windows 98 8 pt size (11 px). Text in the taskbar,
   menus, dialogs and title bars has hard 1-pixel edges with no grey or coloured
   fringes. Toolbar labels use the same 11 px size as other UI text.
+- On screens below 700 px wide, shell text stays at the font's 11 px size, so
+  it keeps the same hard pixel edges as the desktop layout. The browser address
+  bar uses 22 px, twice the grid size. Touch targets keep their size through padding.
 - Window and dialog captions use Windows 98 gradients, compact title bars,
   pixel-drawn controls and raised or pressed edges. Maximized windows have no frame.
 - Shell scrollbars use Windows 98-style arrow buttons, checkerboard tracks and
