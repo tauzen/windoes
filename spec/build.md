@@ -26,7 +26,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F025-the-taskbar-height-is-stated-once` (🟠 ACTIVE): The taskbar height is stated once
-- `F024-the-shell-state-adr-names-the-real-state-owners` (🟠 ACTIVE): The shell state ADR names the real state owners
 - `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟠 ACTIVE): UI text renders in our own crisp 8 pt pixel font
 
 ## NEXT
@@ -49,6 +48,7 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F024-the-shell-state-adr-names-the-real-state-owners` (🟢 PROVEN): The shell state ADR names the real state owners; landed 2026-11-29
 - `F023-dead-shell-code-and-config-fallbacks-are-gone` (🟢 PROVEN): Dead shell code and config fallbacks are gone; landed 2026-11-29
 - `F021-desktop-icons-can-be-moved` (🟢 PROVEN): Desktop icons can be moved; landed 2026-11-28
 - `F020-message-boxes-use-our-own-98-style-icons-and-the-98-layout` (🟢 PROVEN): Message boxes use our own 98-style icons and the 98 layout; landed 2026-11-28
@@ -58,5 +58,4 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F016-desktop-icons-behave-like-windows-98-desktop-icons` (🟢 PROVEN): Desktop icons behave like Windows 98 desktop icons; landed 2026-11-28
 - `F015-the-start-menu-opens-like-the-windows-98-start-menu` (🟢 PROVEN): The Start menu opens like the Windows 98 Start menu; landed 2026-11-28
 - `F014-menus-look-and-behave-like-windows-98-menus` (🟢 PROVEN): Menus look and behave like Windows 98 menus; landed 2026-11-28
-- `F012-scrollbars-look-like-windows-98-scrollbars` (🟢 PROVEN): Scrollbars look like Windows 98 scrollbars; landed 2026-11-28
-- 2026-11: 21 landed. spec/features/done/2026-11/
+- 2026-11: 22 landed. spec/features/done/2026-11/
