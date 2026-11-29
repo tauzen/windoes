@@ -6,6 +6,11 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Raised and sunken edges across the shell use one Windows 98 four-colour
+  bevel. Default buttons have the black frame, pressed labels move 1 px, menus
+  have no drop shadow, and Shut Down uses Windoes' own 98-style radio buttons.
+- Desktop icons behave like Windows 98 desktop icons: no label shadow, no
+  hover highlight, a navy checkerboard tint on the selected icon, and 75x75 cells.
 - Window and dialog captions use Windows 98 gradients, compact title bars,
   pixel-drawn controls and raised or pressed edges. Maximized windows have no frame.
 - Shell scrollbars use Windows 98-style arrow buttons, checkerboard tracks and
@@ -36,6 +41,8 @@ All notable changes to this project are documented in this file.
 
 - Taskbar buttons have a window menu with Restore, Minimize, Maximize and Close.
   Open it with right-click, the menu key or Shift+F10, even when an app page fails.
+- Desktop icons can be dragged with a mouse or by touch. A drag does not open
+  the app, and positions survive a reload.
 
 - Winamp skin tooling, ahead of the classic 2.x reskin. Pixel art lives as
   plain-text grids in `winamp-player/skin-src/`, and
