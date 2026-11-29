@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-11-29
 ---
 
 # F028 · Context menus open, clamp, dismiss and take arrow keys the same way

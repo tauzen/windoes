@@ -26,7 +26,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F035-window-menu-bars-open-their-menus` (🟠 ACTIVE): Window menu bars open their menus
-- `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
 
 ## NEXT
 
@@ -45,10 +44,10 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟢 PROVEN): Touch layout text stays crisp in the pixel font; landed 2026-11-29
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟢 PROVEN): The blue screen is store state that the boot screens component renders; landed 2026-11-29
 - `F029-shell-dialogs-share-one-frame-component` (🟢 PROVEN): Shell dialogs share one frame component; landed 2026-11-29
+- `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟢 PROVEN): Context menus open, clamp, dismiss and take arrow keys the same way; landed 2026-11-29
 - `F025-the-taskbar-height-is-stated-once` (🟢 PROVEN): The taskbar height is stated once; landed 2026-11-29
 - `F024-the-shell-state-adr-names-the-real-state-owners` (🟢 PROVEN): The shell state ADR names the real state owners; landed 2026-11-29
 - `F023-dead-shell-code-and-config-fallbacks-are-gone` (🟢 PROVEN): Dead shell code and config fallbacks are gone; landed 2026-11-29
 - `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (🟢 PROVEN): Notepad text renders in a crisp fixed-pitch pixel font; landed 2026-11-29
 - `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟢 PROVEN): UI text renders in our own crisp 8 pt pixel font; landed 2026-11-29
-- `F021-desktop-icons-can-be-moved` (🟢 PROVEN): Desktop icons can be moved; landed 2026-11-28
-- 2026-11: 29 landed. spec/features/done/2026-11/
+- 2026-11: 30 landed. spec/features/done/2026-11/
