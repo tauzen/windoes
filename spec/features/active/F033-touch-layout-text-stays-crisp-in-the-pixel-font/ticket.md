@@ -23,4 +23,3 @@ On screens below 700 px wide, shell text in Windoes Sans, our own pixel font, ha
 - At 600x800, captures of the taskbar, Start menu, a menu and a dialog show only solid colours in UI text pixels.
 - Touch targets in the touch layout are no smaller than they are today.
 - A grep of `windoes/styles/responsive.css` finds no `font-size` other than 11 px or 22 px.
-
