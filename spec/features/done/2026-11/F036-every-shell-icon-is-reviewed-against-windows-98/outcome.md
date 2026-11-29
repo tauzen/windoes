@@ -1,0 +1,3 @@
+# Outcome
+
+`notes.md` in this folder lists every icon the shell shows with its source, rendered size, gap to Windows 98, fix size and origin, and ranks the fixes into seven slices: core shell icons first, then taskbar and tray glyphs, toolbars, Start menu, Explorer content and program icons, plus deleting 42 unused files. 23 in-use files have no recorded source or licence, so the redraw work (F037) waits on the owner's keep-or-replace decision. The first survey job stopped on a provider rate limit; a finish job committed its draft (`079d842`) without re-measuring the draft's pixel and origin numbers.
