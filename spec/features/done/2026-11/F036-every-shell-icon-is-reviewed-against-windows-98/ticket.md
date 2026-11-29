@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-11-29
 ---
 
 # F036 · Every shell icon is reviewed against Windows 98
