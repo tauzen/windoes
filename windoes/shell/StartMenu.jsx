@@ -459,8 +459,8 @@ export default function StartMenu({ startButtonRef }) {
             alignItems: 'center',
             justifyContent: 'center',
             color: '#FF8000',
-            fontSize: '24px',
-            fontFamily: '"MS Sans Serif", sans-serif',
+            // Twice the 11 px UI size keeps the pixel font on the device grid.
+            fontSize: '22px',
             background: '#000',
             zIndex: 99998,
             textAlign: 'center',

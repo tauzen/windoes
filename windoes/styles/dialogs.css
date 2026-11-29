@@ -85,8 +85,7 @@
   background: var(--button-face);
   border: 0;
   box-shadow: var(--edge-raised);
-  font-size: 11px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+  font: inherit;
   color: #000;
   cursor: default;
   padding: 0 10px;
@@ -135,8 +134,7 @@
   border: 0;
   box-shadow: var(--edge-field);
   padding: 2px 6px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
-  font-size: 11px;
+  font: inherit;
   background: #fff;
   outline: none;
 }
@@ -254,8 +252,7 @@
 }
 .file-chooser-new-folder-input {
   flex: 1;
-  font-size: 11px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+  font: inherit;
   border: 1px solid #000;
   padding: 1px 2px;
   outline: none;
@@ -288,8 +285,7 @@
   border: 0;
   box-shadow: var(--edge-field);
   padding: 2px 6px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
-  font-size: 11px;
+  font: inherit;
   background: #fff;
   outline: none;
 }

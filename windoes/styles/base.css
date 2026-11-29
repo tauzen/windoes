@@ -1,9 +1,30 @@
+/* ── Shell UI font ──
+   Windoes Sans is an original pixel face drawn for Windoes at the Windows 98
+   8 pt UI size: one em is 11 px, so at 11 px (and 22 px) every edge falls on
+   a device pixel. Its glyphs are colour (COLR) glyphs in the text colour,
+   which browsers draw without sub-pixel filtering, so text has no grey or
+   coloured fringes. Source and build: windoes/font-src/ and
+   scripts/build-ui-font.mjs. */
+@font-face {
+  font-family: 'Windoes Sans';
+  src: url('/fonts/windoes-sans-regular.woff') format('woff');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Windoes Sans';
+  src: url('/fonts/windoes-sans-bold.woff') format('woff');
+  font-weight: 700;
+  font-display: block;
+}
+
 /* ── Windows 98 palette and 3D edges ──
    Colours are the Windows Standard scheme (Wine sysparams.c, 98.css).
    Each edge is a stack of inset box-shadows, so it takes no layout space:
    an element with a 2 px edge reserves it with 2 px of padding.
    Shadows listed first paint on top, which gives the 98 corner pixels. */
 :root {
+  --ui-font: 'Windoes Sans', sans-serif;
   --taskbar-height: 28px;
   --button-face: #c0c0c0;
   --button-hilight: #fff;
@@ -48,7 +69,7 @@
 
 body {
   min-height: 100vh;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+  font-family: var(--ui-font);
   background: #008080;
   overflow: hidden;
   color: #000;

@@ -27,7 +27,9 @@
   writing-mode: vertical-rl;
   text-orientation: mixed;
   transform: rotate(180deg);
-  font-size: 20px;
+  /* Twice the 11 px UI size keeps the pixel font on the device grid. */
+  font-size: 22px;
+  line-height: 22px;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -259,7 +261,6 @@
 }
 .context-menu-item-arrow::after {
   content: '\25b6';
-  font-size: 8px;
   margin-left: auto;
   padding-left: 12px;
 }

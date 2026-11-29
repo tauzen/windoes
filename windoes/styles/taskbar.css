@@ -21,9 +21,8 @@
   border: 0;
   box-shadow: var(--edge-raised);
   color: #000;
-  font-size: 11px;
+  font: inherit;
   font-weight: bold;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
   padding: 0 6px;
   cursor: default;
   display: flex;
@@ -145,8 +144,7 @@
   max-width: 180px;
   text-align: left;
   padding: 0 6px;
-  font-size: 11px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+  font: inherit;
   color: #000;
   font-weight: normal;
   cursor: default;

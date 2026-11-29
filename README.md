@@ -154,6 +154,12 @@ The Winamp skin is drawn as text pixel files in
 Winamp suite fails while `skin/` is out of date. Add `--preview out.png` to
 also draw every font at 1x for review.
 
+The shell UI font, Windoes Sans, is drawn as text pixel files in
+`windoes/font-src/`. After editing them, run `node scripts/build-ui-font.mjs`
+and commit the regenerated `windoes/public/fonts/`; the unit tests fail while
+the font files are out of date. Add `--preview out.png` to also draw every
+glyph at 1x for review.
+
 `npm run test:winamp-skin-diff` compares Winamp in the shell with a reference
 screenshot of the classic skin, fetched at run time (network needed). It
 rewrites `tests/winamp-skin/diff/` (diff images and a geometry report, for

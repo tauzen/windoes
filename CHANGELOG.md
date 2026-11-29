@@ -11,6 +11,10 @@ All notable changes to this project are documented in this file.
   have no drop shadow, and Shut Down uses Windoes' own 98-style radio buttons.
 - Desktop icons behave like Windows 98 desktop icons: no label shadow, no
   hover highlight, a navy checkerboard tint on the selected icon, and 75x75 cells.
+- Shell text uses Windoes Sans, an original pixel font drawn for Windoes in
+  regular and bold at the Windows 98 8 pt size (11 px). Text in the taskbar,
+  menus, dialogs and title bars has hard 1-pixel edges with no grey or coloured
+  fringes. Toolbar labels use the same 11 px size as other UI text.
 - Window and dialog captions use Windows 98 gradients, compact title bars,
   pixel-drawn controls and raised or pressed edges. Maximized windows have no frame.
 - Shell scrollbars use Windows 98-style arrow buttons, checkerboard tracks and
