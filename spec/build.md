@@ -34,6 +34,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranked by visual gain per unit of work.
 
 - `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (PLANNED): crisp fixed-pitch Notepad font; after F013, owner approves any existing font.
+- `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (PLANNED): touch layout text on the 11 px grid; after F013.
 
 Shell cleanup from `spec/quality/2026-11.md`, in order.
 
