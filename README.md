@@ -84,14 +84,17 @@ the filesystem does not.
 
 ## Architecture contract (React shell migration)
 
-Windoes uses a single canonical shell state contract during migration, centered on:
+Windoes uses a single canonical shell state store during migration, with these slices:
 
 - `boot`
 - `menus`
 - `dialogs`
 - `windows`
-- `selection`
-- `drag`
+- `explorer`
+- `notepad`
+- `browser`
+- `app`
+- `paint`
 
 See `docs/adr-react-shell-state-contract.md` for the complete contract and compatibility-layer boundaries.
 
