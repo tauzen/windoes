@@ -20,11 +20,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and fonts that are our own or openly licensed. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
 - Windoes Sans (F013) and Windoes Mono (F022) landed; the touch layout keeps text on their grid (F033).
 - Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus and dialogs landed. Window menu bars (F035, issue #166) run now; palette and app table wait for it, because it edits the window templates and menu styles.
+- Icons (owner request): a review ranks every shell icon's gap to 98 (F036); our own redrawn icons follow, slice by slice (F037).
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F036-every-shell-icon-is-reviewed-against-windows-98` (🟠 ACTIVE): Every shell icon is reviewed against Windows 98
 - `F035-window-menu-bars-open-their-menus` (🟠 ACTIVE): Window menu bars open their menus
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟠 ACTIVE): Arrange Icons and Line Up Icons rearrange the desktop
 
@@ -35,6 +37,10 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F035, which edits `utility-windows.jsx` and the menu styles.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
 - `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F035, which edits the window templates.
+
+Icons, owner request.
+
+- `F037-shell-icons-look-like-windows-98-icons` (PLANNED): our own 98-style icons, in the review's order; after F036.
 
 ## PROVEN
 
