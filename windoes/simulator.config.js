@@ -48,9 +48,6 @@ const config = {
       icon: 'info',
     },
   ],
-  experimentApps: [
-    { id: 'iconAsciiRunner', title: 'ASCII Runner', url: './applications/ascii-runner/index.html' },
-  ],
   runActions: {
     notepad: 'openNotepad',
     'notepad.exe': 'openNotepad',

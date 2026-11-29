@@ -94,11 +94,7 @@ export const SUBMENUS = [
         id: 'subGameAsciiRunner',
         icon: 'ascii-runner',
         label: 'ASCII Runner',
-        action: {
-          kind: 'openApp',
-          name: 'ASCII Runner',
-          url: './applications/ascii-runner/index.html',
-        },
+        action: { kind: 'open', app: 'asciiRunner' },
       },
       {
         id: 'subGameMinesweeper',

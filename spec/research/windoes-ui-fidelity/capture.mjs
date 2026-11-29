@@ -270,7 +270,7 @@ try {
       await page.mouse.up();
       await settle();
     }
-    await app(() => window.WindoesApp.bsod.closeErrorDialog());
+    await app(() => window.WindoesApp.errorDialog.hide());
     await settle();
   }
 

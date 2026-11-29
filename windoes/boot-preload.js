@@ -17,11 +17,8 @@ import { imageAssets, appAssets } from 'virtual:boot-assets';
 const base = import.meta.env.BASE_URL;
 const toUrl = (assetPath) => `${base}${assetPath}`;
 
-export const imageUrls = imageAssets.map(toUrl);
-export const appUrls = appAssets.map(toUrl);
-
-/** Total number of assets the boot sequence will preload. */
-export const totalBootAssets = imageUrls.length + appUrls.length;
+const imageUrls = imageAssets.map(toUrl);
+const appUrls = appAssets.map(toUrl);
 
 /**
  * Preload a single image. Resolves once the image settles (load *or* error) so

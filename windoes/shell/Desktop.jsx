@@ -21,6 +21,7 @@ const dedicatedHandlers = {
   iconMyComputer: () => WindoesApp.open.myComputer?.(),
   internetExplorerIcon: () => WindoesApp.open.internetExplorer?.(),
   iconRecycleBin: () => WindoesApp.open.recycleBin?.(),
+  iconAsciiRunner: () => WindoesApp.open.asciiRunner?.(),
   iconWinamp: () => WindoesApp.open.winamp?.(),
   iconMinesweeper: () => WindoesApp.open.minesweeper?.(),
   iconSolitaire: () => WindoesApp.open.solitaire?.(),
@@ -28,10 +29,6 @@ const dedicatedHandlers = {
   iconPaint: () => WindoesApp.open.paint?.(),
   iconVirtualBoks: () => WindoesApp.open.virtualboks?.(),
 };
-
-const experimentApps = WindoesApp.config.experimentApps || [
-  { id: 'iconAsciiRunner', title: 'ASCII Runner', url: './applications/ascii-runner/index.html' },
-];
 
 export default function Desktop({ desktopRef }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
@@ -41,8 +38,6 @@ export default function Desktop({ desktopRef }) {
     const iconsEl = iconsRef.current;
     const desktopEl = desktopRef?.current;
     if (!iconsEl || !desktopEl) return undefined;
-
-    const experimentAppsById = new Map(experimentApps.map((app) => [app.id, app]));
 
     const storageKey = 'windoes.desktopIconPositions';
     let positions = {};
@@ -178,16 +173,7 @@ export default function Desktop({ desktopRef }) {
       const icon = event.target.closest('.icon');
       if (!icon || !iconsEl.contains(icon)) return;
 
-      const dedicatedHandler = dedicatedHandlers[icon.id];
-      if (dedicatedHandler) {
-        dedicatedHandler();
-        return;
-      }
-
-      const appDef = experimentAppsById.get(icon.id);
-      if (appDef) {
-        WindoesApp.open.app(appDef.title, appDef.url);
-      }
+      dedicatedHandlers[icon.id]?.();
     }
 
     function onDesktopClick(event) {

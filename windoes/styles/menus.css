@@ -85,31 +85,6 @@
 .menu-icon-programs {
   background-image: url('/icons/folder.png');
 }
-.menu-icon-programs::before {
-  content: none;
-}
-
-.menu-icon-favorites {
-  background-image: url('/icons/folder.png');
-}
-
-.menu-icon-docs {
-  background-image: url('/icons/folder.png');
-}
-
-.menu-icon-settings {
-  background-image: url('/icons/printer.png');
-}
-.menu-icon-settings::before {
-  content: none;
-}
-
-.menu-icon-find {
-  background-image: url('/icons/folder-search.png');
-}
-.menu-icon-find::after {
-  content: none;
-}
 
 .menu-icon-help {
   background-image: url('/icons/help.png');
@@ -221,35 +196,14 @@
 .submenu-icon-folder {
   background-image: url('/icons/folder.png');
 }
-.submenu-icon-msdos {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='14' height='12' rx='1' fill='%23000'/%3E%3Ctext x='3' y='10' font-size='6' fill='%23C0C0C0' font-family='monospace'%3EC:%5C%3E%3C/text%3E%3C/svg%3E");
-}
-.submenu-icon-outlook {
-  background-image: url('/icons/email.png');
-}
 .submenu-icon-explorer {
   background-image: url('/icons/folder.png');
-}
-.submenu-icon-addressbook {
-  background-image: url('/icons/network.png');
-}
-.submenu-icon-calculator {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='1' width='10' height='14' rx='1' fill='%23C0C0C0' stroke='%23808080'/%3E%3Crect x='4' y='2' width='8' height='4' fill='%2300807F'/%3E%3Crect x='4' y='7' width='2' height='2' fill='%23808080'/%3E%3Crect x='7' y='7' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='7' width='2' height='2' fill='%23808080'/%3E%3Crect x='4' y='10' width='2' height='2' fill='%23808080'/%3E%3Crect x='7' y='10' width='2' height='2' fill='%23808080'/%3E%3Crect x='10' y='10' width='2' height='2' fill='%23808080'/%3E%3C/svg%3E");
-}
-.submenu-icon-imaging {
-  background-image: url('/icons/scanner.png');
 }
 .submenu-icon-paint {
   background-image: url('/icons/paint.png');
 }
 .submenu-icon-wordpad {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='1' width='12' height='14' rx='1' fill='%23fff' stroke='%230000AA'/%3E%3Cline x1='4' y1='4' x2='12' y2='4' stroke='%230000AA' stroke-width='.7'/%3E%3Cline x1='4' y1='6.5' x2='12' y2='6.5' stroke='%230000AA' stroke-width='.7'/%3E%3Cline x1='4' y1='9' x2='10' y2='9' stroke='%230000AA' stroke-width='.7'/%3E%3C/svg%3E");
-}
-.submenu-icon-freecell {
-  background-image: url('/icons/cards.png');
-}
-.submenu-icon-hearts {
-  background-image: url('/icons/cards.png');
 }
 
 /* ── Right-click context menu ── */
@@ -324,8 +278,4 @@
   border-top: 1px solid var(--button-shadow);
   border-bottom: 1px solid var(--button-hilight);
   margin: 3px 2px;
-}
-.context-menu-item .check-mark {
-  margin-left: -16px;
-  margin-right: 4px;
 }

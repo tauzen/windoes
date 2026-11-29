@@ -113,6 +113,10 @@ function openApp(title, url) {
   WindoesApp.ui.setBodyLoading?.(true);
 }
 
+function openAsciiRunner() {
+  openApp('ASCII Runner', './applications/ascii-runner/index.html');
+}
+
 function onAppFrameLoad() {
   WindoesApp.state.dispatch({ type: 'APP_SET_STATUS', status: 'Done' });
   WindoesApp.ui.setBodyLoading?.(false);
@@ -708,6 +712,7 @@ function retainAppMessageListener() {
 
 // Register on shared namespace
 WindoesApp.open.app = openApp;
+WindoesApp.open.asciiRunner = openAsciiRunner;
 WindoesApp.open.winamp = openWinamp;
 WindoesApp.open.minesweeper = openMinesweeper;
 WindoesApp.open.solitaire = openSolitaire;
