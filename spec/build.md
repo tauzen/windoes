@@ -25,6 +25,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟠 ACTIVE): The Minecraft New World test passes for every seed
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟠 ACTIVE): The blue screen is store state that the boot screens component renders
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
 - `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟠 ACTIVE): UI text renders in our own crisp 8 pt pixel font
