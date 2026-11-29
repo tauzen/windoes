@@ -19,12 +19,14 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and fonts that are our own or openly licensed. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
 - The pixel UI font (F013): the owner chose an original proportional face, regular and bold, drawn for Windoes. The Notepad fixed-pitch font (F022) follows it.
-- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs and taskbar height run beside the font; palette and chrome stylesheet wait for it.
+- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs and taskbar height landed (F023–F025). Menus and the blue screen run beside the font; the rest waits on the files they share.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟠 ACTIVE): The blue screen is store state that the boot screens component renders
+- `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
 - `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟠 ACTIVE): UI text renders in our own crisp 8 pt pixel font
 
 ## NEXT
@@ -38,10 +40,10 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F013.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (PLANNED): one popup-menu behaviour for four menus.
-- `F029-shell-dialogs-share-one-frame-component` (PLANNED): one dialog frame component.
+- `F029-shell-dialogs-share-one-frame-component` (PLANNED): one dialog frame component; after F013, which edits the Shut Down screen in `StartMenu.jsx`.
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (PLANNED): blue screen as store state with a test.
-- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F023.
-- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons.
+- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F028 and F029, which edit the same shell files.
+- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons; after F028, which edits the desktop context menu.
 
 ## PROVEN
 
