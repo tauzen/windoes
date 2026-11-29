@@ -66,7 +66,7 @@ export default function ShutDown() {
         <div className="dialog-body">
           <div className="shutdown-question">
             <img
-              src="icons/my-computer.png"
+              src="icons/my-computer-32.png"
               className="shutdown-computer-icon"
               alt="My Computer"
               draggable={false}

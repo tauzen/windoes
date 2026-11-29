@@ -1,0 +1,63 @@
+# My Computer: a monitor on a desktop case, Windows 98 style.
+# Drawn for Windoes on this grid; not traced, extracted or converted from any icon.
+# Frame 32 is the large icon, frame 16 the small one, each drawn on its own.
+color . none
+color k #000000
+color t #008080
+color s #C0C0C0
+color g #808080
+color l #00FF00
+color c #00FFFF
+color w #FFFFFF
+
+frame 32
+................................
+.....kkkkkkkkkkkkkkkkkkkkkk.....
+.....kwwwwwwwwwwwwwwwwwwwwkk....
+.....kwssssssssssssssssssgkgk...
+.....kwsgggggggggggggggwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgtcccttttttttttwsgkggk..
+.....kwsgtcttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwsgttttttttttttttwsgkggk..
+.....kwswwwwwwwwwwwwwwwwsgkggk..
+.....kwssssssssssssssssssgkggk..
+.....kwssssssssssssssssslgkgk...
+.....kggggggggggggggggggggkk....
+.....kkkkkkkkkkkkkkkkkkkkkk.....
+............kggggggk............
+...kkkkkkkkkkkkkkkkkkkkkkkkkkk..
+..kwwwwwwwwwwwwwwwwwwwwwwwwwwgk.
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkgk.
+.kwwwwwwwwwwwwwwwwwwwwwwwwwwkgk.
+.kwssssssssssssssssssssssssgkgk.
+.kwsllssssssssskkkkkkkkkkssgkgk.
+.kwsssssssssssswwwwwwwwwwssgkgk.
+.kggggggggggggggggggggggggggkgk.
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+................................
+
+frame 16
+................
+.kkkkkkkkkkkk...
+.kwwwwwwwwwwgk..
+.kwgggggggggsgk.
+.kwgcctttttwsgk.
+.kwgcttttttwsgk.
+.kwgttttttttwsgk
+.kwgttttttttwsgk
+.kwgwwwwwwwwwsgk
+.kgggggggggggggk
+.kkkkkkkkkkkkkkk
+.....kgggk......
+..kkkkkkkkkkkkk.
+.kwwwwwwwwwwwwk.
+.kslssssskkksgk.
+.kkkkkkkkkkkkkk.
