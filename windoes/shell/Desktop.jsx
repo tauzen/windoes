@@ -129,16 +129,71 @@ export default function Desktop({ desktopRef }) {
         const bounds = iconsEl.getBoundingClientRect();
         const rect = drag.icon.getBoundingClientRect();
         positions[drag.icon.id] = { x: rect.left - bounds.left, y: rect.top - bounds.top };
-        try {
-          localStorage.setItem(storageKey, JSON.stringify(positions));
-        } catch {
-          // Moving icons still works when storage is unavailable.
-        }
+        savePositions();
         suppressClick = true;
         placeIcons();
       }
       drag = null;
     }
+
+    function savePositions() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(positions));
+      } catch {
+        // Moving icons still works when storage is unavailable.
+      }
+    }
+
+    // Line Up Icons: move each icon to the nearest free cell of the icon grid.
+    // The grid starts where the default column starts and steps by one icon box.
+    function lineUpIcons() {
+      const icons = [...iconsEl.querySelectorAll('.icon')];
+      const cell = icons[0]?.getBoundingClientRect();
+      if (!cell?.width || !cell.height) return;
+      const bounds = iconsEl.getBoundingClientRect();
+      const style = getComputedStyle(iconsEl);
+      const originX = parseFloat(style.paddingLeft) || 0;
+      const originY = parseFloat(style.paddingTop) || 0;
+      const columns = Math.max(1, Math.floor((bounds.width - originX) / cell.width));
+      const rows = Math.max(1, Math.floor((bounds.height - originY) / cell.height));
+      const taken = new Set();
+      for (const icon of icons) {
+        const rect = icon.getBoundingClientRect();
+        const clamp = (value, max) => Math.max(0, Math.min(Math.round(value), max - 1));
+        const wantedColumn = clamp((rect.left - bounds.left - originX) / cell.width, columns);
+        const wantedRow = clamp((rect.top - bounds.top - originY) / cell.height, rows);
+        let best = null;
+        for (let column = 0; column < columns; column += 1) {
+          for (let row = 0; row < rows; row += 1) {
+            if (taken.has(`${column},${row}`)) continue;
+            const distance = (column - wantedColumn) ** 2 + (row - wantedRow) ** 2;
+            if (!best || distance < best.distance) best = { column, row, distance };
+          }
+        }
+        if (!best) continue;
+        taken.add(`${best.column},${best.row}`);
+        positions[icon.id] = {
+          x: originX + best.column * cell.width,
+          y: originY + best.row * cell.height,
+        };
+      }
+      savePositions();
+      placeIcons();
+    }
+
+    // Arrange Icons: forget every moved position, so the default column order returns.
+    function arrangeIcons() {
+      positions = {};
+      savePositions();
+      placeIcons();
+    }
+
+    const unsubscribeIconInteraction = WindoesApp.events.desktopIconInteraction.subscribe(
+      (command) => {
+        if (command?.type === 'lineup') lineUpIcons();
+        else if (command?.type === 'arrange') arrangeIcons();
+      }
+    );
 
     function preventDragClick(event) {
       if (!suppressClick) return;
@@ -187,6 +242,7 @@ export default function Desktop({ desktopRef }) {
     desktopEl.addEventListener('click', onDesktopClick);
 
     return () => {
+      unsubscribeIconInteraction();
       resizeObserver.disconnect();
       iconsEl.removeEventListener('pointerdown', onPointerDown);
       iconsEl.removeEventListener('pointermove', onPointerMove);
