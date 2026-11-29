@@ -100,10 +100,11 @@
   background-image: url('/icons/display.png');
 }
 
+/* One separator for the Start menu, its submenus and every pop-up menu. */
 .menu-separator {
   border-top: 1px solid var(--button-shadow);
   border-bottom: 1px solid var(--button-hilight);
-  margin: 3px 4px;
+  margin: 3px 2px;
 }
 
 /* ── Programs Submenu ── */
@@ -126,9 +127,11 @@
 }
 
 /* 98 cascade arrow: a solid 4x7 triangle drawn 1 px per row at the right edge,
-   in the item's text colour so it turns white on the highlight. */
+   in the item's text colour so it turns white on the highlight. Shared by the
+   Start menu and the pop-up menus. */
 .menu-item-arrow::after,
-.submenu-item-arrow::after {
+.submenu-item-arrow::after,
+.context-menu-item-arrow::after {
   content: '';
   position: absolute;
   right: 8px;
@@ -223,6 +226,7 @@
 }
 .context-menu-item {
   display: block;
+  position: relative;
   width: 100%;
   min-height: 18px;
   padding: 2px 24px;
@@ -235,35 +239,22 @@
   cursor: default;
   white-space: nowrap;
 }
-.context-menu-item:hover {
+/* The pop-up menu hook focuses the item under a moving pointer, so focus is
+   the one highlight for mouse and keyboard alike. */
+.context-menu-item:focus {
   background: #000080;
   color: #fff;
+  outline: none;
 }
 .context-menu-item.disabled,
 .context-menu-item:disabled {
   color: #808080;
   text-shadow: 1px 1px 0 #fff;
 }
-.context-menu-item.disabled:hover {
-  background: transparent;
-  color: #808080;
-}
-.context-menu-item:disabled:hover {
-  background: transparent;
-  color: #808080;
-}
 .context-menu-item.default-action {
   font-weight: bold;
 }
-.context-menu-item-arrow {
-  display: flex;
-  align-items: center;
-}
-.context-menu-item-arrow::after {
-  content: '\25b6';
-  margin-left: auto;
-  padding-left: 12px;
-}
+
 .context-menu-branch {
   position: relative;
 }
@@ -274,9 +265,4 @@
   top: -2px;
   min-width: 120px;
   z-index: 31;
-}
-.context-menu-sep {
-  border-top: 1px solid var(--button-shadow);
-  border-bottom: 1px solid var(--button-hilight);
-  margin: 3px 2px;
 }

@@ -122,11 +122,9 @@ export const SUBMENUS = [
 export const ROOT_FAMILY = {
   itemBase: 'menu-item',
   iconBase: 'menu-icon',
-  separatorClass: 'menu-separator',
 };
 
 export const SUBMENU_FAMILY = {
   itemBase: 'submenu-item',
   iconBase: 'submenu-icon',
-  separatorClass: 'context-menu-sep',
 };

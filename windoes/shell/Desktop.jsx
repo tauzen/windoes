@@ -206,7 +206,6 @@ export default function Desktop({ desktopRef }) {
       id="theDesktop"
       style={{ display: bootDone ? '' : 'none' }}
       onContextMenu={(e) => WindoesApp.desktopContext?.openContextMenu?.(e)}
-      onClick={() => WindoesApp.desktopContext?.closeContextMenu?.()}
     >
       <div className="desktop-icons" id="desktopIcons" ref={iconsRef}>
         {desktopIconDefs.map((def) => (

@@ -64,12 +64,6 @@ async function run() {
       await page.evaluate(() => window.WindoesApp.state.get().windows.byId.notepad.maximized),
       false
     );
-    await button.click({ button: 'right' });
-    await page.keyboard.press('Escape');
-    assert.equal(await menu.count(), 0);
-    await button.click({ button: 'right' });
-    await page.locator('#theDesktop').click({ position: { x: 900, y: 100 } });
-    assert.equal(await menu.count(), 0);
     await page.evaluate(() => window.WindoesApp.open.winamp());
     await page.locator('#winampFrame').evaluate((frame) => {
       frame.src = 'about:blank';
@@ -89,9 +83,7 @@ async function run() {
       await page.evaluate(() => window.WindoesApp.state.get().windows.byId.winamp.open),
       false
     );
-    console.log(
-      'Taskbar menu: pointer, keyboard, states, dismissal, and blank Winamp close passed'
-    );
+    console.log('Taskbar menu: pointer, keyboard, states, and blank Winamp close passed');
   } finally {
     await browser.close();
     server.close();

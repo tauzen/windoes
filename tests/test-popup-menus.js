@@ -1,0 +1,150 @@
+// The desktop, Explorer, taskbar and Notepad File menus share one pop-up
+// behaviour: opened near the bottom-right corner they stay on screen, the
+// arrow keys, Home and End move a navy highlight, Escape closes them, and a
+// press outside them, or into an embedded app, closes them.
+
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { launchBrowser, startStaticServer } = require('./launch-browser');
+const { waitForBoot } = require('./helpers/test-harness');
+
+const VIEWPORT = { width: 1024, height: 768 };
+const NAVY = 'rgb(0, 0, 128)';
+const HTML_PATH = '/C:/My Documents/popup-menu.html';
+
+async function placeWindow(page, id, box) {
+  await page.evaluate(
+    ({ id, box }) => {
+      const el = window.WindoesApp.WindowManager.get(id).el;
+      for (const [key, value] of Object.entries(box)) el.style[key] = `${value}px`;
+    },
+    { id, box }
+  );
+}
+
+async function focused(page) {
+  return page.evaluate(() => {
+    const el = document.activeElement;
+    return {
+      menu: el.closest('[role="menu"]')?.id || el.closest('[role="menu"]')?.ariaLabel || null,
+      text: el.textContent.trim(),
+      background: getComputedStyle(el).backgroundColor,
+    };
+  });
+}
+
+async function checkMenu(page, { name, menu, open, items, outside }) {
+  await open();
+  await menu.waitFor({ state: 'visible' });
+  const menuId = await menu.evaluate((el) => el.id || el.ariaLabel);
+  const box = await menu.boundingBox();
+  assert.ok(
+    box.x >= 0 &&
+      box.y >= 0 &&
+      box.x + box.width <= VIEWPORT.width &&
+      box.y + box.height <= VIEWPORT.height,
+    `${name}: stays on screen (${JSON.stringify(box)})`
+  );
+
+  const first = items[0];
+  const last = items[items.length - 1];
+  for (const [key, expected] of [
+    ['ArrowDown', first],
+    ['ArrowDown', items[1]],
+    ['End', last],
+    ['Home', first],
+    ['ArrowUp', last],
+  ]) {
+    await page.keyboard.press(key);
+    assert.deepEqual(
+      await focused(page),
+      { menu: menuId, text: expected, background: NAVY },
+      `${name}: ${key} highlights ${expected}`
+    );
+  }
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+
+  await open();
+  await menu.waitFor({ state: 'visible' });
+  await page.mouse.click(outside.x, outside.y);
+  await menu.waitFor({ state: 'hidden' });
+
+  await open();
+  await menu.waitFor({ state: 'visible' });
+  const frame = await page.locator('#winampFrame').boundingBox();
+  await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height / 2);
+  await menu.waitFor({ state: 'hidden' });
+  console.log(`${name}: clamp, keys, Escape, outside click and app click passed`);
+}
+
+async function run() {
+  const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
+  const browser = await launchBrowser();
+  const page = await browser.newPage({ viewport: VIEWPORT });
+  try {
+    await waitForBoot(page, baseUrl);
+    await page.evaluate(async (htmlPath) => {
+      const { VirtualFS } = await import('./virtual-fs.js');
+      const fs = new VirtualFS();
+      await fs.init();
+      if (!(await fs.exists('/C:'))) await fs.mkdir('/C:');
+      if (!(await fs.exists('/C:/My Documents'))) await fs.mkdir('/C:/My Documents');
+      await fs.writeFile(htmlPath, '<p>menu</p>');
+    }, HTML_PATH);
+    await page.evaluate(() => window.WindoesApp.open.winamp());
+    await page.locator('#winampFrame').waitFor();
+    await placeWindow(page, 'winamp', { left: 20, top: 20 });
+    // Empty desktop, clear of every window and icon.
+    const outside = { x: 500, y: 60 };
+
+    await checkMenu(page, {
+      name: 'Desktop menu',
+      menu: page.locator('#contextMenu'),
+      open: () => page.mouse.click(1015, 730, { button: 'right' }),
+      items: ['Arrange Icons', 'Line Up Icons', 'Refresh', 'New', 'Properties'],
+      outside,
+    });
+
+    const winampButton = page.locator('#winampTaskBtn');
+    await checkMenu(page, {
+      name: 'Taskbar menu',
+      menu: page.getByRole('menu', { name: 'Window menu' }),
+      open: () => winampButton.click({ button: 'right', position: { x: 10, y: 10 } }),
+      items: ['Minimize', 'Close'],
+      outside,
+    });
+
+    await page.evaluate(() => window.WindoesApp.open.notepad());
+    await placeWindow(page, 'notepad', { left: 930, top: 600 });
+    await checkMenu(page, {
+      name: 'Notepad File menu',
+      menu: page.locator('#notepadFileDropdown'),
+      open: () => page.locator('#notepadFileMenu').click(),
+      items: ['New', 'Open...', 'Save', 'Save As...', 'Exit'],
+      outside,
+    });
+    await page.evaluate(() => window.WindoesApp.WindowManager.close('notepad'));
+
+    await page.evaluate(() => window.WindoesApp.open.myComputer());
+    await page.dblclick('.folder-item:has-text("Local Disk (C:)")');
+    await page.dblclick('.folder-item:has-text("My Documents")');
+    await placeWindow(page, 'myComputer', { left: 760, top: 560, width: 260, height: 180 });
+    const file = page.locator(`.folder-item[data-path="${HTML_PATH}"]`);
+    await checkMenu(page, {
+      name: 'Explorer menu',
+      menu: page.locator('#explorerContextMenu'),
+      open: () => file.click({ button: 'right' }),
+      items: ['Open', 'Open With', 'New Folder', 'Rename', 'Delete'],
+      outside,
+    });
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

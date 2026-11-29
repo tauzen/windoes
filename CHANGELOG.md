@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The desktop, Explorer, taskbar and Notepad File menus share one pop-up
+  behaviour: they stay on screen, close on a click outside or into an app, and
+  move a navy highlight with Down, Up, Home and End; Escape closes them. Their
+  submenu arrows and separators match the Start menu's.
 - Raised and sunken edges across the shell use one Windows 98 four-colour
   bevel. Default buttons have the black frame, pressed labels move 1 px, menus
   have no drop shadow, and Shut Down uses Windoes' own 98-style radio buttons.
