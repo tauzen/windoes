@@ -111,6 +111,9 @@
 }
 
 /* ── Run Dialog ── */
+.run-dialog .dialog-box {
+  min-width: 380px;
+}
 .run-dialog .dialog-body {
   flex-direction: column;
   gap: 8px;
