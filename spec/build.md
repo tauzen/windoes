@@ -19,12 +19,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
 - Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus and dialogs landed. Window menu bars (F035, issue #166) run now; palette and app table wait for it, because it edits the window templates and menu styles.
-- Icons (owner request): a review ranks every shell icon's gap to 98 (F036); our own redrawn icons follow, slice by slice (F037).
+- Icons (owner request): the review (F036) ranked seven slices. The owner chose to replace every icon of unknown origin with our own art and to keep product marks as logos we draw. Slices run one at a time, because they share the icon CSS.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F037-shell-icons-look-like-windows-98-icons` (🟠 ACTIVE): Core shell icons are our own Windows 98-style art
 - `F035-window-menu-bars-open-their-menus` (🟠 ACTIVE): Window menu bars open their menus
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟠 ACTIVE): Arrange Icons and Line Up Icons rearrange the desktop
 
@@ -38,7 +39,12 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 
 Icons, owner request.
 
-- `F037-shell-icons-look-like-windows-98-icons` (PLANNED): our own 98-style icons, in the review's order; after F036.
+- `F038-taskbar-and-tray-glyphs-match-windows-98` (PLANNED): 98 taskbar and tray glyphs; after F037.
+- `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (PLANNED): 98 toolbar icons; after F038.
+- `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F039.
+- `F041-explorer-content-icons-match-windows-98` (PLANNED): 98 Explorer item icons; after F040.
+- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F041.
+- `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
 
 ## PROVEN
 
