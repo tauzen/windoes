@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { usePopupMenu } from './popup-menu.js';
 
 function formatClock(now) {
   return now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -11,7 +12,13 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
   const startMenuOpen = WindoesApp.state.use((s) => s.menus.startOpen);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
   const [menu, setMenu] = useState(null);
-  const menuRef = useRef(null);
+  const menuRef = usePopupMenu({
+    open: menu,
+    x: menu?.x ?? 0,
+    y: menu?.y ?? 0,
+    onClose: () => setMenu(null),
+    focusFirst: !!menu?.keyboard,
+  });
   const windowState = WindoesApp.state.use((s) => (menu ? s.windows.byId[menu.id] : null));
   const taskAreaRef = useRef(null);
 
@@ -32,42 +39,6 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
       area.removeEventListener('keydown', onKeyDown);
     };
   }, []);
-
-  useLayoutEffect(() => {
-    if (!menu || !menuRef.current) return;
-    const element = menuRef.current;
-    const rect = element.getBoundingClientRect();
-    element.style.left = `${Math.max(0, Math.min(menu.x, window.innerWidth - rect.width))}px`;
-    element.style.top = `${Math.max(0, Math.min(menu.y, window.innerHeight - rect.height))}px`;
-    if (menu.keyboard) element.querySelector('button:not(:disabled)')?.focus();
-  }, [menu]);
-
-  useEffect(() => {
-    if (!menu) return undefined;
-    function dismiss(event) {
-      if (!menuRef.current?.contains(event.target)) setMenu(null);
-    }
-    function onKeyDown(event) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setMenu(null);
-        menu.button.focus();
-      }
-    }
-    function onBlur() {
-      if (document.activeElement?.tagName === 'IFRAME') setMenu(null);
-    }
-    document.addEventListener('pointerdown', dismiss);
-    document.addEventListener('contextmenu', dismiss);
-    document.addEventListener('keydown', onKeyDown);
-    window.addEventListener('blur', onBlur);
-    return () => {
-      document.removeEventListener('pointerdown', dismiss);
-      document.removeEventListener('contextmenu', dismiss);
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('blur', onBlur);
-    };
-  }, [menu]);
 
   function openWindowMenu(event, keyboard = false) {
     const button = event.target.closest('.task-button');
@@ -189,22 +160,7 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
       <div className="task-divider"></div>
       <div className="task-area" id="taskArea" ref={taskAreaRef}></div>
       {menu && windowState && (
-        <div
-          ref={menuRef}
-          className="context-menu open"
-          role="menu"
-          aria-label="Window menu"
-          style={{ left: menu.x, top: menu.y }}
-          onKeyDown={(event) => {
-            if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
-            event.preventDefault();
-            const items = [...event.currentTarget.querySelectorAll('button:not(:disabled)')];
-            const index = items.indexOf(document.activeElement);
-            items[
-              (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
-            ]?.focus();
-          }}
-        >
+        <div ref={menuRef} className="context-menu open" role="menu" aria-label="Window menu">
           {actions.map(([action, label, disabled]) => (
             <button
               key={action}

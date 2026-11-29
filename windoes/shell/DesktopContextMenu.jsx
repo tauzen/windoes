@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import WindoesApp from '../app-state.js';
-import { useOutsideClick } from './outside-click.js';
+import { usePopupMenu } from './popup-menu.js';
 
 export default function DesktopContextMenu() {
-  const menuRef = useRef(null);
   const [isContextMenuOpen, setIsContextMenuOpen] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
   const [clockTooltip, setClockTooltip] = useState({ open: false, text: '', x: 0, y: 0 });
-
-  function closeContextMenu() {
-    setIsContextMenuOpen(false);
-  }
+  const menuRef = usePopupMenu({
+    open: isContextMenuOpen,
+    x: menuPosition.x,
+    y: menuPosition.y,
+    onClose: () => setIsContextMenuOpen(false),
+  });
 
   function openContextMenu(e) {
     if (e.target.closest('.window') || e.target.closest('.icon')) return;
@@ -70,7 +71,6 @@ export default function DesktopContextMenu() {
   useEffect(() => {
     WindoesApp.desktopContext = {
       openContextMenu,
-      closeContextMenu,
       onShowDesktopClick,
       onClockEnter,
       onClockLeave,
@@ -82,12 +82,6 @@ export default function DesktopContextMenu() {
     };
   }, []);
 
-  useOutsideClick({
-    enabled: isContextMenuOpen,
-    getElements: () => [menuRef.current],
-    onOutsideClick: () => setIsContextMenuOpen(false),
-  });
-
   return (
     <>
       <div
@@ -95,7 +89,6 @@ export default function DesktopContextMenu() {
         className={`context-menu${isContextMenuOpen ? ' open' : ''}`}
         id="contextMenu"
         role="menu"
-        style={{ left: `${menuPosition.x}px`, top: `${menuPosition.y}px` }}
       >
         <button
           type="button"
@@ -109,7 +102,7 @@ export default function DesktopContextMenu() {
         <button type="button" role="menuitem" className="context-menu-item" data-action="lineup">
           Line Up Icons
         </button>
-        <div className="context-menu-sep"></div>
+        <div className="menu-separator" role="separator"></div>
         <button
           type="button"
           role="menuitem"
@@ -119,7 +112,7 @@ export default function DesktopContextMenu() {
         >
           Refresh
         </button>
-        <div className="context-menu-sep"></div>
+        <div className="menu-separator" role="separator"></div>
         <button
           type="button"
           role="menuitem"
@@ -138,7 +131,7 @@ export default function DesktopContextMenu() {
         >
           Paste Shortcut
         </button>
-        <div className="context-menu-sep"></div>
+        <div className="menu-separator" role="separator"></div>
         <button
           type="button"
           role="menuitem"
@@ -148,7 +141,7 @@ export default function DesktopContextMenu() {
         >
           New
         </button>
-        <div className="context-menu-sep"></div>
+        <div className="menu-separator" role="separator"></div>
         <button
           type="button"
           role="menuitem"

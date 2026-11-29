@@ -1,16 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { isHtmlFilePath } from '../browser-url.mjs';
-import { useOutsideClick } from './outside-click.js';
+import { usePopupMenu } from './popup-menu.js';
 
 export default function ExplorerContextMenu() {
-  const menuRef = useRef(null);
   const explorerState = WindoesApp.state.use((s) => s.explorer || {});
   const isOpen = !!explorerState.contextMenuOpen;
-  const position = {
-    x: explorerState.contextMenuX || 0,
-    y: explorerState.contextMenuY || 0,
-  };
   const selectedPath = explorerState.selectedPath || null;
   const hasSelection = !!selectedPath;
   // System (protected) entries cannot be renamed or deleted.
@@ -37,10 +32,11 @@ export default function ExplorerContextMenu() {
     closeMenu();
   }
 
-  useOutsideClick({
-    enabled: isOpen,
-    getElements: () => [menuRef.current],
-    onOutsideClick: closeMenu,
+  const menuRef = usePopupMenu({
+    open: isOpen,
+    x: explorerState.contextMenuX || 0,
+    y: explorerState.contextMenuY || 0,
+    onClose: closeMenu,
   });
 
   return (
@@ -49,7 +45,6 @@ export default function ExplorerContextMenu() {
       className={`context-menu explorer-ctx${isOpen ? ' open' : ''}`}
       id="explorerContextMenu"
       role="menu"
-      style={{ left: `${position.x}px`, top: `${position.y}px` }}
     >
       {isHtmlFile && (
         <>
@@ -94,7 +89,7 @@ export default function ExplorerContextMenu() {
               </button>
             </div>
           </div>
-          <div className="context-menu-sep"></div>
+          <div className="menu-separator" role="separator"></div>
         </>
       )}
       <button
@@ -106,7 +101,7 @@ export default function ExplorerContextMenu() {
       >
         New Folder
       </button>
-      <div className="context-menu-sep"></div>
+      <div className="menu-separator" role="separator"></div>
       <button
         type="button"
         role="menuitem"

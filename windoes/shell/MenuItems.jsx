@@ -11,7 +11,7 @@ import { SUBMENU_FAMILY } from './start-menu-config.js';
  *
  * @param {object} props
  * @param {object} props.item - Config entry from `start-menu-config.js`.
- * @param {{ itemBase: string, iconBase: string, separatorClass: string }} props.family
+ * @param {{ itemBase: string, iconBase: string }} props.family
  * @param {string[]} props.keep - Submenu keys this item keeps open.
  * @param {(keep: string[]) => void} props.onHover - Pointer entered: apply `keep` after the hover delay.
  * @param {(keep: string[]) => void} props.onOpen - Arrow item clicked: apply `keep` now.
@@ -21,7 +21,7 @@ import { SUBMENU_FAMILY } from './start-menu-config.js';
  */
 export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expanded, triggerRef }) {
   if (item.separator) {
-    return <div className={family.separatorClass} role="separator"></div>;
+    return <div className="menu-separator" role="separator"></div>;
   }
 
   const isArrow = Boolean(item.submenu);

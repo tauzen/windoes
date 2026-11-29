@@ -1,16 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import WindoesApp from '../app-state.js';
-import { useOutsideClick } from './outside-click.js';
+import { usePopupMenu } from './popup-menu.js';
 
 export default function NotepadDialogs() {
-  const fileDropdownRef = useRef(null);
   const notepadState = WindoesApp.state.use((s) => s.notepad || {});
 
   const isFileMenuOpen = !!notepadState.fileMenuOpen;
-  const menuPosition = {
-    left: notepadState.fileMenuLeft || 0,
-    top: notepadState.fileMenuTop || 0,
-  };
+  const fileDropdownRef = usePopupMenu({
+    open: isFileMenuOpen,
+    x: notepadState.fileMenuLeft || 0,
+    y: notepadState.fileMenuTop || 0,
+    onClose: () => WindoesApp.state.dispatch({ type: 'NOTEPAD_FILE_MENU_CLOSE' }),
+    getAnchors: () => [document.getElementById('notepadFileMenu')],
+  });
 
   function dispatchNotepadAction(actionType) {
     WindoesApp.events.notepadInteraction.emit({
@@ -74,9 +76,6 @@ export default function NotepadDialogs() {
         dispatchNotepadAction('new');
         return;
       }
-      if (e.key === 'Escape') {
-        WindoesApp.state.dispatch({ type: 'NOTEPAD_FILE_MENU_CLOSE' });
-      }
     }
 
     document.addEventListener('click', onDocumentClick);
@@ -88,21 +87,12 @@ export default function NotepadDialogs() {
     };
   }, [isFileMenuOpen]);
 
-  useOutsideClick({
-    enabled: isFileMenuOpen,
-    getElements: () => [fileDropdownRef.current, document.getElementById('notepadFileMenu')],
-    onOutsideClick: () => {
-      WindoesApp.state.dispatch({ type: 'NOTEPAD_FILE_MENU_CLOSE' });
-    },
-  });
-
   return (
     <div
       ref={fileDropdownRef}
       className={`context-menu notepad-file-menu${isFileMenuOpen ? ' open' : ''}`}
       id="notepadFileDropdown"
       role="menu"
-      style={{ left: `${menuPosition.left}px`, top: `${menuPosition.top}px` }}
     >
       <button type="button" role="menuitem" className="context-menu-item" data-action="new">
         New
@@ -116,7 +106,7 @@ export default function NotepadDialogs() {
       <button type="button" role="menuitem" className="context-menu-item" data-action="save-as">
         Save As...
       </button>
-      <div className="context-menu-sep"></div>
+      <div className="menu-separator" role="separator"></div>
       <button type="button" role="menuitem" className="context-menu-item" data-action="exit">
         Exit
       </button>
