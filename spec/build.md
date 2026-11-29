@@ -16,7 +16,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and an openly licensed font only. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
-- The pixel UI font (F013) seeks a proportional shell face; adoption waits on the owner's approval of the font and its licence.
+- The pixel UI font (F013) waits on the owner's choice: draw an original proportional face or consider fixed-width Cherry after provenance checks.
 
 ## NOW
 
