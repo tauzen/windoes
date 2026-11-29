@@ -25,6 +25,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F035-window-menu-bars-open-their-menus` (🟠 ACTIVE): Window menu bars open their menus
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
 
 ## NEXT
@@ -35,10 +36,6 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
 - `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F028 and F029, which edit the same shell files.
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons; after F028, which edits the desktop context menu.
-
-Owner requests.
-
-- `F035-window-menu-bars-open-their-menus` (PLANNED): window menu bars open 98 dropdowns (issue #166); first after F028, which builds the shared menu behaviour.
 
 ## PROVEN
 

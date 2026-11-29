@@ -31,4 +31,4 @@ Clicking File, Edit, View or another menu bar item in My Computer, Explorer fold
 
 ## Notes
 
-Start after the context menus change (F028) lands; both change how the Notepad File menu opens.
+Builds on the shared pop-up menu hook from the context menus change (F028), `windoes/shell/popup-menu.js`. The branch starts on the F028 candidate; its PR is stacked on F028's until that merges.
