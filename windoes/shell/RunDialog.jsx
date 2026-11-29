@@ -42,7 +42,7 @@ export default function RunDialog() {
     if (actionName && runActionHandlers[actionName]) {
       runActionHandlers[actionName]();
     } else if (cmd === 'calc' || cmd === 'calc.exe') {
-      WindoesApp.bsod.showErrorDialog({
+      WindoesApp.errorDialog.show({
         title: 'Calculator',
         text: "Windoes cannot find 'calc.exe'. Make sure you typed the name correctly, and then try again.",
         icon: 'error',
@@ -51,7 +51,7 @@ export default function RunDialog() {
       WindoesApp.open.internetExplorer();
       WindoesApp.browser.navigate?.(cmd);
     } else {
-      WindoesApp.bsod.showErrorDialog({
+      WindoesApp.errorDialog.show({
         title: 'Run',
         text: `Windoes cannot find '${rawCommand}'. Make sure you typed the name correctly, and then try again. To search for a file, click the Start button, and then click Search.`,
         icon: 'error',

@@ -305,7 +305,7 @@ function onSearchClick() {
 }
 
 function onFavoritesClick() {
-  WindoesApp.bsod.showErrorDialog({
+  WindoesApp.errorDialog.show({
     title: 'Favorites',
     text: 'Favorites\n\n• https://example.com\n• https://archive.org\n• https://wikipedia.org',
     icon: 'info',
@@ -315,13 +315,13 @@ function onFavoritesClick() {
 function onHistoryClick() {
   const { historyStack, historyIndex } = getHistory();
   if (historyStack.length === 0) {
-    WindoesApp.bsod.showErrorDialog({
+    WindoesApp.errorDialog.show({
       title: 'History',
       text: 'History is empty.',
       icon: 'info',
     });
   } else {
-    WindoesApp.bsod.showErrorDialog({
+    WindoesApp.errorDialog.show({
       title: 'History',
       text:
         'History\n\n' +

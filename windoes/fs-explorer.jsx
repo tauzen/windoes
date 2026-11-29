@@ -329,7 +329,7 @@ async function openFileInNotepad(path) {
           : String(content);
     WindoesApp.open.notepad({ filePath: path, content: text });
   } catch (error) {
-    WindoesApp.bsod.showErrorDialog(
+    WindoesApp.errorDialog.show(
       describeFsError(error, { title: 'Error', action: `open '${basename(path)}'` })
     );
   }
@@ -345,7 +345,7 @@ function activateExplorerItem(item) {
     }
 
     if (item.action === 'error') {
-      WindoesApp.bsod.showErrorDialog({
+      WindoesApp.errorDialog.show({
         title: item.errorTitle,
         text: item.errorText,
         icon: item.errorIcon,
@@ -378,7 +378,7 @@ async function createNewFolder() {
     WindoesApp.sound.playClickSound();
     await refreshExplorerView();
   } catch (error) {
-    WindoesApp.bsod.showErrorDialog(
+    WindoesApp.errorDialog.show(
       describeFsError(error, { title: 'Error', action: `create '${name}'` })
     );
   }
@@ -398,7 +398,7 @@ async function deleteSelected(selectedPath) {
     WindoesApp.sound.playClickSound();
     await refreshExplorerView();
   } catch (error) {
-    WindoesApp.bsod.showErrorDialog(
+    WindoesApp.errorDialog.show(
       describeFsError(error, { title: 'Error Deleting File', action: `delete '${name}'` })
     );
   }
@@ -407,7 +407,7 @@ async function deleteSelected(selectedPath) {
 function renameSelected(selectedPath) {
   if (!selectedPath) return;
 
-  WindoesApp.bsod.showErrorDialog({
+  WindoesApp.errorDialog.show({
     title: 'Rename',
     text: 'Inline rename will be reintroduced in the React explorer view.',
     icon: 'info',
