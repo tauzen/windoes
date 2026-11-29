@@ -10,9 +10,9 @@ Notepad shows its text in a fixed-pitch bitmap-style font close to Fixedsys, cri
 
 ## Scope
 
-- Choose one openly licensed fixed-pitch pixel font, or extend the glyph source and build script that F013 adds with an original fixed-pitch face.
-- Self-host it under `windoes/public/` with its licence.
-- Starting seam: Notepad styles in `windoes/styles/notepad-explorer.css`. Font research is in the F013 feature folder; Departure Mono is the leading open candidate.
+- Draw an original fixed-pitch face, Windoes Mono, in the glyph source format that Windoes Sans uses (`windoes/font-src/`), and build it with the same script (`scripts/build-ui-font.mjs`).
+- Size it for crisp rendering on the pixel grid, with Fixedsys-like proportions as a target only.
+- Starting seam: `.notepad-textarea` in `windoes/styles/notepad-explorer.css`.
 
 ## Out of scope
 
@@ -24,7 +24,8 @@ Notepad shows its text in a fixed-pitch bitmap-style font close to Fixedsys, cri
 - A capture of Notepad at 1x shows no grey or coloured anti-aliased pixels in the text.
 - Every Notepad character has the same advance width.
 - The font files and their licence are in the repository, and the licence allows redistribution.
+- The build script rebuilds the committed Windoes Mono files from the glyph source without a diff.
 
 ## Notes
 
-The owner has not approved a specific font for this ticket. Ask before choosing an existing font.
+The vision allows our own fonts without approval and needs owner approval for third-party ones, so this ticket draws an original face. The F013 folder holds the research on existing fonts.

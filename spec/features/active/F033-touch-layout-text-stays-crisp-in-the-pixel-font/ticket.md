@@ -24,6 +24,3 @@ On screens below 700 px wide, shell text in Windoes Sans, our own pixel font, ha
 - Touch targets in the touch layout are no smaller than they are today.
 - A grep of `windoes/styles/responsive.css` finds no `font-size` other than 11 px or 22 px.
 
-## Notes
-
-Start after the pixel font change (F013) lands.

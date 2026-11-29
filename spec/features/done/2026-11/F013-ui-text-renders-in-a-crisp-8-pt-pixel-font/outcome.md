@@ -1,0 +1,3 @@
+# Outcome
+
+Shell UI text renders in Windoes Sans, an original proportional pixel font drawn for Windoes at 11 px in regular and bold, MIT licensed. The glyphs are text grids in `windoes/font-src/`, and `scripts/build-ui-font.mjs` builds the committed WOFF files; a unit test fails if they drift. The font stack is one `--ui-font` variable. Merged in PR #161 (`d5bf654`) after the owner's visual check. Each glyph is also a one-layer COLR glyph, because plain pixel outlines still got LCD fringes in Linux Chromium. Windows and macOS rendering were not checked, and the touch layout still uses off-grid sizes (F033).

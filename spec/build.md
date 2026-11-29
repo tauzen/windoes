@@ -18,28 +18,25 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and fonts that are our own or openly licensed. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
-- The pixel UI font (F013): the owner chose an original proportional face, regular and bold, drawn for Windoes. The Notepad fixed-pitch font (F022) follows it.
-- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs and taskbar height landed (F023–F025). Menus and the blue screen run beside the font; the rest waits on the files they share.
+- The pixel UI font Windoes Sans landed (F013). Notepad gets its own original fixed-pitch face (F022), and the touch layout moves to on-grid sizes (F033).
+- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height and blue screen landed. Menus and dialogs run now; the palette waits for menus, which edits `menus.css`.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟠 ACTIVE): The Minecraft New World test passes for every seed
+- `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟠 ACTIVE): Touch layout text stays crisp in the pixel font
+- `F029-shell-dialogs-share-one-frame-component` (🟠 ACTIVE): Shell dialogs share one frame component
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
+- `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (🟠 ACTIVE): Notepad text renders in a crisp fixed-pitch pixel font
 
 ## NEXT
 
-Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranked by visual gain per unit of work.
-
-- `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (PLANNED): crisp fixed-pitch Notepad font; after F013, owner approves any existing font.
-- `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (PLANNED): touch layout text on the 11 px grid; after F013.
-
 Shell cleanup from `spec/quality/2026-11.md`, in order.
 
-- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F013.
+- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F028, which edits `menus.css`.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
-- `F029-shell-dialogs-share-one-frame-component` (PLANNED): one dialog frame component; after F013, which edits the Shut Down screen in `StartMenu.jsx`.
 - `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F028 and F029, which edit the same shell files.
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons; after F028, which edits the desktop context menu.
 

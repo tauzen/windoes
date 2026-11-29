@@ -27,4 +27,4 @@ Every shell colour comes from the `base.css` palette, and window and dialog capt
 
 ## Notes
 
-Start after the pixel font change (F013) lands. Both edit the same stylesheets.
+Start after the shared menu behaviour change (F028) lands. Both edit `menus.css`.
