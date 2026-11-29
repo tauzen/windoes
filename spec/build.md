@@ -40,6 +40,10 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F028 and F029, which edit the same shell files.
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons; after F028, which edits the desktop context menu.
 
+Owner requests.
+
+- `F035-window-menu-bars-open-their-menus` (PLANNED): window menu bars open 98 dropdowns (issue #166); first after F028, which builds the shared menu behaviour.
+
 ## PROVEN
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
