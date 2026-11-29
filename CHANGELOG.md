@@ -18,6 +18,9 @@ All notable changes to this project are documented in this file.
 - On screens below 700 px wide, shell text stays at the font's 11 px size, so
   it keeps the same hard pixel edges as the desktop layout. The browser address
   bar uses 22 px, twice the grid size. Touch targets keep their size through padding.
+- Notepad text uses Windoes Mono, an original fixed-pitch pixel font drawn for
+  Windoes at 11 px. Every character has the same 7 px advance and hard
+  1-pixel edges with no grey or coloured fringes.
 - Window and dialog captions use Windows 98 gradients, compact title bars,
   pixel-drawn controls and raised or pressed edges. Maximized windows have no frame.
 - Shell scrollbars use Windows 98-style arrow buttons, checkerboard tracks and

@@ -1,7 +1,8 @@
 Windoes Sans (windoes-sans-regular.woff, windoes-sans-bold.woff)
+Windoes Mono (windoes-mono-regular.woff)
 
-An original pixel font drawn for Windoes. Its glyph source is
-windoes/font-src/ and it is built by scripts/build-ui-font.mjs in the
+Original pixel fonts drawn for Windoes. Their glyph source is
+windoes/font-src/ and they are built by scripts/build-ui-font.mjs in the
 Windoes repository. No glyph, outline or metric table is taken from another
 font.
 
