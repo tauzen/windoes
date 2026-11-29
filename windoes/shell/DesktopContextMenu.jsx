@@ -24,7 +24,7 @@ export default function DesktopContextMenu() {
     if (action === 'refresh') {
       WindoesApp.ui.setBodyLoading?.(true);
     } else if (action === 'properties') {
-      WindoesApp.bsod.showErrorDialog({
+      WindoesApp.errorDialog.show({
         title: 'Display Properties',
         text: 'Windoes XD\nMillennium Edition\n\nVersion 4.90.3000\n\nCopyright © Microsoft Corp. 1981-2000\n\nRegistered to: User\nProduct ID: 55274-OEM-0011903-00102',
         icon: 'info',
@@ -60,7 +60,7 @@ export default function DesktopContextMenu() {
   }
 
   function onTrayVolumeClick() {
-    WindoesApp.bsod.showErrorDialog({
+    WindoesApp.errorDialog.show({
       title: 'Volume Control',
       text: 'There are no active mixer devices available. To install mixer devices, go to Control Panel, click Printers and Other Hardware, and then click Add Hardware.\n\nThis program will now close.',
       icon: 'error',

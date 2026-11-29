@@ -14,7 +14,7 @@ https://tauzen.github.io/windoes/
 
 ## What is included
 
-- Boot flow + retro dialogs (`boot.js`, `bsod.jsx`, `utility-windows.jsx`)
+- Boot flow + retro dialogs (`boot.js`, `bsod.js`, `utility-windows.jsx`)
 - Desktop shell and taskbar (`desktop.jsx`, `shell/StartMenu.jsx`, `window-manager.jsx`)
 - Windowed app launching (`app-windows.jsx`, `ie-window.jsx`, `shell/RunDialog.jsx`)
 - Virtual file system and explorer-style navigation (`virtual-fs.ts`, `fs-explorer.jsx`)
@@ -95,6 +95,7 @@ Windoes uses a single canonical shell state store during migration, with these s
 - `browser`
 - `app`
 - `paint`
+- `bsod`
 
 See `docs/adr-react-shell-state-contract.md` for the complete contract and compatibility-layer boundaries.
 

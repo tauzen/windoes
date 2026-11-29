@@ -1,7 +1,20 @@
+import { useEffect } from 'react';
 import WindoesApp from '../app-state.js';
+
+function dismissBsod() {
+  WindoesApp.state.dispatch({ type: 'BSOD_DISMISS' });
+}
 
 export default function BootScreens() {
   const boot = WindoesApp.state.use((s) => s.boot);
+  const bsod = WindoesApp.state.use((s) => s.bsod);
+
+  // Any key dismisses the blue screen, wherever focus is.
+  useEffect(() => {
+    if (!bsod.active) return undefined;
+    document.addEventListener('keydown', dismissBsod);
+    return () => document.removeEventListener('keydown', dismissBsod);
+  }, [bsod.active]);
 
   const bootBiosClass = `boot-bios${boot.phase !== 'bios' ? ' hidden' : ''}`;
   const bootScreenClass = `boot-screen${boot.phase === 'splash' ? '' : ' hidden'}`;
@@ -24,13 +37,17 @@ export default function BootScreens() {
         <div className="boot-band" id="bootBand" aria-hidden="true"></div>
       </div>
 
-      <div className="bsod" id="bsod">
+      <div className={`bsod${bsod.active ? ' active' : ''}`} id="bsod" onClick={dismissBsod}>
         <div className="bsod-page">
           <div className="bsod-title">
             <span className="bsod-header"> Windoes </span>
           </div>
-          <pre className="bsod-body" id="bsodText"></pre>
-          <div className="bsod-footer" id="bsodFooter"></div>
+          <pre className="bsod-body" id="bsodText">
+            {bsod.body}
+          </pre>
+          <div className="bsod-footer" id="bsodFooter">
+            {bsod.footer}
+          </div>
         </div>
       </div>
     </>

@@ -22,6 +22,13 @@
  */
 
 /**
+ * @typedef {Object} BsodState
+ * @property {boolean} active
+ * @property {string} body
+ * @property {string} footer
+ */
+
+/**
  * @typedef {Object} WindowState
  * @property {string} id
  * @property {boolean} open
@@ -92,6 +99,7 @@
  * @property {BrowserState} browser
  * @property {AppState} app
  * @property {PaintState} paint
+ * @property {BsodState} bsod
  */
 
 // ─── Action union ────────────────────────────────────────────────────────────
@@ -129,6 +137,8 @@
  *   | { type: 'SHUTDOWN_DIALOG_CLOSE' }
  *   | { type: 'SHUTDOWN_SCREEN_SHOW' }
  *   | { type: 'SHUTDOWN_SCREEN_HIDE' }
+ *   | { type: 'BSOD_SHOW', message: string }
+ *   | { type: 'BSOD_DISMISS' }
  *   | { type: 'BROWSER_NAVIGATE', url: string }
  *   | { type: 'BROWSER_BACK' }
  *   | { type: 'BROWSER_FORWARD' }
@@ -197,7 +207,26 @@ export const initialState = {
     title: 'untitled - Paint',
     taskLabel: 'untitled - Paint',
   },
+  bsod: {
+    active: false,
+    body: '',
+    footer: '',
+  },
 };
+
+// The closing "Press any key to continue" line is the centred footer of the
+// text-mode page; everything before it is the left-aligned body.
+const BSOD_FOOTER_PROMPT = /\n*(Press any key to continue[^\n]*)\s*$/;
+
+/**
+ * @param {string} message
+ * @returns {{ body: string, footer: string }}
+ */
+function splitBsodMessage(message) {
+  const match = BSOD_FOOTER_PROMPT.exec(message);
+  if (!match) return { body: message, footer: '' };
+  return { body: message.slice(0, match.index), footer: match[1] };
+}
 
 /**
  * @param {string} id
@@ -587,6 +616,12 @@ export function reduce(current, action) {
     case 'SHUTDOWN_SCREEN_HIDE':
       if (!current.dialogs.shutdownScreenVisible) return current;
       return withDialogs(current, { shutdownScreenVisible: false });
+    case 'BSOD_SHOW':
+      if (current.bsod.active) return current;
+      return { ...current, bsod: { active: true, ...splitBsodMessage(action.message) } };
+    case 'BSOD_DISMISS':
+      if (!current.bsod.active) return current;
+      return { ...current, bsod: { ...current.bsod, active: false } };
 
     case 'BROWSER_NAVIGATE': {
       // Drop any forward entries past the current position, then append.

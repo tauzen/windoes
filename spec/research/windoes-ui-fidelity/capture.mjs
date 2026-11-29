@@ -248,7 +248,7 @@ try {
   for (const icon of ['error', 'warning', 'info']) {
     await app(
       (i) =>
-        window.WindoesApp.bsod.showErrorDialog({
+        window.WindoesApp.errorDialog.show({
           title: 'Windoes',
           text: 'This program has performed an illegal operation and will be shut down.',
           icon: i,

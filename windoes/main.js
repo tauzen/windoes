@@ -20,7 +20,7 @@ async function bootstrap() {
   await import('./sound.js');
   await import('./window-manager.jsx');
   const { runBootSequence } = await import('./boot.js');
-  await import('./bsod.jsx');
+  await import('./bsod.js');
   await import('./ie-window.jsx');
   await import('./app-windows.jsx');
   await import('./utility-windows.jsx');

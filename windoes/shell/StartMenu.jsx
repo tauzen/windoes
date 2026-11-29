@@ -149,7 +149,7 @@ export default function StartMenu({ startButtonRef }) {
   }
 
   function showHelpDialog() {
-    WindoesApp.bsod.showErrorDialog({
+    WindoesApp.errorDialog.show({
       title: 'Windoes Help',
       text: 'Help is not available for this program.\n\nTry searching online at microsoft.com for help topics.',
       icon: 'info',
@@ -170,7 +170,7 @@ export default function StartMenu({ startButtonRef }) {
         return () => WindoesApp.open[action.app]();
       case 'error':
         return () =>
-          WindoesApp.bsod.showErrorDialog({
+          WindoesApp.errorDialog.show({
             title: action.title,
             text: action.text,
             icon: action.icon,
@@ -436,7 +436,7 @@ export default function StartMenu({ startButtonRef }) {
               className="dialog-btn"
               id="shutdownHelpBtn"
               onClick={() =>
-                WindoesApp.bsod.showErrorDialog({
+                WindoesApp.errorDialog.show({
                   title: 'Windoes Help',
                   text: 'Help is not available for Shut Down.\n\nFor more information, click Start, and then click Help.',
                   icon: 'info',

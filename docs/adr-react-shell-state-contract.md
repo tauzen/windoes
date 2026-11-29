@@ -56,6 +56,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | `browser`  | IE history, plus the window title / status / task-button label.     |
 | `app`      | Generic app window's title / status / task-button label.            |
 | `paint`    | Paint window title and task-button label.                           |
+| `bsod`     | Blue screen visibility, body text and footer prompt.                |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -89,6 +90,7 @@ Action types in use today, grouped by slice:
   `WINDOW_FOCUS`, `WINDOW_MINIMIZE`, `WINDOW_RESTORE`, `WINDOW_MAXIMIZE_TOGGLE`
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
   `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`
+- **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **explorer**: `EXPLORER_CONTEXT_OPEN`, `EXPLORER_CONTEXT_CLOSE`
 - **notepad**: `NOTEPAD_FILE_MENU_OPEN`, `NOTEPAD_FILE_MENU_CLOSE`,
   `NOTEPAD_SAVE_DIALOG_OPEN`, `NOTEPAD_SAVE_DIALOG_CLOSE`,

@@ -32,7 +32,9 @@ Embedded apps (standalone, in iframes)
   (`#app`) with `<ShellApp/>`, then dynamically imports the feature modules and
   kicks off the boot sequence after `BOOT_SEQUENCE_DELAY_MS`.
 - `windoes/boot.js` drives the BIOS POST + splash animation by dispatching
-  `BOOT_*` actions; `windoes/bsod.jsx` provides the error/blue-screen dialogs.
+  `BOOT_*` actions. The blue screen is the `bsod` slice, drawn by
+  `windoes/shell/BootScreens.jsx`; `windoes/bsod.js` picks its message and runs
+  the random blue-screen and message-box timers.
 
 ## Shell state
 
@@ -43,7 +45,7 @@ Embedded apps (standalone, in iframes)
   `recomputeWindowMeta`, `withDialogs`, `withNotepad`). Unit-tested in
   `tests/node/reducer.test.js`.
 - Canonical state is organized into reducer slices for boot, menus, dialogs,
-  windows, explorer, notepad, browser, app and paint metadata. The ADR lists
+  windows, explorer, notepad, browser, app, paint metadata and the blue screen. The ADR lists
   each slice and the shell state that still lives in components, the DOM or
   `localStorage`.
 

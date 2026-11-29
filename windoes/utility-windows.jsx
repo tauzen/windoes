@@ -67,7 +67,7 @@ function openMyComputer() {
       navigateTo(null);
     })
     .catch((error) => {
-      WindoesApp.bsod.showErrorDialog(
+      WindoesApp.errorDialog.show(
         describeFsError(error, { title: 'My Computer', action: 'open My Computer' })
       );
     });
@@ -137,7 +137,7 @@ async function openNotepadDocument() {
     await openFile(selectedPath);
     WindoesApp.sound.playClickSound();
   } catch (e) {
-    WindoesApp.bsod.showErrorDialog(
+    WindoesApp.errorDialog.show(
       describeFsError(e, { title: 'Open Error', action: 'open the file' })
     );
   }
@@ -164,7 +164,7 @@ async function saveNotepadDocument(forceSaveAs = false) {
 
     WindoesApp.sound.playClickSound();
   } catch (e) {
-    WindoesApp.bsod.showErrorDialog(
+    WindoesApp.errorDialog.show(
       describeFsError(e, { title: 'Save Error', action: 'save the file' })
     );
   }
