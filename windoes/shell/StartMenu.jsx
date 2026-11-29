@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
-import { TASKBAR_HEIGHT_PX } from '../constants.js';
 import { useDialogFocus } from './dialog-focus.js';
 import { useOutsideClick } from './outside-click.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
@@ -48,7 +47,7 @@ function areStylesEqual(a = {}, b = {}) {
   return a.left === b.left && a.bottom === b.bottom;
 }
 
-function calcSubmenuStyle({ submenuEl, triggerEl, parentSubmenuEl }) {
+function calcSubmenuStyle({ submenuEl, triggerEl, parentSubmenuEl, taskbarEl }) {
   if (!submenuEl || !triggerEl) return null;
 
   const triggerRect = triggerEl.getBoundingClientRect();
@@ -64,7 +63,9 @@ function calcSubmenuStyle({ submenuEl, triggerEl, parentSubmenuEl }) {
   }
 
   let bottom = window.innerHeight - triggerRect.top - triggerRect.height;
-  const minBottom = TASKBAR_HEIGHT_PX;
+  // Keep the submenu above the taskbar's rendered top edge, whatever height the
+  // active layout gives `--taskbar-height`.
+  const minBottom = taskbarEl ? window.innerHeight - taskbarEl.getBoundingClientRect().top : 0;
   const maxBottom = Math.max(minBottom, window.innerHeight - submenuRect.height);
   bottom = Math.max(minBottom, Math.min(bottom, maxBottom));
 
@@ -289,6 +290,7 @@ export default function StartMenu({ startButtonRef }) {
         submenuEl: panelRefs[submenu.key].current,
         triggerEl: triggerRefs[submenu.key].current,
         parentSubmenuEl: submenu.parentKey ? panelRefs[submenu.parentKey].current : null,
+        taskbarEl: startButtonRef?.current?.closest('.taskbar'),
       });
       if (style && !areStylesEqual(submenuStyles[submenu.key], style)) {
         nextStyles = { ...nextStyles, [submenu.key]: style };

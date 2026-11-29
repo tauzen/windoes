@@ -106,7 +106,6 @@
 
   .start-menu {
     width: calc(100vw - 4px);
-    bottom: 44px;
   }
 
   .menu-item {
