@@ -1,12 +1,10 @@
 // Shared numeric constants pulled out of various modules so the magic numbers
 // live in one place.
 
-// Visible taskbar height in CSS pixels (matches `.taskbar { height: 30px }`).
-export const TASKBAR_HEIGHT_PX = 30;
-
 // Reserve in pixels at the bottom of the viewport that drag movement keeps a
-// window above. Slightly larger than TASKBAR_HEIGHT_PX to account for the
-// taskbar's top border so the titlebar never tucks under the chrome.
+// window above. A fixed margin, not read from `--taskbar-height`: it clears the
+// desktop taskbar, but the touch layout's taller taskbar can still cover part
+// of a titlebar dragged to the bottom.
 export const TASKBAR_DRAG_RESERVE_PX = 36;
 
 // Minimum visible portion of a window when dragged near a viewport edge.

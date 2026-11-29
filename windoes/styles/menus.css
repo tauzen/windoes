@@ -2,7 +2,7 @@
 .start-menu {
   position: fixed;
   left: 2px;
-  bottom: 30px;
+  bottom: var(--taskbar-height);
   width: 220px;
   background: var(--button-face);
   box-shadow: var(--edge-window);

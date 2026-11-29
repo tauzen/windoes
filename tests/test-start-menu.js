@@ -72,6 +72,37 @@ async function run() {
     assert.equal(await focusedId(), 'startButton', 'Escape returns focus to the Start button');
 
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
+
+    // The Start menu sits on the taskbar, and a Games submenu clamped by a short
+    // viewport stays above it, in the desktop and the touch (<700px) layout.
+    for (const viewport of [
+      { width: 800, height: 600 },
+      { width: 800, height: 110 },
+      { width: 600, height: 800 },
+      { width: 600, height: 120 },
+    ]) {
+      const sized = await browser.newPage({ viewport });
+      await waitForBoot(sized, baseUrl);
+      await sized.click('#startButton');
+      await sized.mouse.move(viewport.width - 5, 5);
+      for (const key of ['ArrowDown', 'ArrowDown', 'ArrowRight', 'Enter']) {
+        await sized.keyboard.press(key);
+        await sized.waitForTimeout(50);
+      }
+      const edges = await sized.evaluate(() => {
+        const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+        return {
+          taskbarTop: rect('.taskbar').top,
+          menuBottom: rect('#startMenu').bottom,
+          gamesBottom: rect('#gamesSubmenu').bottom,
+        };
+      });
+      const size = `${viewport.width}x${viewport.height}`;
+      assert.equal(edges.menuBottom, edges.taskbarTop, `${size}: Start menu meets the taskbar`);
+      assert.ok(edges.gamesBottom <= edges.taskbarTop, `${size}: Games stays above the taskbar`);
+      await sized.close();
+    }
+    console.log('Start menu: sits on the taskbar in desktop and touch layouts');
   } finally {
     await browser.close();
     server.close();
