@@ -4,12 +4,25 @@
 
 ## Shape
 
-- <!-- How modules, files, and functions should be cut in this repository. -->
+- Shell code lives in `windoes/`; embedded apps in `windoes/public/applications/*` change only when the ticket says so.
+- One concern per stylesheet: shared chrome rules in one sheet, app rules in that app's sheet.
+- A shared decision has one home and every user reads it: palette and edges in `base.css` `:root`, the UI font in `--ui-font`, the taskbar height in `--taskbar-height`.
+- A size that JS and CSS both need is read from CSS (computed style or the element's box), never copied into `constants.js`.
 
 ## Prefer
 
-- <!-- Idioms this codebase wants: functional style, immutability, error handling, naming. -->
+- Colours from the `base.css` palette variables; add a variable to `:root` before you use a new colour twice.
+- Edges from the `--edge-*` rules, never hand-drawn `border-*` bevels.
+- `font: inherit` on controls; the font comes from `--ui-font` on `body`. Text sizes that are multiples of 11 px.
+- New shell state as a reducer slice with actions, drawn by a React component (`docs/adr-react-shell-state-contract.md`).
+- Classes for chrome styles; inline `style` only for values computed at run time, such as positions.
+- Delete code, CSS and tests that a change makes dead, in the same change.
+- A test that fails on the old code and passes on the new; browser tests go in the integration list.
 
 ## Avoid
 
-- <!-- Patterns that look natural to models and make a mess here. -->
+- Hex colour, font-family or pixel literals that restate a shared variable.
+- Module-level `let` state, new `WindoesApp.*` handles, and DOM-as-state writes (`textContent`, `classList` toggles from outside React, cached `querySelector`).
+- Fallback copies of config values; `simulator.config.js` is always merged.
+- Microsoft assets, fonts or traced glyphs (see the vision).
+- `git stash` in job worktrees; all worktrees share one stash.
