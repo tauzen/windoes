@@ -8,7 +8,7 @@ import ShutDown from './shell/ShutDown.jsx';
 import DesktopContextMenu from './shell/DesktopContextMenu.jsx';
 import RunDialog from './shell/RunDialog.jsx';
 import ErrorDialog from './shell/ErrorDialog.jsx';
-import NotepadDialogs from './shell/NotepadDialogs.jsx';
+import NotepadShortcuts from './shell/NotepadShortcuts.jsx';
 import FileChooserDialog from './shell/FileChooserDialog.jsx';
 import ExplorerContextMenu from './shell/ExplorerContextMenu.jsx';
 import DragOverlay from './shell/DragOverlay.jsx';
@@ -28,7 +28,7 @@ export default function ShellApp() {
       <DesktopContextMenu />
       <RunDialog />
       <ErrorDialog />
-      <NotepadDialogs />
+      <NotepadShortcuts />
       <FileChooserDialog />
       <ExplorerContextMenu />
       <DragOverlay />

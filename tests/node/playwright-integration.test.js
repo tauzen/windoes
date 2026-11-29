@@ -10,6 +10,7 @@ const integrationScripts = [
   'test-window-manager.js',
   'test-taskbar-menu.js',
   'test-popup-menus.js',
+  'test-window-menus.js',
   'test-start-menu.js',
   'test-touch-layout-text.js',
   'test-shutdown-dialog.js',
