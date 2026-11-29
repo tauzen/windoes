@@ -1106,7 +1106,7 @@ async function runTests() {
 
     // File chooser Save dialog: open from focused file menu and close restores focus
     await page.evaluate(() => {
-      const fileMenu = document.getElementById('notepadFileMenu');
+      const fileMenu = document.getElementById('notepadWindowFileMenu');
       fileMenu?.focus();
       window.__fileChooserResult = WindoesApp.fileChooser.open({
         mode: 'save',
@@ -1139,7 +1139,10 @@ async function runTests() {
     await page.waitForTimeout(100);
 
     const saveRestoreFocusId = await page.evaluate(() => document.activeElement?.id || '');
-    assert(saveRestoreFocusId === 'notepadFileMenu', 'Save dialog close restores focus to opener');
+    assert(
+      saveRestoreFocusId === 'notepadWindowFileMenu',
+      'Save dialog close restores focus to opener'
+    );
 
     // Shutdown dialog: opener focus restored and focus trapped among controls
     await page.evaluate(() => {
@@ -1224,7 +1227,6 @@ async function runTests() {
         startMenuItems: '.start-menu .menu-item, .start-menu .submenu-item',
         desktopContextItems: '#contextMenu .context-menu-item',
         explorerContextItems: '#explorerContextMenu .context-menu-item',
-        notepadFileItems: '#notepadFileDropdown .context-menu-item',
         menubarItems: '.window .menubar .menubar-item',
       };
 

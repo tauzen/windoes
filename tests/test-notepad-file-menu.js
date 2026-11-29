@@ -42,10 +42,9 @@ async function runTests() {
     await page.fill('#notepadText', textBeforeSave);
 
     const fileMenuTriggerStateBeforeOpen = await page.evaluate(() => {
-      const trigger = document.getElementById('notepadFileMenu');
+      const trigger = document.getElementById('notepadWindowFileMenu');
       return {
         hasPopup: trigger?.getAttribute('aria-haspopup') === 'menu',
-        controls: trigger?.getAttribute('aria-controls') === 'notepadFileDropdown',
         expanded: trigger?.getAttribute('aria-expanded') === 'true',
       };
     });
@@ -54,49 +53,42 @@ async function runTests() {
       fileMenuTriggerStateBeforeOpen.hasPopup,
       'Notepad File trigger exposes aria-haspopup=menu'
     );
-    assert(fileMenuTriggerStateBeforeOpen.controls, 'Notepad File trigger exposes aria-controls');
     assert(
       !fileMenuTriggerStateBeforeOpen.expanded,
       'Notepad File trigger aria-expanded is false before open'
     );
 
-    await page.click('#notepadFileMenu');
+    await page.click('#notepadWindowFileMenu');
     await page.waitForTimeout(100);
 
     const menuState = await page.evaluate(() => {
-      const menu = document.querySelector('#notepadFileDropdown');
-      const trigger = document.getElementById('notepadFileMenu');
+      const menu = document.querySelector('#notepadWindowFileMenuDropdown');
+      const trigger = document.getElementById('notepadWindowFileMenu');
       const labels = menu
         ? [...menu.querySelectorAll('.context-menu-item')].map((el) => el.textContent.trim())
         : [];
-      const notepadState =
-        window.WindoesApp && WindoesApp.state && WindoesApp.state.get
-          ? WindoesApp.state.get().notepad || null
-          : null;
       return {
         exists: !!menu,
-        open: !!(menu && menu.classList.contains('open')),
         labels,
-        hasNotepadState: !!notepadState,
-        stateMenuOpen: !!(notepadState && notepadState.fileMenuOpen),
+        stateMenuOwner: WindoesApp.state.get().windowMenu.windowId,
         triggerExpanded: trigger?.getAttribute('aria-expanded') === 'true',
+        controls: trigger?.getAttribute('aria-controls') === menu?.id,
       };
     });
 
-    assert(menuState.exists, 'Notepad File dropdown exists');
-    assert(menuState.open, 'Notepad File dropdown opens when clicking File');
-    assert(menuState.hasNotepadState, 'Notepad state slice exists in app reducer');
+    assert(menuState.exists, 'Notepad File dropdown opens when clicking File');
     assert(
-      menuState.stateMenuOpen,
+      menuState.stateMenuOwner === 'notepad',
       'Notepad File dropdown open state is reflected in reducer state'
     );
     assert(menuState.triggerExpanded, 'Notepad File trigger aria-expanded is true while open');
+    assert(menuState.controls, 'Notepad File trigger aria-controls names the open dropdown');
     assert(menuState.labels.includes('New'), 'File menu contains New');
     assert(menuState.labels.includes('Save'), 'File menu contains Save');
     assert(menuState.labels.includes('Save As...'), 'File menu contains Save As...');
     assert(menuState.labels.includes('Exit'), 'File menu contains Exit');
 
-    await page.click('#notepadFileDropdown [data-action="save"]');
+    await page.click('#notepadWindowFileMenuDropdown >> role=menuitem[name="Save"]');
     await page.waitForTimeout(150);
 
     const saveDialogVisible = await page.evaluate(() => {
@@ -124,9 +116,9 @@ async function runTests() {
     assert(savedResult.content === textBeforeSave, 'Save action writes correct content');
 
     await page.fill('#notepadText', textAfterSaveAs);
-    await page.click('#notepadFileMenu');
+    await page.click('#notepadWindowFileMenu');
     await page.waitForTimeout(100);
-    await page.click('#notepadFileDropdown [data-action="save-as"]');
+    await page.click('#notepadWindowFileMenuDropdown >> role=menuitem[name="Save As..."]');
     await page.waitForTimeout(150);
 
     const saveAsDialogVisible = await page.evaluate(() => {
@@ -182,9 +174,9 @@ async function runTests() {
       'Save As updates title to new file name'
     );
 
-    await page.click('#notepadFileMenu');
+    await page.click('#notepadWindowFileMenu');
     await page.waitForTimeout(100);
-    await page.click('#notepadFileDropdown [data-action="new"]');
+    await page.click('#notepadWindowFileMenuDropdown >> role=menuitem[name="New"]');
     await page.waitForTimeout(150);
 
     const newState = await page.evaluate(() => {
@@ -205,9 +197,9 @@ async function runTests() {
       `New action resets title (got: ${newState.title})`
     );
 
-    await page.click('#notepadFileMenu');
+    await page.click('#notepadWindowFileMenu');
     await page.waitForTimeout(100);
-    await page.click('#notepadFileDropdown [data-action="exit"]');
+    await page.click('#notepadWindowFileMenuDropdown >> role=menuitem[name="Exit"]');
     await page.waitForTimeout(150);
 
     const isHidden = await page.evaluate(() =>

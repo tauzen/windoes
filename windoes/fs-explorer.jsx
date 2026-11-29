@@ -464,6 +464,7 @@ export {
   openFile,
   openExplorerContextMenu,
   openExplorerContextMenuAt,
+  refreshExplorerView,
   resetNavigationState,
   saveTextFile,
   subscribeExplorerView,

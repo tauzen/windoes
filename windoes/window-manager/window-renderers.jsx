@@ -1,5 +1,6 @@
 import WindoesApp from '../app-state.js';
 import { renderIntoSync } from '../react-view.js';
+import WindowMenuBar from '../shell/WindowMenuBar.jsx';
 
 function WindowTitlebar({ windowId, template }) {
   const isActive = WindoesApp.state.use((s) => {
@@ -58,8 +59,6 @@ function WindowTitlebar({ windowId, template }) {
 }
 
 function WindowShell({ windowId, template }) {
-  const notepadFileMenuOpen = WindoesApp.state.use((s) => !!s.notepad?.fileMenuOpen);
-
   // `title` may be a React element (reactive titles), so prefer a plain-string
   // label for the menubar to avoid "[object Object] menu".
   const menubarLabel =
@@ -70,40 +69,7 @@ function WindowShell({ windowId, template }) {
       <WindowTitlebar windowId={windowId} template={template} />
 
       {template.menubar && (
-        <div className="menubar" role="menubar" aria-label={`${menubarLabel} menu`}>
-          {template.menubar.map((item, index) => {
-            if (typeof item === 'string') {
-              return (
-                <button
-                  key={`menu-${index}`}
-                  type="button"
-                  role="menuitem"
-                  className="menubar-item"
-                >
-                  {item}
-                </button>
-              );
-            }
-            return (
-              <button
-                key={`menu-${item.id || index}`}
-                type="button"
-                role="menuitem"
-                className="menubar-item"
-                {...(item.id ? { id: item.id } : {})}
-                {...(item.id === 'notepadFileMenu' ? { 'aria-haspopup': 'menu' } : {})}
-                {...(item.id === 'notepadFileMenu'
-                  ? { 'aria-controls': 'notepadFileDropdown' }
-                  : {})}
-                {...(item.id === 'notepadFileMenu'
-                  ? { 'aria-expanded': notepadFileMenuOpen ? 'true' : 'false' }
-                  : {})}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
+        <WindowMenuBar windowId={windowId} template={template} label={menubarLabel} />
       )}
 
       {template.toolbar && <div>{template.toolbar}</div>}

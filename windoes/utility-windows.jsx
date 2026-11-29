@@ -4,9 +4,14 @@
 import WindoesApp from './app-state.js';
 import { basename } from './virtual-fs.js';
 import {
+  getNavigationViewState,
+  goBack,
+  goForward,
+  goUp,
   initFS,
   navigateTo,
   openFile,
+  refreshExplorerView,
   resetNavigationState,
   saveTextFile,
 } from './fs-explorer.jsx';
@@ -15,6 +20,49 @@ import MyComputerToolbar from './my-computer-toolbar.jsx';
 import { openWindowBoilerplate } from './launch-helpers.js';
 import { DEFAULT_NOTEPAD_SAVE_PATH } from './constants.js';
 import { describeFsError } from './fs-errors.mjs';
+import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
+
+// Menus every folder window shares (My Computer, Explorer folders, Recycle Bin).
+const FOLDER_EDIT_MENU = {
+  label: 'Edit',
+  items: [
+    { label: 'Undo' },
+    MENU_SEPARATOR,
+    { label: 'Cut' },
+    { label: 'Copy' },
+    { label: 'Paste' },
+    { label: 'Paste Shortcut' },
+    MENU_SEPARATOR,
+    { label: 'Select All' },
+    { label: 'Invert Selection' },
+  ],
+};
+const FOLDER_HELP_MENU = {
+  label: 'Help',
+  items: [{ label: 'Help Topics' }, MENU_SEPARATOR, aboutItem('Windoes')],
+};
+
+/** @param {(() => void) | undefined} refresh - Absent: Refresh is disabled. */
+function folderViewMenu(refresh) {
+  return {
+    label: 'View',
+    items: [
+      { label: 'Toolbars' },
+      { label: 'Status Bar' },
+      MENU_SEPARATOR,
+      { label: 'Large Icons' },
+      { label: 'Small Icons' },
+      { label: 'List' },
+      { label: 'Details' },
+      MENU_SEPARATOR,
+      { label: 'Arrange Icons' },
+      { label: 'Line Up Icons' },
+      MENU_SEPARATOR,
+      { label: 'Refresh', onSelect: refresh },
+      { label: 'Folder Options...' },
+    ],
+  };
+}
 
 // Notepad title derives from the canonical store (`notepad.currentFilePath`)
 // rather than a DOM `textContent` mutation, so the titlebar stays in sync with
@@ -41,7 +89,46 @@ WindoesApp.WindowManager.register('myComputer', {
     closeBtnId: 'myComputerCloseBtn',
     style:
       'left: clamp(80px, 10vw, 140px); top: 20px; width: min(600px, calc(100vw - 100px)); height: min(420px, calc(100vh - 60px));',
-    menubar: ['File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'],
+    menubar: [
+      {
+        label: 'File',
+        items: [
+          { label: 'New' },
+          MENU_SEPARATOR,
+          { label: 'Create Shortcut' },
+          { label: 'Delete' },
+          { label: 'Rename' },
+          { label: 'Properties' },
+          MENU_SEPARATOR,
+          { label: 'Work Offline' },
+          CLOSE_ITEM,
+        ],
+      },
+      FOLDER_EDIT_MENU,
+      folderViewMenu(refreshExplorerView),
+      {
+        label: 'Go',
+        items: [
+          { label: 'Back', onSelect: goBack, enabled: () => getNavigationViewState().canGoBack },
+          {
+            label: 'Forward',
+            onSelect: goForward,
+            enabled: () => getNavigationViewState().canGoForward,
+          },
+          { label: 'Up One Level', onSelect: goUp },
+          MENU_SEPARATOR,
+          { label: 'Home Page' },
+          { label: 'Search the Web' },
+          MENU_SEPARATOR,
+          { label: 'My Computer', onSelect: () => navigateTo(null) },
+        ],
+      },
+      {
+        label: 'Favorites',
+        items: [{ label: 'Add to Favorites...' }, { label: 'Organize Favorites...' }],
+      },
+      FOLDER_HELP_MENU,
+    ],
     toolbar: <MyComputerToolbar />,
     view: <MyComputerView />,
     statusBar: (
@@ -90,7 +177,46 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
     closeBtnId: 'notepadCloseBtn',
     style:
       'left: clamp(120px, 14vw, 200px); top: 30px; width: min(640px, calc(100vw - 100px)); height: min(440px, calc(100vh - 60px));',
-    menubar: [{ id: 'notepadFileMenu', label: 'File' }, 'Edit', 'Search', 'Help'],
+    menubar: [
+      {
+        label: 'File',
+        items: [
+          { label: 'New', onSelect: notepadCommand('new') },
+          { label: 'Open...', onSelect: notepadCommand('open') },
+          { label: 'Save', onSelect: notepadCommand('save') },
+          { label: 'Save As...', onSelect: notepadCommand('save-as') },
+          MENU_SEPARATOR,
+          { label: 'Page Setup...' },
+          { label: 'Print' },
+          MENU_SEPARATOR,
+          { label: 'Exit', onSelect: notepadCommand('exit') },
+        ],
+      },
+      {
+        label: 'Edit',
+        items: [
+          { label: 'Undo' },
+          MENU_SEPARATOR,
+          { label: 'Cut' },
+          { label: 'Copy' },
+          { label: 'Paste' },
+          { label: 'Delete' },
+          MENU_SEPARATOR,
+          { label: 'Select All', onSelect: selectAllNotepadText },
+          { label: 'Time/Date' },
+          MENU_SEPARATOR,
+          { label: 'Word Wrap' },
+        ],
+      },
+      {
+        label: 'Search',
+        items: [{ label: 'Find...' }, { label: 'Find Next' }],
+      },
+      {
+        label: 'Help',
+        items: [{ label: 'Help Topics' }, MENU_SEPARATOR, aboutItem('Notepad')],
+      },
+    ],
     view: <textarea className="notepad-textarea" id="notepadText" spellCheck={false}></textarea>,
     useSharedWindowComponent: true,
   },
@@ -181,6 +307,16 @@ function newNotepadDocument() {
   WindoesApp.sound.playClickSound();
 }
 
+function notepadCommand(type) {
+  return () => WindoesApp.events.notepadInteraction.emit({ type });
+}
+
+function selectAllNotepadText() {
+  const textarea = notepadConfig.el.querySelector('#notepadText');
+  textarea.focus();
+  textarea.select();
+}
+
 function processNotepadInteraction(command) {
   if (!command || !command.type) return;
 
@@ -240,7 +376,22 @@ WindoesApp.WindowManager.register('recycleBin', {
     closeBtnId: 'recycleBinCloseBtn',
     style:
       'left: clamp(100px, 12vw, 180px); top: 24px; width: min(550px, calc(100vw - 100px)); height: min(380px, calc(100vh - 60px));',
-    menubar: ['File', 'Edit', 'View', 'Help'],
+    menubar: [
+      {
+        label: 'File',
+        items: [
+          { label: 'Empty Recycle Bin' },
+          MENU_SEPARATOR,
+          { label: 'Delete' },
+          { label: 'Properties' },
+          MENU_SEPARATOR,
+          CLOSE_ITEM,
+        ],
+      },
+      FOLDER_EDIT_MENU,
+      folderViewMenu(undefined),
+      FOLDER_HELP_MENU,
+    ],
     view: (
       <div
         className="folder-view"
