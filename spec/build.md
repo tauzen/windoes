@@ -28,7 +28,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟠 ACTIVE): The Minecraft New World test passes for every seed
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟠 ACTIVE): The blue screen is store state that the boot screens component renders
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
-- `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟠 ACTIVE): UI text renders in our own crisp 8 pt pixel font
 
 ## NEXT
 
@@ -52,11 +51,11 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 - `F025-the-taskbar-height-is-stated-once` (🟢 PROVEN): The taskbar height is stated once; landed 2026-11-29
 - `F024-the-shell-state-adr-names-the-real-state-owners` (🟢 PROVEN): The shell state ADR names the real state owners; landed 2026-11-29
 - `F023-dead-shell-code-and-config-fallbacks-are-gone` (🟢 PROVEN): Dead shell code and config fallbacks are gone; landed 2026-11-29
+- `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟢 PROVEN): UI text renders in our own crisp 8 pt pixel font; landed 2026-11-29
 - `F021-desktop-icons-can-be-moved` (🟢 PROVEN): Desktop icons can be moved; landed 2026-11-28
 - `F020-message-boxes-use-our-own-98-style-icons-and-the-98-layout` (🟢 PROVEN): Message boxes use our own 98-style icons and the 98 layout; landed 2026-11-28
 - `F019-the-boot-splash-fills-the-screen-with-a-scrolling-colour-band` (🟢 PROVEN): The boot splash fills the screen with a scrolling colour band; landed 2026-11-28
 - `F018-the-blue-screen-is-laid-out-like-a-windows-9x-text-mode-screen` (🟢 PROVEN): The blue screen is laid out like a Windows 9x text-mode screen; landed 2026-11-28
 - `F017-the-shut-down-dialog-dims-the-screen-and-uses-98-radio-buttons` (🟢 PROVEN): The Shut Down dialog dims the screen and uses 98 radio buttons; landed 2026-11-28
 - `F016-desktop-icons-behave-like-windows-98-desktop-icons` (🟢 PROVEN): Desktop icons behave like Windows 98 desktop icons; landed 2026-11-28
-- `F015-the-start-menu-opens-like-the-windows-98-start-menu` (🟢 PROVEN): The Start menu opens like the Windows 98 Start menu; landed 2026-11-28
-- 2026-11: 23 landed. spec/features/done/2026-11/
+- 2026-11: 24 landed. spec/features/done/2026-11/

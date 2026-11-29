@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-28
+landed: 2026-11-29
 ---
 
 # F013 · UI text renders in our own crisp 8 pt pixel font
