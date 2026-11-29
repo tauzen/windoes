@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-11-29
 ---
 
 # F033 · Touch layout text stays crisp in the pixel font
