@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-11-29
 ---
 
 # F034 · The Minecraft New World test passes for every seed

@@ -25,7 +25,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟠 ACTIVE): The Minecraft New World test passes for every seed
 - `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟠 ACTIVE): Touch layout text stays crisp in the pixel font
 - `F029-shell-dialogs-share-one-frame-component` (🟠 ACTIVE): Shell dialogs share one frame component
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
@@ -48,6 +47,7 @@ Owner requests.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟢 PROVEN): The Minecraft New World test passes for every seed; landed 2026-11-29
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟢 PROVEN): The blue screen is store state that the boot screens component renders; landed 2026-11-29
 - `F025-the-taskbar-height-is-stated-once` (🟢 PROVEN): The taskbar height is stated once; landed 2026-11-29
 - `F024-the-shell-state-adr-names-the-real-state-owners` (🟢 PROVEN): The shell state ADR names the real state owners; landed 2026-11-29
@@ -57,5 +57,4 @@ Owner requests.
 - `F020-message-boxes-use-our-own-98-style-icons-and-the-98-layout` (🟢 PROVEN): Message boxes use our own 98-style icons and the 98 layout; landed 2026-11-28
 - `F019-the-boot-splash-fills-the-screen-with-a-scrolling-colour-band` (🟢 PROVEN): The boot splash fills the screen with a scrolling colour band; landed 2026-11-28
 - `F018-the-blue-screen-is-laid-out-like-a-windows-9x-text-mode-screen` (🟢 PROVEN): The blue screen is laid out like a Windows 9x text-mode screen; landed 2026-11-28
-- `F017-the-shut-down-dialog-dims-the-screen-and-uses-98-radio-buttons` (🟢 PROVEN): The Shut Down dialog dims the screen and uses 98 radio buttons; landed 2026-11-28
-- 2026-11: 25 landed. spec/features/done/2026-11/
+- 2026-11: 26 landed. spec/features/done/2026-11/
