@@ -18,11 +18,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and fonts that are our own or openly licensed. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
 - The pixel UI font (F013): the owner chose an original proportional face, regular and bold, drawn for Windoes. The Notepad fixed-pitch font (F022) follows it.
+- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs and taskbar height run beside the font; palette and chrome stylesheet wait for it.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F025-the-taskbar-height-is-stated-once` (🟠 ACTIVE): The taskbar height is stated once
+- `F024-the-shell-state-adr-names-the-real-state-owners` (🟠 ACTIVE): The shell state ADR names the real state owners
+- `F023-dead-shell-code-and-config-fallbacks-are-gone` (🟠 ACTIVE): Dead shell code and config fallbacks are gone
 - `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟠 ACTIVE): UI text renders in our own crisp 8 pt pixel font
 
 ## NEXT
@@ -30,6 +34,16 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranked by visual gain per unit of work.
 
 - `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (PLANNED): crisp fixed-pitch Notepad font; after F013, owner approves any existing font.
+
+Shell cleanup from `spec/quality/2026-11.md`, in order.
+
+- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F013.
+- `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
+- `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (PLANNED): one popup-menu behaviour for four menus.
+- `F029-shell-dialogs-share-one-frame-component` (PLANNED): one dialog frame component.
+- `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (PLANNED): blue screen as store state with a test.
+- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F023.
+- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons.
 
 ## PROVEN
 
