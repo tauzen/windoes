@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
-import { useDialogFocus } from './dialog-focus.js';
 import { useOutsideClick } from './outside-click.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
 import { ROOT_FAMILY, ROOT_ITEMS, SUBMENUS } from './start-menu-config.js';
@@ -30,13 +29,6 @@ function focusPanelItemSoon(panelEl, index = 0) {
 // Windows 98 `MenuShowDelay`: the pointer must rest this long on an item before
 // its submenu opens, or before the open submenu switches to another item's.
 const MENU_SHOW_DELAY_MS = 400;
-
-// The Shut Down dialog's radio options, in 98 order.
-const SHUTDOWN_OPTIONS = [
-  { value: 'shutdown', label: 'Shut down' },
-  { value: 'restart', label: 'Restart' },
-  { value: 'msdos', label: 'Restart in MS-DOS mode' },
-];
 
 const DEFAULT_SUBMENU_STYLES = {
   programs: {},
@@ -82,13 +74,9 @@ export default function StartMenu({ startButtonRef }) {
   const gamesSubmenuRef = useRef(null);
   const menuProgramsRef = useRef(null);
   const subGamesRef = useRef(null);
-  const shutdownDialogRef = useRef(null);
-  const shutdownOkBtnRef = useRef(null);
 
-  const shutdownOpen = WindoesApp.state.use((s) => s.dialogs.shutdownOpen);
   const shutdownScreenVisible = WindoesApp.state.use((s) => s.dialogs.shutdownScreenVisible);
   const shellVisible = bootDone && !shutdownScreenVisible;
-  const [shutdownOption, setShutdownOption] = useState('shutdown');
 
   // Start-menu and submenu open flags are canonical reducer state (`menus`).
   // Submenu positioning, derived from DOM measurement, stays local.
@@ -139,15 +127,6 @@ export default function StartMenu({ startButtonRef }) {
     WindoesApp.state.dispatch({ type: 'START_MENU_CLOSE' });
   }
 
-  function performShutdown() {
-    WindoesApp.state.dispatch({ type: 'SHUTDOWN_SCREEN_SHOW' });
-  }
-
-  function performRestart() {
-    WindoesApp.state.dispatch({ type: 'SHUTDOWN_SCREEN_HIDE' });
-    location.reload();
-  }
-
   function showHelpDialog() {
     WindoesApp.errorDialog.show({
       title: 'Windoes Help',
@@ -156,9 +135,8 @@ export default function StartMenu({ startButtonRef }) {
     });
   }
 
-  function openShutdownDialog(defaultOption = 'shutdown') {
+  function openShutdownDialog() {
     closeAllMenus();
-    setShutdownOption(defaultOption);
     WindoesApp.state.dispatch({ type: 'SHUTDOWN_DIALOG_OPEN' });
     WindoesApp.sound.playClickSound();
   }
@@ -180,7 +158,7 @@ export default function StartMenu({ startButtonRef }) {
       case 'run':
         return () => WindoesApp.runDialog.open?.();
       case 'shutdown':
-        return () => openShutdownDialog('shutdown');
+        return openShutdownDialog;
       default:
         return () => {};
     }
@@ -319,12 +297,6 @@ export default function StartMenu({ startButtonRef }) {
     onOutsideClick: closeAllMenus,
   });
 
-  useDialogFocus({
-    isOpen: shutdownOpen,
-    dialogRef: shutdownDialogRef,
-    initialFocusRef: shutdownOkBtnRef,
-  });
-
   return (
     <>
       <div
@@ -374,104 +346,6 @@ export default function StartMenu({ startButtonRef }) {
           onKeyDown={(e) => onMenuKeyDown(e, submenu.key)}
         />
       ))}
-
-      <div
-        className={`dialog-overlay shutdown-dialog${shutdownOpen ? ' active' : ''}`}
-        id="shutdownDialog"
-      >
-        <div ref={shutdownDialogRef} className="dialog-box">
-          <div className="dialog-titlebar">
-            <span>Shut Down Windows</span>
-            <button
-              className="ctrl-btn"
-              id="shutdownCloseBtn"
-              aria-label="Close"
-              onClick={() => WindoesApp.state.dispatch({ type: 'SHUTDOWN_DIALOG_CLOSE' })}
-            >
-              ×
-            </button>
-          </div>
-          <div className="dialog-body">
-            <div className="shutdown-question">
-              <img
-                src="icons/my-computer.png"
-                className="shutdown-computer-icon"
-                alt="My Computer"
-                draggable={false}
-              />
-              <div className="dialog-text">What do you want the computer to do?</div>
-            </div>
-            <div className="shutdown-options">
-              {SHUTDOWN_OPTIONS.map(({ value, label }) => (
-                <label key={value}>
-                  <input
-                    type="radio"
-                    name="shutdownOption"
-                    value={value}
-                    checked={shutdownOption === value}
-                    onChange={() => setShutdownOption(value)}
-                  />
-                  <span className="shutdown-option-label">{label}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-          <div className="dialog-buttons">
-            <button
-              ref={shutdownOkBtnRef}
-              className="dialog-btn default"
-              id="shutdownOkBtn"
-              onClick={() => (shutdownOption === 'shutdown' ? performShutdown() : performRestart())}
-            >
-              OK
-            </button>
-            <button
-              className="dialog-btn"
-              id="shutdownCancelBtn"
-              onClick={() => WindoesApp.state.dispatch({ type: 'SHUTDOWN_DIALOG_CLOSE' })}
-            >
-              Cancel
-            </button>
-            <button
-              className="dialog-btn"
-              id="shutdownHelpBtn"
-              onClick={() =>
-                WindoesApp.errorDialog.show({
-                  title: 'Windoes Help',
-                  text: 'Help is not available for Shut Down.\n\nFor more information, click Start, and then click Help.',
-                  icon: 'info',
-                })
-              }
-            >
-              Help
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {shutdownScreenVisible ? (
-        <div
-          id="shutdownScreen"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FF8000',
-            // Twice the 11 px UI size keeps the pixel font on the device grid.
-            fontSize: '22px',
-            background: '#000',
-            zIndex: 99998,
-            textAlign: 'center',
-          }}
-        >
-          <div>
-            <div>It's now safe to turn off</div>
-            <div>your computer.</div>
-          </div>
-        </div>
-      ) : null}
     </>
   );
 }

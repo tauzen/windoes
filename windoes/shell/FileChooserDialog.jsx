@@ -16,7 +16,7 @@ import WindoesApp from '../app-state.js';
 import { VirtualFS, basename, normalizePath, parentPath } from '../virtual-fs.js';
 import { once } from '../once.mjs';
 import { describeFsError } from '../fs-errors.mjs';
-import { useDialogFocus } from './dialog-focus.js';
+import Dialog from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 
 // Top of the navigable tree. The VirtualFS root ('/') only holds the C: drive,
@@ -52,12 +52,9 @@ const DEFAULT_CONFIG = {
 };
 
 export default function FileChooserDialog() {
-  const dialogRef = useRef(null);
   const nameInputRef = useRef(null);
   const newFolderInputRef = useRef(null);
   const resolverRef = useRef(null);
-  const overwriteBoxRef = useRef(null);
-  const replaceButtonRef = useRef(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const [config, setConfig] = useState(DEFAULT_CONFIG);
@@ -183,21 +180,6 @@ export default function FileChooserDialog() {
   const handleInitialFocus = useCallback((el) => {
     if (typeof el.select === 'function') el.select();
   }, []);
-
-  useDialogFocus({
-    isOpen,
-    dialogRef,
-    initialFocusRef: nameInputRef,
-    onInitialFocus: handleInitialFocus,
-  });
-
-  // The overwrite confirmation sits on top of the chooser; trap focus there
-  // while it is shown so Tab/Escape stay within the prompt.
-  useDialogFocus({
-    isOpen: overwriteTarget !== null,
-    dialogRef: overwriteBoxRef,
-    initialFocusRef: replaceButtonRef,
-  });
 
   // Focus the inline new-folder field as soon as it appears.
   useEffect(() => {
@@ -376,226 +358,195 @@ export default function FileChooserDialog() {
 
   return (
     <>
-      <div
-        className={`dialog-overlay file-chooser-dialog${isOpen ? ' active' : ''}`}
+      <Dialog
         id="fileChooserDialog"
+        open={isOpen}
+        className="file-chooser-dialog"
+        boxClassName="file-chooser-box"
+        title={config.title}
+        closeId="fileChooserCloseBtn"
+        onClose={() => close(null)}
+        initialFocusRef={nameInputRef}
+        onInitialFocus={handleInitialFocus}
       >
-        <div ref={dialogRef} className="dialog-box file-chooser-box">
-          <div className="dialog-titlebar">
-            <span>{config.title}</span>
-            <button
-              className="ctrl-btn"
-              id="fileChooserCloseBtn"
-              aria-label="Close"
-              onClick={() => close(null)}
-            >
-              ×
-            </button>
-          </div>
-
-          <div className="file-chooser-toolbar">
-            <label className="file-chooser-look-label" htmlFor="fileChooserList">
-              Look in:
-            </label>
-            <span className="file-chooser-location" id="fileChooserLocation">
-              {displayDir(currentDir)}
-            </span>
+        <div className="file-chooser-toolbar">
+          <label className="file-chooser-look-label" htmlFor="fileChooserList">
+            Look in:
+          </label>
+          <span className="file-chooser-location" id="fileChooserLocation">
+            {displayDir(currentDir)}
+          </span>
+          <button
+            type="button"
+            id="fileChooserUpBtn"
+            className="file-chooser-tool-btn"
+            title="Up One Level"
+            aria-label="Up One Level"
+            onClick={goUp}
+            disabled={currentDir === FILE_CHOOSER_ROOT}
+          >
+            <span className="file-chooser-tool-icon fc-icon-up" aria-hidden={true}></span>
+          </button>
+          {config.allowCreateFolder && (
             <button
               type="button"
-              id="fileChooserUpBtn"
+              id="fileChooserNewFolderBtn"
               className="file-chooser-tool-btn"
-              title="Up One Level"
-              aria-label="Up One Level"
-              onClick={goUp}
-              disabled={currentDir === FILE_CHOOSER_ROOT}
+              title="Create New Folder"
+              aria-label="Create New Folder"
+              onClick={() => {
+                setErrorText('');
+                setNewFolderName('New Folder');
+                setCreatingFolder(true);
+              }}
             >
-              <span className="file-chooser-tool-icon fc-icon-up" aria-hidden={true}></span>
+              <span className="file-chooser-tool-icon fc-icon-newfolder" aria-hidden={true}></span>
             </button>
-            {config.allowCreateFolder && (
-              <button
-                type="button"
-                id="fileChooserNewFolderBtn"
-                className="file-chooser-tool-btn"
-                title="Create New Folder"
-                aria-label="Create New Folder"
-                onClick={() => {
-                  setErrorText('');
-                  setNewFolderName('New Folder');
-                  setCreatingFolder(true);
-                }}
-              >
-                <span
-                  className="file-chooser-tool-icon fc-icon-newfolder"
-                  aria-hidden={true}
-                ></span>
-              </button>
-            )}
-          </div>
+          )}
+        </div>
 
-          <div className="file-chooser-list-frame">
-            <div className="file-chooser-list" id="fileChooserList" role="listbox">
-              {creatingFolder && (
-                <div className="file-chooser-item file-chooser-new-folder">
-                  <span className="file-chooser-item-icon is-dir" aria-hidden={true}></span>
-                  <input
-                    ref={newFolderInputRef}
-                    type="text"
-                    id="fileChooserNewFolderInput"
-                    aria-label="New folder name"
-                    className="file-chooser-new-folder-input"
-                    value={newFolderName}
-                    onChange={(e) => setNewFolderName(e.target.value)}
-                    onBlur={submitNewFolder}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        submitNewFolder();
-                      } else if (e.key === 'Escape') {
-                        e.preventDefault();
-                        setCreatingFolder(false);
-                        setNewFolderName('');
-                      }
-                    }}
-                  />
-                </div>
-              )}
-
-              {visibleItems.length === 0 && !creatingFolder ? (
-                <div className="file-chooser-empty">This folder is empty.</div>
-              ) : (
-                visibleItems.map((item) => (
-                  <div
-                    key={`${item.type}:${item.name}`}
-                    className={`file-chooser-item${selectedName === item.name ? ' selected' : ''}`}
-                    role="option"
-                    aria-selected={selectedName === item.name}
-                    data-name={item.name}
-                    data-type={item.type}
-                    onClick={() => selectItem(item)}
-                    onDoubleClick={() => activateItem(item)}
-                  >
-                    <span
-                      className={`file-chooser-item-icon ${
-                        item.type === 'directory' ? 'is-dir' : 'is-file'
-                      }`}
-                      aria-hidden={true}
-                    ></span>
-                    <span className="file-chooser-item-label">{item.name}</span>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          <div className="file-chooser-fields">
-            <div className="file-chooser-row">
-              <label htmlFor="fileChooserNameInput">File name:</label>
-              <input
-                ref={nameInputRef}
-                type="text"
-                id="fileChooserNameInput"
-                aria-label="File name"
-                value={fileName}
-                onChange={(e) => {
-                  setFileName(e.target.value);
-                  setErrorText('');
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    confirmChoice();
-                  } else if (e.key === 'Escape') {
-                    e.preventDefault();
-                    close(null);
-                  }
-                }}
-              />
-              <button
-                type="button"
-                className="dialog-btn default"
-                id="fileChooserConfirmBtn"
-                onClick={() => confirmChoice()}
-              >
-                {config.confirmLabel}
-              </button>
-            </div>
-            <div className="file-chooser-row">
-              <label htmlFor="fileChooserFileType">Files of type:</label>
-              <span className="file-chooser-filetype" id="fileChooserFileType">
-                {filterLabel}
-              </span>
-              <button
-                type="button"
-                className="dialog-btn"
-                id="fileChooserCancelBtn"
-                onClick={() => close(null)}
-              >
-                Cancel
-              </button>
-            </div>
-            {errorText && (
-              <div className="file-chooser-error" id="fileChooserError" role="alert">
-                {errorText}
+        <div className="file-chooser-list-frame">
+          <div className="file-chooser-list" id="fileChooserList" role="listbox">
+            {creatingFolder && (
+              <div className="file-chooser-item file-chooser-new-folder">
+                <span className="file-chooser-item-icon is-dir" aria-hidden={true}></span>
+                <input
+                  ref={newFolderInputRef}
+                  type="text"
+                  id="fileChooserNewFolderInput"
+                  aria-label="New folder name"
+                  className="file-chooser-new-folder-input"
+                  value={newFolderName}
+                  onChange={(e) => setNewFolderName(e.target.value)}
+                  onBlur={submitNewFolder}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      submitNewFolder();
+                    } else if (e.key === 'Escape') {
+                      e.preventDefault();
+                      setCreatingFolder(false);
+                      setNewFolderName('');
+                    }
+                  }}
+                />
               </div>
+            )}
+
+            {visibleItems.length === 0 && !creatingFolder ? (
+              <div className="file-chooser-empty">This folder is empty.</div>
+            ) : (
+              visibleItems.map((item) => (
+                <div
+                  key={`${item.type}:${item.name}`}
+                  className={`file-chooser-item${selectedName === item.name ? ' selected' : ''}`}
+                  role="option"
+                  aria-selected={selectedName === item.name}
+                  data-name={item.name}
+                  data-type={item.type}
+                  onClick={() => selectItem(item)}
+                  onDoubleClick={() => activateItem(item)}
+                >
+                  <span
+                    className={`file-chooser-item-icon ${
+                      item.type === 'directory' ? 'is-dir' : 'is-file'
+                    }`}
+                    aria-hidden={true}
+                  ></span>
+                  <span className="file-chooser-item-label">{item.name}</span>
+                </div>
+              ))
             )}
           </div>
         </div>
-      </div>
 
-      <div
-        className={`dialog-overlay file-chooser-overwrite-overlay${
-          overwriteTarget !== null ? ' active' : ''
-        }`}
-        id="fileChooserOverwriteDialog"
-      >
-        <div
-          ref={overwriteBoxRef}
-          className="dialog-box message-box"
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') {
-              e.preventDefault();
-              cancelOverwrite();
-            }
-          }}
-        >
-          <div className="dialog-titlebar">
-            <span>{config.confirmLabel}</span>
+        <div className="file-chooser-fields">
+          <div className="file-chooser-row">
+            <label htmlFor="fileChooserNameInput">File name:</label>
+            <input
+              ref={nameInputRef}
+              type="text"
+              id="fileChooserNameInput"
+              aria-label="File name"
+              value={fileName}
+              onChange={(e) => {
+                setFileName(e.target.value);
+                setErrorText('');
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  confirmChoice();
+                } else if (e.key === 'Escape') {
+                  e.preventDefault();
+                  close(null);
+                }
+              }}
+            />
             <button
-              className="ctrl-btn"
-              id="fileChooserOverwriteCloseBtn"
-              aria-label="Close"
-              onClick={cancelOverwrite}
-            >
-              ×
-            </button>
-          </div>
-          <div className="dialog-body">
-            <MessageBoxIcon name="warning" />
-            <div className="dialog-text" id="fileChooserOverwriteText">
-              {overwriteTarget ? basename(overwriteTarget) : ''} already exists.
-              <br />
-              Do you want to replace it?
-            </div>
-          </div>
-          <div className="dialog-buttons">
-            <button
-              ref={replaceButtonRef}
+              type="button"
               className="dialog-btn default"
-              id="fileChooserReplaceBtn"
-              onClick={confirmOverwrite}
+              id="fileChooserConfirmBtn"
+              onClick={() => confirmChoice()}
             >
-              Replace
+              {config.confirmLabel}
             </button>
+          </div>
+          <div className="file-chooser-row">
+            <label htmlFor="fileChooserFileType">Files of type:</label>
+            <span className="file-chooser-filetype" id="fileChooserFileType">
+              {filterLabel}
+            </span>
             <button
+              type="button"
               className="dialog-btn"
-              id="fileChooserOverwriteCancelBtn"
-              onClick={cancelOverwrite}
+              id="fileChooserCancelBtn"
+              onClick={() => close(null)}
             >
               Cancel
             </button>
           </div>
+          {errorText && (
+            <div className="file-chooser-error" id="fileChooserError" role="alert">
+              {errorText}
+            </div>
+          )}
         </div>
-      </div>
+      </Dialog>
+
+      <Dialog
+        id="fileChooserOverwriteDialog"
+        open={overwriteTarget !== null}
+        className="file-chooser-overwrite-overlay"
+        boxClassName="message-box"
+        title={config.confirmLabel}
+        closeId="fileChooserOverwriteCloseBtn"
+        onClose={cancelOverwrite}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            cancelOverwrite();
+          }
+        }}
+        buttons={[
+          {
+            id: 'fileChooserReplaceBtn',
+            label: 'Replace',
+            onClick: confirmOverwrite,
+            isDefault: true,
+          },
+          { id: 'fileChooserOverwriteCancelBtn', label: 'Cancel', onClick: cancelOverwrite },
+        ]}
+      >
+        <div className="dialog-body">
+          <MessageBoxIcon name="warning" />
+          <div className="dialog-text" id="fileChooserOverwriteText">
+            {overwriteTarget ? basename(overwriteTarget) : ''} already exists.
+            <br />
+            Do you want to replace it?
+          </div>
+        </div>
+      </Dialog>
     </>
   );
 }

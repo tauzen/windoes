@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import WindoesApp from '../app-state.js';
-import { useDialogFocus } from './dialog-focus.js';
+import Dialog from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 
 export default function ErrorDialog() {
-  const dialogBoxRef = useRef(null);
-  const okButtonRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [title, setTitle] = useState('Windoes');
   const [text, setText] = useState('An error has occurred.');
@@ -35,33 +33,23 @@ export default function ErrorDialog() {
     };
   }, [isOpen]);
 
-  useDialogFocus({
-    isOpen,
-    dialogRef: dialogBoxRef,
-    initialFocusRef: okButtonRef,
-  });
-
   return (
-    <div className={`dialog-overlay${isOpen ? ' active' : ''}`} id="errorDialog">
-      <div ref={dialogBoxRef} className="dialog-box message-box">
-        <div className="dialog-titlebar">
-          <span id="errorDialogTitle">{title}</span>
-          <button className="ctrl-btn" id="errorCloseBtn" aria-label="Close" onClick={hide}>
-            ×
-          </button>
-        </div>
-        <div className="dialog-body">
-          <MessageBoxIcon name={icon} id="errorDialogIcon" />
-          <div className="dialog-text" id="errorDialogText">
-            {text}
-          </div>
-        </div>
-        <div className="dialog-buttons">
-          <button ref={okButtonRef} className="dialog-btn default" id="errorOkBtn" onClick={hide}>
-            OK
-          </button>
+    <Dialog
+      id="errorDialog"
+      open={isOpen}
+      boxClassName="message-box"
+      title={title}
+      titleId="errorDialogTitle"
+      closeId="errorCloseBtn"
+      onClose={hide}
+      buttons={[{ id: 'errorOkBtn', label: 'OK', onClick: hide, isDefault: true }]}
+    >
+      <div className="dialog-body">
+        <MessageBoxIcon name={icon} id="errorDialogIcon" />
+        <div className="dialog-text" id="errorDialogText">
+          {text}
         </div>
       </div>
-    </div>
+    </Dialog>
   );
 }

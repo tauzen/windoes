@@ -4,6 +4,7 @@ import BootScreens from './shell/BootScreens.jsx';
 import Desktop from './shell/Desktop.jsx';
 import Taskbar from './shell/Taskbar.jsx';
 import StartMenu from './shell/StartMenu.jsx';
+import ShutDown from './shell/ShutDown.jsx';
 import DesktopContextMenu from './shell/DesktopContextMenu.jsx';
 import RunDialog from './shell/RunDialog.jsx';
 import ErrorDialog from './shell/ErrorDialog.jsx';
@@ -23,6 +24,7 @@ export default function ShellApp() {
       <Desktop desktopRef={desktopRef} />
       <Taskbar taskbarRef={taskbarRef} startButtonRef={startButtonRef} />
       <StartMenu startButtonRef={startButtonRef} />
+      <ShutDown />
       <DesktopContextMenu />
       <RunDialog />
       <ErrorDialog />

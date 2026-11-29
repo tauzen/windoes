@@ -42,6 +42,11 @@ All notable changes to this project are documented in this file.
   with square corners and a thin colour band scrolls along the bottom, standing
   still with reduced motion. The progress bar and status text are gone; the
   splash still stays until the shell assets have loaded.
+- The error box, Run, the file chooser, its overwrite prompt and Shut Down draw
+  their overlay, caption, close button, focus trap and default button with one
+  `Dialog` component (`windoes/shell/Dialog.jsx`). Shut Down and the "safe to
+  turn off" screen live in `windoes/shell/ShutDown.jsx`, not the Start menu.
+  Nothing on screen changes.
 
 ### Added
 
