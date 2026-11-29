@@ -73,6 +73,7 @@ const WindoesApp = {
     windowInteraction: createEventBus(),
     explorerInteraction: createEventBus(),
     notepadInteraction: createEventBus(),
+    desktopIconInteraction: createEventBus(),
   },
 
   // ── sound API (filled by sound.js) ────────
