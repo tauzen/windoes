@@ -63,7 +63,7 @@
   }
   .address-row input {
     height: 34px;
-    font-size: 16px;
+    font-size: 22px;
     padding: 0 4px 0 22px;
   }
   .address-row .go-btn {
@@ -78,8 +78,7 @@
 
   .start-btn {
     height: 38px;
-    font-size: 13px;
-    padding: 0 8px;
+    padding: 0 11px;
   }
 
   .quick-launch {
@@ -94,13 +93,11 @@
     height: 36px;
     min-width: 80px;
     max-width: 150px;
-    font-size: 11px;
   }
 
   .tray {
     height: 38px;
-    font-size: 12px;
-    padding: 0 6px;
+    padding: 0 9px;
     gap: 4px;
   }
 
@@ -110,7 +107,6 @@
 
   .menu-item {
     padding: 10px 16px 10px 8px;
-    font-size: 14px;
   }
   .menu-icon {
     width: 20px;

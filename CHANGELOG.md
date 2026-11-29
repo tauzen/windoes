@@ -15,6 +15,9 @@ All notable changes to this project are documented in this file.
   regular and bold at the Windows 98 8 pt size (11 px). Text in the taskbar,
   menus, dialogs and title bars has hard 1-pixel edges with no grey or coloured
   fringes. Toolbar labels use the same 11 px size as other UI text.
+- On screens below 700 px wide, shell text stays at the font's 11 px size, so
+  it keeps the same hard pixel edges as the desktop layout. The browser address
+  bar uses 22 px, twice the grid size. Touch targets keep their size through padding.
 - Notepad text uses Windoes Mono, an original fixed-pitch pixel font drawn for
   Windoes at 11 px. Every character has the same 7 px advance and hard
   1-pixel edges with no grey or coloured fringes.
