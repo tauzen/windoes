@@ -27,13 +27,13 @@
   background-image: url('/icons/display.png');
 }
 .titlelogo-mycomputer {
-  background-image: url('/icons/my-computer.png');
+  background-image: url('/icons/my-computer-16.png');
 }
 .titlelogo-notepad {
   background-image: url('/icons/notepad.png');
 }
 .titlelogo-recyclebin {
-  background-image: url('/icons/recycle-bin.png');
+  background-image: url('/icons/recycle-bin-16.png');
 }
 
 /* ── IE Window ── */
@@ -150,7 +150,7 @@ body:has(.dialog-overlay.active) .titlebar {
   height: 16px;
   position: relative;
   flex-shrink: 0;
-  background: url('/icons/ie.png') center/contain no-repeat;
+  background: url('/icons/ie-16.png') center/contain no-repeat;
 }
 
 .window-controls {

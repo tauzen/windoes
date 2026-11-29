@@ -60,7 +60,6 @@
 .icon-graphic {
   width: 32px;
   height: 32px;
-  image-rendering: pixelated;
   position: relative;
   flex-shrink: 0;
   background-image: var(--icon-image);
@@ -70,13 +69,13 @@
 }
 
 .icon-my-computer .icon-graphic {
-  --icon-image: url('/icons/my-computer.png');
+  --icon-image: url('/icons/my-computer-32.png');
 }
 .icon-recycle .icon-graphic {
-  --icon-image: url('/icons/recycle-bin.png');
+  --icon-image: url('/icons/recycle-bin-32.png');
 }
 .icon-ie .icon-graphic {
-  --icon-image: url('/icons/ie.png');
+  --icon-image: url('/icons/ie-32.png');
 }
 .icon-ascii-runner .icon-graphic {
   --icon-image: url('/icons/display.png');
@@ -98,4 +97,13 @@
 }
 .icon-virtualboks .icon-graphic {
   --icon-image: url('/icons/virtualboks.svg');
+}
+/* 48 px art not yet redrawn at 32 px: scaled down without smoothing. */
+.icon-ascii-runner .icon-graphic,
+.icon-winamp .icon-graphic,
+.icon-minesweeper .icon-graphic,
+.icon-paint .icon-graphic,
+.icon-solitaire .icon-graphic,
+.icon-minecraft .icon-graphic {
+  image-rendering: pixelated;
 }

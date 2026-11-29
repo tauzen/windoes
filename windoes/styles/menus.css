@@ -81,11 +81,11 @@
 }
 
 .menu-icon-winupdate {
-  background-image: url('/icons/ie.png');
+  background-image: url('/icons/ie-32.png');
 }
 
 .menu-icon-programs {
-  background-image: url('/icons/folder.png');
+  background-image: url('/icons/folder-32.png');
 }
 
 .menu-icon-help {
@@ -178,7 +178,7 @@
 }
 
 .submenu-icon-ie {
-  background-image: url('/icons/ie.png');
+  background-image: url('/icons/ie-16.png');
 }
 .submenu-icon-notepad {
   background-image: url('/icons/notepad.png');
@@ -199,10 +199,10 @@
   background-image: url('/icons/display.png');
 }
 .submenu-icon-folder {
-  background-image: url('/icons/folder.png');
+  background-image: url('/icons/folder-16.png');
 }
 .submenu-icon-explorer {
-  background-image: url('/icons/folder.png');
+  background-image: url('/icons/folder-16.png');
 }
 .submenu-icon-paint {
   background-image: url('/icons/paint.png');

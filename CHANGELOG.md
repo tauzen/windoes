@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- My Computer, Recycle Bin, Internet Explorer and the closed folder are
+  original Windows 98-style pixel icons drawn for Windoes, with a separate
+  32 px and 16 px drawing each, 16 colours and hard edges. Every place that
+  shows them draws them at natural size with no scaling blur: desktop, Quick
+  Launch, task buttons, title bars, Start menu, Explorer, Open/Save dialogs and
+  Shut Down. Task button icons are 16 px, as in Windows 98.
 - The desktop, Explorer, taskbar and Notepad File menus share one pop-up
   behaviour: they stay on screen, close on a click outside or into an app, and
   move a navy highlight with Down, Up, Home and End; Escape closes them. Their

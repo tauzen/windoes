@@ -94,7 +94,7 @@ export const FONT_CHARSETS = {
 
 // ── Parsing ─────────────────────────────────────────────────────────────────
 
-class SkinSourceError extends Error {}
+export class SkinSourceError extends Error {}
 
 function fail(file, line, message) {
   throw new SkinSourceError(`${file}:${line}: ${message}`);
@@ -108,8 +108,12 @@ function parseColor(file, line, text) {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 255];
 }
 
-/** Parse one source file into { name, mode, width, size, frames[] }. */
-export function parseSheet(file, text) {
+/**
+ * Parse one source file into { name, mode, width, size, frames[] }.
+ * With `layout: false` the file is a set of separate frames, not a packed
+ * sheet, and `mode` and `width` are not required.
+ */
+export function parseSheet(file, text, { layout = true } = {}) {
   const name = file.replace(/\.txt$/, '');
   const sheet = { name, mode: null, width: null, size: null, frames: [] };
   const palette = new Map();
@@ -197,8 +201,8 @@ export function parseSheet(file, text) {
   });
   closeBlock();
 
-  if (!sheet.mode) fail(file, 1, 'missing "mode"');
-  if (!sheet.width) fail(file, 1, 'missing "width"');
+  if (layout && !sheet.mode) fail(file, 1, 'missing "mode"');
+  if (layout && !sheet.width) fail(file, 1, 'missing "width"');
   const seen = new Set();
   for (const frame of sheet.frames) {
     if (seen.has(frame.name)) fail(file, frame.line, `frame "${frame.name}" is defined twice`);
@@ -209,7 +213,7 @@ export function parseSheet(file, text) {
         frame.line,
         `frame is ${frame.w}x${frame.h}, sheet size is ${sheet.size.join('x')}`
       );
-    if (frame.w > sheet.width) fail(file, frame.line, `frame is wider than the sheet`);
+    if (layout && frame.w > sheet.width) fail(file, frame.line, `frame is wider than the sheet`);
   }
   checkCharset(file, sheet);
   return sheet;
@@ -351,11 +355,12 @@ export function encodePng(image) {
 }
 
 /**
- * Header and inflated IDAT of a PNG this script wrote. `--check` compares
- * these, not the file bytes, so another zlib version cannot fail the check.
+ * Whether PNG `bytes` hold exactly the RGBA image { w, h, pixels }. This
+ * compares the header and the inflated IDAT, not the file bytes, so another
+ * zlib version cannot fail a `--check`.
  */
-function pngContent(bytes) {
-  if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) return null;
+export function pngMatches(bytes, image) {
+  if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) return false;
   let header = null;
   const idat = [];
   for (let at = 8; at + 12 <= bytes.length; ) {
@@ -366,11 +371,11 @@ function pngContent(bytes) {
     if (type === 'IDAT') idat.push(data);
     at += 12 + length;
   }
-  if (!header) return null;
+  if (!header || !header.equals(ihdr(image.w, image.h))) return false;
   try {
-    return { header, raw: inflateSync(Buffer.concat(idat)) };
+    return inflateSync(Buffer.concat(idat)).equals(scanlines(image));
   } catch {
-    return null;
+    return false;
   }
 }
 
@@ -443,14 +448,7 @@ export function checkSkin(files, outDir = OUT_DIR) {
       if (bytes.toString('utf8') !== file.text) problems.push(`${name}: differs`);
       continue;
     }
-    const content = pngContent(bytes);
-    if (
-      !content ||
-      !content.header.equals(ihdr(file.png.w, file.png.h)) ||
-      !content.raw.equals(scanlines(file.png))
-    ) {
-      problems.push(`${name}: pixels differ`);
-    }
+    if (!pngMatches(bytes, file.png)) problems.push(`${name}: pixels differ`);
   }
   return problems;
 }
