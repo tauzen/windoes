@@ -209,19 +209,25 @@ async function runTests() {
   await page.click('#menuNewWorld');
   await page.waitForTimeout(200);
 
+  // Grass alone depends on the seed: some seeds make a mostly-water world with
+  // almost no grass. Every generated world tops each column with exactly one
+  // grass or sand block, so that count must equal the column count.
   const newWorldState = await page.evaluate(() => {
     const T = window.MinecraftTest;
     const p = T.getPlayer();
     return {
       seed: T.seed(),
-      grass: T.countBlocks(1),
-      cobbleAt: T.getBlock(12, T.surfaceHeight(12, 12), 12),
+      surface: T.countBlocks(1) + T.countBlocks(4),
+      columns: T.worldSize.x * T.worldSize.z,
       onSpawn: Math.floor(p.x) === Math.floor(T.worldSize.x / 2),
     };
   });
 
   assert(newWorldState.seed !== 1337, `New world has a new seed (got: ${newWorldState.seed})`);
-  assert(newWorldState.grass > 100, `New world has terrain (grass: ${newWorldState.grass})`);
+  assert(
+    newWorldState.surface === newWorldState.columns,
+    `New world has a grass or sand surface on every column (got: ${newWorldState.surface} of ${newWorldState.columns})`
+  );
   assert(newWorldState.onSpawn, 'Player respawned at world center');
 
   // ── Test 10: About dialog ────────────────────────────────────────────
