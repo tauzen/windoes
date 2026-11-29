@@ -13,18 +13,12 @@
  * @property {boolean} startOpen
  * @property {boolean} programsOpen
  * @property {boolean} gamesOpen
- * @property {boolean} desktopContextOpen
- * @property {boolean} explorerContextOpen
  */
 
 /**
  * @typedef {Object} DialogsState
- * @property {boolean} runOpen
- * @property {boolean} errorOpen
  * @property {boolean} shutdownOpen
  * @property {boolean} shutdownScreenVisible
- * @property {boolean} notepadSaveOpen
- * @property {boolean} notepadUnsavedOpen
  */
 
 /**
@@ -43,12 +37,6 @@
  * @property {string[]} stack
  * @property {string | null} focusedId
  * @property {Record<string, WindowState>} byId
- */
-
-/**
- * @typedef {Object} SelectionState
- * @property {string | null} desktopIconId
- * @property {string | null} explorerItemPath
  */
 
 /**
@@ -99,7 +87,6 @@
  * @property {MenusState} menus
  * @property {DialogsState} dialogs
  * @property {WindowsState} windows
- * @property {SelectionState} selection
  * @property {ExplorerState} explorer
  * @property {NotepadState} notepad
  * @property {BrowserState} browser
@@ -168,25 +155,15 @@ export const initialState = {
     startOpen: false,
     programsOpen: false,
     gamesOpen: false,
-    desktopContextOpen: false,
-    explorerContextOpen: false,
   },
   dialogs: {
-    runOpen: false,
-    errorOpen: false,
     shutdownOpen: false,
     shutdownScreenVisible: false,
-    notepadSaveOpen: false,
-    notepadUnsavedOpen: false,
   },
   windows: {
     stack: [],
     focusedId: null,
     byId: {},
-  },
-  selection: {
-    desktopIconId: null,
-    explorerItemPath: null,
   },
   explorer: {
     contextMenuOpen: false,

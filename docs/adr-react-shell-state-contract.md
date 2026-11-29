@@ -1,6 +1,6 @@
 # ADR: React shell state contract
 
-_Status: Accepted (documents current state) · Last updated: 2026-06-04_
+_Status: Accepted (documents current state) · Last updated: 2026-11-29_
 
 ## Context
 
@@ -45,29 +45,40 @@ It is unit-tested in isolation (`tests/node/reducer.test.js`).
 `initialState` (`app-state-reducer.mjs`) defines the contract. New shell state
 belongs in one of these slices, not in module-level variables or the DOM:
 
-| Slice       | Owns                                                                |
-| ----------- | ------------------------------------------------------------------- |
-| `boot`      | BIOS/splash boot phases and progress.                               |
-| `menus`     | Start-menu / context-menu open flags.                               |
-| `dialogs`   | Run / error / shutdown / notepad dialog visibility.                 |
-| `windows`   | `stack`, `focusedId`, and `byId` window records (the window model). |
-| `selection` | Selected desktop icon / explorer item.                              |
-| `explorer`  | Explorer context-menu position and selected path.                   |
-| `notepad`   | Notepad file-menu, save-dialog, and current document path.          |
-| `browser`   | IE history, plus the window title / status / task-button label.     |
-| `app`       | Generic app window's title / status / task-button label.            |
+| Slice      | Owns                                                                |
+| ---------- | ------------------------------------------------------------------- |
+| `boot`     | BIOS/splash boot phases and progress.                               |
+| `menus`    | Start menu, Programs and Games submenu open flags.                  |
+| `dialogs`  | Shut Down dialog and "safe to turn off" screen visibility.          |
+| `windows`  | `stack`, `focusedId`, and `byId` window records (the window model). |
+| `explorer` | Explorer context-menu open flag, position and selected item.        |
+| `notepad`  | Notepad file-menu, save-dialog, and current document path.          |
+| `browser`  | IE history, plus the window title / status / task-button label.     |
+| `app`      | Generic app window's title / status / task-button label.            |
+| `paint`    | Paint window title and task-button label.                           |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
+
+Some shell state predates this rule and lives outside the store. It stays
+where it is until a change moves it into a slice:
+
+| State                              | Owner                                                                                                                |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Desktop context menu and clock tip | `useState` in `shell/DesktopContextMenu.jsx`.                                                                        |
+| Taskbar window menu                | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                          |
+| Run dialog                         | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                          |
+| Error dialog                       | `useState` (`isOpen`, `title`, `text`, `icon`) in `shell/ErrorDialog.jsx`.                                           |
+| File chooser and overwrite prompt  | `useState` in `shell/FileChooserDialog.jsx`.                                                                         |
+| Selected desktop icon              | The `selected` DOM class on `.icon`, set in `shell/Desktop.jsx` (`onDesktopIconClick`).                              |
+| Desktop icon positions             | The `positions` effect closure in `shell/Desktop.jsx`, saved to `localStorage` under `windoes.desktopIconPositions`. |
 
 ### 4. Action shape
 
 Actions are `{ type: string, ...payload }`. The action union is a checked
 discriminated `WindoesAction` union defined in `app-state-reducer.mjs`;
 `app-state.ts` imports it as the `dispatch` parameter type, so action payloads
-are type-checked at dispatch sites (the former `as never` cast is gone). This
-was completed as Phase 2 of the code-quality roadmap
-(see `docs/code-quality-report.md`).
+are type-checked at dispatch sites (the former `as never` cast is gone).
 
 Action types in use today, grouped by slice:
 
@@ -85,6 +96,7 @@ Action types in use today, grouped by slice:
 - **browser**: `BROWSER_NAVIGATE`, `BROWSER_BACK`, `BROWSER_FORWARD`,
   `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
+- **paint**: `PAINT_SET_TITLE`
 
 ### 5. The `WindoesApp.*` bridge is legacy-only
 
@@ -98,8 +110,10 @@ imperative handle was removed once the Start menu moved to the `menus` slice.
 **Rule for new code:** implement new shell behavior as reducer actions plus
 React component handlers. Do not add new global imperative handles, new
 module-level `let` state, or new DOM-as-state writes (`textContent`,
-`dataset`, cached `querySelector` results). The `WindoesApp.*` reference count
-is tracked as a qualitative burn-down metric in the code-quality report.
+`dataset`, cached `querySelector` results). The `WindoesApp.*` bridge is still
+open work: each remaining runtime-filled handle should move to reducer actions
+and React handlers, one subsystem at a time, until only `state`, `config` and
+`events` remain.
 
 ## Consequences
 
@@ -108,7 +122,7 @@ is tracked as a qualitative burn-down metric in the code-quality report.
   is going the wrong way; a PR adding a reducer action + selector is going the
   right way.
 - The compatibility layer can be burned down one subsystem at a time without a
-  big-bang rewrite (see Phase 3 of `docs/code-quality-report.md`).
+  big-bang rewrite.
 
 ## References
 
@@ -116,4 +130,3 @@ is tracked as a qualitative burn-down metric in the code-quality report.
 - `windoes/app-state-reducer.mjs` — reducer and `initialState`
 - `tests/node/reducer.test.js` — reducer unit tests
 - `docs/architecture.md` — system overview
-- `docs/code-quality-report.md` — migration roadmap and metrics

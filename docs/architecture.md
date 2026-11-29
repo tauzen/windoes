@@ -43,8 +43,9 @@ Embedded apps (standalone, in iframes)
   `recomputeWindowMeta`, `withDialogs`, `withNotepad`). Unit-tested in
   `tests/node/reducer.test.js`.
 - Canonical state is organized into reducer slices for boot, menus, dialogs,
-  windows, selection, explorer, notepad, browser, and generic app metadata. See
-  the ADR for the full contract.
+  windows, explorer, notepad, browser, app and paint metadata. The ADR lists
+  each slice and the shell state that still lives in components, the DOM or
+  `localStorage`.
 
 ## Windowing
 
