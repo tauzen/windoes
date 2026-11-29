@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-11-29
 ---
 
 # F030 · The blue screen is store state that the boot screens component renders
