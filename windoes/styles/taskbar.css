@@ -100,9 +100,6 @@
 .ql-ie {
   background: url('/icons/ie.png') center/contain no-repeat;
 }
-.ql-ie::before {
-  content: none;
-}
 
 .ql-desktop::before {
   content: '';
@@ -180,9 +177,6 @@
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-}
-.task-button .task-icon::before {
-  content: none;
 }
 .task-icon-ie {
   background-image: url('/icons/ie.png');

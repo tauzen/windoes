@@ -167,8 +167,6 @@ export default function StartMenu({ startButtonRef }) {
     switch (action.kind) {
       case 'open':
         return () => WindoesApp.open[action.app]();
-      case 'openApp':
-        return () => WindoesApp.open.app(action.name, action.url);
       case 'error':
         return () =>
           WindoesApp.bsod.showErrorDialog({

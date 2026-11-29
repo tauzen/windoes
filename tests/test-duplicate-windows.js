@@ -1,5 +1,5 @@
 /**
- * Playwright test to verify that Minesweeper and Winamp icons
+ * Playwright test to verify that desktop icons and the Start menu
  * do NOT open duplicate windows.
  *
  * Bug: clicking the icon was opening both the generic appWindow
@@ -97,57 +97,36 @@ async function runTests() {
     assert(bothOpen.includes('winampWindow'), 'winampWindow is open');
     assert(bothOpen.includes('minesweeperWindow'), 'minesweeperWindow is open');
 
-    // ── Test 6: Defensive guard – even if config lists these icons, no duplicate opens ─
-    // Override the config to re-add Winamp/Minesweeper to experimentApps, reload, and
-    // verify only the dedicated window opens (not the generic appWindow too).
-    console.log(
-      '\nTest 6: Defensive guard prevents duplicates even when config accidentally lists these icons'
-    );
-    const ctx2 = await browser.newContext();
-    const page2 = await ctx2.newPage();
-    // Inject a tampered config before the page loads
-    await page2.addInitScript(() => {
-      window.WIN_ME_SIMULATOR_CONFIG = {
-        experimentApps: [
-          { id: 'iconWinamp', title: 'Winamp', url: './applications/winamp-player/index.html' },
-          {
-            id: 'iconMinesweeper',
-            title: 'Minesweeper',
-            url: './applications/minesweeper/index.html',
-          },
-        ],
-      };
-    });
-    await waitForBoot(page2, baseUrl);
-
-    await page2.dblclick('#iconWinamp');
-    await page2.waitForTimeout(300);
-    const guardedWinamp = await getVisibleWindows(page2);
+    // ── Test 6: ASCII Runner opens one window from the desktop and the Start menu ─
+    console.log('\nTest 6: ASCII Runner opens one window from the desktop and from Games');
+    await waitForBoot(page, baseUrl);
+    await page.dblclick('#iconAsciiRunner');
+    await page.waitForTimeout(300);
+    const runnerFromDesktop = await getVisibleWindows(page);
     assert(
-      guardedWinamp.length === 1,
-      `Defensive guard: only 1 window opens for Winamp (got ${guardedWinamp.length}: ${guardedWinamp})`
+      runnerFromDesktop.length === 1 && runnerFromDesktop[0] === 'appWindow',
+      `Desktop icon opens only appWindow (got ${runnerFromDesktop.length}: ${runnerFromDesktop})`
     );
-    assert(
-      !guardedWinamp.includes('appWindow'),
-      'Defensive guard: generic appWindow NOT opened for Winamp'
-    );
+    await page.evaluate(() => WindoesApp.WindowManager.close('app'));
+    await page.waitForTimeout(200);
 
-    await page2.evaluate(() => WindoesApp.WindowManager.close('winamp'));
-    await page2.waitForTimeout(200);
-
-    await page2.dblclick('#iconMinesweeper');
-    await page2.waitForTimeout(300);
-    const guardedMine = await getVisibleWindows(page2);
+    await page.click('#startButton');
+    await page.hover('#menuPrograms');
+    await page.waitForSelector('#programsSubmenu.open');
+    await page.hover('#subGames');
+    await page.waitForSelector('#gamesSubmenu.open');
+    await page.click('#subGameAsciiRunner');
+    await page.waitForTimeout(300);
+    const runnerFromMenu = await getVisibleWindows(page);
     assert(
-      guardedMine.length === 1,
-      `Defensive guard: only 1 window opens for Minesweeper (got ${guardedMine.length}: ${guardedMine})`
+      runnerFromMenu.length === 1 && runnerFromMenu[0] === 'appWindow',
+      `Programs > Games opens only appWindow (got ${runnerFromMenu.length}: ${runnerFromMenu})`
     );
+    const runnerSrc = await page.$eval('#appFrame', (frame) => frame.getAttribute('src'));
     assert(
-      !guardedMine.includes('appWindow'),
-      'Defensive guard: generic appWindow NOT opened for Minesweeper'
+      runnerSrc === './applications/ascii-runner/index.html',
+      `appWindow loads ASCII Runner (got ${runnerSrc})`
     );
-
-    await ctx2.close();
   } finally {
     await browser.close();
     server.close();

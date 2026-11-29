@@ -38,7 +38,7 @@ export default function RunDialog() {
 
     if (!cmd) return;
 
-    const actionName = (WindoesApp.config.runActions || {})[cmd];
+    const actionName = WindoesApp.config.runActions[cmd];
     if (actionName && runActionHandlers[actionName]) {
       runActionHandlers[actionName]();
     } else if (cmd === 'calc' || cmd === 'calc.exe') {

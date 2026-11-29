@@ -8,12 +8,6 @@
   background-repeat: no-repeat;
   background-position: center;
 }
-.app-title-logo::before {
-  content: none;
-}
-.titlelogo-winamp {
-  background-image: url('/icons/winamp.png');
-}
 .titlelogo-minesweeper {
   background-image: url('/icons/minesweeper.png');
 }
@@ -157,10 +151,6 @@ body:has(.dialog-overlay.active) .titlebar {
   position: relative;
   flex-shrink: 0;
   background: url('/icons/ie.png') center/contain no-repeat;
-}
-.title-logo::before {
-  content: none;
-  line-height: 1;
 }
 
 .window-controls {

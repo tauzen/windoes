@@ -19,6 +19,7 @@ const integrationScripts = [
   'test-boot-splash.js',
   'test-notepad-save.js',
   'test-notepad-file-menu.js',
+  'test-notepad-open-fresh.js',
   'test-file-chooser-overwrite.js',
   'test-html-file-open.js',
   'test-paint-app.js',
