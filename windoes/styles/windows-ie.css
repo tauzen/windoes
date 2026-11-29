@@ -271,8 +271,7 @@ body:has(.dialog-overlay.active) .titlebar {
   height: 36px;
   padding: 2px 5px;
   cursor: default;
-  font-size: 10px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+  font: inherit;
   color: #000;
   gap: 0;
 }
@@ -395,8 +394,7 @@ body:has(.dialog-overlay.active) .titlebar {
   border: 0;
   box-shadow: var(--edge-field);
   padding: 2px 6px 2px 21px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
-  font-size: 11px;
+  font: inherit;
   background: #fff;
   outline: none;
 }
@@ -432,8 +430,7 @@ body:has(.dialog-overlay.active) .titlebar {
   box-shadow: var(--edge-thin-raised);
   height: 20px;
   min-width: 36px;
-  font-size: 11px;
-  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, Arial, sans-serif;
+  font: inherit;
   cursor: default;
   padding: 1px 7px;
 }
