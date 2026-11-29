@@ -8,8 +8,8 @@
   height: 100%;
   border: none;
   resize: none;
-  font-family: 'Courier New', 'Lucida Console', monospace;
-  font-size: 13px;
+  font-family: var(--mono-font);
+  font-size: 11px;
   padding: 2px 4px;
   outline: none;
   background: #fff;

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds the shell UI font, Windoes Sans, from its text pixel sources.
+ * Builds the Windoes pixel fonts from their text pixel sources: the shell UI
+ * font, Windoes Sans, and the Notepad text font, Windoes Mono.
  *
  *   node scripts/build-ui-font.mjs                  write public/fonts/ from font-src/
  *   node scripts/build-ui-font.mjs --check          fail when public/fonts/ differs from a fresh build
@@ -13,9 +14,11 @@
  *
  * Source format, one directive per line; `#` at line start is a comment:
  *
- *   family NAME     font family name, the same in every face
+ *   family NAME     font family name, the same in every face of one family
  *   style NAME      Regular or Bold
  *   weight N        CSS / OS/2 weight class
+ *   pitch fixed     optional: every glyph must have the same width, and the
+ *                   font is marked monospaced
  *   glyph X         a glyph for the single character X, the word `space`, or
  *                   `U+XXXX`; 13 grid rows follow, all one width, '#' ink and
  *                   '.' empty. The width is the advance. Rows 0-10 sit above
@@ -61,7 +64,7 @@ export const REQUIRED = [...range(0x20, 0x7e), ...range(0xa0, 0xff)];
 // ── Source ─────────────────────────────────────────────────────────────────
 
 export function parseFace(file, text) {
-  const face = { file, family: null, style: null, weight: null, glyphs: [] };
+  const face = { file, family: null, style: null, weight: null, fixed: false, glyphs: [] };
   const fail = (line, msg) => {
     throw new Error(`${file}:${line}: ${msg}`);
   };
@@ -74,6 +77,7 @@ export function parseFace(file, text) {
     if (word === 'family') face.family = arg;
     else if (word === 'style') face.style = arg;
     else if (word === 'weight') face.weight = Number(arg);
+    else if (line === 'pitch fixed') face.fixed = true;
     else if (word === 'glyph') {
       const cp =
         arg === 'space'
@@ -98,6 +102,14 @@ export function parseFace(file, text) {
   const missing = REQUIRED.filter((cp) => !face.glyphs.some((g) => g.cp === cp));
   if (missing.length)
     fail(1, `missing glyphs: ${missing.map((cp) => String.fromCodePoint(cp)).join(' ')}`);
+  if (face.fixed) {
+    const wide = face.glyphs.filter((g) => g.width !== face.glyphs[0].width);
+    if (wide.length)
+      fail(
+        1,
+        `pitch fixed needs width ${face.glyphs[0].width}: ${wide.map((g) => String.fromCodePoint(g.cp)).join(' ')}`
+      );
+  }
   face.glyphs.sort((a, b) => a.cp - b.cp);
   return face;
 }
@@ -109,10 +121,11 @@ export function readFaces(srcDir = SRC_DIR) {
     .map((f) => parseFace(f, readFileSync(join(srcDir, f), 'utf8')));
   const charset = (face) => face.glyphs.map((g) => g.cp).join();
   for (const face of faces) {
-    if (face.family !== faces[0].family)
-      throw new Error(`${face.file}: family differs from ${faces[0].file}`);
-    if (charset(face) !== charset(faces[0]))
-      throw new Error(`${face.file}: character set differs from ${faces[0].file}`);
+    const first = faces.find((f) => f.family === face.family);
+    if (charset(face) !== charset(first))
+      throw new Error(`${face.file}: character set differs from ${first.file}`);
+    if (face.fixed !== first.fixed)
+      throw new Error(`${face.file}: pitch differs from ${first.file}`);
   }
   return faces;
 }
@@ -358,7 +371,10 @@ function cmapTable(glyphs) {
 
 /** Build the TrueType (sfnt) tables of one face. */
 export function buildTables(face) {
-  const glyphs = [{ rows: NOTDEF_ROWS, width: NOTDEF_ROWS[0].length }, ...face.glyphs];
+  // A fixed-pitch face draws .notdef in its one cell width.
+  const cell = face.fixed ? face.glyphs[0].width : NOTDEF_ROWS[0].length;
+  const notdef = NOTDEF_ROWS.map((r) => r.padEnd(cell, '.').slice(0, cell));
+  const glyphs = [{ rows: notdef, width: cell }, ...face.glyphs];
   const base = glyphs.map((g) => ({
     ...encodeGlyph(traceContours(g.rows)),
     advance: g.width * UNIT,
@@ -469,7 +485,8 @@ export function buildTables(face) {
     .i16(UNIT)
     .i16(3 * UNIT)
     .i16(0)
-    .buf([2, 11, bold ? 8 : 5, 0, 0, 0, 0, 0, 0, 0]) // panose: sans, regular/bold
+    // panose: sans, regular/bold, monospaced (9) or any proportion (0)
+    .buf([2, 11, bold ? 8 : 5, face.fixed ? 9 : 0, 0, 0, 0, 0, 0, 0])
     .u32(0x80000003) // Basic Latin, Latin-1 Supplement, General Punctuation
     .u32(0)
     .u32(0)
@@ -494,10 +511,10 @@ export function buildTables(face) {
 
   const post = new Writer()
     .u32(0x00030000)
-    .u32(0)
+    .u32(0) // italicAngle
     .i16(-UNIT)
     .i16(UNIT)
-    .u32(0)
+    .u32(face.fixed ? 1 : 0) // isFixedPitch
     .u32(0)
     .u32(0)
     .u32(0)

@@ -15,6 +15,9 @@ All notable changes to this project are documented in this file.
   regular and bold at the Windows 98 8 pt size (11 px). Text in the taskbar,
   menus, dialogs and title bars has hard 1-pixel edges with no grey or coloured
   fringes. Toolbar labels use the same 11 px size as other UI text.
+- Notepad text uses Windoes Mono, an original fixed-pitch pixel font drawn for
+  Windoes at 11 px. Every character has the same 7 px advance and hard
+  1-pixel edges with no grey or coloured fringes.
 - Window and dialog captions use Windows 98 gradients, compact title bars,
   pixel-drawn controls and raised or pressed edges. Maximized windows have no frame.
 - Shell scrollbars use Windows 98-style arrow buttons, checkerboard tracks and
