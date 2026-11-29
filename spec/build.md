@@ -16,18 +16,20 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## TRACK
 
-- Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and an openly licensed font only. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
-- The pixel UI font (F013) waits on the owner's choice: draw an original proportional face or consider fixed-width Cherry after provenance checks.
+- Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and fonts that are our own or openly licensed. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
+- The pixel UI font (F013): the owner chose an original proportional face, regular and bold, drawn for Windoes. The Notepad fixed-pitch font (F022) follows it.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟠 ACTIVE): UI text renders in our own crisp 8 pt pixel font
+
 ## NEXT
 
 Shell fidelity backlog from `spec/research/windoes-ui-fidelity/report.md`, ranked by visual gain per unit of work.
 
-- `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (PLANNED): one openly licensed pixel UI font; waits on owner approval of the font.
+- `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (PLANNED): crisp fixed-pitch Notepad font; after F013, owner approves any existing font.
 
 ## PROVEN
 
