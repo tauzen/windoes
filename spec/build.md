@@ -26,7 +26,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟠 ACTIVE): Touch layout text stays crisp in the pixel font
-- `F029-shell-dialogs-share-one-frame-component` (🟠 ACTIVE): Shell dialogs share one frame component
 - `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟠 ACTIVE): Context menus open, clamp, dismiss and take arrow keys the same way
 
 ## NEXT
@@ -48,6 +47,7 @@ Owner requests.
 
 - `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟢 PROVEN): The Minecraft New World test passes for every seed; landed 2026-11-29
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟢 PROVEN): The blue screen is store state that the boot screens component renders; landed 2026-11-29
+- `F029-shell-dialogs-share-one-frame-component` (🟢 PROVEN): Shell dialogs share one frame component; landed 2026-11-29
 - `F025-the-taskbar-height-is-stated-once` (🟢 PROVEN): The taskbar height is stated once; landed 2026-11-29
 - `F024-the-shell-state-adr-names-the-real-state-owners` (🟢 PROVEN): The shell state ADR names the real state owners; landed 2026-11-29
 - `F023-dead-shell-code-and-config-fallbacks-are-gone` (🟢 PROVEN): Dead shell code and config fallbacks are gone; landed 2026-11-29
@@ -55,5 +55,4 @@ Owner requests.
 - `F013-ui-text-renders-in-a-crisp-8-pt-pixel-font` (🟢 PROVEN): UI text renders in our own crisp 8 pt pixel font; landed 2026-11-29
 - `F021-desktop-icons-can-be-moved` (🟢 PROVEN): Desktop icons can be moved; landed 2026-11-28
 - `F020-message-boxes-use-our-own-98-style-icons-and-the-98-layout` (🟢 PROVEN): Message boxes use our own 98-style icons and the 98 layout; landed 2026-11-28
-- `F019-the-boot-splash-fills-the-screen-with-a-scrolling-colour-band` (🟢 PROVEN): The boot splash fills the screen with a scrolling colour band; landed 2026-11-28
-- 2026-11: 27 landed. spec/features/done/2026-11/
+- 2026-11: 28 landed. spec/features/done/2026-11/
