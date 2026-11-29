@@ -39,9 +39,7 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F013.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
-- `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (PLANNED): one popup-menu behaviour for four menus.
 - `F029-shell-dialogs-share-one-frame-component` (PLANNED): one dialog frame component; after F013, which edits the Shut Down screen in `StartMenu.jsx`.
-- `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (PLANNED): blue screen as store state with a test.
 - `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F028 and F029, which edit the same shell files.
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons; after F028, which edits the desktop context menu.
 
