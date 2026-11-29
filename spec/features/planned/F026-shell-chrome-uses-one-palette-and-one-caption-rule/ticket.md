@@ -27,4 +27,4 @@ Every shell colour comes from the `base.css` palette, and window and dialog capt
 
 ## Notes
 
-Start after the shared menu behaviour change (F028) lands. Both edit `menus.css`.
+Start after the window menu bars change (F035) lands. Both edit `utility-windows.jsx` and the menu styles.

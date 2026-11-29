@@ -27,4 +27,4 @@ A developer adds a built-in app by writing one entry: id, label, icon, launch an
 
 ## Notes
 
-Start after the dead-code change (F023), which removes the second launch path. If the window templates are deeply coupled, a short survey comes first.
+Start after the window menu bars change (F035) lands; it edits the same window templates. If the window templates are deeply coupled, a short survey comes first.

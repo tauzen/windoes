@@ -18,23 +18,23 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE, using our own art and fonts that are our own or openly licensed. The shared 98 edge rules (F011) have landed; the chrome tickets reuse them.
-- The pixel UI font Windoes Sans landed (F013). Notepad gets its own original fixed-pitch face (F022), and the touch layout moves to on-grid sizes (F033).
-- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height and blue screen landed. Menus and dialogs run now; the palette waits for menus, which edits `menus.css`.
+- Windoes Sans (F013) and Windoes Mono (F022) landed; the touch layout keeps text on their grid (F033).
+- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus and dialogs landed. Window menu bars (F035, issue #166) run now; palette and app table wait for it, because it edits the window templates and menu styles.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F035-window-menu-bars-open-their-menus` (🟠 ACTIVE): Window menu bars open their menus
+- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟠 ACTIVE): Arrange Icons and Line Up Icons rearrange the desktop
 
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-11.md`, in order.
 
-- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F028, which edits `menus.css`.
+- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F035, which edits `utility-windows.jsx` and the menu styles.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
-- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F028 and F029, which edit the same shell files.
-- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (PLANNED): working Arrange and Line Up Icons; after F028, which edits the desktop context menu.
+- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F035, which edits the window templates.
 
 ## PROVEN
 
