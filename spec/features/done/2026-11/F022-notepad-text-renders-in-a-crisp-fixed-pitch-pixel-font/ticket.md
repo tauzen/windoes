@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-11-29
 ---
 
 # F022 · Notepad text renders in a crisp fixed-pitch pixel font
