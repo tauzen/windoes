@@ -132,12 +132,7 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
           WindoesApp.sound.playClickSound();
         }}
       >
-        <span className="start-flag">
-          <span className="f1"></span>
-          <span className="f2"></span>
-          <span className="f3"></span>
-          <span className="f4"></span>
-        </span>
+        <span className="start-flag"></span>
         <span>Start</span>
       </button>
       <div className="quick-launch" role="group" aria-label="Quick launch">

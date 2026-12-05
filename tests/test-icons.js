@@ -1,11 +1,12 @@
 /**
  * Playwright tests for shell icons.
  *
- * The own pixel-art icons (My Computer, Recycle Bin, Internet Explorer and
- * the closed folder, built from windoes/icon-src/) must draw at their natural
- * size everywhere they appear: a scaled pixel icon blurs or drops rows. The
- * icons not yet redrawn must still load (regression test for the Vite
- * migration path issue).
+ * The own pixel-art icons (My Computer, Recycle Bin, Internet Explorer, the
+ * closed folder, and the taskbar, tray and status-bar glyphs, built from
+ * windoes/icon-src/) must draw at their natural size everywhere they appear:
+ * a scaled pixel icon blurs or drops rows. Every task-button icon box is
+ * 16x16. The icons not yet redrawn must still load (regression test for the
+ * Vite migration path issue).
  */
 
 const path = require('path');
@@ -89,6 +90,9 @@ async function runTests() {
     await assertNatural(page, '.icon-recycle .icon-graphic', 'recycle-bin-32.png', 32);
     await assertNatural(page, '.icon-ie .icon-graphic', 'ie-32.png', 32);
     await assertNatural(page, '.ql-ie', 'ie-16.png', 16);
+    await assertNatural(page, '.ql-desktop', 'show-desktop-16.png', 16);
+    await assertNatural(page, '.start-flag', 'start-flag-16.png', 16);
+    await assertNatural(page, '.tray-volume', 'volume-16.png', 16);
 
     console.log('\nTest 2: Start menu');
     await page.click('#startButton');
@@ -117,6 +121,14 @@ async function runTests() {
     await assertNatural(page, '.task-icon-mycomputer', 'my-computer-16.png', 16);
     await assertNatural(page, '.task-icon-recyclebin', 'recycle-bin-16.png', 16);
     await assertNatural(page, '.task-icon-ie', 'ie-16.png', 16);
+    await assertNatural(page, '#ieWindow .status-icon', 'internet-zone-16.png', 16);
+    const taskIconBoxes = await page.$$eval('.task-button .task-icon', (els) =>
+      els.map((el) => `${el.getBoundingClientRect().width}x${el.getBoundingClientRect().height}`)
+    );
+    assert(
+      taskIconBoxes.length === 3 && taskIconBoxes.every((box) => box === '16x16'),
+      `every task-button icon box is 16x16 (${taskIconBoxes.join(', ')})`
+    );
 
     console.log('\nTest 4: Explorer');
     await assertNatural(

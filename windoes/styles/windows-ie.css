@@ -468,10 +468,10 @@ iframe {
 .status-left {
   flex: 1;
   box-shadow: var(--edge-thin-sunken);
-  padding: 2px 5px;
+  padding: 1px 5px;
   overflow: hidden;
   white-space: nowrap;
-  height: 16px;
+  height: 18px;
   display: flex;
   align-items: center;
 }
@@ -479,31 +479,19 @@ iframe {
 .status-right {
   width: 80px;
   box-shadow: var(--edge-thin-sunken);
-  padding: 2px 5px;
+  padding: 1px 5px;
   text-align: center;
-  height: 16px;
+  height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* Internet zone globe: our own 16 px glyph (icon-src/internet-zone.txt). */
 .status-icon {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  background: #4080ff;
-  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  background: url('/icons/internet-zone-16.png') no-repeat;
   margin-right: 4px;
   flex-shrink: 0;
-  position: relative;
-}
-.status-icon::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 5px;
-  width: 4px;
-  height: 4px;
-  background: #ffff00;
-  border-radius: 50%;
 }

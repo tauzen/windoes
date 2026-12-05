@@ -1,0 +1,26 @@
+# Tray volume: our drawing of a speaker with sound waves.
+# Drawn for Windoes on this grid; not traced, extracted or converted from any icon.
+# Windows 98 shows this glyph only small, so the source has frame 16 alone.
+color . none
+color k #000000
+color w #FFFFFF
+color c #C0C0C0
+color g #808080
+
+frame 16
+................
+................
+.......k........
+......kk.....k..
+.....kwk..k...k.
+....kwck...k..k.
+.kkkwcck...k...k
+.kwwccck....k..k
+.kwcccck....k..k
+.kwcccck....k..k
+.kgggggk...k...k
+.kkkkggk...k..k.
+....kggk..k...k.
+.....kgk.....k..
+......kk........
+.......k........

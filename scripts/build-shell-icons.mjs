@@ -8,11 +8,13 @@
  *                                                      also draw every icon at 1x and 8x
  *
  * Every frame of `windoes/icon-src/<subject>.txt` becomes
- * `windoes/public/icons/<subject>-<frame>.png`. The frames are `32` (large
- * icon, 32x32) and `16` (small icon, 16x16); each is drawn on its own grid,
- * never scaled from the other, as Windows 98 icons are. The shell reads each
- * file at its natural size. The output is committed; `--check` (run by the
- * unit tests) keeps it in step with the source.
+ * `windoes/public/icons/<subject>-<frame>.png`. An icon has the frames `32`
+ * (large icon, 32x32) and `16` (small icon, 16x16); each is drawn on its own
+ * grid, never scaled from the other, as Windows 98 icons are. A glyph that
+ * Windows 98 shows only small (the Start flag, a tray icon) has the frame
+ * `16` alone. The shell reads each file at its natural size. The output is
+ * committed; `--check` (run by the unit tests) keeps it in step with the
+ * source.
  *
  * The source format is the Winamp skin's (scripts/build-winamp-skin.mjs):
  * `color C #RRGGBB` or `color C none` lines, then `frame NAME` blocks of grid
@@ -58,10 +60,15 @@ const VGA = new Set(
   ].map((hex) => parseInt(hex, 16))
 );
 
+// The frame lists a source may have: a full icon, or a small-only glyph.
+const FRAME_SETS = ['32 16', '16'];
+
 function checkIcon(file, sheet) {
-  const names = sheet.frames.map((f) => f.name);
-  if (names.join(' ') !== '32 16') {
-    throw new SkinSourceError(`${file}: frames must be "32" then "16", got "${names.join(' ')}"`);
+  const names = sheet.frames.map((f) => f.name).join(' ');
+  if (!FRAME_SETS.includes(names)) {
+    throw new SkinSourceError(
+      `${file}: frames must be "32" then "16", or "16" alone, got "${names}"`
+    );
   }
   for (const frame of sheet.frames) {
     const size = SIZES[frame.name];

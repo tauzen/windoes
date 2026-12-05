@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The Start button flag, the Quick Launch Show Desktop button, the tray volume
+  icon and the Internet zone globe in the browser status bar are original
+  16 px pixel glyphs drawn for Windoes, in place of CSS shapes. Status bar
+  panels are 18 px tall so the 16 px globe fits inside the sunken edge.
 - My Computer, Recycle Bin, Internet Explorer and the closed folder are
   original Windows 98-style pixel icons drawn for Windoes, with a separate
   32 px and 16 px drawing each, 16 colours and hard edges. Every place that

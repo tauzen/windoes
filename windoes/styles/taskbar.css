@@ -39,28 +39,12 @@
   translate: 1px 1px;
 }
 
-/* Windoes flag */
+/* Windoes flag: our own 16 px glyph (icon-src/start-flag.txt). */
 .start-flag {
   width: 16px;
   height: 16px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 1px;
   flex-shrink: 0;
-  transform: perspective(20px) rotateY(-5deg);
-}
-.start-flag .f1 {
-  background: #ff0000;
-}
-.start-flag .f2 {
-  background: #00b200;
-}
-.start-flag .f3 {
-  background: #0000ff;
-}
-.start-flag .f4 {
-  background: #ffff00;
+  background: url('/icons/start-flag-16.png') no-repeat;
 }
 
 /* Quick Launch */
@@ -87,7 +71,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 .ql-btn:hover {
   border-top: 1px solid #fff;
@@ -100,24 +83,8 @@
   background: url('/icons/ie-16.png') center no-repeat;
 }
 
-.ql-desktop::before {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 13px;
-  height: 10px;
-  background: #008080;
-  border: 1px solid #404040;
-}
-.ql-desktop::after {
-  content: '';
-  position: absolute;
-  bottom: 3px;
-  left: 5px;
-  width: 10px;
-  height: 2px;
-  background: #404040;
+.ql-desktop {
+  background: url('/icons/show-desktop-16.png') center no-repeat;
 }
 
 .task-divider {
@@ -224,31 +191,10 @@
 }
 
 .tray-volume {
-  width: 14px;
-  height: 14px;
-  position: relative;
+  width: 16px;
+  height: 16px;
   border: 0;
-  background: transparent;
+  background: url('/icons/volume-16.png') no-repeat;
   padding: 0;
   cursor: default;
-}
-.tray-volume::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 4px;
-  width: 5px;
-  height: 6px;
-  background: #000;
-}
-.tray-volume::after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 2px;
-  width: 0;
-  height: 0;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 6px solid #000;
 }
