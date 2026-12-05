@@ -32,8 +32,8 @@ export default function DesktopContextMenu() {
       });
     } else if (action === 'new') {
       WindoesApp.open.notepad();
-    } else if (action === 'arrange') {
-      WindoesApp.sound.playClickSound();
+    } else if (action === 'arrange' || action === 'lineup') {
+      WindoesApp.events.desktopIconInteraction.emit({ type: action });
     }
   }
 
@@ -99,7 +99,13 @@ export default function DesktopContextMenu() {
         >
           Arrange Icons
         </button>
-        <button type="button" role="menuitem" className="context-menu-item" data-action="lineup">
+        <button
+          type="button"
+          role="menuitem"
+          className="context-menu-item"
+          data-action="lineup"
+          onClick={() => onMenuAction('lineup')}
+        >
           Line Up Icons
         </button>
         <div className="menu-separator" role="separator"></div>
