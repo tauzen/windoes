@@ -26,6 +26,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟠 ACTIVE): Commits in job worktrees pass the pre-commit hook
+- `F041-explorer-content-icons-match-windows-98` (🟠 ACTIVE): Explorer content icons match Windows 98
 - `F038-taskbar-and-tray-glyphs-match-windows-98` (🟠 ACTIVE): Taskbar and tray glyphs match Windows 98
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟠 ACTIVE): Shell chrome uses one palette and one caption rule
 
@@ -38,10 +39,9 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 
 Icons, owner request.
 
-- `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (PLANNED): 98 toolbar icons; after F038.
+- `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (PLANNED): 98 toolbar icons; after F038 and F041.
 - `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F039.
-- `F041-explorer-content-icons-match-windows-98` (PLANNED): 98 Explorer item icons; after F040.
-- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F041 and the app table (F031).
+- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F040 and the app table (F031).
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
 
 ## PROVEN

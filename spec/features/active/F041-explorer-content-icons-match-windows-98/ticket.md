@@ -27,4 +27,4 @@ The items inside My Computer and Explorer folders look like Windows 98 icons dra
 
 ## Notes
 
-Owner decision, 2026-11-29: own art only; never trace a Microsoft icon.
+Owner decision, 2026-11-29: own art only; never trace a Microsoft icon. Owner, 2026-12-05: the Local Disk (C:) icon is poor, so this slice moved ahead of the toolbar and Start menu slices, and Local Disk is drawn first. The 98 hard drive is a flat grey box in three-quarter view, not an upright tower.
