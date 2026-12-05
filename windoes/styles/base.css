@@ -33,12 +33,23 @@
   --ui-font: 'Windoes Sans', sans-serif;
   --mono-font: 'Windoes Mono', monospace;
   --taskbar-height: 28px;
+  --desktop: #008080;
   --button-face: #c0c0c0;
   --button-hilight: #fff;
   --button-light: #dfdfdf;
   --button-shadow: #808080;
   --button-dk-shadow: #000;
   --info-window: #ffffe1;
+  /* Selected items: list and desktop selections, hot menu items. */
+  --highlight: #000080;
+  --highlight-text: #fff;
+  /* Captions: a gradient from the caption colour to its gradient end. */
+  --active-caption: #000080;
+  --gradient-active-caption: #1084d0;
+  --caption-text: #fff;
+  --inactive-caption: #808080;
+  --gradient-inactive-caption: #c0c0c0;
+  --inactive-caption-text: #c0c0c0;
 
   /* Push button: outer white/black, inner light/grey. */
   --edge-raised:
@@ -77,7 +88,7 @@
 body {
   min-height: 100vh;
   font-family: var(--ui-font);
-  background: #008080;
+  background: var(--desktop);
   overflow: hidden;
   color: #000;
   font-size: 11px;
@@ -86,7 +97,7 @@ body {
 /* Native shell scrollbars; embedded applications have their own documents. */
 @supports (-moz-appearance: none) {
   * {
-    scrollbar-color: #c0c0c0 #dfdfdf;
+    scrollbar-color: var(--button-face) var(--button-light);
   }
 }
 
@@ -95,7 +106,13 @@ body {
   height: 16px;
 }
 ::-webkit-scrollbar-track {
-  background: conic-gradient(#fff 25%, #c0c0c0 0 50%, #fff 0 75%, #c0c0c0 0) 0 0 / 2px 2px;
+  background: conic-gradient(
+      var(--button-hilight) 25%,
+      var(--button-face) 0 50%,
+      var(--button-hilight) 0 75%,
+      var(--button-face) 0
+    )
+    0 0 / 2px 2px;
 }
 ::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-button {

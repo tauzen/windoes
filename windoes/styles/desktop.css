@@ -35,8 +35,8 @@
 
 /* Hover changes nothing; only selection highlights, as in 98's double-click mode. */
 .icon.selected .icon-label {
-  background: #000080;
-  color: #fff;
+  background: var(--highlight);
+  color: var(--highlight-text);
   outline: 1px dotted #fff;
 }
 
@@ -45,7 +45,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: repeating-conic-gradient(#000080 0 25%, transparent 0 50%) 0 0 / 2px 2px;
+  background: repeating-conic-gradient(var(--highlight) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
   mask: var(--icon-image) center / contain no-repeat;
 }
 

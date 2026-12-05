@@ -20,21 +20,7 @@
 }
 
 .dialog-titlebar {
-  height: 18px;
-  background: linear-gradient(to right, #000080, #1084d0);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 3px;
-  font-size: 11px;
-  font-weight: bold;
   margin-bottom: 2px;
-}
-
-.dialog-overlay:has(~ .dialog-overlay.active) .dialog-titlebar {
-  background: linear-gradient(to right, #808080, #c0c0c0);
-  color: #c0c0c0;
 }
 
 .dialog-body {
@@ -130,6 +116,31 @@
   display: flex;
   align-items: center;
   gap: 12px;
+}
+/* A drawn window: a 98 window edge, a caption bar and a small document. */
+.run-dialog .run-icon {
+  background: var(--button-face);
+  box-shadow: var(--edge-window);
+}
+.run-dialog .run-icon::before,
+.run-dialog .run-icon::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+}
+.run-dialog .run-icon::before {
+  top: 6px;
+  right: 6px;
+  height: 10px;
+  background: var(--active-caption);
+}
+.run-dialog .run-icon::after {
+  bottom: 6px;
+  width: 12px;
+  height: 8px;
+  background: var(--button-hilight);
+  border: 1px solid var(--button-shadow);
+  box-sizing: border-box;
 }
 .run-dialog input {
   flex: 1;
@@ -231,8 +242,8 @@
   background: #d9e2f3;
 }
 .file-chooser-item.selected {
-  background: #000080;
-  color: #fff;
+  background: var(--highlight);
+  color: var(--highlight-text);
 }
 .file-chooser-item-icon {
   width: 16px;
@@ -264,7 +275,7 @@
   outline: none;
 }
 .file-chooser-empty {
-  color: #808080;
+  color: var(--button-shadow);
   font-size: 11px;
   padding: 20px;
   text-align: center;
@@ -389,4 +400,19 @@
   justify-content: flex-end;
   gap: 6px;
   padding: 4px 8px 8px;
+}
+
+/* "It's now safe to turn off your computer": orange text on a black screen. */
+.shutdown-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff8000;
+  /* Twice the 11 px UI size keeps the pixel font on the device grid. */
+  font-size: 22px;
+  background: #000;
+  z-index: 99998;
+  text-align: center;
 }

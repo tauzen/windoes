@@ -37,8 +37,8 @@
   font-size: 11px;
 }
 .folder-item:hover {
-  background: #000080;
-  color: #fff;
+  background: var(--highlight);
+  color: var(--highlight-text);
 }
 
 /* Item icons are own pixel art from icon-src/, drawn at their natural 32 px. */
@@ -95,10 +95,20 @@
 
 /* Explorer empty state */
 .explorer-empty {
-  color: #808080;
+  color: var(--button-shadow);
   font-size: 11px;
   padding: 40px;
   text-align: center;
+}
+
+/* Recycle Bin empty state: one centred line in the folder view. */
+.recycle-bin-empty {
+  align-items: center;
+  justify-content: center;
+}
+.recycle-bin-empty-text {
+  font-size: 14px;
+  margin-bottom: 8px;
 }
 
 /* Address bar location icons: the 16 px icon of the current folder */

@@ -91,22 +91,7 @@ export default function ShutDown() {
       </Dialog>
 
       {shutdownScreenVisible ? (
-        <div
-          id="shutdownScreen"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#FF8000',
-            // Twice the 11 px UI size keeps the pixel font on the device grid.
-            fontSize: '22px',
-            background: '#000',
-            zIndex: 99998,
-            textAlign: 'center',
-          }}
-        >
+        <div id="shutdownScreen" className="shutdown-screen">
           <div>
             <div>It's now safe to turn off</div>
             <div>your computer.</div>
