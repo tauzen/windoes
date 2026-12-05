@@ -25,7 +25,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟠 ACTIVE): Commits in job worktrees pass the pre-commit hook
 - `F041-explorer-content-icons-match-windows-98` (🟠 ACTIVE): Explorer content icons match Windows 98
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟠 ACTIVE): Shell chrome uses one palette and one caption rule
 
@@ -47,6 +46,7 @@ Icons, owner request.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟢 PROVEN): Commits in job worktrees pass the pre-commit hook; landed 2026-12-05
 - `F038-taskbar-and-tray-glyphs-match-windows-98` (🟢 PROVEN): Taskbar and tray glyphs match Windows 98; landed 2026-12-05
 - `F037-shell-icons-look-like-windows-98-icons` (🟢 PROVEN): Core shell icons are our own Windows 98-style art; landed 2026-12-05
 - `F035-window-menu-bars-open-their-menus` (🟢 PROVEN): Window menu bars open their menus; landed 2026-12-05
@@ -56,6 +56,5 @@ Icons, owner request.
 - `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟢 PROVEN): Touch layout text stays crisp in the pixel font; landed 2026-11-29
 - `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟢 PROVEN): The blue screen is store state that the boot screens component renders; landed 2026-11-29
 - `F029-shell-dialogs-share-one-frame-component` (🟢 PROVEN): Shell dialogs share one frame component; landed 2026-11-29
-- `F028-context-menus-open-clamp-dismiss-and-take-arrow-keys-the-same-way` (🟢 PROVEN): Context menus open, clamp, dismiss and take arrow keys the same way; landed 2026-11-29
-- 2026-12: 4 landed. spec/features/done/2026-12/
+- 2026-12: 5 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

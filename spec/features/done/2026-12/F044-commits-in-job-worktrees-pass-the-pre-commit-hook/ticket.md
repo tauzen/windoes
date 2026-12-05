@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-05
+landed: 2026-12-05
 ---
 
 # F044 · Commits in job worktrees pass the pre-commit hook
