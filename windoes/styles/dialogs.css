@@ -246,7 +246,10 @@
   background-image: url('/icons/folder-16.png');
 }
 .file-chooser-item-icon.is-file {
-  background-image: url('/icons/notepad.png');
+  background-image: url('/icons/text-document-16.png');
+}
+.file-chooser-item-icon.is-html {
+  background-image: url('/icons/html-document-16.png');
 }
 .file-chooser-item-label {
   overflow: hidden;

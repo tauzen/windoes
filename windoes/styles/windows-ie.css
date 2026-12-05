@@ -406,22 +406,16 @@ body:has(.dialog-overlay.active) .titlebar {
   align-items: center;
 }
 
+/* The page icon of the current location; Explorer windows set their own. */
 .address-icon {
   position: absolute;
   left: 3px;
   top: 50%;
   transform: translateY(-50%);
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   z-index: 1;
-}
-.address-icon::before {
-  content: 'e';
-  font-size: 10px;
-  font-style: italic;
-  font-family: 'Times New Roman', serif;
-  color: #0060c0;
-  font-weight: bold;
+  background: url('/icons/html-document-16.png') no-repeat center;
 }
 
 .address-row .go-btn {
