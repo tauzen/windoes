@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-12-05
 ---
 
 # F037 · Core shell icons are our own Windows 98-style art
