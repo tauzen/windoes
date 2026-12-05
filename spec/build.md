@@ -27,7 +27,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F037-shell-icons-look-like-windows-98-icons` (🟠 ACTIVE): Core shell icons are our own Windows 98-style art
 - `F035-window-menu-bars-open-their-menus` (🟠 ACTIVE): Window menu bars open their menus
-- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟠 ACTIVE): Arrange Icons and Line Up Icons rearrange the desktop
 
 ## NEXT
 
@@ -50,6 +49,7 @@ Icons, owner request.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟢 PROVEN): Arrange Icons and Line Up Icons rearrange the desktop; landed 2026-12-05
 - `F036-every-shell-icon-is-reviewed-against-windows-98` (🟢 PROVEN): Every shell icon is reviewed against Windows 98; landed 2026-11-29
 - `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟢 PROVEN): The Minecraft New World test passes for every seed; landed 2026-11-29
 - `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟢 PROVEN): Touch layout text stays crisp in the pixel font; landed 2026-11-29
@@ -59,5 +59,5 @@ Icons, owner request.
 - `F025-the-taskbar-height-is-stated-once` (🟢 PROVEN): The taskbar height is stated once; landed 2026-11-29
 - `F024-the-shell-state-adr-names-the-real-state-owners` (🟢 PROVEN): The shell state ADR names the real state owners; landed 2026-11-29
 - `F023-dead-shell-code-and-config-fallbacks-are-gone` (🟢 PROVEN): Dead shell code and config fallbacks are gone; landed 2026-11-29
-- `F022-notepad-text-renders-in-a-crisp-fixed-pitch-pixel-font` (🟢 PROVEN): Notepad text renders in a crisp fixed-pitch pixel font; landed 2026-11-29
+- 2026-12: 1 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
