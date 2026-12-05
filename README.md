@@ -162,6 +162,14 @@ regenerated `windoes/public/fonts/`; the unit tests fail while the font files
 are out of date. Add `--preview out.png` to also draw every glyph at 1x for
 review.
 
+The shell icons My Computer, Recycle Bin, Internet Explorer and the closed
+folder are drawn as text pixel files in `windoes/icon-src/`, one file per
+subject with a 32 px and a 16 px frame in the 16 VGA colours. After editing
+them, run `node scripts/build-shell-icons.mjs` and commit the regenerated
+`windoes/public/icons/<subject>-32.png` and `-16.png`; the unit tests fail
+while they are out of date. Add `--preview out.png` to also draw every icon at
+1x and 8x for review.
+
 `npm run test:winamp-skin-diff` compares Winamp in the shell with a reference
 screenshot of the classic skin, fetched at run time (network needed). It
 rewrites `tests/winamp-skin/diff/` (diff images and a geometry report, for
