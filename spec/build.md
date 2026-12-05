@@ -18,7 +18,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus, dialogs and window menu bars (issue #166) landed. The palette runs now; the app table follows it, before the program icons, because it collapses the per-app icon classes.
+- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus, dialogs, window menu bars (issue #166) and the palette landed. The app table runs now, before the program icons, because it collapses the per-app icon classes.
 - Icons (owner request): the review (F036) ranked seven slices; the core shell icons landed (F037). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Slices run one at a time, because they share the icon CSS.
 
 ## NOW
@@ -26,13 +26,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟠 ACTIVE): Explorer and Internet Explorer toolbars use 98-style icons
+- `F031-a-built-in-app-is-added-in-one-table` (🟠 ACTIVE): A built-in app is added in one table
 
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-11.md`, in order.
 
-- `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
-- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F026, and before F042, which redraws the per-app icons it collapses.
+- `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F039, which edits the toolbar rules it moves.
 
 Icons, owner request.
 
