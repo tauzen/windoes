@@ -27,4 +27,4 @@ A developer adds a built-in app by writing one entry: id, label, icon, launch an
 
 ## Notes
 
-Start after the window menu bars change (F035) lands; it edits the same window templates. If the window templates are deeply coupled, a short survey comes first.
+Start after the palette change (F026) lands; both edit the window templates and the icon CSS. Land before the program icon redraw (F042), which then draws one icon per app table entry. If the window templates are deeply coupled, a short survey comes first.
