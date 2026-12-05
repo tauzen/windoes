@@ -18,8 +18,8 @@
 
 .start-rail {
   width: 22px;
-  background: linear-gradient(to top, #000080, #1084d0);
-  color: #fff;
+  background: linear-gradient(to top, var(--active-caption), var(--gradient-active-caption));
+  color: var(--caption-text);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -35,10 +35,10 @@
 }
 
 .start-rail .rail-windoes {
-  color: #c0c0c0;
+  color: var(--button-face);
 }
 .start-rail strong {
-  color: #fff;
+  color: var(--caption-text);
 }
 
 .menu-list {
@@ -66,8 +66,8 @@
 .menu-item:hover,
 .menu-item:focus,
 .menu-item:focus-visible {
-  background: #000080;
-  color: #fff;
+  background: var(--highlight);
+  color: var(--highlight-text);
   outline: none;
 }
 
@@ -163,8 +163,8 @@
 .submenu-item:hover,
 .submenu-item:focus,
 .submenu-item:focus-visible {
-  background: #000080;
-  color: #fff;
+  background: var(--highlight);
+  color: var(--highlight-text);
   outline: none;
 }
 
@@ -242,14 +242,14 @@
 /* The pop-up menu hook focuses the item under a moving pointer, so focus is
    the one highlight for mouse and keyboard alike. */
 .context-menu-item:focus {
-  background: #000080;
-  color: #fff;
+  background: var(--highlight);
+  color: var(--highlight-text);
   outline: none;
 }
 .context-menu-item.disabled,
 .context-menu-item:disabled {
-  color: #808080;
-  text-shadow: 1px 1px 0 #fff;
+  color: var(--button-shadow);
+  text-shadow: 1px 1px 0 var(--button-hilight);
 }
 .context-menu-item.default-action {
   font-weight: bold;

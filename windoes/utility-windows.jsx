@@ -393,17 +393,9 @@ WindoesApp.WindowManager.register('recycleBin', {
       FOLDER_HELP_MENU,
     ],
     view: (
-      <div
-        className="folder-view"
-        style={{
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#808080',
-          fontSize: '11px',
-        }}
-      >
-        <div style={{ textAlign: 'center', padding: '40px' }}>
-          <div style={{ fontSize: '14px', marginBottom: '8px' }}>Recycle Bin is empty.</div>
+      <div className="folder-view recycle-bin-empty">
+        <div className="explorer-empty">
+          <div className="recycle-bin-empty-text">Recycle Bin is empty.</div>
         </div>
       </div>
     ),
