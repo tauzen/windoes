@@ -25,6 +25,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟠 ACTIVE): Explorer and Internet Explorer toolbars use 98-style icons
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟠 ACTIVE): Shell chrome uses one palette and one caption rule
 
 ## NEXT
@@ -36,7 +37,6 @@ Shell cleanup from `spec/quality/2026-11.md`, in order.
 
 Icons, owner request.
 
-- `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (PLANNED): 98 toolbar icons; after F038 and F041.
 - `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F039.
 - `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F040 and the app table (F031).
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
