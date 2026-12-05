@@ -26,7 +26,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟠 ACTIVE): Explorer and Internet Explorer toolbars use 98-style icons
-- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟠 ACTIVE): Shell chrome uses one palette and one caption rule
 
 ## NEXT
 
@@ -51,9 +50,9 @@ Icons, owner request.
 - `F037-shell-icons-look-like-windows-98-icons` (🟢 PROVEN): Core shell icons are our own Windows 98-style art; landed 2026-12-05
 - `F035-window-menu-bars-open-their-menus` (🟢 PROVEN): Window menu bars open their menus; landed 2026-12-05
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟢 PROVEN): Arrange Icons and Line Up Icons rearrange the desktop; landed 2026-12-05
+- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟢 PROVEN): Shell chrome uses one palette and one caption rule; landed 2026-12-05
 - `F036-every-shell-icon-is-reviewed-against-windows-98` (🟢 PROVEN): Every shell icon is reviewed against Windows 98; landed 2026-11-29
 - `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟢 PROVEN): The Minecraft New World test passes for every seed; landed 2026-11-29
 - `F033-touch-layout-text-stays-crisp-in-the-pixel-font` (🟢 PROVEN): Touch layout text stays crisp in the pixel font; landed 2026-11-29
-- `F030-the-blue-screen-is-store-state-that-the-boot-screens-component-renders` (🟢 PROVEN): The blue screen is store state that the boot screens component renders; landed 2026-11-29
-- 2026-12: 6 landed. spec/features/done/2026-12/
+- 2026-12: 7 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
