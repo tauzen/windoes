@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-12-05
 ---
 
 # F041 · Explorer content icons match Windows 98
