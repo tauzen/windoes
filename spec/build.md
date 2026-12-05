@@ -18,28 +18,30 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus and dialogs landed. Window menu bars (F035, issue #166) run now; palette and app table wait for it, because it edits the window templates and menu styles.
-- Icons (owner request): the review (F036) ranked seven slices. The owner chose to replace every icon of unknown origin with our own art and to keep product marks as logos we draw. Slices run one at a time, because they share the icon CSS.
+- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus, dialogs and window menu bars (issue #166) landed. The palette runs now; the app table follows it, before the program icons, because it collapses the per-app icon classes.
+- Icons (owner request): the review (F036) ranked seven slices; the core shell icons landed (F037). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Slices run one at a time, because they share the icon CSS.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟠 ACTIVE): Commits in job worktrees pass the pre-commit hook
+- `F038-taskbar-and-tray-glyphs-match-windows-98` (🟠 ACTIVE): Taskbar and tray glyphs match Windows 98
+- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟠 ACTIVE): Shell chrome uses one palette and one caption rule
+
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-11.md`, in order.
 
-- `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (PLANNED): one palette and one caption rule; after F035, which edits `utility-windows.jsx` and the menu styles.
 - `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F026.
-- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F035, which edits the window templates.
+- `F031-a-built-in-app-is-added-in-one-table` (PLANNED): one app table; after F026, and before F042, which redraws the per-app icons it collapses.
 
 Icons, owner request.
 
-- `F038-taskbar-and-tray-glyphs-match-windows-98` (PLANNED): 98 taskbar and tray glyphs; after F037.
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (PLANNED): 98 toolbar icons; after F038.
 - `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F039.
 - `F041-explorer-content-icons-match-windows-98` (PLANNED): 98 Explorer item icons; after F040.
-- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F041.
+- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F041 and the app table (F031).
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
 
 ## PROVEN
