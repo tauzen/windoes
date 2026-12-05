@@ -16,6 +16,9 @@ import {
   IE_TASK_LABEL_MAX_LEN,
   IE_TASK_LABEL_TRUNCATE_LEN,
 } from './constants.js';
+import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
+
+const FAVORITES = ['https://example.com', 'https://archive.org', 'https://wikipedia.org'];
 
 // Title, status, and task-button label render reactively from the canonical
 // `browser` slice instead of imperative `textContent` writes.
@@ -43,7 +46,81 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
     minimizeBtnId: 'minimizeBtn',
     maximizeBtnId: 'maximizeIeBtn',
     closeBtnId: 'closeWindowBtn',
-    menubar: ['File', 'Edit', 'View', 'Favorites', 'Tools', 'Help'],
+    menubar: [
+      {
+        label: 'File',
+        items: [
+          { label: 'New' },
+          { label: 'Open...' },
+          { label: 'Save As...' },
+          MENU_SEPARATOR,
+          { label: 'Page Setup...' },
+          { label: 'Print...' },
+          MENU_SEPARATOR,
+          { label: 'Properties' },
+          { label: 'Work Offline' },
+          CLOSE_ITEM,
+        ],
+      },
+      {
+        label: 'Edit',
+        items: [
+          { label: 'Cut' },
+          { label: 'Copy' },
+          { label: 'Paste' },
+          MENU_SEPARATOR,
+          { label: 'Select All' },
+          MENU_SEPARATOR,
+          { label: 'Find (on This Page)...' },
+        ],
+      },
+      {
+        label: 'View',
+        items: [
+          { label: 'Toolbars' },
+          { label: 'Status Bar' },
+          MENU_SEPARATOR,
+          { label: 'Back', onSelect: onBackClick, enabled: () => getHistory().historyIndex > 0 },
+          {
+            label: 'Forward',
+            onSelect: onForwardClick,
+            enabled: () => {
+              const { historyStack, historyIndex } = getHistory();
+              return historyIndex < historyStack.length - 1;
+            },
+          },
+          { label: 'Home Page', onSelect: onHomeClick },
+          MENU_SEPARATOR,
+          { label: 'Stop', onSelect: onStopClick },
+          { label: 'Refresh', onSelect: onRefreshClick },
+          MENU_SEPARATOR,
+          { label: 'Source' },
+          { label: 'Full Screen' },
+        ],
+      },
+      {
+        label: 'Favorites',
+        items: [
+          { label: 'Add to Favorites...' },
+          { label: 'Organize Favorites...' },
+          MENU_SEPARATOR,
+          ...FAVORITES.map((url) => ({ label: url, onSelect: () => navigate(url) })),
+        ],
+      },
+      {
+        label: 'Tools',
+        items: [
+          { label: 'Mail and News' },
+          { label: 'Synchronize...' },
+          MENU_SEPARATOR,
+          { label: 'Internet Options...' },
+        ],
+      },
+      {
+        label: 'Help',
+        items: [{ label: 'Contents and Index' }, MENU_SEPARATOR, aboutItem('Internet Explorer')],
+      },
+    ],
     toolbar: (
       <>
         <div className="toolbar">
@@ -307,7 +384,7 @@ function onSearchClick() {
 function onFavoritesClick() {
   WindoesApp.errorDialog.show({
     title: 'Favorites',
-    text: 'Favorites\n\n• https://example.com\n• https://archive.org\n• https://wikipedia.org',
+    text: `Favorites\n\n${FAVORITES.map((url) => `• ${url}`).join('\n')}`,
     icon: 'info',
   });
 }

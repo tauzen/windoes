@@ -119,8 +119,8 @@ async function run() {
     await placeWindow(page, 'notepad', { left: 930, top: 600 });
     await checkMenu(page, {
       name: 'Notepad File menu',
-      menu: page.locator('#notepadFileDropdown'),
-      open: () => page.locator('#notepadFileMenu').click(),
+      menu: page.locator('#notepadWindowFileMenuDropdown'),
+      open: () => page.locator('#notepadWindowFileMenu').click(),
       items: ['New', 'Open...', 'Save', 'Save As...', 'Exit'],
       outside,
     });

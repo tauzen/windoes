@@ -60,6 +60,12 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- Every window menu bar opens a Windows 98 dropdown: My Computer and folders,
+  Recycle Bin, Notepad, Internet Explorer and app windows. Close, Back,
+  Forward, Up One Level, Refresh, Stop, Home Page, the IE favorites, Notepad's
+  file commands and Select All, and About work; the rest show as disabled,
+  embossed items. Hovering another bar item switches menus, Left and Right
+  move along the bar, and Escape or an outside click closes the menu.
 - Taskbar buttons have a window menu with Restore, Minimize, Maximize and Close.
   Open it with right-click, the menu key or Shift+F10, even when an app page fails.
 - Desktop icons can be dragged with a mouse or by touch. A drag does not open

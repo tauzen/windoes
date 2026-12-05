@@ -57,10 +57,17 @@
  */
 
 /**
+ * @typedef {Object} WindowMenuState
+ * The one open window menu bar dropdown, if any.
+ * @property {string | null} windowId - Window that owns the open menu; null when closed.
+ * @property {number} index - Position of the open menu in the window's menu bar.
+ * @property {number} left
+ * @property {number} top
+ * @property {boolean} viaKeyboard - Opened from the keyboard: highlight the first item.
+ */
+
+/**
  * @typedef {Object} NotepadState
- * @property {boolean} fileMenuOpen
- * @property {number} fileMenuLeft
- * @property {number} fileMenuTop
  * @property {boolean} saveDialogOpen
  * @property {string} saveDialogPath
  * @property {string} currentFilePath
@@ -94,6 +101,7 @@
  * @property {MenusState} menus
  * @property {DialogsState} dialogs
  * @property {WindowsState} windows
+ * @property {WindowMenuState} windowMenu
  * @property {ExplorerState} explorer
  * @property {NotepadState} notepad
  * @property {BrowserState} browser
@@ -127,8 +135,8 @@
  *   | { type: 'WINDOW_MAXIMIZE_TOGGLE', id: string }
  *   | { type: 'EXPLORER_CONTEXT_OPEN', x?: number, y?: number, selectedPath?: string | null, selectedIsSystem?: boolean, selectedType?: 'file' | 'directory' | null }
  *   | { type: 'EXPLORER_CONTEXT_CLOSE' }
- *   | { type: 'NOTEPAD_FILE_MENU_OPEN', left?: number, top?: number }
- *   | { type: 'NOTEPAD_FILE_MENU_CLOSE' }
+ *   | { type: 'WINDOW_MENU_OPEN', windowId: string, index: number, left: number, top: number, viaKeyboard?: boolean }
+ *   | { type: 'WINDOW_MENU_CLOSE' }
  *   | { type: 'NOTEPAD_SAVE_DIALOG_OPEN', path?: string }
  *   | { type: 'NOTEPAD_SAVE_DIALOG_SET_PATH', path: string }
  *   | { type: 'NOTEPAD_SAVE_DIALOG_CLOSE' }
@@ -175,6 +183,13 @@ export const initialState = {
     focusedId: null,
     byId: {},
   },
+  windowMenu: {
+    windowId: null,
+    index: 0,
+    left: 0,
+    top: 0,
+    viaKeyboard: false,
+  },
   explorer: {
     contextMenuOpen: false,
     contextMenuX: 0,
@@ -184,9 +199,6 @@ export const initialState = {
     selectedType: null,
   },
   notepad: {
-    fileMenuOpen: false,
-    fileMenuLeft: 0,
-    fileMenuTop: 0,
     saveDialogOpen: false,
     saveDialogPath: DEFAULT_NOTEPAD_SAVE_PATH,
     currentFilePath: '',
@@ -426,6 +438,19 @@ function withDialogs(current, nextDialogs) {
 }
 
 /**
+ * Close the open window menu if `id` owns it: a closed or minimized window
+ * leaves no menu behind.
+ *
+ * @param {State} current
+ * @param {string} id
+ * @returns {State}
+ */
+function withoutWindowMenuOf(current, id) {
+  if (current.windowMenu.windowId !== id) return current;
+  return { ...current, windowMenu: { ...current.windowMenu, windowId: null } };
+}
+
+/**
  * @param {State} current
  * @param {WindoesAction} action
  * @returns {State}
@@ -510,21 +535,27 @@ export function reduce(current, action) {
       });
 
     case 'WINDOW_CLOSE':
-      return withWindowState(current, action.id, (windows, win) => {
-        win.open = false;
-        win.minimized = false;
-        win.maximized = false;
-        win.taskbarVisible = false;
-        removeWindowFromStack(windows.stack, win.id);
-      });
+      return withoutWindowMenuOf(
+        withWindowState(current, action.id, (windows, win) => {
+          win.open = false;
+          win.minimized = false;
+          win.maximized = false;
+          win.taskbarVisible = false;
+          removeWindowFromStack(windows.stack, win.id);
+        }),
+        action.id
+      );
 
     case 'WINDOW_MINIMIZE':
-      return withWindowState(current, action.id, (windows, win) => {
-        win.open = false;
-        win.minimized = true;
-        win.taskbarVisible = true;
-        removeWindowFromStack(windows.stack, win.id);
-      });
+      return withoutWindowMenuOf(
+        withWindowState(current, action.id, (windows, win) => {
+          win.open = false;
+          win.minimized = true;
+          win.taskbarVisible = true;
+          removeWindowFromStack(windows.stack, win.id);
+        }),
+        action.id
+      );
 
     case 'WINDOW_RESTORE':
       return withWindowState(current, action.id, (windows, win) => {
@@ -575,19 +606,20 @@ export function reduce(current, action) {
         },
       };
 
-    case 'NOTEPAD_FILE_MENU_OPEN':
-      return withNotepad(current, {
-        fileMenuOpen: true,
-        fileMenuLeft: Number.isFinite(action.left)
-          ? /** @type {number} */ (action.left)
-          : current.notepad.fileMenuLeft,
-        fileMenuTop: Number.isFinite(action.top)
-          ? /** @type {number} */ (action.top)
-          : current.notepad.fileMenuTop,
-      });
-    case 'NOTEPAD_FILE_MENU_CLOSE':
-      if (!current.notepad.fileMenuOpen) return current;
-      return withNotepad(current, { fileMenuOpen: false });
+    case 'WINDOW_MENU_OPEN':
+      return {
+        ...current,
+        windowMenu: {
+          windowId: action.windowId,
+          index: action.index,
+          left: action.left,
+          top: action.top,
+          viaKeyboard: !!action.viaKeyboard,
+        },
+      };
+    case 'WINDOW_MENU_CLOSE':
+      if (current.windowMenu.windowId === null) return current;
+      return { ...current, windowMenu: { ...current.windowMenu, windowId: null } };
 
     case 'NOTEPAD_SAVE_DIALOG_OPEN':
       return withNotepad(current, {

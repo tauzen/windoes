@@ -167,20 +167,23 @@ test('EXPLORER_CONTEXT_CLOSE closes menu when open', async () => {
   assert.equal(next.explorer.selectedType, null);
 });
 
-test('NOTEPAD_FILE_MENU_OPEN opens menu and records coordinates', async () => {
+test('a window menu closes when its window closes or minimizes, not when another does', async () => {
   const { reduce } = await loadReducerModule();
-  const next = reduce(await freshState(), { type: 'NOTEPAD_FILE_MENU_OPEN', left: 7, top: 9 });
-  assert.equal(next.notepad.fileMenuOpen, true);
-  assert.equal(next.notepad.fileMenuLeft, 7);
-  assert.equal(next.notepad.fileMenuTop, 9);
-});
+  let current = await freshState();
+  for (const id of ['notepad', 'ie']) {
+    current = reduce(current, { type: 'WINDOW_OPEN', id });
+  }
+  const open = { type: 'WINDOW_MENU_OPEN', windowId: 'notepad', index: 1, left: 7, top: 9 };
+  current = reduce(current, open);
+  assert.equal(current.windowMenu.windowId, 'notepad');
 
-test('NOTEPAD_FILE_MENU_CLOSE closes open menu', async () => {
-  const { reduce } = await loadReducerModule();
-  const current = await freshState();
-  current.notepad.fileMenuOpen = true;
-  const next = reduce(current, { type: 'NOTEPAD_FILE_MENU_CLOSE' });
-  assert.equal(next.notepad.fileMenuOpen, false);
+  const afterOther = reduce(current, { type: 'WINDOW_CLOSE', id: 'ie' });
+  assert.equal(afterOther.windowMenu.windowId, 'notepad');
+  assert.equal(reduce(current, { type: 'WINDOW_CLOSE', id: 'notepad' }).windowMenu.windowId, null);
+  assert.equal(
+    reduce(current, { type: 'WINDOW_MINIMIZE', id: 'notepad' }).windowMenu.windowId,
+    null
+  );
 });
 
 test('NOTEPAD_SAVE_DIALOG_OPEN opens dialog with custom path', async () => {
