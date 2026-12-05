@@ -1,12 +1,10 @@
 /**
  * Playwright tests for shell icons.
  *
- * The own pixel-art icons (My Computer, Recycle Bin, Internet Explorer, the
- * closed folder, and the taskbar, tray and status-bar glyphs, built from
- * windoes/icon-src/) must draw at their natural size everywhere they appear:
- * a scaled pixel icon blurs or drops rows. Every task-button icon box is
- * 16x16. The icons not yet redrawn must still load (regression test for the
- * Vite migration path issue).
+ * The own pixel-art icons (built from windoes/icon-src/) must draw at their
+ * natural size everywhere they appear: a scaled pixel icon blurs or drops
+ * rows. Every task-button icon box is 16x16. The icons not yet redrawn must
+ * still load (regression test for the Vite migration path issue).
  */
 
 const path = require('path');
@@ -129,6 +127,7 @@ async function runTests() {
       taskIconBoxes.length === 3 && taskIconBoxes.every((box) => box === '16x16'),
       `every task-button icon box is 16x16 (${taskIconBoxes.join(', ')})`
     );
+    await assertNatural(page, '#ieWindow .address-icon', 'html-document-16.png', 16);
 
     console.log('\nTest 4: Explorer');
     await assertNatural(
@@ -137,18 +136,41 @@ async function runTests() {
       'my-computer-16.png',
       16
     );
-    await page.locator('#myComputerWindow .folder-item').nth(1).dblclick();
-    await page.waitForSelector('#myComputerWindow .folder-icon-folder');
-    await assertNatural(page, '#myComputerWindow .folder-icon-folder', 'folder-32.png', 32);
+    const myComputer = '#myComputerWindow';
+    await assertNatural(page, `${myComputer} .drive-icon-floppy`, 'floppy-drive-32.png', 32);
+    await assertNatural(page, `${myComputer} .drive-icon-hdd`, 'hard-drive-32.png', 32);
+    await assertNatural(page, `${myComputer} .drive-icon-cdrom`, 'cd-drive-32.png', 32);
+    await assertNatural(page, `${myComputer} .folder-icon-cp`, 'control-panel-32.png', 32);
+    await page.locator(`${myComputer} .folder-item`).nth(1).dblclick();
+    await page.waitForSelector(`${myComputer} .folder-icon-folder`);
+    await assertNatural(page, `${myComputer} .folder-icon-folder`, 'folder-32.png', 32);
+    await assertNatural(page, `${myComputer} .address-icon-disk`, 'hard-drive-16.png', 16);
+    await page.dblclick(`${myComputer} .folder-item:has-text("My Documents")`);
+    await page.waitForSelector(`${myComputer} .folder-icon-html`);
+    await assertNatural(page, `${myComputer} .address-icon-mydocs`, 'my-documents-16.png', 16);
+    await assertNatural(page, `${myComputer} .folder-icon-file`, 'text-document-32.png', 32);
+    await assertNatural(page, `${myComputer} .folder-icon-html`, 'html-document-32.png', 32);
 
-    console.log('\nTest 5: Shut Down dialog');
+    console.log('\nTest 5: File dialog rows');
+    await page.evaluate(() => {
+      WindoesApp.fileChooser.open({ mode: 'open', startPath: '/C:' });
+    });
+    await page.waitForSelector('#fileChooserDialog.active .file-chooser-item-icon.is-dir');
+    await assertNatural(page, '.file-chooser-item-icon.is-dir', 'folder-16.png', 16);
+    await page.dblclick('.file-chooser-item[data-name="My Documents"]');
+    await page.waitForSelector('.file-chooser-item-icon.is-html');
+    await assertNatural(page, '.file-chooser-item-icon.is-file', 'text-document-16.png', 16);
+    await assertNatural(page, '.file-chooser-item-icon.is-html', 'html-document-16.png', 16);
+    await page.click('#fileChooserCloseBtn');
+
+    console.log('\nTest 6: Shut Down dialog');
     await page.click('#startButton');
     await page.click('#menuShutdown');
     await page.waitForSelector('#shutdownDialog.active');
     await assertNatural(page, '#shutdownDialog .shutdown-computer-icon', 'my-computer-32.png', 32);
     await page.click('#shutdownCancelBtn');
 
-    console.log('\nTest 6: Icons not yet redrawn still load');
+    console.log('\nTest 7: Icons not yet redrawn still load');
     await page.dblclick('#iconWinamp');
     await page.waitForTimeout(300);
     await assertLoads(page, '.task-icon-winamp', 'Taskbar Winamp');

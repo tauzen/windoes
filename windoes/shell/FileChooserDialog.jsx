@@ -16,6 +16,7 @@ import WindoesApp from '../app-state.js';
 import { VirtualFS, basename, normalizePath, parentPath } from '../virtual-fs.js';
 import { once } from '../once.mjs';
 import { describeFsError } from '../fs-errors.mjs';
+import { isHtmlFilePath } from '../browser-url.mjs';
 import Dialog from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 
@@ -449,7 +450,11 @@ export default function FileChooserDialog() {
                 >
                   <span
                     className={`file-chooser-item-icon ${
-                      item.type === 'directory' ? 'is-dir' : 'is-file'
+                      item.type === 'directory'
+                        ? 'is-dir'
+                        : isHtmlFilePath(item.name)
+                          ? 'is-html'
+                          : 'is-file'
                     }`}
                     aria-hidden={true}
                   ></span>
