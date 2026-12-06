@@ -1,0 +1,133 @@
+/* ── Boot Screen ──
+   The Windows 98 startup screen: the splash image fills the screen, and a
+   10 px colour band scrolls along the bottom edge. No bar, no text. */
+.boot-screen {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  overflow: hidden;
+}
+.boot-screen.hidden {
+  display: none;
+}
+
+.boot-bios {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  color: #aaaaaa;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  padding: 20px;
+  white-space: pre-line;
+  z-index: 10000;
+}
+.boot-bios.hidden {
+  display: none;
+}
+
+.boot-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The gradient repeats every 400 px and starts and ends on the same colour, so
+   sliding it by exactly one period loops without a seam. */
+.boot-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background-image: linear-gradient(
+    90deg,
+    #0000a8,
+    #1084d0,
+    #00a8a8,
+    #f0f0f0,
+    #e86020,
+    #f8d000,
+    #40a040,
+    #0000a8
+  );
+  background-size: 400px 100%;
+  background-repeat: repeat-x;
+  animation: boot-band-scroll 2s linear infinite;
+}
+@keyframes boot-band-scroll {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 400px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-band {
+    animation: none;
+  }
+}
+
+/* ── BSOD ──
+   A Win9x text-mode page: 80 columns of 16 px rows, centred on the screen.
+   Body text is VGA light grey (#AAAAAA); the footer prompt is white. */
+.bsod {
+  --bsod-row: 16px;
+  position: fixed;
+  inset: 0;
+  background: #0000aa;
+  color: #aaaaaa;
+  font-family:
+    'Perfect DOS VGA 437', 'Px437 IBM VGA 8x16', 'Lucida Console', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: var(--bsod-row);
+  z-index: 99999;
+  display: none;
+  overflow: auto;
+  cursor: default;
+}
+.bsod.active {
+  display: flex;
+}
+.bsod-page {
+  /* Auto margins centre the page and keep its top reachable when it overflows. */
+  margin: auto;
+  width: 80ch;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: var(--bsod-row) 5ch;
+}
+.bsod-title,
+.bsod-footer {
+  text-align: center;
+  white-space: pre;
+}
+.bsod-header {
+  background: #aaaaaa;
+  color: #0000aa;
+}
+.bsod-body {
+  margin: var(--bsod-row) 0;
+  white-space: pre-wrap;
+  font: inherit;
+}
+.bsod-footer {
+  color: #ffffff;
+}
+.bsod-footer:empty {
+  display: none;
+}
+
+#dragOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  cursor: move;
+}
+#dragOverlay.active {
+  display: block;
+}
