@@ -200,21 +200,21 @@
   box-shadow: var(--edge-sunken);
   padding: 1px 0 0 1px;
 }
-.file-chooser-tool-btn:disabled {
-  opacity: 0.5;
-}
+/* Dialog buttons show their icon in colour; a disabled one shows the
+   embossed copy built from windoes/icon-src/. */
 .file-chooser-tool-icon {
   width: 16px;
   height: 16px;
   background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
 }
 .fc-icon-up {
-  background-image: url('/icons/up.png');
+  background-image: url('/icons/up-16.png');
+}
+.file-chooser-tool-btn:disabled .fc-icon-up {
+  background-image: url('/icons/up-16-disabled.png');
 }
 .fc-icon-newfolder {
-  background-image: url('/icons/new-folder.png');
+  background-image: url('/icons/new-folder-16.png');
 }
 /* The frame draws the field edge; the list scrolls inside it, so rows and
    the scrollbar never cover the edge. */
