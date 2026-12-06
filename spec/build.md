@@ -18,7 +18,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: every `spec/quality/2026-11.md` finding has landed except the window chrome stylesheet (F027, in review). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. A decision on the random crash timers (finding 13) waits on the owner.
+- Shell cleanup: every `spec/quality/2026-11.md` finding has landed except the window chrome stylesheet (F027, PR open). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. A decision on the random crash timers (finding 13) waits on the owner.
 - Icons (owner request): core icons, taskbar glyphs, Explorer items and toolbars landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Start menu icons run now; program icons and the unused-file cleanup follow, one at a time, because they share the icon CSS.
 
 ## NOW
@@ -40,10 +40,8 @@ Icons, owner request.
 Shell cleanup from `spec/quality/2026-12.md`.
 
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (PLANNED): dead state, handles and restated labels; after F048, which edits `app-windows.jsx`.
-- `F046-taskbar-behaviour-lives-in-the-taskbar` (PLANNED): clock, volume and Show Desktop in the taskbar.
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
-- `F048-sizes-shared-with-css-are-read-from-css` (PLANNED): drag reserve and view border read from CSS.
-- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds.
+- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after F040, which edits the icon build script.
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (PLANNED): our own 8 x 16 face; after F052.
 - `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F027.
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (PLANNED): `boot.css`; after F027.
