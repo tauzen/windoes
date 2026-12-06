@@ -12,7 +12,8 @@ import { closeStartMenuBoilerplate, openWindowBoilerplate } from './launch-helpe
 import { APP_TASK_LABEL_MAX_LEN, APP_TASK_LABEL_TRUNCATE_LEN } from './constants.js';
 import { VirtualFS, normalizePath } from './virtual-fs.js';
 import { once } from './once.mjs';
-import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
+import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
+import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 
 // App-window title, status, and task-button label render reactively from the
 // canonical `app` slice instead of imperative `textContent` writes.

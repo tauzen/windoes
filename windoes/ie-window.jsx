@@ -16,7 +16,8 @@ import {
   IE_TASK_LABEL_MAX_LEN,
   IE_TASK_LABEL_TRUNCATE_LEN,
 } from './constants.js';
-import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
+import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
+import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 
 const FAVORITES = ['https://example.com', 'https://archive.org', 'https://wikipedia.org'];

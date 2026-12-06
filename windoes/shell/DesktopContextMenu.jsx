@@ -1,5 +1,20 @@
 import WindoesApp from '../app-state.js';
 import { usePopupMenu } from './popup-menu.js';
+import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
+
+const ITEMS = [
+  { label: 'Arrange Icons', action: 'arrange' },
+  { label: 'Line Up Icons', action: 'lineup' },
+  MENU_SEPARATOR,
+  { label: 'Refresh', action: 'refresh' },
+  MENU_SEPARATOR,
+  { label: 'Paste', action: 'paste', disabled: true },
+  { label: 'Paste Shortcut', action: 'paste-shortcut', disabled: true },
+  MENU_SEPARATOR,
+  { label: 'New', action: 'new', arrow: true },
+  MENU_SEPARATOR,
+  { label: 'Properties', action: 'properties' },
+];
 
 /**
  * The desktop right-click menu. `ShellApp` owns where it is open.
@@ -16,7 +31,7 @@ export default function DesktopContextMenu({ position, onClose }) {
     onClose,
   });
 
-  function onMenuAction(action) {
+  function onMenuAction({ action }) {
     onClose();
     if (action === 'refresh') {
       WindoesApp.ui.setBodyLoading?.(true);
@@ -40,73 +55,7 @@ export default function DesktopContextMenu({ position, onClose }) {
       id="contextMenu"
       role="menu"
     >
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item"
-        data-action="arrange"
-        onClick={() => onMenuAction('arrange')}
-      >
-        Arrange Icons
-      </button>
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item"
-        data-action="lineup"
-        onClick={() => onMenuAction('lineup')}
-      >
-        Line Up Icons
-      </button>
-      <div className="menu-separator" role="separator"></div>
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item"
-        data-action="refresh"
-        onClick={() => onMenuAction('refresh')}
-      >
-        Refresh
-      </button>
-      <div className="menu-separator" role="separator"></div>
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item disabled"
-        data-action="paste"
-        disabled
-      >
-        Paste
-      </button>
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item disabled"
-        data-action="paste-shortcut"
-        disabled
-      >
-        Paste Shortcut
-      </button>
-      <div className="menu-separator" role="separator"></div>
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item context-menu-item-arrow"
-        data-action="new"
-        onClick={() => onMenuAction('new')}
-      >
-        New
-      </button>
-      <div className="menu-separator" role="separator"></div>
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item"
-        data-action="properties"
-        onClick={() => onMenuAction('properties')}
-      >
-        Properties
-      </button>
+      <PopupMenuItems items={ITEMS} onSelect={onMenuAction} />
     </div>
   );
 }

@@ -21,7 +21,8 @@ import MyComputerToolbar from './my-computer-toolbar.jsx';
 import { openWindowBoilerplate } from './launch-helpers.js';
 import { DEFAULT_NOTEPAD_SAVE_PATH } from './constants.js';
 import { describeFsError } from './fs-errors.mjs';
-import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
+import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
+import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 
 // Menus every folder window shares (My Computer, Explorer folders, Recycle Bin).
 const FOLDER_EDIT_MENU = {

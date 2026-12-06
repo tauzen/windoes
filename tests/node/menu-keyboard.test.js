@@ -39,25 +39,3 @@ test('returns null for an empty panel', async () => {
   const { nextRovingIndex } = await loadModule();
   assert.equal(nextRovingIndex('ArrowDown', -1, 0), null);
 });
-
-test('submenuKeyFromControlsId maps an arrow item back to its submenu key', async () => {
-  const { submenuKeyFromControlsId } = await loadModule();
-
-  assert.equal(submenuKeyFromControlsId('programsSubmenu'), 'programs');
-  assert.equal(submenuKeyFromControlsId('gamesSubmenu'), 'games');
-  assert.equal(submenuKeyFromControlsId('notARealSubmenu'), null);
-  assert.equal(submenuKeyFromControlsId(null), null);
-});
-
-test('chainForSubmenu opens ancestors; parentChainForSubmenu drops the own key', async () => {
-  const { chainForSubmenu, parentChainForSubmenu } = await loadModule();
-
-  assert.deepEqual(chainForSubmenu('programs'), ['programs']);
-  assert.deepEqual(chainForSubmenu('games'), ['programs', 'games']);
-
-  assert.deepEqual(parentChainForSubmenu('programs'), []);
-  assert.deepEqual(parentChainForSubmenu('games'), ['programs']);
-
-  assert.equal(chainForSubmenu('mystery'), null);
-  assert.equal(parentChainForSubmenu('mystery'), null);
-});

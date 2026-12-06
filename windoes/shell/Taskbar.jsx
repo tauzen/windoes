@@ -4,6 +4,7 @@ import WindoesApp from '../app-state.js';
 import { appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
 import { usePopupMenu } from './popup-menu.js';
+import PopupMenuItems from './PopupMenuItems.jsx';
 
 function formatClock(now) {
   return now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -76,7 +77,7 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
     });
   }
 
-  function performWindowAction(action) {
+  function performWindowAction({ action }) {
     const manager = WindoesApp.WindowManager;
     if (action === 'restore') {
       if (windowState.minimized) manager.restore(menu.id);
@@ -91,11 +92,19 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
 
   const template = menu && WindoesApp.WindowManager.get(menu.id)?.template;
   const canMaximize = !!(template?.maximizeBtn || template?.maximizeBtnId);
-  const actions = [
-    ['restore', 'Restore', !windowState || (!windowState.minimized && !windowState.maximized)],
-    ['minimize', 'Minimize', !windowState || windowState.minimized],
-    ['maximize', 'Maximize', !windowState || !canMaximize || windowState.maximized],
-    ['close', 'Close', !windowState],
+  const items = [
+    {
+      label: 'Restore',
+      action: 'restore',
+      disabled: !windowState || (!windowState.minimized && !windowState.maximized),
+    },
+    { label: 'Minimize', action: 'minimize', disabled: !windowState || windowState.minimized },
+    {
+      label: 'Maximize',
+      action: 'maximize',
+      disabled: !windowState || !canMaximize || windowState.maximized,
+    },
+    { label: 'Close', action: 'close', disabled: !windowState },
   ];
 
   useEffect(() => {
@@ -178,18 +187,7 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
       <div className="task-area" id="taskArea" ref={taskAreaRef}></div>
       {menu && windowState && (
         <div ref={menuRef} className="context-menu open" role="menu" aria-label="Window menu">
-          {actions.map(([action, label, disabled]) => (
-            <button
-              key={action}
-              type="button"
-              role="menuitem"
-              className="context-menu-item"
-              disabled={disabled}
-              onClick={() => performWindowAction(action)}
-            >
-              {label}
-            </button>
-          ))}
+          <PopupMenuItems items={items} onSelect={performWindowAction} />
         </div>
       )}
       <div className="tray">
