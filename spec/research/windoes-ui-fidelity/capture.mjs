@@ -154,10 +154,10 @@ try {
   await measure('menu bar item', '#notepadWindow .menubar-item');
   await shotEl('11-notepad-active', '#notepadWindow');
   await shot('12-titlebar-active-crop', await box('#notepadTitlebar', 4));
-  await page.click('#notepadFileMenu');
+  await page.click('#notepadWindowFileMenu');
   await settle();
   await shot('13-notepad-file-menu', { x: 30, y: 20, width: 300, height: 260 });
-  await measure('dropdown menu item', '#notepadFileDropdown .context-menu-item');
+  await measure('dropdown menu item', '#notepadWindowFileMenuDropdown .context-menu-item');
   await page.keyboard.press('Escape');
   await page.mouse.click(700, 500);
   await settle();
