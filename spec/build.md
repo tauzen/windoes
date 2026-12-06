@@ -19,13 +19,14 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
 - Shell cleanup: every `spec/quality/2026-11.md` finding has landed, last the window chrome stylesheet (F027). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. The owner kept the random crashes, with 98 wording and longer, more random intervals (F055).
-- Icons (owner request): core icons, taskbar glyphs, Explorer items, toolbars and Start menu icons landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Program icons run now; the icon test change, the codec module and the unused-file cleanup follow, one at a time, because they share the icon build and tests.
+- Icons (owner request): all redraw slices have landed, including program icons. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Icon tests now drop CSS file mappings; shared build-codec and unused-file cleanup follow, one at a time.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟠 ACTIVE): Random crashes read like Windows 98 and come less predictably
+- `F054-icon-tests-check-size-not-the-css-file-mapping` (🟠 ACTIVE): Icon tests check size, not the CSS file mapping
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟠 ACTIVE): The BIOS and blue screens draw in our own text-mode pixel face
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟠 ACTIVE): Shell code holds no dead state, handles or restated app labels
 
@@ -33,17 +34,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 Icons, owner request.
 
-- `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
+- `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after the shared build codec (F049), which edits the icon builder.
 
 Shell cleanup from `spec/quality/2026-12.md`.
 
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels`: remove dead state, handles and restated labels; run alongside the text-mode face and crash timing changes.
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
-- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after F042, which edits the icon build script.
+- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after the text-mode face (F050), which edits the font builder, and the icon test cleanup (F054).
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face`: draw our own 8 x 16 face; keep font build and styles separate from crash messages and scheduling.
 - `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F052, F040 and F046, which edit the same stylesheets.
 - `F053-desktop-icon-positions-and-selection-are-store-state` (PLANNED): desktop slice; after F046.
-- `F054-icon-tests-check-size-not-the-css-file-mapping` (PLANNED): icon test checks size only; after F042, which edits the same test.
+- `F054-icon-tests-check-size-not-the-css-file-mapping`: preserve natural-size and loading checks; drop repeated CSS file mappings.
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably`: 98 wording, more messages and longer random intervals; keep blue screen font and layout unchanged.
 
 ## PROVEN
