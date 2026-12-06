@@ -1,0 +1,26 @@
+/* Original pixel faces. Sources: font-src/; build: scripts/build-ui-font.mjs.
+   COLR glyphs use the text colour without LCD sub-pixel filtering. */
+@font-face {
+  font-family: 'Windoes Sans';
+  src: url('/fonts/windoes-sans-regular.woff') format('woff');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Windoes Sans';
+  src: url('/fonts/windoes-sans-bold.woff') format('woff');
+  font-weight: 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Windoes Mono';
+  src: url('/fonts/windoes-mono-regular.woff') format('woff');
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Windoes Text';
+  src: url('/fonts/windoes-text-regular.woff') format('woff');
+  font-weight: 400;
+  font-display: block;
+}
