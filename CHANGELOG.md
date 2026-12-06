@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Icon browser checks guard loading and natural-size rendering without
+  repeating CSS file mappings; the app table checks still guard icon identity.
 - Notepad, Paint, WordPad, ASCII Runner, Minesweeper, Solitaire, Winamp and
   Minecraft have original Windows 98-style pixel icons drawn for Windoes, at
   32 px and 16 px with no scaling blur; VirtualBoks gains a 16 px drawing.
