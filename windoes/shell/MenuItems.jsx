@@ -3,6 +3,7 @@
 // submenus to keep open, what an item does) is passed in as callbacks so the
 // same components serve both the root menu and every nested submenu.
 
+import { appIconStyle } from '../apps.js';
 import { SUBMENU_FAMILY } from './start-menu-config.js';
 
 /**
@@ -11,7 +12,7 @@ import { SUBMENU_FAMILY } from './start-menu-config.js';
  *
  * @param {object} props
  * @param {object} props.item - Config entry from `start-menu-config.js`.
- * @param {{ itemBase: string, iconBase: string }} props.family
+ * @param {{ itemBase: string, iconBase: string, iconSize: 'large' | 'small' }} props.family
  * @param {string[]} props.keep - Submenu keys this item keeps open.
  * @param {(keep: string[]) => void} props.onHover - Pointer entered: apply `keep` after the hover delay.
  * @param {(keep: string[]) => void} props.onOpen - Arrow item clicked: apply `keep` now.
@@ -26,7 +27,13 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
 
   const isArrow = Boolean(item.submenu);
   const className = `${family.itemBase}${isArrow ? ` ${family.itemBase}-arrow` : ''}`;
-  const icon = (
+  const icon = item.app ? (
+    <span
+      className={family.iconBase}
+      style={appIconStyle(item.app, family.iconSize)}
+      aria-hidden={true}
+    ></span>
+  ) : (
     <span
       className={`${family.iconBase} ${family.iconBase}-${item.icon}`}
       aria-hidden={true}

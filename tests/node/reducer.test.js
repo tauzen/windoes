@@ -407,14 +407,16 @@ test('BROWSER_SET_STATUS updates status and is a no-op when unchanged', async ()
   assert.equal(same, next);
 });
 
-test('APP_SET_PAGE updates app-window title, task label, and status together', async () => {
+test('APP_SET_PAGE updates app-window app, title, task label, and status together', async () => {
   const { reduce } = await loadReducerModule();
   const next = reduce(await freshState(), {
     type: 'APP_SET_PAGE',
+    appId: 'asciiRunner',
     title: 'ASCII Runner',
     taskLabel: 'ASCII Runner',
     status: 'Opening...',
   });
+  assert.equal(next.app.appId, 'asciiRunner');
   assert.equal(next.app.title, 'ASCII Runner');
   assert.equal(next.app.taskLabel, 'ASCII Runner');
   assert.equal(next.app.status, 'Opening...');

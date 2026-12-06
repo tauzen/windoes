@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { launchApp } from '../launch-helpers.js';
 import { useOutsideClick } from './outside-click.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
 import { ROOT_FAMILY, ROOT_ITEMS, SUBMENUS } from './start-menu-config.js';
@@ -144,8 +145,8 @@ export default function StartMenu({ startButtonRef }) {
   // Resolve a config `action` descriptor to a side-effecting handler.
   function resolveAction(action) {
     switch (action.kind) {
-      case 'open':
-        return () => WindoesApp.open[action.app]();
+      case 'launch':
+        return () => launchApp(action.app);
       case 'error':
         return () =>
           WindoesApp.errorDialog.show({

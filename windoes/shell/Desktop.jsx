@@ -1,34 +1,12 @@
 import { useEffect, useRef } from 'react';
 import WindoesApp from '../app-state.js';
+import { APPS, appIconStyle } from '../apps.js';
+import { launchApp } from '../launch-helpers.js';
 
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 const appEventType = isTouchDevice ? 'click' : 'dblclick';
 
-const desktopIconDefs = [
-  { id: 'iconMyComputer', className: 'icon-my-computer', label: 'My Computer' },
-  { id: 'internetExplorerIcon', className: 'icon-ie', label: 'Internet Explorer' },
-  { id: 'iconRecycleBin', className: 'icon-recycle', label: 'Recycle Bin' },
-  { id: 'iconAsciiRunner', className: 'icon-ascii-runner', label: 'ASCII Runner' },
-  { id: 'iconWinamp', className: 'icon-winamp', label: 'Winamp' },
-  { id: 'iconMinesweeper', className: 'icon-minesweeper', label: 'Minesweeper' },
-  { id: 'iconSolitaire', className: 'icon-solitaire', label: 'Solitaire' },
-  { id: 'iconMinecraft', className: 'icon-minecraft', label: 'Minecraft' },
-  { id: 'iconPaint', className: 'icon-paint', label: 'Paint' },
-  { id: 'iconVirtualBoks', className: 'icon-virtualboks', label: 'VirtualBoks' },
-];
-
-const dedicatedHandlers = {
-  iconMyComputer: () => WindoesApp.open.myComputer?.(),
-  internetExplorerIcon: () => WindoesApp.open.internetExplorer?.(),
-  iconRecycleBin: () => WindoesApp.open.recycleBin?.(),
-  iconAsciiRunner: () => WindoesApp.open.asciiRunner?.(),
-  iconWinamp: () => WindoesApp.open.winamp?.(),
-  iconMinesweeper: () => WindoesApp.open.minesweeper?.(),
-  iconSolitaire: () => WindoesApp.open.solitaire?.(),
-  iconMinecraft: () => WindoesApp.open.minecraft?.(),
-  iconPaint: () => WindoesApp.open.paint?.(),
-  iconVirtualBoks: () => WindoesApp.open.virtualboks?.(),
-};
+const desktopApps = APPS.filter((app) => app.desktop);
 
 export default function Desktop({ desktopRef }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
@@ -228,7 +206,7 @@ export default function Desktop({ desktopRef }) {
       const icon = event.target.closest('.icon');
       if (!icon || !iconsEl.contains(icon)) return;
 
-      dedicatedHandlers[icon.id]?.();
+      launchApp(icon.dataset.app);
     }
 
     function onDesktopClick(event) {
@@ -264,10 +242,14 @@ export default function Desktop({ desktopRef }) {
       onContextMenu={(e) => WindoesApp.desktopContext?.openContextMenu?.(e)}
     >
       <div className="desktop-icons" id="desktopIcons" ref={iconsRef}>
-        {desktopIconDefs.map((def) => (
-          <div key={def.id} className={'icon ' + def.className} id={def.id}>
-            <div className="icon-graphic" aria-hidden={true}></div>
-            <span className="icon-label">{def.label}</span>
+        {desktopApps.map((app) => (
+          <div key={app.id} className="icon" id={app.desktop} data-app={app.id}>
+            <div
+              className={app.pixelated ? 'icon-graphic pixelated' : 'icon-graphic'}
+              style={appIconStyle(app.id, 'large')}
+              aria-hidden={true}
+            ></div>
+            <span className="icon-label">{app.label}</span>
           </div>
         ))}
       </div>

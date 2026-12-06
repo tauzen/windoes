@@ -1,23 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { appForRunCommand } from '../apps.js';
+import { launchApp } from '../launch-helpers.js';
 import Dialog from './Dialog.jsx';
 
 export default function RunDialog() {
   const runInputRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [runValue, setRunValue] = useState('');
-
-  const runActionHandlers = {
-    openNotepad: () => WindoesApp.open.notepad(),
-    openMyComputer: () => WindoesApp.open.myComputer(),
-    openInternetExplorer: () => WindoesApp.open.internetExplorer(),
-    openWinamp: () => WindoesApp.open.winamp(),
-    openMinesweeper: () => WindoesApp.open.minesweeper(),
-    openSolitaire: () => WindoesApp.open.solitaire(),
-    openMinecraft: () => WindoesApp.open.minecraft(),
-    openPaint: () => WindoesApp.open.paint(),
-    openVirtualBoks: () => WindoesApp.open.virtualboks(),
-  };
 
   function openDialog() {
     WindoesApp.state.dispatch({ type: 'START_MENU_CLOSE' });
@@ -37,9 +27,9 @@ export default function RunDialog() {
 
     if (!cmd) return;
 
-    const actionName = WindoesApp.config.runActions[cmd];
-    if (actionName && runActionHandlers[actionName]) {
-      runActionHandlers[actionName]();
+    const app = appForRunCommand(cmd);
+    if (app) {
+      launchApp(app.id);
     } else if (cmd === 'calc' || cmd === 'calc.exe') {
       WindoesApp.errorDialog.show({
         title: 'Calculator',

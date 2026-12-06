@@ -76,8 +76,9 @@
   box-shadow: var(--edge-thin-raised);
 }
 
+/* Quick Launch shows the app's --app-icon from the app table (apps.js). */
 .ql-ie {
-  background: url('/icons/ie-16.png') center no-repeat;
+  background: var(--app-icon) center no-repeat;
 }
 
 .ql-desktop {
@@ -132,47 +133,16 @@
   transform: translate(1px, 1px);
 }
 
+/* The task button sets --app-icon from the app table (apps.js). */
 .task-button .task-icon {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
   position: relative;
+  background-image: var(--app-icon);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-}
-.task-icon-ie {
-  background-image: url('/icons/ie-16.png');
-}
-.task-icon-winamp {
-  background-image: url('/icons/winamp.png');
-}
-.task-icon-minesweeper {
-  background-image: url('/icons/minesweeper.png');
-}
-.task-icon-solitaire {
-  background-image: url('/icons/cards.png');
-}
-.task-icon-minecraft {
-  background-image: url('/icons/minecraft.png');
-}
-.task-icon-virtualboks {
-  background-image: url('/icons/virtualboks.svg');
-}
-.task-icon-paint {
-  background-image: url('/icons/paint.png');
-}
-.task-icon-app {
-  background-image: url('/icons/display.png');
-}
-.task-icon-mycomputer {
-  background-image: url('/icons/my-computer-16.png');
-}
-.task-icon-notepad {
-  background-image: url('/icons/notepad.png');
-}
-.task-icon-recyclebin {
-  background-image: url('/icons/recycle-bin-16.png');
 }
 
 .tray {

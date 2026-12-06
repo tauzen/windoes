@@ -40,7 +40,7 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
     id: 'ieWindow',
     ariaLabel: 'Internet Explorer window',
     title: <IeTitleText />,
-    titleLogoClass: 'title-logo',
+    app: 'internetExplorer',
     titleSpanId: 'windowTitle',
     titlebarId: 'titlebar',
     minimizeBtnId: 'minimizeBtn',
@@ -184,7 +184,7 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
     ),
     useSharedWindowComponent: true,
   },
-  taskButton: { id: 'taskButton', icon: 'task-icon-ie', label: <IeTaskLabel /> },
+  taskButton: { id: 'taskButton', app: 'internetExplorer', label: <IeTaskLabel /> },
   iframe: null, // IE manages its own iframe/navigation
   iframeSrc: null,
   hasChrome: true,

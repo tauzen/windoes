@@ -26,8 +26,7 @@ const SECRET_PATH = '/C:/My Documents/f003-secret.png';
 const APPS = [
   {
     name: 'ASCII Runner',
-    open: () =>
-      window.WindoesApp.open.app('ASCII Runner', './applications/ascii-runner/index.html'),
+    open: () => window.WindoesApp.open.app('asciiRunner'),
     frameId: 'appFrame',
     url: /applications\/ascii-runner\/index\.html/,
   },

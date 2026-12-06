@@ -395,7 +395,7 @@ async function runTests() {
     console.log('\nTest 12: App + Recycle Bin use shared Window component shell');
 
     await page.evaluate(() => {
-      WindoesApp.open.app('ASCII Runner', './applications/ascii-runner/index.html');
+      WindoesApp.open.app('asciiRunner');
       WindoesApp.open.recycleBin();
     });
     await page.waitForTimeout(300);
@@ -1199,7 +1199,7 @@ async function runTests() {
         desktopIconGraphic: '.desktop-icons .icon .icon-graphic',
         runDialogIcon: '#runDialog .dialog-icon',
         errorDialogIcon: '#errorDialogIcon',
-        titlebarLogo: '#ieWindow .title-logo',
+        titlebarLogo: '#ieWindow .app-title-logo',
         taskbarWindowIcon: '#taskButton .task-icon',
       };
 

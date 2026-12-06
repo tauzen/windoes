@@ -46,7 +46,7 @@
   position: absolute;
   inset: 0;
   background: repeating-conic-gradient(var(--highlight) 0 25%, transparent 0 50%) 0 0 / 2px 2px;
-  mask: var(--icon-image) center / contain no-repeat;
+  mask: var(--app-icon) center / contain no-repeat;
 }
 
 .icon-label {
@@ -56,54 +56,20 @@
   word-wrap: break-word;
 }
 
-/* Each icon rule sets --icon-image; the selected overlay masks with the same image. */
+/* The desktop sets each icon's --app-icon from the app table (apps.js); the
+   selected overlay masks with the same image. */
 .icon-graphic {
   width: 32px;
   height: 32px;
   position: relative;
   flex-shrink: 0;
-  background-image: var(--icon-image);
+  background-image: var(--app-icon);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
 }
 
-.icon-my-computer .icon-graphic {
-  --icon-image: url('/icons/my-computer-32.png');
-}
-.icon-recycle .icon-graphic {
-  --icon-image: url('/icons/recycle-bin-32.png');
-}
-.icon-ie .icon-graphic {
-  --icon-image: url('/icons/ie-32.png');
-}
-.icon-ascii-runner .icon-graphic {
-  --icon-image: url('/icons/display.png');
-}
-.icon-winamp .icon-graphic {
-  --icon-image: url('/icons/winamp.png');
-}
-.icon-minesweeper .icon-graphic {
-  --icon-image: url('/icons/minesweeper.png');
-}
-.icon-paint .icon-graphic {
-  --icon-image: url('/icons/paint.png');
-}
-.icon-solitaire .icon-graphic {
-  --icon-image: url('/icons/cards.png');
-}
-.icon-minecraft .icon-graphic {
-  --icon-image: url('/icons/minecraft.png');
-}
-.icon-virtualboks .icon-graphic {
-  --icon-image: url('/icons/virtualboks.svg');
-}
 /* 48 px art not yet redrawn at 32 px: scaled down without smoothing. */
-.icon-ascii-runner .icon-graphic,
-.icon-winamp .icon-graphic,
-.icon-minesweeper .icon-graphic,
-.icon-paint .icon-graphic,
-.icon-solitaire .icon-graphic,
-.icon-minecraft .icon-graphic {
+.icon-graphic.pixelated {
   image-rendering: pixelated;
 }

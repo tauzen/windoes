@@ -60,6 +60,11 @@ Embedded apps (standalone, in iframes)
 
 ## Built-in apps (windowed shell features)
 
+- `windoes/apps.js` — the app table. One entry per built-in app holds its id,
+  label, icon, launch and Run commands. The desktop, Start menu, Run dialog,
+  window captions and task buttons read it; each icon element gets the app's
+  image as the `--app-icon` custom property. Adding an app means adding one
+  entry, plus a window for it unless it opens in the shared app frame (`page`).
 - `windoes/app-windows.jsx` — generic app frame plus Winamp, Minesweeper,
   Solitaire, Minecraft, and Paint windows. Owns the cross-iframe `message`
   listener and the Paint VirtualFS save/load bridge.

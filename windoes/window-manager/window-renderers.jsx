@@ -1,6 +1,25 @@
 import WindoesApp from '../app-state.js';
+import { appById, appIconStyle } from '../apps.js';
 import { renderIntoSync } from '../react-view.js';
 import WindowMenuBar from '../shell/WindowMenuBar.jsx';
+
+// A window template and its task button name their app with `app`: an app id
+// from `apps.js`, or a selector `(state) => appId` for a window that shows
+// different apps. The app gives the caption and task-button icon, and the
+// title and label when the template sets none.
+
+function appLabel(app) {
+  return typeof app === 'string' ? appById(app)?.label : undefined;
+}
+
+function templateTitle(template) {
+  return template.title ?? appLabel(template.app);
+}
+
+function AppIcon({ app, className }) {
+  const appId = WindoesApp.state.use((s) => (typeof app === 'function' ? app(s) : app));
+  return <span className={className} style={appIconStyle(appId, 'small')} aria-hidden={true} />;
+}
 
 function WindowTitlebar({ windowId, template }) {
   const isActive = WindoesApp.state.use((s) => {
@@ -17,14 +36,9 @@ function WindowTitlebar({ windowId, template }) {
       {...(template.titlebarId ? { id: template.titlebarId } : {})}
     >
       <div className="title-left">
-        {(template.titleIcon || template.titleLogoClass) && (
-          <span
-            className={template.titleLogoClass || 'app-title-logo ' + (template.titleIcon || '')}
-            aria-hidden={true}
-          ></span>
-        )}
+        {template.app && <AppIcon app={template.app} className="app-title-logo" />}
         <span {...(template.titleSpanId ? { id: template.titleSpanId } : {})}>
-          {template.title}
+          {templateTitle(template)}
         </span>
       </div>
       <div className="window-controls">
@@ -61,8 +75,8 @@ function WindowTitlebar({ windowId, template }) {
 function WindowShell({ windowId, template }) {
   // `title` may be a React element (reactive titles), so prefer a plain-string
   // label for the menubar to avoid "[object Object] menu".
-  const menubarLabel =
-    typeof template.title === 'string' ? template.title : template.ariaLabel || 'Window';
+  const title = templateTitle(template);
+  const menubarLabel = typeof title === 'string' ? title : template.ariaLabel || 'Window';
 
   return (
     <>
@@ -86,7 +100,7 @@ export function buildHeadlessEl(tmpl) {
   section.className =
     'window window-headless hidden' + (tmpl.className ? ' ' + tmpl.className : '');
   section.id = tmpl.id;
-  section.setAttribute('aria-label', tmpl.ariaLabel || tmpl.title);
+  section.setAttribute('aria-label', tmpl.ariaLabel || templateTitle(tmpl));
   if (tmpl.style) section.style.cssText = tmpl.style;
   if (tmpl.useSharedWindowComponent) {
     section.dataset.windowComponent = 'true';
@@ -104,7 +118,7 @@ export function buildWindowEl(tmpl, windowId) {
     (tmpl.className ? ' ' + tmpl.className : '') +
     (tmpl.resizable === false ? '' : ' window-resizable');
   section.id = tmpl.id;
-  section.setAttribute('aria-label', tmpl.ariaLabel || tmpl.title);
+  section.setAttribute('aria-label', tmpl.ariaLabel || templateTitle(tmpl));
   if (tmpl.style) section.style.cssText = tmpl.style;
   if (tmpl.useSharedWindowComponent) {
     section.dataset.windowComponent = 'true';
@@ -124,8 +138,8 @@ export function buildTaskBtn(cfg) {
   renderIntoSync(
     btn,
     <>
-      <span className={`task-icon ${cfg.icon}`} aria-hidden={true}></span>
-      <span {...(cfg.labelId ? { id: cfg.labelId } : {})}>{cfg.label}</span>
+      <AppIcon app={cfg.app} className="task-icon" />
+      <span {...(cfg.labelId ? { id: cfg.labelId } : {})}>{cfg.label ?? appLabel(cfg.app)}</span>
     </>
   );
 
