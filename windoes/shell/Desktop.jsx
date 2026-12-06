@@ -8,7 +8,7 @@ const appEventType = isTouchDevice ? 'click' : 'dblclick';
 
 const desktopApps = APPS.filter((app) => app.desktop);
 
-export default function Desktop({ desktopRef }) {
+export default function Desktop({ desktopRef, onOpenMenu }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const iconsRef = useRef(null);
 
@@ -233,13 +233,19 @@ export default function Desktop({ desktopRef }) {
     };
   }, [desktopRef]);
 
+  function openMenu(event) {
+    if (event.target.closest('.window') || event.target.closest('.icon')) return;
+    event.preventDefault();
+    onOpenMenu({ x: event.clientX, y: event.clientY });
+  }
+
   return (
     <div
       ref={desktopRef}
       className="desktop"
       id="theDesktop"
       style={{ display: bootDone ? '' : 'none' }}
-      onContextMenu={(e) => WindoesApp.desktopContext?.openContextMenu?.(e)}
+      onContextMenu={openMenu}
     >
       <div className="desktop-icons" id="desktopIcons" ref={iconsRef}>
         {desktopApps.map((app) => (

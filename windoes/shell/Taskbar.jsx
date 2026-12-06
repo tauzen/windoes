@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import WindoesApp from '../app-state.js';
 import { appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
@@ -8,11 +9,29 @@ function formatClock(now) {
   return now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
+function formatDate(now) {
+  return now.toLocaleDateString(undefined, {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+function showVolumeMessage() {
+  WindoesApp.errorDialog.show({
+    title: 'Volume Control',
+    text: 'There are no active mixer devices available. To install mixer devices, go to Control Panel, click Printers and Other Hardware, and then click Add Hardware.\n\nThis program will now close.',
+    icon: 'error',
+  });
+}
+
 export default function Taskbar({ taskbarRef, startButtonRef }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const shutdownScreenVisible = WindoesApp.state.use((s) => s.dialogs.shutdownScreenVisible);
   const startMenuOpen = WindoesApp.state.use((s) => s.menus.startOpen);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
+  const [clockTip, setClockTip] = useState({ open: false, text: '', x: 0, y: 0 });
   const [menu, setMenu] = useState(null);
   const menuRef = usePopupMenu({
     open: menu,
@@ -152,7 +171,7 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
           className="ql-btn ql-desktop"
           title="Show Desktop"
           aria-label="Show Desktop"
-          onClick={() => WindoesApp.desktopContext?.onShowDesktopClick?.()}
+          onClick={() => WindoesApp.WindowManager.minimizeAll()}
         ></button>
       </div>
       <div className="task-divider"></div>
@@ -179,16 +198,34 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
           className="tray-volume"
           aria-label="Volume"
           id="trayVolume"
-          onClick={() => WindoesApp.desktopContext?.onTrayVolumeClick?.()}
+          onClick={showVolumeMessage}
         ></button>
         <span
           id="clock"
-          onMouseEnter={(e) => WindoesApp.desktopContext?.onClockEnter?.(e)}
-          onMouseLeave={() => WindoesApp.desktopContext?.onClockLeave?.()}
+          onMouseEnter={(e) =>
+            setClockTip({
+              open: true,
+              text: formatDate(new Date()),
+              x: e.clientX - 80,
+              y: e.clientY - 24,
+            })
+          }
+          onMouseLeave={() => setClockTip((tip) => ({ ...tip, open: false }))}
         >
           {clockText}
         </span>
       </div>
+      {/* On body, not in the taskbar: the taskbar's stacking context would put it under windows. */}
+      {createPortal(
+        <div
+          className={`clock-tooltip${clockTip.open ? ' open' : ''}`}
+          id="clockTooltip"
+          style={{ left: clockTip.x, top: clockTip.y }}
+        >
+          {clockTip.text}
+        </div>,
+        document.body
+      )}
     </div>
   );
 }
