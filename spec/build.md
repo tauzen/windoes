@@ -8,7 +8,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## POLICY
 
-- Models (owner, 2026-12-06): every role runs `--engine omp --provider openai-codex --model gpt-6.1-terra`.
+- Models (owner, 2026-12-06): every role runs `--engine omp --provider openai-codex --model gpt-6.1-sol`.
 - Thinking (owner, 2026-12-06): every role runs `--thinking medium`: coordinator, workers including hard tickets and repairs, reviewers, keeper, scout, quality, picture, research and judge.
 - Quota: if the selected model cannot run, preserve the work and ask the owner. Do not substitute a model.
 - Publish: one pull request per feature. Independent changes target `main`; use stacked PRs only for true dependencies, after CI runs for PRs targeting feature branches. The coordinator opens PRs after checks (and review, where required) pass; the owner merges. Workers never push. Planning-only commits (changes only under `spec/`) go straight to `main` from `limen/work` after `prettier --check spec` passes; any commit that touches another path needs a PR. Never push code to `main` directly.
@@ -25,6 +25,9 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟠 ACTIVE): Random crashes read like Windows 98 and come less predictably
+- `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟠 ACTIVE): The BIOS and blue screens draw in our own text-mode pixel face
+- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟠 ACTIVE): Shell code holds no dead state, handles or restated app labels
 - `F042-program-icons-are-our-own-98-style-art` (🟠 ACTIVE): Program icons are our own 98-style art
 
 ## NEXT
@@ -35,14 +38,14 @@ Icons, owner request.
 
 Shell cleanup from `spec/quality/2026-12.md`.
 
-- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (PLANNED): dead state, handles and restated labels; after F048, which edits `app-windows.jsx`.
+- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels`: remove dead state, handles and restated labels; run alongside the text-mode face and crash timing changes.
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after F042, which edits the icon build script.
-- `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (PLANNED): our own 8 x 16 face; after F052.
+- `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face`: draw our own 8 x 16 face; keep font build and styles separate from crash messages and scheduling.
 - `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F052, F040 and F046, which edit the same stylesheets.
 - `F053-desktop-icon-positions-and-selection-are-store-state` (PLANNED): desktop slice; after F046.
 - `F054-icon-tests-check-size-not-the-css-file-mapping` (PLANNED): icon test checks size only; after F042, which edits the same test.
-- `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (PLANNED): 98 wording, more messages, longer random intervals; after F046.
+- `F055-random-crashes-read-like-windows-98-and-come-less-predictably`: 98 wording, more messages and longer random intervals; keep blue screen font and layout unchanged.
 
 ## PROVEN
 
