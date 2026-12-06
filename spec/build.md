@@ -28,7 +28,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F048-sizes-shared-with-css-are-read-from-css` (🟠 ACTIVE): Sizes shared with CSS are read from CSS
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟠 ACTIVE): Taskbar behaviour lives in the taskbar
 - `F040-start-menu-icons-match-windows-98` (🟠 ACTIVE): Start menu icons match Windows 98
-- `F027-window-chrome-has-its-own-stylesheet` (🟠 ACTIVE): Window chrome has its own stylesheet
 
 ## NEXT
 
@@ -55,6 +54,7 @@ Shell cleanup from `spec/quality/2026-12.md`.
 
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟢 PROVEN): Explorer and Internet Explorer toolbars use 98-style icons; landed 2026-12-06
 - `F031-a-built-in-app-is-added-in-one-table` (🟢 PROVEN): A built-in app is added in one table; landed 2026-12-06
+- `F027-window-chrome-has-its-own-stylesheet` (🟢 PROVEN): Window chrome has its own stylesheet; landed 2026-12-06
 - `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟢 PROVEN): Commits in job worktrees pass the pre-commit hook; landed 2026-12-05
 - `F041-explorer-content-icons-match-windows-98` (🟢 PROVEN): Explorer content icons match Windows 98; landed 2026-12-05
 - `F038-taskbar-and-tray-glyphs-match-windows-98` (🟢 PROVEN): Taskbar and tray glyphs match Windows 98; landed 2026-12-05
@@ -62,6 +62,5 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F035-window-menu-bars-open-their-menus` (🟢 PROVEN): Window menu bars open their menus; landed 2026-12-05
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟢 PROVEN): Arrange Icons and Line Up Icons rearrange the desktop; landed 2026-12-05
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟢 PROVEN): Shell chrome uses one palette and one caption rule; landed 2026-12-05
-- `F036-every-shell-icon-is-reviewed-against-windows-98` (🟢 PROVEN): Every shell icon is reviewed against Windows 98; landed 2026-11-29
-- 2026-12: 9 landed. spec/features/done/2026-12/
+- 2026-12: 10 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

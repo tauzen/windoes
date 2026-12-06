@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-12-06
 ---
 
 # F027 · Window chrome has its own stylesheet
