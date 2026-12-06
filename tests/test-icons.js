@@ -97,16 +97,16 @@ async function runTests() {
     console.log('\nTest 2: Start menu');
     await page.click('#startButton');
     await page.waitForTimeout(300);
-    await assertNatural(page, '#menuWindoesUpdate .menu-icon', 'ie-32.png', 32);
-    await assertNatural(page, '.menu-icon-programs', 'folder-32.png', 32);
-    await assertLoads(page, '.menu-icon-help', 'Start menu Help');
-    await assertLoads(page, '.menu-icon-run', 'Start menu Run');
-    await assertLoads(page, '.menu-icon-shutdown', 'Start menu Shut Down');
+    await assertNatural(page, '#menuWindoesUpdate .menu-icon', 'winupdate-32.png', 32);
+    await assertNatural(page, '#menuPrograms .menu-icon', 'programs-32.png', 32);
+    await assertNatural(page, '#menuHelp .menu-icon', 'help-32.png', 32);
+    await assertNatural(page, '#menuRun .menu-icon', 'run-32.png', 32);
+    await assertNatural(page, '#menuShutdown .menu-icon', 'shutdown-32.png', 32);
     await page.hover('#menuPrograms');
     await page.waitForSelector('#programsSubmenu.open');
     await assertNatural(page, '#subIE .submenu-icon', 'ie-16.png', 16);
     await assertNatural(page, '#subGames .submenu-icon', 'folder-16.png', 16);
-    await assertNatural(page, '#subExplorer .submenu-icon', 'folder-16.png', 16);
+    await assertNatural(page, '#subExplorer .submenu-icon', 'explorer-16.png', 16);
     await page.mouse.click(760, 40);
     await page.waitForTimeout(200);
 
@@ -190,7 +190,14 @@ async function runTests() {
     await assertNatural(page, '#shutdownDialog .shutdown-computer-icon', 'my-computer-32.png', 32);
     await page.click('#shutdownCancelBtn');
 
-    console.log('\nTest 8: Icons not yet redrawn still load');
+    console.log('\nTest 8: Run dialog');
+    await page.click('#startButton');
+    await page.click('#menuRun');
+    await page.waitForSelector('#runDialog.active');
+    await assertNatural(page, '#runDialog .run-icon', 'run-32.png', 32);
+    await page.click('#runCancelBtn');
+
+    console.log('\nTest 9: Icons not yet redrawn still load');
     await page.dblclick('#iconWinamp');
     await page.waitForTimeout(300);
     await assertLoads(page, '#winampTaskBtn .task-icon', 'Taskbar Winamp');

@@ -1,0 +1,46 @@
+# Programs: a closed folder with a program window in front.
+# Drawn for Windoes on this grid; not traced, extracted or converted from any icon.
+# Frame 32 alone: the shell shows this icon only large (the Start menu root).
+color . none
+color k #000000
+color K #808080
+color g #C0C0C0
+color w #FFFFFF
+color n #000080
+color b #0000FF
+color o #808000
+color y #FFFF00
+
+frame 32
+................................
+................................
+................................
+................................
+...kkkkkkk......................
+..kwwwwwwwk.....................
+.kwyyyyyyyykkkkkkkkkkkkkkkk.....
+.kwyyyyyyyyywwwwwwwwwwwwwwwk....
+.kwyyyyyyyyyyyyyyyyyyyyyyyyk....
+.kwyyyyyyyyyyyyyyyyyyyyyyyyk....
+.kwyykkkkkkkkkkkkkkkkkkkkkkkkk..
+.kwykwwwwwwwwwwwwwwwwwwwwwwwok..
+.kwkwyyyyyyyyyyyyyyyyyyyyyyyok..
+.kkwyyyyyyykkkkkkkkkkkkkkkkyok..
+.kwyyyyyyyyknnnnnnnnnnnnnnkyok..
+.kwyyyyyyyyknwwwwwnnnnnngnkyok..
+.kwyyyyyyyyknnnnnnnnnnnnnnkyok..
+.kwyyyyyyyykKKKKKKKKKKKKKKkyok..
+.kwyyyyyyyykKwwwwwwwwwwwwKkyok..
+.kwyyyyyyyykKwnnnnwKKKKKwKkyok..
+.kwyyyyyyyykKwnbbnwwwwwwwKkyok..
+.kwyyyyyyyykKwnbbnwKKKKKwKkyok..
+.kwyyyyyyyykKwnnnnwwwwwwwKkyok..
+.kwyyyyyyyykKwKKKKKKKKwwwKkyok..
+.kwyyyyyyyykKwwwwwwwwwwwwKkyok..
+.kwyyyyyyyykKKKKKKKKKKKKKKkyok..
+.kwyyyyyyyykkkkkkkkkkkkkkkkyok..
+.koooooooooooooooooooooooooook..
+.kkkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+................................
+................................
+................................

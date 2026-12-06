@@ -10,9 +10,10 @@
  * Every frame of `windoes/icon-src/<subject>.txt` becomes
  * `windoes/public/icons/<subject>-<frame>.png`. An icon has the frames `32`
  * (large icon, 32x32) and `16` (small icon, 16x16); each is drawn on its own
- * grid, never scaled from the other, as Windows 98 icons are. A glyph that
- * Windows 98 shows only small (the Start flag, a tray icon) has the frame
- * `16` alone.
+ * grid, never scaled from the other, as Windows 98 icons are. An icon the
+ * shell shows only small (the Start flag, a tray icon, a Programs submenu
+ * entry) has the frame `16` alone; one it shows only large (a Start menu
+ * root item, the Run dialog) has the frame `32` alone.
  *
  * A toolbar button image has the frame `20` (a flat Explorer or Internet
  * Explorer toolbar button), and may add `16` (the same subject on a raised
@@ -75,9 +76,9 @@ const VGA = new Set(
   ].map((hex) => parseInt(hex, 16))
 );
 
-// The frame lists a source may have: a full icon, a small-only glyph, or a
-// toolbar button image with an optional dialog-button size.
-const FRAME_SETS = ['32 16', '16', '20', '20 16'];
+// The frame lists a source may have: a full icon, a small-only or large-only
+// icon, or a toolbar button image with an optional dialog-button size.
+const FRAME_SETS = ['32 16', '16', '32', '20', '20 16'];
 
 const isToolbar = (sheet) => sheet.frames[0].name === '20';
 
@@ -85,7 +86,7 @@ function checkIcon(file, sheet) {
   const names = sheet.frames.map((f) => f.name).join(' ');
   if (!FRAME_SETS.includes(names)) {
     throw new SkinSourceError(
-      `${file}: frames must be "32" then "16", "16" alone, or "20" with an optional "16", got "${names}"`
+      `${file}: frames must be "32" then "16", "16" or "32" alone, or "20" with an optional "16", got "${names}"`
     );
   }
   for (const frame of sheet.frames) {
