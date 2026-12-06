@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-06
 ---
 
 # F052 · Boot and blue screen rules have their own stylesheet
