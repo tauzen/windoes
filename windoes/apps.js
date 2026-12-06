@@ -1,0 +1,166 @@
+// The built-in apps. One entry declares an app for every shell surface: the
+// desktop, the Start menu, the Run dialog, its window caption and its task
+// button all read it. Adding an app means adding one entry here.
+//
+// This module is plain data, so Node tests can import it.
+//
+// Entry fields:
+// - id: stable key; window templates and menu items name their app with it.
+// - label: the name on the desktop, in the Start menu, caption and taskbar.
+// - icon: the large image (desktop, top-level Start menu). Paths are relative to
+//   the page, as Vite serves the shell under its `base`.
+// - smallIcon: the 16 px image (Start submenus, caption, task button); `icon` when absent.
+// - pixelated: the large image is 48 px art, drawn at 32 px without smoothing.
+// - launch: name of the `WindoesApp.open` handler that opens the app, or
+// - page: an embedded page that opens in the shared application window.
+// - run: Run dialog commands, lower case.
+// - desktop: DOM id of the desktop icon, also its saved-position key; no icon when absent.
+// - startMenu: `{ group, id }`, where group is `accessories` or `internet`
+//   (Programs) or `games`, and id is the DOM id of the menu item.
+
+export const APPS = [
+  {
+    id: 'myComputer',
+    label: 'My Computer',
+    icon: 'icons/my-computer-32.png',
+    smallIcon: 'icons/my-computer-16.png',
+    launch: 'myComputer',
+    run: [],
+    desktop: 'iconMyComputer',
+  },
+  {
+    id: 'internetExplorer',
+    label: 'Internet Explorer',
+    icon: 'icons/ie-32.png',
+    smallIcon: 'icons/ie-16.png',
+    launch: 'internetExplorer',
+    run: ['iexplore', 'iexplore.exe'],
+    desktop: 'internetExplorerIcon',
+    startMenu: { group: 'internet', id: 'subIE' },
+  },
+  {
+    id: 'recycleBin',
+    label: 'Recycle Bin',
+    icon: 'icons/recycle-bin-32.png',
+    smallIcon: 'icons/recycle-bin-16.png',
+    launch: 'recycleBin',
+    run: [],
+    desktop: 'iconRecycleBin',
+  },
+  {
+    id: 'asciiRunner',
+    label: 'ASCII Runner',
+    icon: 'icons/display.png',
+    pixelated: true,
+    page: './applications/ascii-runner/index.html',
+    run: [],
+    desktop: 'iconAsciiRunner',
+    startMenu: { group: 'games', id: 'subGameAsciiRunner' },
+  },
+  {
+    id: 'winamp',
+    label: 'Winamp',
+    icon: 'icons/winamp.png',
+    pixelated: true,
+    launch: 'winamp',
+    run: ['winamp', 'winamp.exe'],
+    desktop: 'iconWinamp',
+  },
+  {
+    id: 'minesweeper',
+    label: 'Minesweeper',
+    icon: 'icons/minesweeper.png',
+    pixelated: true,
+    launch: 'minesweeper',
+    run: ['minesweeper', 'mine', 'winmine.exe'],
+    desktop: 'iconMinesweeper',
+    startMenu: { group: 'games', id: 'subGameMinesweeper' },
+  },
+  {
+    id: 'solitaire',
+    label: 'Solitaire',
+    icon: 'icons/cards.png',
+    pixelated: true,
+    launch: 'solitaire',
+    run: ['solitaire', 'sol', 'sol.exe'],
+    desktop: 'iconSolitaire',
+    startMenu: { group: 'games', id: 'subGameSolitaire' },
+  },
+  {
+    id: 'minecraft',
+    label: 'Minecraft',
+    icon: 'icons/minecraft.png',
+    pixelated: true,
+    launch: 'minecraft',
+    run: ['minecraft', 'minecraft.exe'],
+    desktop: 'iconMinecraft',
+    startMenu: { group: 'games', id: 'subGameMinecraft' },
+  },
+  {
+    id: 'notepad',
+    label: 'Notepad',
+    icon: 'icons/notepad.png',
+    launch: 'notepad',
+    run: ['notepad', 'notepad.exe'],
+    startMenu: { group: 'accessories', id: 'subNotepad' },
+  },
+  {
+    id: 'paint',
+    label: 'Paint',
+    icon: 'icons/paint.png',
+    pixelated: true,
+    launch: 'paint',
+    run: ['paint', 'pbrush.exe', 'mspaint', 'mspaint.exe'],
+    desktop: 'iconPaint',
+    startMenu: { group: 'accessories', id: 'subPaint' },
+  },
+  {
+    id: 'virtualboks',
+    label: 'VirtualBoks',
+    icon: 'icons/virtualboks.svg',
+    launch: 'virtualboks',
+    run: ['virtualboks', 'virtualboks.exe', 'vbox'],
+    desktop: 'iconVirtualBoks',
+    startMenu: { group: 'accessories', id: 'subVirtualBoks' },
+  },
+  {
+    // WordPad is not built yet; its Start menu item opens Notepad.
+    id: 'wordpad',
+    label: 'WordPad',
+    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='1' width='12' height='14' rx='1' fill='%23fff' stroke='%230000AA'/%3E%3Cline x1='4' y1='4' x2='12' y2='4' stroke='%230000AA' stroke-width='.7'/%3E%3Cline x1='4' y1='6.5' x2='12' y2='6.5' stroke='%230000AA' stroke-width='.7'/%3E%3Cline x1='4' y1='9' x2='10' y2='9' stroke='%230000AA' stroke-width='.7'/%3E%3C/svg%3E",
+    launch: 'notepad',
+    run: [],
+    startMenu: { group: 'accessories', id: 'subWordPad' },
+  },
+  {
+    // Windoes Explorer opens the My Computer window.
+    id: 'explorer',
+    label: 'Windoes Explorer',
+    icon: 'icons/folder-16.png',
+    launch: 'myComputer',
+    run: ['explorer', 'explorer.exe'],
+    startMenu: { group: 'internet', id: 'subExplorer' },
+  },
+];
+
+/** @param {string} id */
+export function appById(id) {
+  return APPS.find((app) => app.id === id);
+}
+
+/** The app that a Run command names. @param {string} command lower case */
+export function appForRunCommand(command) {
+  return APPS.find((app) => app.run.includes(command));
+}
+
+/**
+ * Inline style that gives an icon element the app's `--app-icon`.
+ * @param {string | null | undefined} id
+ * @param {'large' | 'small'} size
+ */
+export function appIconStyle(id, size) {
+  const app = id ? appById(id) : undefined;
+  if (!app) return undefined;
+  const src = size === 'small' ? app.smallIcon || app.icon : app.icon;
+  return { '--app-icon': `url("${src}")` };
+}

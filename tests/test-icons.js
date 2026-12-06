@@ -86,9 +86,9 @@ async function runTests() {
     await waitForBoot(page, baseUrl);
 
     console.log('\nTest 1: Desktop and Quick Launch');
-    await assertNatural(page, '.icon-my-computer .icon-graphic', 'my-computer-32.png', 32);
-    await assertNatural(page, '.icon-recycle .icon-graphic', 'recycle-bin-32.png', 32);
-    await assertNatural(page, '.icon-ie .icon-graphic', 'ie-32.png', 32);
+    await assertNatural(page, '#iconMyComputer .icon-graphic', 'my-computer-32.png', 32);
+    await assertNatural(page, '#iconRecycleBin .icon-graphic', 'recycle-bin-32.png', 32);
+    await assertNatural(page, '#internetExplorerIcon .icon-graphic', 'ie-32.png', 32);
     await assertNatural(page, '.ql-ie', 'ie-16.png', 16);
     await assertNatural(page, '.ql-desktop', 'show-desktop-16.png', 16);
     await assertNatural(page, '.start-flag', 'start-flag-16.png', 16);
@@ -97,16 +97,16 @@ async function runTests() {
     console.log('\nTest 2: Start menu');
     await page.click('#startButton');
     await page.waitForTimeout(300);
-    await assertNatural(page, '.menu-icon-winupdate', 'ie-32.png', 32);
+    await assertNatural(page, '#menuWindoesUpdate .menu-icon', 'ie-32.png', 32);
     await assertNatural(page, '.menu-icon-programs', 'folder-32.png', 32);
     await assertLoads(page, '.menu-icon-help', 'Start menu Help');
     await assertLoads(page, '.menu-icon-run', 'Start menu Run');
     await assertLoads(page, '.menu-icon-shutdown', 'Start menu Shut Down');
     await page.hover('#menuPrograms');
     await page.waitForSelector('#programsSubmenu.open');
-    await assertNatural(page, '.submenu-icon-ie', 'ie-16.png', 16);
-    await assertNatural(page, '.submenu-icon-folder', 'folder-16.png', 16);
-    await assertNatural(page, '.submenu-icon-explorer', 'folder-16.png', 16);
+    await assertNatural(page, '#subIE .submenu-icon', 'ie-16.png', 16);
+    await assertNatural(page, '#subGames .submenu-icon', 'folder-16.png', 16);
+    await assertNatural(page, '#subExplorer .submenu-icon', 'folder-16.png', 16);
     await page.mouse.click(760, 40);
     await page.waitForTimeout(200);
 
@@ -115,12 +115,12 @@ async function runTests() {
     await page.dblclick('#internetExplorerIcon');
     await page.dblclick('#iconMyComputer');
     await page.waitForTimeout(300);
-    await assertNatural(page, '#myComputerWindow .titlelogo-mycomputer', 'my-computer-16.png', 16);
-    await assertNatural(page, '#recycleBinWindow .titlelogo-recyclebin', 'recycle-bin-16.png', 16);
-    await assertNatural(page, '#ieWindow .title-logo', 'ie-16.png', 16);
-    await assertNatural(page, '.task-icon-mycomputer', 'my-computer-16.png', 16);
-    await assertNatural(page, '.task-icon-recyclebin', 'recycle-bin-16.png', 16);
-    await assertNatural(page, '.task-icon-ie', 'ie-16.png', 16);
+    await assertNatural(page, '#myComputerWindow .app-title-logo', 'my-computer-16.png', 16);
+    await assertNatural(page, '#recycleBinWindow .app-title-logo', 'recycle-bin-16.png', 16);
+    await assertNatural(page, '#ieWindow .app-title-logo', 'ie-16.png', 16);
+    await assertNatural(page, '#myComputerTaskBtn .task-icon', 'my-computer-16.png', 16);
+    await assertNatural(page, '#recycleBinTaskBtn .task-icon', 'recycle-bin-16.png', 16);
+    await assertNatural(page, '#taskButton .task-icon', 'ie-16.png', 16);
     await assertNatural(page, '#ieWindow .status-icon', 'internet-zone-16.png', 16);
     const taskIconBoxes = await page.$$eval('.task-button .task-icon', (els) =>
       els.map((el) => `${el.getBoundingClientRect().width}x${el.getBoundingClientRect().height}`)
@@ -193,10 +193,10 @@ async function runTests() {
     console.log('\nTest 8: Icons not yet redrawn still load');
     await page.dblclick('#iconWinamp');
     await page.waitForTimeout(300);
-    await assertLoads(page, '.task-icon-winamp', 'Taskbar Winamp');
+    await assertLoads(page, '#winampTaskBtn .task-icon', 'Taskbar Winamp');
     await page.dblclick('#iconMinesweeper');
     await page.waitForTimeout(300);
-    await assertLoads(page, '#minesweeperWindow .titlelogo-minesweeper', 'Minesweeper title bar');
+    await assertLoads(page, '#minesweeperWindow .app-title-logo', 'Minesweeper title bar');
   } finally {
     await browser.close();
     server.close();

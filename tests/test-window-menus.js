@@ -114,15 +114,15 @@ async function run() {
     );
 
     // Every menu bar item of every chrome window opens its dropdown.
-    const windows = {
-      myComputer: 'myComputerWindow',
-      notepad: 'notepadWindow',
-      recycleBin: 'recycleBinWindow',
-      internetExplorer: 'ieWindow',
-      asciiRunner: 'appWindow',
-    };
-    for (const [open, windowId] of Object.entries(windows)) {
-      await page.evaluate((name) => window.WindoesApp.open[name](), open);
+    const windows = [
+      ['myComputer', 'myComputerWindow'],
+      ['notepad', 'notepadWindow'],
+      ['recycleBin', 'recycleBinWindow'],
+      ['internetExplorer', 'ieWindow'],
+      ['app', 'appWindow', 'asciiRunner'],
+    ];
+    for (const [open, windowId, appId] of windows) {
+      await page.evaluate(([name, id]) => window.WindoesApp.open[name](id), [open, appId]);
       const items = page.locator(`#${windowId} .menubar`).getByRole('menuitem');
       const count = await items.count();
       assert.ok(count > 0, `${open} has a menu bar`);

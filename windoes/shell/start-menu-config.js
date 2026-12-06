@@ -1,21 +1,38 @@
 // Data-driven model for the Start menu and its cascading submenus.
 //
-// Each entry is plain, serializable data: an `id`/`label`/`icon` plus either an
-// `action` descriptor (resolved to a handler in `StartMenu.jsx`), a `submenu`
+// Each entry is plain, serializable data: an `id`/`label`, an icon, and either
+// an `action` descriptor (resolved to a handler in `StartMenu.jsx`), a `submenu`
 // key (an arrow item that opens a nested panel), or `{ separator: true }`.
+// An item names its icon with `app` (the image comes from the app table in
+// `apps.js`) or, for a shell item that is not an app, with `icon`.
+//
+// The app items come from the app table: each app's `startMenu.group` places it
+// in the Programs submenu (`accessories`, then `internet`) or in Games.
 //
 // Hover behaviour is derived from each submenu's `chain` — the list of submenu
 // keys that must stay open while the pointer rests inside that panel — so the
 // menu needs no bespoke `onXEnter`/`onXLeave` handler per item. See
 // `StartMenu.jsx` for how the chain drives the delayed hover open.
 
+import { APPS } from '../apps.js';
+
+/** Start menu items for the apps of one `startMenu.group`, in table order. */
+function appItems(group) {
+  return APPS.filter((app) => app.startMenu?.group === group).map((app) => ({
+    id: app.startMenu.id,
+    app: app.id,
+    label: app.label,
+    action: { kind: 'launch', app: app.id },
+  }));
+}
+
 /** Top-level Start-menu items (rendered with the `menu-*` class family). */
 export const ROOT_ITEMS = [
   {
     id: 'menuWindoesUpdate',
-    icon: 'winupdate',
+    app: 'internetExplorer',
     label: 'Windoes Update',
-    action: { kind: 'open', app: 'internetExplorer' },
+    action: { kind: 'launch', app: 'internetExplorer' },
   },
   { separator: true },
   { id: 'menuPrograms', icon: 'programs', label: 'Programs', submenu: 'programs' },
@@ -47,38 +64,9 @@ export const SUBMENUS = [
     items: [
       { id: 'subGames', icon: 'folder', label: 'Games', submenu: 'games' },
       { separator: true },
-      {
-        id: 'subNotepad',
-        icon: 'notepad',
-        label: 'Notepad',
-        action: { kind: 'open', app: 'notepad' },
-      },
-      { id: 'subPaint', icon: 'paint', label: 'Paint', action: { kind: 'open', app: 'paint' } },
-      {
-        id: 'subVirtualBoks',
-        icon: 'virtualboks',
-        label: 'VirtualBoks',
-        action: { kind: 'open', app: 'virtualboks' },
-      },
-      {
-        id: 'subWordPad',
-        icon: 'wordpad',
-        label: 'WordPad',
-        action: { kind: 'open', app: 'notepad' },
-      },
+      ...appItems('accessories'),
       { separator: true },
-      {
-        id: 'subIE',
-        icon: 'ie',
-        label: 'Internet Explorer',
-        action: { kind: 'open', app: 'internetExplorer' },
-      },
-      {
-        id: 'subExplorer',
-        icon: 'explorer',
-        label: 'Windoes Explorer',
-        action: { kind: 'open', app: 'myComputer' },
-      },
+      ...appItems('internet'),
     ],
   },
   {
@@ -89,32 +77,7 @@ export const SUBMENUS = [
     chain: ['programs', 'games'],
     parentKey: 'programs',
     childKey: null,
-    items: [
-      {
-        id: 'subGameAsciiRunner',
-        icon: 'ascii-runner',
-        label: 'ASCII Runner',
-        action: { kind: 'open', app: 'asciiRunner' },
-      },
-      {
-        id: 'subGameMinesweeper',
-        icon: 'minesweeper',
-        label: 'Minesweeper',
-        action: { kind: 'open', app: 'minesweeper' },
-      },
-      {
-        id: 'subGameSolitaire',
-        icon: 'solitaire',
-        label: 'Solitaire',
-        action: { kind: 'open', app: 'solitaire' },
-      },
-      {
-        id: 'subGameMinecraft',
-        icon: 'minecraft',
-        label: 'Minecraft',
-        action: { kind: 'open', app: 'minecraft' },
-      },
-    ],
+    items: appItems('games'),
   },
 ];
 
@@ -122,9 +85,11 @@ export const SUBMENUS = [
 export const ROOT_FAMILY = {
   itemBase: 'menu-item',
   iconBase: 'menu-icon',
+  iconSize: 'large',
 };
 
 export const SUBMENU_FAMILY = {
   itemBase: 'submenu-item',
   iconBase: 'submenu-icon',
+  iconSize: 'small',
 };

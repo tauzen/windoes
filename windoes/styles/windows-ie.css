@@ -1,41 +1,3 @@
-/* ── App Window (no address bar) ── */
-.app-title-logo {
-  width: 16px;
-  height: 16px;
-  position: relative;
-  flex-shrink: 0;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-.titlelogo-minesweeper {
-  background-image: url('/icons/minesweeper.png');
-}
-.titlelogo-solitaire {
-  background-image: url('/icons/cards.png');
-}
-.titlelogo-minecraft {
-  background-image: url('/icons/minecraft.png');
-}
-.titlelogo-virtualboks {
-  background-image: url('/icons/virtualboks.svg');
-}
-.titlelogo-paint {
-  background-image: url('/icons/paint.png');
-}
-.titlelogo-app {
-  background-image: url('/icons/display.png');
-}
-.titlelogo-mycomputer {
-  background-image: url('/icons/my-computer-16.png');
-}
-.titlelogo-notepad {
-  background-image: url('/icons/notepad.png');
-}
-.titlelogo-recyclebin {
-  background-image: url('/icons/recycle-bin-16.png');
-}
-
 /* ── IE Window ── */
 .window {
   width: min(820px, calc(100vw - 100px));
@@ -150,12 +112,13 @@ body:has(.dialog-overlay.active) .titlebar,
   white-space: nowrap;
 }
 
-.title-logo {
+/* The window sets its caption --app-icon from the app table (apps.js). */
+.app-title-logo {
   width: 16px;
   height: 16px;
   position: relative;
   flex-shrink: 0;
-  background: url('/icons/ie-16.png') center/contain no-repeat;
+  background: var(--app-icon) center/contain no-repeat;
 }
 
 .window-controls {

@@ -84,6 +84,7 @@
 
 /**
  * @typedef {Object} AppState
+ * @property {string | null} appId - The `apps.js` entry shown in the application window.
  * @property {string} title
  * @property {string} status
  * @property {string} taskLabel
@@ -153,7 +154,7 @@
  *   | { type: 'BROWSER_HISTORY_RESET' }
  *   | { type: 'BROWSER_SET_PAGE', title: string, taskLabel: string, status: string }
  *   | { type: 'BROWSER_SET_STATUS', status: string }
- *   | { type: 'APP_SET_PAGE', title: string, taskLabel: string, status: string }
+ *   | { type: 'APP_SET_PAGE', appId: string, title: string, taskLabel: string, status: string }
  *   | { type: 'APP_SET_STATUS', status: string }
  *   | { type: 'PAINT_SET_TITLE', title: string, taskLabel: string }
  * )} WindoesAction
@@ -211,6 +212,7 @@ export const initialState = {
     taskLabel: 'about:blank - Microsoft Int...',
   },
   app: {
+    appId: null,
     title: 'Application',
     status: 'Done',
     taskLabel: 'Application',
@@ -687,6 +689,7 @@ export function reduce(current, action) {
 
     case 'APP_SET_PAGE':
       return withApp(current, {
+        appId: action.appId,
         title: action.title,
         taskLabel: action.taskLabel,
         status: action.status,

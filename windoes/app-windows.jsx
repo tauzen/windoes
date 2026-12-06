@@ -6,6 +6,7 @@
 // `WindoesApp`. It reaches the shell only through the messages that
 // `onAppMessage` validates (sender frame identity, origin "null").
 import WindoesApp from './app-state.js';
+import { appById } from './apps.js';
 import { makeDraggable } from './dragging.js';
 import { closeStartMenuBoilerplate, openWindowBoilerplate } from './launch-helpers.js';
 import {
@@ -48,7 +49,7 @@ const appConfig = WindoesApp.WindowManager.register('app', {
     className: 'app-window',
     ariaLabel: 'Application window',
     title: <AppTitleText />,
-    titleIcon: 'titlelogo-app',
+    app: (s) => s.app.appId,
     titleSpanId: 'appWindowTitle',
     titlebarId: 'appTitlebar',
     minimizeBtnId: 'appMinimizeBtn',
@@ -81,7 +82,7 @@ const appConfig = WindoesApp.WindowManager.register('app', {
   },
   taskButton: {
     id: 'appTaskButton',
-    icon: 'task-icon-app',
+    app: (s) => s.app.appId,
     label: <AppTaskLabel />,
     labelId: 'appTaskLabel',
   },
@@ -103,13 +104,17 @@ function setupAppWindowListeners() {
   };
 }
 
-function openApp(title, url) {
+// Open an embedded-page app (an `apps.js` entry with `page`) in the shared
+// application window.
+function openApp(appId) {
+  const { label: title, page: url } = appById(appId);
   const shortTitle =
     title.length > APP_TASK_LABEL_MAX_LEN
       ? title.substring(0, APP_TASK_LABEL_TRUNCATE_LEN) + '...'
       : title;
   WindoesApp.state.dispatch({
     type: 'APP_SET_PAGE',
+    appId,
     title,
     taskLabel: shortTitle,
     status: 'Opening...',
@@ -119,10 +124,6 @@ function openApp(title, url) {
   appFrame.src = url;
   openWindowBoilerplate('app');
   WindoesApp.ui.setBodyLoading?.(true);
-}
-
-function openAsciiRunner() {
-  openApp('ASCII Runner', './applications/ascii-runner/index.html');
 }
 
 function onAppFrameLoad() {
@@ -136,8 +137,7 @@ function onAppFrameLoad() {
 const winampConfig = WindoesApp.WindowManager.register('winamp', {
   template: {
     id: 'winampWindow',
-    ariaLabel: 'Winamp',
-    title: 'Winamp',
+    app: 'winamp',
     style:
       'left: 200px; top: 50px; width: 275px; height: 369px; min-width: unset; min-height: unset;',
     view: (
@@ -156,7 +156,7 @@ const winampConfig = WindoesApp.WindowManager.register('winamp', {
     ),
     useSharedWindowComponent: true,
   },
-  taskButton: { id: 'winampTaskBtn', icon: 'task-icon-winamp', label: 'Winamp' },
+  taskButton: { id: 'winampTaskBtn', app: 'winamp' },
   iframeId: 'winampFrame',
   iframeSrc: './applications/winamp-player/index.html',
   headless: true,
@@ -183,9 +183,7 @@ function openWinamp() {
 const minesweeperConfig = WindoesApp.WindowManager.register('minesweeper', {
   template: {
     id: 'minesweeperWindow',
-    ariaLabel: 'Minesweeper',
-    title: 'Minesweeper',
-    titleIcon: 'titlelogo-minesweeper',
+    app: 'minesweeper',
     titlebarId: 'minesweeperTitlebar',
     minimizeBtnId: 'minesweeperMinBtn',
     closeBtnId: 'minesweeperCloseBtn',
@@ -202,7 +200,7 @@ const minesweeperConfig = WindoesApp.WindowManager.register('minesweeper', {
     useSharedWindowComponent: true,
     resizable: false,
   },
-  taskButton: { id: 'minesweeperTaskBtn', icon: 'task-icon-minesweeper', label: 'Minesweeper' },
+  taskButton: { id: 'minesweeperTaskBtn', app: 'minesweeper' },
   iframeId: 'minesweeperFrame',
   iframeSrc: './applications/minesweeper/index.html',
   hasChrome: false,
@@ -219,9 +217,7 @@ function openMinesweeper() {
 const solitaireConfig = WindoesApp.WindowManager.register('solitaire', {
   template: {
     id: 'solitaireWindow',
-    ariaLabel: 'Solitaire',
-    title: 'Solitaire',
-    titleIcon: 'titlelogo-solitaire',
+    app: 'solitaire',
     titlebarId: 'solitaireTitlebar',
     minimizeBtnId: 'solitaireMinBtn',
     closeBtnId: 'solitaireCloseBtn',
@@ -238,7 +234,7 @@ const solitaireConfig = WindoesApp.WindowManager.register('solitaire', {
     useSharedWindowComponent: true,
     resizable: false,
   },
-  taskButton: { id: 'solitaireTaskBtn', icon: 'task-icon-solitaire', label: 'Solitaire' },
+  taskButton: { id: 'solitaireTaskBtn', app: 'solitaire' },
   iframeId: 'solitaireFrame',
   iframeSrc: './applications/solitaire/index.html',
   hasChrome: false,
@@ -257,9 +253,7 @@ function openSolitaire() {
 WindoesApp.WindowManager.register('minecraft', {
   template: {
     id: 'minecraftWindow',
-    ariaLabel: 'Minecraft',
-    title: 'Minecraft',
-    titleIcon: 'titlelogo-minecraft',
+    app: 'minecraft',
     titlebarId: 'minecraftTitlebar',
     minimizeBtnId: 'minecraftMinBtn',
     maximizeBtn: true,
@@ -276,7 +270,7 @@ WindoesApp.WindowManager.register('minecraft', {
     ),
     useSharedWindowComponent: true,
   },
-  taskButton: { id: 'minecraftTaskBtn', icon: 'task-icon-minecraft', label: 'Minecraft' },
+  taskButton: { id: 'minecraftTaskBtn', app: 'minecraft' },
   iframeId: 'minecraftFrame',
   iframeSrc: './applications/minecraft/index.html',
   hasChrome: false,
@@ -297,9 +291,7 @@ function openMinecraft() {
 const virtualboksConfig = WindoesApp.WindowManager.register('virtualboks', {
   template: {
     id: 'virtualboksWindow',
-    ariaLabel: 'VirtualBoks',
-    title: 'VirtualBoks',
-    titleIcon: 'titlelogo-virtualboks',
+    app: 'virtualboks',
     titlebarId: 'virtualboksTitlebar',
     minimizeBtnId: 'virtualboksMinBtn',
     maximizeBtn: true,
@@ -316,11 +308,7 @@ const virtualboksConfig = WindoesApp.WindowManager.register('virtualboks', {
     ),
     useSharedWindowComponent: true,
   },
-  taskButton: {
-    id: 'virtualboksTaskBtn',
-    icon: 'task-icon-virtualboks',
-    label: 'VirtualBoks',
-  },
+  taskButton: { id: 'virtualboksTaskBtn', app: 'virtualboks' },
   iframeId: 'virtualboksFrame',
   iframeSrc: './applications/virtualboks/index.html',
   hasChrome: false,
@@ -339,7 +327,7 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
     id: 'paintWindow',
     ariaLabel: 'Paint',
     title: <PaintTitleText />,
-    titleIcon: 'titlelogo-paint',
+    app: 'paint',
     titleSpanId: 'paintWindowTitle',
     titlebarId: 'paintTitlebar',
     minimizeBtnId: 'paintMinBtn',
@@ -358,7 +346,7 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
   },
   taskButton: {
     id: 'paintTaskBtn',
-    icon: 'task-icon-paint',
+    app: 'paint',
     label: <PaintTaskLabel />,
     labelId: 'paintTaskLabel',
   },
@@ -720,7 +708,6 @@ function retainAppMessageListener() {
 
 // Register on shared namespace
 WindoesApp.open.app = openApp;
-WindoesApp.open.asciiRunner = openAsciiRunner;
 WindoesApp.open.winamp = openWinamp;
 WindoesApp.open.minesweeper = openMinesweeper;
 WindoesApp.open.solitaire = openSolitaire;

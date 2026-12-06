@@ -71,17 +71,16 @@
   outline: none;
 }
 
+/* An app item gets --app-icon from the app table (apps.js); a shell item
+   (Programs, Help, Run, Shut Down) sets its image with a modifier class. */
 .menu-icon {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
+  background-image: var(--app-icon);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-}
-
-.menu-icon-winupdate {
-  background-image: url('/icons/ie-32.png');
 }
 
 .menu-icon-programs {
@@ -172,43 +171,14 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  background-image: var(--app-icon);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
 }
 
-.submenu-icon-ie {
-  background-image: url('/icons/ie-16.png');
-}
-.submenu-icon-notepad {
-  background-image: url('/icons/notepad.png');
-}
-.submenu-icon-minesweeper {
-  background-image: url('/icons/minesweeper.png');
-}
-.submenu-icon-solitaire {
-  background-image: url('/icons/cards.png');
-}
-.submenu-icon-minecraft {
-  background-image: url('/icons/minecraft.png');
-}
-.submenu-icon-virtualboks {
-  background-image: url('/icons/virtualboks.svg');
-}
-.submenu-icon-ascii-runner {
-  background-image: url('/icons/display.png');
-}
 .submenu-icon-folder {
   background-image: url('/icons/folder-16.png');
-}
-.submenu-icon-explorer {
-  background-image: url('/icons/folder-16.png');
-}
-.submenu-icon-paint {
-  background-image: url('/icons/paint.png');
-}
-.submenu-icon-wordpad {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='1' width='12' height='14' rx='1' fill='%23fff' stroke='%230000AA'/%3E%3Cline x1='4' y1='4' x2='12' y2='4' stroke='%230000AA' stroke-width='.7'/%3E%3Cline x1='4' y1='6.5' x2='12' y2='6.5' stroke='%230000AA' stroke-width='.7'/%3E%3Cline x1='4' y1='9' x2='10' y2='9' stroke='%230000AA' stroke-width='.7'/%3E%3C/svg%3E");
 }
 
 /* ── Right-click context menu ── */

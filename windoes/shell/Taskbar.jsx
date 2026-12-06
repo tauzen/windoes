@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { appIconStyle } from '../apps.js';
+import { launchApp } from '../launch-helpers.js';
 import { usePopupMenu } from './popup-menu.js';
 
 function formatClock(now) {
@@ -140,9 +142,10 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
           type="button"
           className="ql-btn ql-ie"
           id="qlIE"
+          style={appIconStyle('internetExplorer', 'small')}
           title="Launch Internet Explorer"
           aria-label="Launch Internet Explorer"
-          onClick={() => WindoesApp.open.internetExplorer()}
+          onClick={() => launchApp('internetExplorer')}
         ></button>
         <button
           type="button"

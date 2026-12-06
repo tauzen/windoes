@@ -18,6 +18,7 @@ const integrationScripts = [
   'test-duplicate-windows.js',
   'test-virtualboks-launch.js',
   'test-icons.js',
+  'test-app-table.js',
   'test-desktop-drag.js',
   'test-desktop-arrange.js',
   'test-boot-preload.js',
