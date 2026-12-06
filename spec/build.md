@@ -18,13 +18,14 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: every `spec/quality/2026-11.md` finding has landed except the window chrome stylesheet (F027, PR open). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. The owner kept the random crashes, with 98 wording and longer, more random intervals (F055).
+- Shell cleanup: every `spec/quality/2026-11.md` finding has landed, last the window chrome stylesheet (F027). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. The owner kept the random crashes, with 98 wording and longer, more random intervals (F055).
 - Icons (owner request): core icons, taskbar glyphs, Explorer items and toolbars landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Start menu icons run now; program icons and the unused-file cleanup follow, one at a time, because they share the icon CSS.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟠 ACTIVE): Boot and blue screen rules have their own stylesheet
 - `F048-sizes-shared-with-css-are-read-from-css` (🟠 ACTIVE): Sizes shared with CSS are read from CSS
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟠 ACTIVE): Taskbar behaviour lives in the taskbar
 - `F040-start-menu-icons-match-windows-98` (🟠 ACTIVE): Start menu icons match Windows 98
@@ -42,8 +43,7 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after F040, which edits the icon build script.
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (PLANNED): our own 8 x 16 face; after F052.
-- `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F027.
-- `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (PLANNED): `boot.css`; after F027.
+- `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F052, F040 and F046, which edit the same stylesheets.
 - `F053-desktop-icon-positions-and-selection-are-store-state` (PLANNED): desktop slice; after F046.
 - `F054-icon-tests-check-size-not-the-css-file-mapping` (PLANNED): icon test checks size only; after F040.
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (PLANNED): 98 wording, more messages, longer random intervals; after F046.
