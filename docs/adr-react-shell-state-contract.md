@@ -64,15 +64,16 @@ Window focus and z-index are **derived** from `windows.stack` by
 Some shell state predates this rule and lives outside the store. It stays
 where it is until a change moves it into a slice:
 
-| State                              | Owner                                                                                                                |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Desktop context menu and clock tip | `useState` in `shell/DesktopContextMenu.jsx`.                                                                        |
-| Taskbar window menu                | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                          |
-| Run dialog                         | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                          |
-| Error dialog                       | `useState` (`isOpen`, `title`, `text`, `icon`) in `shell/ErrorDialog.jsx`.                                           |
-| File chooser and overwrite prompt  | `useState` in `shell/FileChooserDialog.jsx`.                                                                         |
-| Selected desktop icon              | The `selected` DOM class on `.icon`, set in `shell/Desktop.jsx` (`onDesktopIconClick`).                              |
-| Desktop icon positions             | The `positions` effect closure in `shell/Desktop.jsx`, saved to `localStorage` under `windoes.desktopIconPositions`. |
+| State                             | Owner                                                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Desktop context menu              | `useState` (`desktopMenuAt`) in `shell-app.jsx`, passed to `shell/Desktop.jsx` and `shell/DesktopContextMenu.jsx`.   |
+| Clock tip                         | `useState` (`clockTip`) in `shell/Taskbar.jsx`.                                                                      |
+| Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                          |
+| Run dialog                        | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                          |
+| Error dialog                      | `useState` (`isOpen`, `title`, `text`, `icon`) in `shell/ErrorDialog.jsx`.                                           |
+| File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                         |
+| Selected desktop icon             | The `selected` DOM class on `.icon`, set in `shell/Desktop.jsx` (`onDesktopIconClick`).                              |
+| Desktop icon positions            | The `positions` effect closure in `shell/Desktop.jsx`, saved to `localStorage` under `windoes.desktopIconPositions`. |
 
 ### 4. Action shape
 

@@ -127,15 +127,3 @@
 .explorer-ctx {
   z-index: 10000;
 }
-
-/* ── Clock tooltip ── */
-.clock-tooltip {
-  position: fixed;
-  background: var(--info-window);
-  border: 1px solid var(--button-dk-shadow);
-  padding: 2px 6px;
-  font-size: 11px;
-  z-index: 50;
-  display: none;
-  white-space: nowrap;
-}
