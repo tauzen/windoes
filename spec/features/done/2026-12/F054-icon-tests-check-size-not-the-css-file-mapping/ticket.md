@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-06
 ---
 
 # F054 · Icon tests check size, not the CSS file mapping

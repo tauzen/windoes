@@ -27,7 +27,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟠 ACTIVE): Random crashes read like Windows 98 and come less predictably
-- `F054-icon-tests-check-size-not-the-css-file-mapping` (🟠 ACTIVE): Icon tests check size, not the CSS file mapping
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟠 ACTIVE): Desktop icon positions and selection are store state
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟠 ACTIVE): The BIOS and blue screens draw in our own text-mode pixel face
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟠 ACTIVE): Every menu renders items from data and closes the same way
@@ -54,6 +53,7 @@ Shell cleanup from `spec/quality/2026-12.md`.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F054-icon-tests-check-size-not-the-css-file-mapping` (🟢 PROVEN): Icon tests check size, not the CSS file mapping; landed 2026-12-06
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟢 PROVEN): Boot and blue screen rules have their own stylesheet; landed 2026-12-06
 - `F048-sizes-shared-with-css-are-read-from-css` (🟢 PROVEN): Sizes shared with CSS are read from CSS; landed 2026-12-06
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟢 PROVEN): Taskbar behaviour lives in the taskbar; landed 2026-12-06
@@ -63,6 +63,5 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F031-a-built-in-app-is-added-in-one-table` (🟢 PROVEN): A built-in app is added in one table; landed 2026-12-06
 - `F027-window-chrome-has-its-own-stylesheet` (🟢 PROVEN): Window chrome has its own stylesheet; landed 2026-12-06
 - `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟢 PROVEN): Commits in job worktrees pass the pre-commit hook; landed 2026-12-05
-- `F041-explorer-content-icons-match-windows-98` (🟢 PROVEN): Explorer content icons match Windows 98; landed 2026-12-05
-- 2026-12: 15 landed. spec/features/done/2026-12/
+- 2026-12: 16 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
