@@ -25,4 +25,4 @@ The frame, caption, caption buttons, menu bar and toolbar shared by every window
 
 ## Notes
 
-Start after the toolbar icons change (F039) lands. It edits the toolbar rules in `windows-ie.css` that this change moves.
+Start after the app table change (F031) lands. It edits the caption icon rules in `windows-ie.css` that this change moves.

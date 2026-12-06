@@ -31,11 +31,11 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 Shell cleanup from `spec/quality/2026-11.md`, in order.
 
-- `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F039, which edits the toolbar rules it moves.
+- `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F031, which edits the caption icon rules it moves.
 
 Icons, owner request.
 
-- `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F039.
+- `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F031, which rewrites the Start menu config and icon rules.
 - `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F040 and the app table (F031).
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
 
