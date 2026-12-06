@@ -30,7 +30,7 @@ function appItems(group) {
 export const ROOT_ITEMS = [
   {
     id: 'menuWindoesUpdate',
-    app: 'internetExplorer',
+    icon: 'winupdate',
     label: 'Windoes Update',
     action: { kind: 'launch', app: 'internetExplorer' },
   },

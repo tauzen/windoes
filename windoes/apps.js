@@ -136,7 +136,7 @@ export const APPS = [
     // Windoes Explorer opens the My Computer window.
     id: 'explorer',
     label: 'Windoes Explorer',
-    icon: 'icons/folder-16.png',
+    icon: 'icons/explorer-16.png',
     launch: 'myComputer',
     run: ['explorer', 'explorer.exe'],
     startMenu: { group: 'internet', id: 'subExplorer' },

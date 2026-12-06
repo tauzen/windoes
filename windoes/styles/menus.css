@@ -72,7 +72,8 @@
 }
 
 /* An app item gets --app-icon from the app table (apps.js); a shell item
-   (Programs, Help, Run, Shut Down) sets its image with a modifier class. */
+   (Windoes Update, Programs, Help, Run, Shut Down) sets its image with a
+   modifier class. */
 .menu-icon {
   width: 32px;
   height: 32px;
@@ -83,20 +84,26 @@
   background-position: center;
 }
 
+.menu-icon-winupdate {
+  background-image: url('/icons/winupdate-32.png');
+}
+
 .menu-icon-programs {
-  background-image: url('/icons/folder-32.png');
+  background-image: url('/icons/programs-32.png');
 }
 
 .menu-icon-help {
-  background-image: url('/icons/help.png');
+  background-image: url('/icons/help-32.png');
 }
 
-.menu-icon-run {
-  background-image: url('/icons/display.png');
+/* The Run dialog shows the same icon as the Run item. */
+.menu-icon-run,
+.run-dialog .run-icon {
+  background-image: url('/icons/run-32.png');
 }
 
 .menu-icon-shutdown {
-  background-image: url('/icons/display.png');
+  background-image: url('/icons/shutdown-32.png');
 }
 
 /* One separator for the Start menu, its submenus and every pop-up menu. */
