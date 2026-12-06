@@ -21,7 +21,7 @@ function formatDate(now) {
 function showVolumeMessage() {
   WindoesApp.errorDialog.show({
     title: 'Volume Control',
-    text: 'There are no active mixer devices available. To install mixer devices, go to Control Panel, click Printers and Other Hardware, and then click Add Hardware.\n\nThis program will now close.',
+    text: 'There are no active mixer devices available. To install mixer devices, open Control Panel, and then double-click Add New Hardware.\n\nThis program will now close.',
     icon: 'error',
   });
 }

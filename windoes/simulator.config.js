@@ -1,11 +1,18 @@
 const config = {
+  // Uniform delays: blue screens 10–40 minutes, error boxes 5–25 minutes.
+  // The quiet interval starts at boot and again after either kind is dismissed.
+  bsodTiming: { quietMs: 10 * 60 * 1000, spreadMs: 30 * 60 * 1000 },
   bsodMessages: [
     'An exception 0E has occurred at 0028:C0011E36 in VxD VMM(01) +\n00010E36. This was called from 0028:C001747B in VxD VMM(01) +\n0001647B. It may be possible to continue normally.\n\n* Press any key to attempt to continue.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
     'A fatal exception 0D has occurred at 0028:C0034B80 in VxD VWIN32(05) +\n00002E80. The current application will be terminated.\n\n* Press any key to terminate the current application.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
-    'EXPLORER caused an invalid page fault in\nmodule KERNEL32.DLL at 0177:BFF9DB61.\n\nRegisters:\nEAX=C0045200 CS=0177 EIP=BFF9DB61 EFLGS=00010216\nEBX=007D4E38 SS=017F ESP=006DF3FC EBP=006DF42C\nECX=006DF4B0 DS=017F ESI=816BD210 FS=455F\nEDX=006DF440 ES=017F EDI=006DF4B0 GS=0000\n\nPress any key to continue _',
-    'Windoes protection error. You need to restart\nyour computer.\n\nSystem halted.',
-    'MSGSRV32 caused a General Protection Fault in\nmodule USER.EXE at 0004:00003FFC.\n\n* Press any key to terminate the current application.\n* Press CTRL+ALT+DEL to restart your computer.\n\nPress any key to continue _',
+    'A fatal exception 06 has occurred at 0028:C0235B2C in VxD VDD(03) +\n00001830. The current application will be terminated.\n\n* Press any key to attempt to continue.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
+    'While initializing device IOS:\nWindoes protection error. You need to restart your computer.\n\nPress any key to continue _',
+    'A fatal exception 0E has occurred at 0028:C02A7903 in VxD IFSMGR(01) +\n000137CF. The current application will be terminated.\n\n* Press any key to attempt to continue.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
+    'An exception 0D has occurred at 0028:C004D5F0 in VxD VFAT(01) +\n0000B750. It may be possible to continue normally.\n\n* Press any key to attempt to continue.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
+    'A fatal exception 0E has occurred at 0028:C001A34B in VxD VMM(01) +\n0001934B. The current application will be terminated.\n\n* Press any key to terminate the current application.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
+    'Unable to write to drive C:\nData or files may be lost.\n\n* Press any key to attempt to continue.\n* Press CTRL+ALT+DEL to restart your computer. You will\n  lose any unsaved information in all applications.\n\nPress any key to continue _',
   ],
+  errorTiming: { quietMs: 5 * 60 * 1000, spreadMs: 20 * 60 * 1000 },
   randomErrors: [
     {
       title: 'Explorer',
@@ -23,29 +30,49 @@ const config = {
       icon: 'error',
     },
     {
-      title: 'DrWatson Postmortem Debugger',
-      text: 'An application error has occurred and an application error log is being generated.\n\nException: access violation (0xc0000005), Address: 0x77f9f3d1',
+      title: 'Dr. Watson',
+      text: 'Dr. Watson was unable to create a snapshot. Close some programs to free memory, and then try again.',
       icon: 'error',
     },
     {
       title: 'Windoes Update',
-      text: 'Windoes Update has encountered an error and needs to close. We are sorry for the inconvenience. Error code: 0x80072EFD',
+      text: 'Cannot display the page. A connection with the server could not be established. Check your connection settings and try again.',
       icon: 'warning',
     },
     {
       title: 'System Resources',
-      text: 'Warning: Your system is running low on system resources. To correct this, close some windoes.',
+      text: 'There is not enough memory available to run this program. Quit one or more programs, and then try again.',
       icon: 'warning',
     },
     {
       title: 'Internet Explorer',
-      text: 'Internet Explorer has encountered a problem and needs to close. We are sorry for the inconvenience.',
+      text: 'This program has performed an illegal operation and will be shut down.\n\nIEXPLORE caused an invalid page fault in module MSHTML.DLL at 0167:7AE01F34.',
       icon: 'error',
     },
     {
       title: 'Disk Cleanup',
       text: 'The disk cleanup utility could not free any space. Your hard drive may be full.',
       icon: 'info',
+    },
+    {
+      title: 'Explorer',
+      text: 'EXPLORER caused an invalid page fault in module KERNEL32.DLL at 0177:BFF9DB61.',
+      icon: 'error',
+    },
+    {
+      title: 'Copying',
+      text: 'Cannot copy file: The device is not ready.',
+      icon: 'error',
+    },
+    {
+      title: 'Dial-Up Networking',
+      text: 'Error 680: There is no dial tone.\n\nMake sure your modem is connected to the phone line properly.',
+      icon: 'error',
+    },
+    {
+      title: 'Spool32',
+      text: 'SPOOL32 caused a general protection fault in module GDI.EXE at 0001:000047EF.',
+      icon: 'error',
     },
   ],
 };
