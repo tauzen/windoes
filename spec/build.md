@@ -18,23 +18,21 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup from `spec/quality/2026-11.md`: dead code, state docs, taskbar height, blue screen, menus, dialogs, window menu bars (issue #166) and the palette landed. The app table runs now, before the program icons, because it collapses the per-app icon classes.
-- Icons (owner request): the review (F036) ranked seven slices; the core shell icons landed (F037). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Slices run one at a time, because they share the icon CSS.
+- Shell cleanup from `spec/quality/2026-11.md`: every finding except the window chrome stylesheet has landed, last the one app table (F031). The stylesheet split runs now; a new quality pass is due after twenty landings.
+- Icons (owner request): core icons, taskbar glyphs, Explorer items and toolbars landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Start menu icons run now; program icons and the unused-file cleanup follow, one at a time, because they share the icon CSS.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F040-start-menu-icons-match-windows-98` (🟠 ACTIVE): Start menu icons match Windows 98
+- `F027-window-chrome-has-its-own-stylesheet` (🟠 ACTIVE): Window chrome has its own stylesheet
+
 ## NEXT
-
-Shell cleanup from `spec/quality/2026-11.md`, in order.
-
-- `F027-window-chrome-has-its-own-stylesheet` (PLANNED): window chrome in its own stylesheet; after F031, which edits the caption icon rules it moves.
 
 Icons, owner request.
 
-- `F040-start-menu-icons-match-windows-98` (PLANNED): correct Start menu icons; after F031, which rewrites the Start menu config and icon rules.
-- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons; after F040 and the app table (F031).
+- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons, one per app table entry; after F040.
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
 
 ## PROVEN

@@ -1,0 +1,3 @@
+# Outcome
+
+Each built-in app is one entry in `windoes/apps.js` (id, label, icons, launch handler or page, Run commands, desktop id, Start menu place), and the desktop, Start menu, Run dialog, captions, task buttons and Quick Launch read it; `launchApp(id)` opens every app. The per-surface handler lists, `runActions` and the four CSS icon class families are gone; icons read one `--app-icon` value. Merged in PR #179 (`21d9024`). Five shared shell icons still appear twice for non-app uses such as folders and the Shut Down dialog. The first job stopped on a provider rate limit; a resumed job redid the work.
