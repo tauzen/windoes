@@ -8,7 +8,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## POLICY
 
-- Models (owner, 2026-12-06): every role runs `--engine omp --provider openai-codex --model gpt-6.1-sol`.
+- Models (owner, 2026-12-06): every role runs `--engine omp --provider anthropic --model claude-opus-5-5`.
 - Thinking (owner, 2026-12-06): every role runs `--thinking medium`: coordinator, workers including hard tickets and repairs, reviewers, keeper, scout, quality, picture, research and judge.
 - Quota: if the selected model cannot run, preserve the work and ask the owner. Do not substitute a model.
 - Publish: one pull request per feature. Independent changes target `main`; use stacked PRs only for true dependencies, after CI runs for PRs targeting feature branches. The coordinator opens PRs after checks (and review, where required) pass; the owner merges. Workers never push. Planning-only commits (changes only under `spec/`) go straight to `main` from `limen/work` after `prettier --check spec` passes; any commit that touches another path needs a PR. Never push code to `main` directly.
@@ -28,7 +28,9 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟠 ACTIVE): Random crashes read like Windows 98 and come less predictably
 - `F054-icon-tests-check-size-not-the-css-file-mapping` (🟠 ACTIVE): Icon tests check size, not the CSS file mapping
+- `F053-desktop-icon-positions-and-selection-are-store-state` (🟠 ACTIVE): Desktop icon positions and selection are store state
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟠 ACTIVE): The BIOS and blue screens draw in our own text-mode pixel face
+- `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟠 ACTIVE): Every menu renders items from data and closes the same way
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟠 ACTIVE): Shell code holds no dead state, handles or restated app labels
 
 ## NEXT
@@ -40,11 +42,11 @@ Icons, owner request.
 Shell cleanup from `spec/quality/2026-12.md`.
 
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels`: remove dead state, handles and restated labels; run alongside the text-mode face and crash timing changes.
-- `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
+- `F047-every-menu-renders-items-from-data-and-closes-the-same-way`: one item renderer; Start menu closes like other menus; runs beside the desktop slice (F053); no desktop position or selection changes.
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after the text-mode face (F050), which edits the font builder, and the icon test cleanup (F054).
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face`: draw our own 8 x 16 face; keep font build and styles separate from crash messages and scheduling.
-- `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F052, F040 and F046, which edit the same stylesheets.
-- `F053-desktop-icon-positions-and-selection-are-store-state` (PLANNED): desktop slice; after F046.
+- `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after the text-mode face (F050), which edits the same `:root` block.
+- `F053-desktop-icon-positions-and-selection-are-store-state`: desktop slice; runs beside the menu renderer (F047); no context-menu item changes.
 - `F054-icon-tests-check-size-not-the-css-file-mapping`: preserve natural-size and loading checks; drop repeated CSS file mappings.
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably`: 98 wording, more messages and longer random intervals; keep blue screen font and layout unchanged.
 
