@@ -8,7 +8,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## POLICY
 
-- Models: every role runs `--engine omp --provider anthropic --model claude-opus-5-5`.
+- Models (owner, 2026-12-06): every role runs `--engine omp --provider openai-codex --model gpt-6.1-terra`.
 - Thinking (owner, 2026-12-06): every role runs `--thinking medium`: coordinator, workers including hard tickets and repairs, reviewers, keeper, scout, quality, picture, research and judge.
 - Quota: if the selected model cannot run, preserve the work and ask the owner. Do not substitute a model.
 - Publish: one pull request per feature. Independent changes target `main`; use stacked PRs only for true dependencies, after CI runs for PRs targeting feature branches. The coordinator opens PRs after checks (and review, where required) pass; the owner merges. Workers never push. Planning-only commits (changes only under `spec/`) go straight to `main` from `limen/work` after `prettier --check spec` passes; any commit that touches another path needs a PR. Never push code to `main` directly.
