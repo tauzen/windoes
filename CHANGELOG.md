@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The Explorer, My Computer and Internet Explorer toolbars show original 20 px
+  pixel icons drawn for Windoes: grey at rest, colour on hover and embossed
+  when disabled, in place of a faded greyscale set.
+- The drives, Control Panel, folders and documents inside My Computer and
+  Explorer, the address bar icons and the Open/Save dialog rows are original
+  pixel icons drawn for Windoes. Local Disk (C:) is a flat grey drive.
 - The Start button flag, the Quick Launch Show Desktop button, the tray volume
   icon and the Internet zone globe in the browser status bar are original
   16 px pixel glyphs drawn for Windoes, in place of CSS shapes. Status bar
@@ -70,6 +76,9 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- Arrange Icons returns the desktop icons to their default column order, and
+  Line Up Icons snaps each one to the nearest free grid cell. Both survive a
+  reload.
 - Every window menu bar opens a Windows 98 dropdown: My Computer and folders,
   Recycle Bin, Notepad, Internet Explorer and app windows. Close, Back,
   Forward, Up One Level, Refresh, Stop, Home Page, the IE favorites, Notepad's
