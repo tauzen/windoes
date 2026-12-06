@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-06
 ---
 
 # F045 · Shell code holds no dead state, handles or restated app labels

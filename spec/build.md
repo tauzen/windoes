@@ -32,7 +32,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟠 ACTIVE): Desktop icon positions and selection are store state
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟠 ACTIVE): The BIOS and blue screens draw in our own text-mode pixel face
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟠 ACTIVE): Every menu renders items from data and closes the same way
-- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟠 ACTIVE): Shell code holds no dead state, handles or restated app labels
 
 ## NEXT
 
@@ -59,11 +58,11 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟢 PROVEN): Boot and blue screen rules have their own stylesheet; landed 2026-12-06
 - `F048-sizes-shared-with-css-are-read-from-css` (🟢 PROVEN): Sizes shared with CSS are read from CSS; landed 2026-12-06
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟢 PROVEN): Taskbar behaviour lives in the taskbar; landed 2026-12-06
+- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟢 PROVEN): Shell code holds no dead state, handles or restated app labels; landed 2026-12-06
 - `F042-program-icons-are-our-own-98-style-art` (🟢 PROVEN): Program icons are our own 98-style art; landed 2026-12-06
 - `F040-start-menu-icons-match-windows-98` (🟢 PROVEN): Start menu icons match Windows 98; landed 2026-12-06
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟢 PROVEN): Explorer and Internet Explorer toolbars use 98-style icons; landed 2026-12-06
 - `F031-a-built-in-app-is-added-in-one-table` (🟢 PROVEN): A built-in app is added in one table; landed 2026-12-06
 - `F027-window-chrome-has-its-own-stylesheet` (🟢 PROVEN): Window chrome has its own stylesheet; landed 2026-12-06
-- `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟢 PROVEN): Commits in job worktrees pass the pre-commit hook; landed 2026-12-05
-- 2026-12: 16 landed. spec/features/done/2026-12/
+- 2026-12: 17 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
