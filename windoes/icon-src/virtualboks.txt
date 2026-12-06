@@ -1,0 +1,30 @@
+# VirtualBoks: a monitor running a guest system, with a box badge.
+# Drawn for Windoes on this grid; not traced, extracted or converted from any icon.
+# Frame 16 is the small icon; the large icon stays virtualboks.svg.
+color . none
+color k #000000
+color n #000080
+color s #C0C0C0
+color g #808080
+color l #00FF00
+color b #0000FF
+color c #00FFFF
+color w #FFFFFF
+
+frame 16
+kkkkkkkkkkkkkkk.
+kwwwwwwwwwwwwwk.
+kwnnnnnnnnnnnsk.
+kwnsssssnnnnnsk.
+kwnnnnnnnnnnnsk.
+kwnsssssssnnnsk.
+kwnnnnnnnnnnnsk.
+kwnlnnnnnnnnnsk.
+kwnnnnnnnnnkkkkk
+kwsssssssskbbbbk
+kkkkkkkkkkkkkkck
+.....gggggkcccck
+.....gggggkcccck
+...ksssssskkkkkk
+...kkkkkkkkk....
+................

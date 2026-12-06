@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Notepad, Paint, WordPad, ASCII Runner, Minesweeper, Solitaire, Winamp and
+  Minecraft have original Windows 98-style pixel icons drawn for Windoes, at
+  32 px and 16 px with no scaling blur; VirtualBoks gains a 16 px drawing.
+  ASCII Runner shows its own icon instead of a display-settings picture.
+  Winamp and Minecraft keep their recognisable marks, drawn freehand. An app
+  without its own icon shows a plain program-window icon.
 - The Explorer, My Computer and Internet Explorer toolbars show original 20 px
   pixel icons drawn for Windoes: grey at rest, colour on hover and embossed
   when disabled, in place of a faded greyscale set.
