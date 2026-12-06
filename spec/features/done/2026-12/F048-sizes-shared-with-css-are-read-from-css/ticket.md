@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-06
 ---
 
 # F048 · Sizes shared with CSS are read from CSS
