@@ -186,33 +186,6 @@ test('a window menu closes when its window closes or minimizes, not when another
   );
 });
 
-test('NOTEPAD_SAVE_DIALOG_OPEN opens dialog with custom path', async () => {
-  const { reduce } = await loadReducerModule();
-  const next = reduce(await freshState(), {
-    type: 'NOTEPAD_SAVE_DIALOG_OPEN',
-    path: '/C:/My Documents/foo.txt',
-  });
-  assert.equal(next.notepad.saveDialogOpen, true);
-  assert.equal(next.notepad.saveDialogPath, '/C:/My Documents/foo.txt');
-});
-
-test('NOTEPAD_SAVE_DIALOG_SET_PATH updates dialog path', async () => {
-  const { reduce } = await loadReducerModule();
-  const next = reduce(await freshState(), {
-    type: 'NOTEPAD_SAVE_DIALOG_SET_PATH',
-    path: '/C:/tmp.txt',
-  });
-  assert.equal(next.notepad.saveDialogPath, '/C:/tmp.txt');
-});
-
-test('NOTEPAD_SAVE_DIALOG_CLOSE closes open dialog', async () => {
-  const { reduce } = await loadReducerModule();
-  const current = await freshState();
-  current.notepad.saveDialogOpen = true;
-  const next = reduce(current, { type: 'NOTEPAD_SAVE_DIALOG_CLOSE' });
-  assert.equal(next.notepad.saveDialogOpen, false);
-});
-
 test('SHUTDOWN_DIALOG_OPEN opens shutdown dialog', async () => {
   const { reduce } = await loadReducerModule();
   const next = reduce(await freshState(), { type: 'SHUTDOWN_DIALOG_OPEN' });

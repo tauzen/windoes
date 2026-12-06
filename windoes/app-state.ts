@@ -86,7 +86,6 @@ const WindoesApp = {
   errorDialog: {},
   browser: {},
   ui: {},
-  notepadDialogs: {},
   fileChooser: {},
 };
 

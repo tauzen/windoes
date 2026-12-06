@@ -23,12 +23,10 @@ export default function ErrorDialog() {
 
   useEffect(() => {
     WindoesApp.errorDialog.show = show;
-    WindoesApp.errorDialog.hide = hide;
     WindoesApp.errorDialog.isOpen = () => isOpen;
 
     return () => {
       delete WindoesApp.errorDialog.show;
-      delete WindoesApp.errorDialog.hide;
       delete WindoesApp.errorDialog.isOpen;
     };
   }, [isOpen]);

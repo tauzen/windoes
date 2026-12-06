@@ -2,6 +2,7 @@
 // My Computer Window — VirtualFS-backed explorer
 // ══════════════════════════════════════════════
 import WindoesApp from './app-state.js';
+import { appById } from './apps.js';
 import { basename } from './virtual-fs.js';
 import {
   getNavigationViewState,
@@ -68,7 +69,7 @@ function folderViewMenu(refresh) {
 // rather than a DOM `textContent` mutation, so the titlebar stays in sync with
 // state automatically.
 function notepadTitleFor(filePath) {
-  return filePath ? `${basename(filePath)} - Notepad` : 'Untitled - Notepad';
+  return `${filePath ? basename(filePath) : 'Untitled'} - ${appById('notepad').label}`;
 }
 
 function NotepadTitleText() {
@@ -79,7 +80,7 @@ function NotepadTitleText() {
 WindoesApp.WindowManager.register('myComputer', {
   template: {
     id: 'myComputerWindow',
-    ariaLabel: 'My Computer',
+    ariaLabel: appById('myComputer').label,
     title: <MyComputerTitleText />,
     app: 'myComputer',
     titleSpanId: 'explorerTitleSpan',
@@ -120,7 +121,7 @@ WindoesApp.WindowManager.register('myComputer', {
           { label: 'Home Page' },
           { label: 'Search the Web' },
           MENU_SEPARATOR,
-          { label: 'My Computer', onSelect: () => navigateTo(null) },
+          { label: appById('myComputer').label, onSelect: () => navigateTo(null) },
         ],
       },
       {
@@ -134,7 +135,7 @@ WindoesApp.WindowManager.register('myComputer', {
     statusBar: (
       <>
         <MyComputerStatusLeft />
-        <span className="status-right">My Computer</span>
+        <span className="status-right">{appById('myComputer').label}</span>
       </>
     ),
     useSharedWindowComponent: true,
@@ -155,7 +156,10 @@ function openMyComputer() {
     })
     .catch((error) => {
       WindoesApp.errorDialog.show(
-        describeFsError(error, { title: 'My Computer', action: 'open My Computer' })
+        describeFsError(error, {
+          title: appById('myComputer').label,
+          action: `open ${appById('myComputer').label}`,
+        })
       );
     });
 }
@@ -167,7 +171,7 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
   template: {
     id: 'notepadWindow',
     className: 'notepad-window',
-    ariaLabel: 'Notepad',
+    ariaLabel: appById('notepad').label,
     title: <NotepadTitleText />,
     app: 'notepad',
     titleSpanId: 'notepadTitle',
@@ -214,7 +218,7 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
       },
       {
         label: 'Help',
-        items: [{ label: 'Help Topics' }, MENU_SEPARATOR, aboutItem('Notepad')],
+        items: [{ label: 'Help Topics' }, MENU_SEPARATOR, aboutItem(appById('notepad').label)],
       },
     ],
     view: <textarea className="notepad-textarea" id="notepadText" spellCheck={false}></textarea>,
@@ -378,7 +382,7 @@ WindoesApp.WindowManager.register('recycleBin', {
       {
         label: 'File',
         items: [
-          { label: 'Empty Recycle Bin' },
+          { label: `Empty ${appById('recycleBin').label}` },
           MENU_SEPARATOR,
           { label: 'Delete' },
           { label: 'Properties' },
@@ -393,7 +397,7 @@ WindoesApp.WindowManager.register('recycleBin', {
     view: (
       <div className="folder-view recycle-bin-empty">
         <div className="explorer-empty">
-          <div className="recycle-bin-empty-text">Recycle Bin is empty.</div>
+          <div className="recycle-bin-empty-text">{appById('recycleBin').label} is empty.</div>
         </div>
       </div>
     ),

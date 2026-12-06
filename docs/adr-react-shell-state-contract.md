@@ -45,18 +45,19 @@ It is unit-tested in isolation (`tests/node/reducer.test.js`).
 `initialState` (`app-state-reducer.mjs`) defines the contract. New shell state
 belongs in one of these slices, not in module-level variables or the DOM:
 
-| Slice      | Owns                                                                |
-| ---------- | ------------------------------------------------------------------- |
-| `boot`     | BIOS/splash boot phases and progress.                               |
-| `menus`    | Start menu, Programs and Games submenu open flags.                  |
-| `dialogs`  | Shut Down dialog and "safe to turn off" screen visibility.          |
-| `windows`  | `stack`, `focusedId`, and `byId` window records (the window model). |
-| `explorer` | Explorer context-menu open flag, position and selected item.        |
-| `notepad`  | Notepad file-menu, save-dialog, and current document path.          |
-| `browser`  | IE history, plus the window title / status / task-button label.     |
-| `app`      | Generic app window's title / status / task-button label.            |
-| `paint`    | Paint window title and task-button label.                           |
-| `bsod`     | Blue screen visibility, body text and footer prompt.                |
+| Slice        | Owns                                                                |
+| ------------ | ------------------------------------------------------------------- |
+| `boot`       | BIOS/splash boot phases and progress.                               |
+| `menus`      | Start menu, Programs and Games submenu open flags.                  |
+| `dialogs`    | Shut Down dialog and "safe to turn off" screen visibility.          |
+| `windows`    | `stack`, `focusedId`, and `byId` window records (the window model). |
+| `windowMenu` | Window menu owner, index, position and keyboard-open flag.          |
+| `explorer`   | Explorer context-menu open flag, position and selected item.        |
+| `notepad`    | Current document path.                                              |
+| `browser`    | IE history, plus the window title / status / task-button label.     |
+| `app`        | Generic app window's title / status / task-button label.            |
+| `paint`      | Paint window title and task-button label.                           |
+| `bsod`       | Blue screen visibility, body text and footer prompt.                |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -94,8 +95,7 @@ Action types in use today, grouped by slice:
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **windowMenu**: `WINDOW_MENU_OPEN`, `WINDOW_MENU_CLOSE`
 - **explorer**: `EXPLORER_CONTEXT_OPEN`, `EXPLORER_CONTEXT_CLOSE`
-- **notepad**: `NOTEPAD_SAVE_DIALOG_OPEN`, `NOTEPAD_SAVE_DIALOG_CLOSE`,
-  `NOTEPAD_SAVE_DIALOG_SET_PATH`, `NOTEPAD_SET_FILE_PATH`
+- **notepad**: `NOTEPAD_SET_FILE_PATH`
 - **browser**: `BROWSER_NAVIGATE`, `BROWSER_BACK`, `BROWSER_FORWARD`,
   `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`

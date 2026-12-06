@@ -14,6 +14,8 @@ All notable changes to this project are documented in this file.
   ASCII Runner shows its own icon instead of a display-settings picture.
   Winamp and Minecraft keep their recognisable marks, drawn freehand. An app
   without its own icon shows a plain program-window icon.
+- Shell window templates read app names from the app table. Removed unused
+  Notepad save-dialog state and unused service handles without changing shell behaviour.
 - The Explorer, My Computer and Internet Explorer toolbars show original 20 px
   pixel icons drawn for Windoes: grey at rest, colour on hover and embossed
   when disabled, in place of a faded greyscale set.
