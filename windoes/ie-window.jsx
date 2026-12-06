@@ -17,6 +17,7 @@ import {
   IE_TASK_LABEL_TRUNCATE_LEN,
 } from './constants.js';
 import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
+import fontStylesUrl from './styles/fonts.css?url';
 
 const FAVORITES = ['https://example.com', 'https://archive.org', 'https://wikipedia.org'];
 
@@ -225,10 +226,12 @@ function escapeHtml(text) {
 }
 
 function cannotDisplayPage(displayUrl) {
+  const uiFont = escapeHtml(getComputedStyle(document.body).fontFamily).replace(/"/g, '&quot;');
   return [
-    '<!doctype html><html><head><title>The page cannot be displayed</title></head>',
-    '<body style="font-family: Tahoma, Arial, sans-serif; font-size: 13px; margin: 24px;">',
-    '<h2 style="font-size: 16px;">The page cannot be displayed</h2>',
+    '<!doctype html><html><head><title>The page cannot be displayed</title>',
+    `<link rel="stylesheet" href="${fontStylesUrl}"></head>`,
+    `<body style="font-family: ${uiFont}; font-size: 11px; margin: 24px;">`,
+    '<h2 style="font-size: 22px;">The page cannot be displayed</h2>',
     '<p>The page you are looking for is currently unavailable.</p>',
     '<hr style="border: 0; border-top: 1px solid #c0c0c0;">',
     `<p style="color: #808080;">Cannot find file: ${escapeHtml(displayUrl)}</p>`,

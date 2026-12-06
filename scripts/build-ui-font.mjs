@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Builds the Windoes pixel fonts from their text pixel sources: the shell UI
- * font, Windoes Sans, and the Notepad text font, Windoes Mono.
+ * Builds the Windoes pixel fonts from text pixel sources: Windoes Sans (UI),
+ * Windoes Mono (Notepad) and Windoes Text (BIOS and blue screens).
  *
  *   node scripts/build-ui-font.mjs                  write public/fonts/ from font-src/
  *   node scripts/build-ui-font.mjs --check          fail when public/fonts/ differs from a fresh build
@@ -19,14 +19,16 @@
  *   weight N        CSS / OS/2 weight class
  *   pitch fixed     optional: every glyph must have the same width, and the
  *                   font is marked monospaced
+ *   charset ascii   optional: require only printable ASCII, not Latin-1
+ *   grid R B E      optional: row count, last row above baseline and em pixels;
+ *                   defaults to 13 10 11. Set before the glyphs. Text uses 16 13 16.
  *   glyph X         a glyph for the single character X, the word `space`, or
- *                   `U+XXXX`; 13 grid rows follow, all one width, '#' ink and
- *                   '.' empty. The width is the advance. Rows 0-10 sit above
- *                   the baseline, rows 11-12 below it.
+ *                   `U+XXXX`; R grid rows follow, all one width, '#' ink and
+ *                   '.' empty. The width is the advance.
  *
- * One grid pixel is one CSS pixel at 11 px (the em is 11 pixels), so at
- * 11 px every outline edge falls on a device pixel boundary and the glyphs
- * rasterize with no partial coverage. The outlines are the pixel squares
+ * One grid pixel is one CSS pixel at the face's native em size (11 px for
+ * Sans and Mono, 16 px for Text). Every outline edge then falls on a device
+ * pixel boundary and rasterizes with no partial coverage. Pixel squares are
  * merged into polygons; there are no curves and no hints. Each glyph is also
  * a COLR colour glyph in the text colour: browsers draw colour glyphs with
  * greyscale coverage, so sub-pixel (LCD, ClearType) filtering cannot add
@@ -50,9 +52,6 @@ const ROWS = 13;
 const BASELINE_ROW = 10; // the last row above the baseline
 const EM_PIXELS = 11;
 const UNIT = 100; // font units per pixel
-const UPM = EM_PIXELS * UNIT;
-const ASCENT = (BASELINE_ROW + 1) * UNIT;
-const DESCENT = (ROWS - BASELINE_ROW - 1) * UNIT;
 const VERSION = '1.000';
 // head.created / head.modified: fixed so builds are reproducible (2026-11-29).
 const BUILD_DATE = Math.floor(Date.UTC(2026, 10, 29) / 1000) + 2082844800;
@@ -64,7 +63,18 @@ export const REQUIRED = [...range(0x20, 0x7e), ...range(0xa0, 0xff)];
 // ── Source ─────────────────────────────────────────────────────────────────
 
 export function parseFace(file, text) {
-  const face = { file, family: null, style: null, weight: null, fixed: false, glyphs: [] };
+  const face = {
+    file,
+    family: null,
+    style: null,
+    weight: null,
+    fixed: false,
+    glyphs: [],
+    rows: ROWS,
+    baseline: BASELINE_ROW,
+    em: EM_PIXELS,
+    ascii: false,
+  };
   const fail = (line, msg) => {
     throw new Error(`${file}:${line}: ${msg}`);
   };
@@ -78,7 +88,20 @@ export function parseFace(file, text) {
     else if (word === 'style') face.style = arg;
     else if (word === 'weight') face.weight = Number(arg);
     else if (line === 'pitch fixed') face.fixed = true;
-    else if (word === 'glyph') {
+    else if (line === 'charset ascii') face.ascii = true;
+    else if (word === 'grid') {
+      const [rows, baseline, em] = rest.map(Number);
+      if (
+        rest.length !== 3 ||
+        ![rows, baseline, em].every(Number.isInteger) ||
+        rows < 1 ||
+        baseline < 0 ||
+        baseline >= rows ||
+        em < 1
+      )
+        fail(i + 1, 'grid needs row count, baseline row and em pixels');
+      Object.assign(face, { rows, baseline, em });
+    } else if (word === 'glyph') {
       const cp =
         arg === 'space'
           ? 0x20
@@ -87,19 +110,21 @@ export function parseFace(file, text) {
             : [...arg].length === 1
               ? arg.codePointAt(0)
               : fail(i + 1, `glyph needs one character, 'space' or U+XXXX, not '${arg}'`);
-      const rows = lines.slice(i + 1, i + 1 + ROWS).map((r) => r.trimEnd());
-      if (rows.length < ROWS || rows.some((r) => !/^[#.]+$/.test(r)))
-        fail(i + 1, `glyph ${arg} needs ${ROWS} rows of '#' and '.'`);
+      const rows = lines.slice(i + 1, i + 1 + face.rows).map((r) => r.trimEnd());
+      if (rows.length < face.rows || rows.some((r) => !/^[#.]+$/.test(r)))
+        fail(i + 1, `glyph ${arg} needs ${face.rows} rows of '#' and '.'`);
       if (rows.some((r) => r.length !== rows[0].length))
         fail(i + 1, `glyph ${arg} rows differ in width`);
       if (face.glyphs.some((g) => g.cp === cp)) fail(i + 1, `glyph ${arg} is defined twice`);
       face.glyphs.push({ cp, rows, width: rows[0].length });
-      i += ROWS;
+      i += face.rows;
     } else fail(i + 1, `unknown directive '${word}'`);
   }
   if (!face.family || !face.style || !(face.weight > 0))
     fail(1, 'family, style and weight are required');
-  const missing = REQUIRED.filter((cp) => !face.glyphs.some((g) => g.cp === cp));
+  const missing = (face.ascii ? range(0x20, 0x7e) : REQUIRED).filter(
+    (cp) => !face.glyphs.some((g) => g.cp === cp)
+  );
   if (missing.length)
     fail(1, `missing glyphs: ${missing.map((cp) => String.fromCodePoint(cp)).join(' ')}`);
   if (face.fixed) {
@@ -136,13 +161,13 @@ export function readFaces(srcDir = SRC_DIR) {
  * Trace the ink pixels of a glyph into closed polygons, clockwise around ink
  * (TrueType winding), in font units with y up and the baseline at 0.
  */
-export function traceContours(rows) {
+export function traceContours(rows, baseline = BASELINE_ROW) {
   const ink = (x, r) => r >= 0 && r < rows.length && x >= 0 && rows[r][x] === '#';
   const edges = [];
   for (let r = 0; r < rows.length; r++) {
     for (let x = 0; x < rows[r].length; x++) {
       if (!ink(x, r)) continue;
-      const yb = BASELINE_ROW - r;
+      const yb = baseline - r;
       const yt = yb + 1;
       if (!ink(x - 1, r)) edges.push([x, yb, x, yt]);
       if (!ink(x, r - 1)) edges.push([x, yt, x + 1, yt]);
@@ -371,12 +396,17 @@ function cmapTable(glyphs) {
 
 /** Build the TrueType (sfnt) tables of one face. */
 export function buildTables(face) {
+  const upm = face.em * UNIT;
+  const ascent = (face.baseline + 1) * UNIT;
+  const descent = (face.rows - face.baseline - 1) * UNIT;
   // A fixed-pitch face draws .notdef in its one cell width.
   const cell = face.fixed ? face.glyphs[0].width : NOTDEF_ROWS[0].length;
-  const notdef = NOTDEF_ROWS.map((r) => r.padEnd(cell, '.').slice(0, cell));
+  const notdef = Array.from({ length: face.rows }, (_, r) =>
+    (NOTDEF_ROWS[r] || '').padEnd(cell, '.').slice(0, cell)
+  );
   const glyphs = [{ rows: notdef, width: cell }, ...face.glyphs];
   const base = glyphs.map((g) => ({
-    ...encodeGlyph(traceContours(g.rows)),
+    ...encodeGlyph(traceContours(g.rows, face.baseline)),
     advance: g.width * UNIT,
   }));
   // Every inked glyph is also a one-layer colour glyph (COLR) painted in the
@@ -409,7 +439,7 @@ export function buildTables(face) {
     .u32(0) // checkSumAdjustment, set after assembly
     .u32(0x5f0f3cf5)
     .u16(0b1001) // baseline at y=0, integer ppem
-    .u16(UPM)
+    .u16(upm)
     .u32(0)
     .u32(BUILD_DATE)
     .u32(0)
@@ -419,7 +449,7 @@ export function buildTables(face) {
     .i16(xMax)
     .i16(yMax)
     .u16(bold ? 1 : 0)
-    .u16(EM_PIXELS)
+    .u16(face.em)
     .i16(2)
     .i16(1) // long loca offsets
     .i16(0)
@@ -427,8 +457,8 @@ export function buildTables(face) {
 
   const hhea = new Writer()
     .u32(0x00010000)
-    .i16(ASCENT)
-    .i16(-DESCENT)
+    .i16(ascent)
+    .i16(-descent)
     .i16(0)
     .u16(advanceMax)
     .i16(Math.min(...inked.map((g) => g.bbox[0])))
@@ -466,8 +496,12 @@ export function buildTables(face) {
     .u16(0)
     .done();
 
-  const xHeight = 6 * UNIT;
-  const capHeight = 8 * UNIT;
+  const inkHeight = (cp) => {
+    const bbox = base[face.glyphs.findIndex((g) => g.cp === cp) + 1].bbox;
+    return bbox[3] - bbox[1];
+  };
+  const xHeight = inkHeight(0x78);
+  const capHeight = inkHeight(0x48);
   const os2 = new Writer()
     .u16(4)
     .i16(Math.round(base.reduce((s, g) => s + g.advance, 0) / base.length))
@@ -495,11 +529,11 @@ export function buildTables(face) {
     .u16((bold ? 0x20 : 0x40) | 0x80) // BOLD or REGULAR, USE_TYPO_METRICS
     .u16(face.glyphs[0].cp)
     .u16(Math.min(0xffff, face.glyphs[face.glyphs.length - 1].cp))
-    .i16(ASCENT)
-    .i16(-DESCENT)
+    .i16(ascent)
+    .i16(-descent)
     .i16(0)
-    .u16(ASCENT)
-    .u16(DESCENT)
+    .u16(ascent)
+    .u16(descent)
     .u32(1) // code page 1252, Latin 1
     .u32(0)
     .i16(xHeight)
@@ -682,12 +716,12 @@ export function renderPreview(faces) {
     return l.cps.reduce((s, cp) => s + map.get(cp).width + l.gap, 0);
   };
   const w = Math.max(...lines.map(widthOf)) + 8;
-  const h = lines.length * (ROWS + 2) + 8;
+  const h = lines.reduce((sum, l) => sum + l.face.rows + 2, 8);
   const pixels = new Uint8Array(w * h * 4).fill(255);
-  lines.forEach((l, li) => {
+  let top = 4;
+  lines.forEach((l) => {
     const map = byCp(l.face);
     let x = 4;
-    const top = 4 + li * (ROWS + 2);
     for (const cp of l.cps) {
       const g = map.get(cp);
       g.rows.forEach((row, r) =>
@@ -699,6 +733,7 @@ export function renderPreview(faces) {
       );
       x += g.width + l.gap;
     }
+    top += l.face.rows + 2;
   });
   return { w, h, pixels };
 }

@@ -73,19 +73,18 @@ function bootAssetsPlugin() {
 }
 
 /**
- * App frames run in an opaque origin (no `allow-same-origin`), so their own
- * `fetch`/XHR calls for files next to them (Winamp's `tracks.json`, the
- * VirtualBoks emulator core and firmware) are cross-origin. GitHub Pages
- * answers every file with `Access-Control-Allow-Origin: *`; this does the same
- * for the app files on the dev and preview servers. It is limited to
- * `applications/` so the dev server's source modules stay closed to other
- * sites (unlike `server.cors: true`).
+ * App frames and the IE error page run in an opaque origin (no
+ * `allow-same-origin`). Their fetches and web fonts are cross-origin.
+ * GitHub Pages answers every file with `Access-Control-Allow-Origin: *`;
+ * match that for public applications and fonts on dev and preview servers.
+ * Source modules stay closed to other sites (unlike `server.cors: true`).
  */
 function appsCorsPlugin() {
   const allowAppFiles = (server) => {
-    const prefix = `${server.config.base}applications/`;
+    const prefixes = ['applications/', 'fonts/'].map((path) => `${server.config.base}${path}`);
     server.middlewares.use((req, res, next) => {
-      if (req.url?.startsWith(prefix)) res.setHeader('Access-Control-Allow-Origin', '*');
+      if (prefixes.some((prefix) => req.url?.startsWith(prefix)))
+        res.setHeader('Access-Control-Allow-Origin', '*');
       next();
     });
   };

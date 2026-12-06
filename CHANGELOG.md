@@ -16,6 +16,9 @@ All notable changes to this project are documented in this file.
   without its own icon shows a plain program-window icon.
 - Shell window templates read app names from the app table. Removed unused
   Notepad save-dialog state and unused service handles without changing shell behaviour.
+- BIOS and blue screens use Windoes Text, our original 8 by 16 text-mode
+  pixel face, instead of OS-dependent fonts. Recycle Bin empty text and the
+  Internet Explorer error page use the shell's native UI font sizes.
 - The Explorer, My Computer and Internet Explorer toolbars show original 20 px
   pixel icons drawn for Windoes: grey at rest, colour on hover and embossed
   when disabled, in place of a faded greyscale set.

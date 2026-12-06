@@ -1,28 +1,5 @@
-/* ── Pixel fonts ──
-   Windoes Sans (shell UI) and Windoes Mono (Notepad text, fixed pitch) are
-   original pixel faces drawn for Windoes at the Windows 98 8 pt UI size: one
-   em is 11 px, so at 11 px (and 22 px) every edge falls on a device pixel.
-   Their glyphs are colour (COLR) glyphs in the text colour, which browsers
-   draw without sub-pixel filtering, so text has no grey or coloured fringes.
-   Source and build: windoes/font-src/ and scripts/build-ui-font.mjs. */
-@font-face {
-  font-family: 'Windoes Sans';
-  src: url('/fonts/windoes-sans-regular.woff') format('woff');
-  font-weight: 400;
-  font-display: block;
-}
-@font-face {
-  font-family: 'Windoes Sans';
-  src: url('/fonts/windoes-sans-bold.woff') format('woff');
-  font-weight: 700;
-  font-display: block;
-}
-@font-face {
-  font-family: 'Windoes Mono';
-  src: url('/fonts/windoes-mono-regular.woff') format('woff');
-  font-weight: 400;
-  font-display: block;
-}
+/* Sans and Mono use an 11 px em; Text uses native 8 by 16 text-mode cells. */
+@import './fonts.css';
 
 /* ── Windows 98 palette and 3D edges ──
    Colours are the Windows Standard scheme (Wine sysparams.c, 98.css).
@@ -32,6 +9,7 @@
 :root {
   --ui-font: 'Windoes Sans', sans-serif;
   --mono-font: 'Windoes Mono', monospace;
+  --text-mode-font: 'Windoes Text', monospace;
   --taskbar-height: 28px;
   --desktop: #008080;
   --button-face: #c0c0c0;
