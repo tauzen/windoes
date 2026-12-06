@@ -18,13 +18,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup from `spec/quality/2026-11.md`: every finding except the window chrome stylesheet has landed, last the one app table (F031). The stylesheet split runs now; a new quality pass is due after twenty landings.
+- Shell cleanup: every `spec/quality/2026-11.md` finding has landed except the window chrome stylesheet (F027, in review). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. A decision on the random crash timers (finding 13) waits on the owner.
 - Icons (owner request): core icons, taskbar glyphs, Explorer items and toolbars landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Start menu icons run now; program icons and the unused-file cleanup follow, one at a time, because they share the icon CSS.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F048-sizes-shared-with-css-are-read-from-css` (🟠 ACTIVE): Sizes shared with CSS are read from CSS
+- `F046-taskbar-behaviour-lives-in-the-taskbar` (🟠 ACTIVE): Taskbar behaviour lives in the taskbar
 - `F040-start-menu-icons-match-windows-98` (🟠 ACTIVE): Start menu icons match Windows 98
 - `F027-window-chrome-has-its-own-stylesheet` (🟠 ACTIVE): Window chrome has its own stylesheet
 
@@ -34,6 +36,19 @@ Icons, owner request.
 
 - `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons, one per app table entry; after F040.
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
+
+Shell cleanup from `spec/quality/2026-12.md`.
+
+- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (PLANNED): dead state, handles and restated labels; after F048, which edits `app-windows.jsx`.
+- `F046-taskbar-behaviour-lives-in-the-taskbar` (PLANNED): clock, volume and Show Desktop in the taskbar.
+- `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
+- `F048-sizes-shared-with-css-are-read-from-css` (PLANNED): drag reserve and view border read from CSS.
+- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds.
+- `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (PLANNED): our own 8 x 16 face; after F052.
+- `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F027.
+- `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (PLANNED): `boot.css`; after F027.
+- `F053-desktop-icon-positions-and-selection-are-store-state` (PLANNED): desktop slice; after F046.
+- `F054-icon-tests-check-size-not-the-css-file-mapping` (PLANNED): icon test checks size only; after F040.
 
 ## PROVEN
 

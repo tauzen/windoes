@@ -26,4 +26,4 @@ opened: 2026-11-29
 
 ## Notes
 
-Run after the redraw slices (F037–F042), so no slice still needs a file this deletes.
+Run after the redraw slices (F037–F042), so no slice still needs a file this deletes. The icon build writes four frames no shell code reads (`cd-drive-16`, `control-panel-16`, `floppy-drive-16`, `my-documents-32`; `spec/quality/2026-12.md`, finding 4): for each, either the shell uses it, as the 98 address bar shows a 16 px drive icon, or the frame leaves its source.
