@@ -9,11 +9,7 @@ import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
 import { makeDraggable } from './dragging.js';
 import { closeStartMenuBoilerplate, openWindowBoilerplate } from './launch-helpers.js';
-import {
-  APP_TASK_LABEL_MAX_LEN,
-  APP_TASK_LABEL_TRUNCATE_LEN,
-  VIEW_BORDER_PX,
-} from './constants.js';
+import { APP_TASK_LABEL_MAX_LEN, APP_TASK_LABEL_TRUNCATE_LEN } from './constants.js';
 import { VirtualFS, normalizePath } from './virtual-fs.js';
 import { once } from './once.mjs';
 import { CLOSE_ITEM, MENU_SEPARATOR, aboutItem } from './shell/WindowMenuBar.jsx';
@@ -387,14 +383,28 @@ function openPaint(options = {}) {
   openWindowBoilerplate('paint');
 }
 
+// Padding plus border of an element on each axis, from its computed style.
+function boxInsets(el) {
+  const style = getComputedStyle(el);
+  const px = (prop) => parseFloat(style[prop]) || 0;
+  return {
+    x: px('paddingLeft') + px('paddingRight') + px('borderLeftWidth') + px('borderRightWidth'),
+    y: px('paddingTop') + px('paddingBottom') + px('borderTopWidth') + px('borderBottomWidth'),
+  };
+}
+
+// Sizes the window so its `.view` content box, which the iframe fills, is
+// exactly the size the app reported.
 function resizeWindowFromIframe(config, width, height) {
   if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
     return;
   }
 
+  const windowInsets = boxInsets(config.el);
+  const viewInsets = boxInsets(config.el.querySelector('.view'));
   const titlebarHeight = config.el.querySelector('.titlebar')?.offsetHeight || 0;
-  config.el.style.width = width + VIEW_BORDER_PX + 'px';
-  config.el.style.height = height + titlebarHeight + VIEW_BORDER_PX + 'px';
+  config.el.style.width = width + windowInsets.x + viewInsets.x + 'px';
+  config.el.style.height = height + titlebarHeight + windowInsets.y + viewInsets.y + 'px';
 }
 
 const winampFrame = winampConfig.el.querySelector('#winampFrame');

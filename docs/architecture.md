@@ -55,8 +55,8 @@ Embedded apps (standalone, in iframes)
   shell windows. Window records live in the `windows` slice (`stack`,
   `focusedId`, `byId`); focus and z-index are derived from stack order.
 - `windoes/dragging.js` implements pointer-driven window dragging, clamped to
-  keep a window above the taskbar (`TASKBAR_DRAG_RESERVE_PX`) and partly
-  on-screen (`DRAG_MIN_VISIBLE_PX`).
+  keep a window's whole title bar above the rendered taskbar and partly on-screen
+  (`DRAG_MIN_VISIBLE_PX`).
 
 ## Built-in apps (windowed shell features)
 

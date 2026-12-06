@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════
 // Window Dragging
 // ══════════════════════════════════════════════
-import { DRAG_MIN_VISIBLE_PX, TASKBAR_DRAG_RESERVE_PX } from './constants.js';
+import { DRAG_MIN_VISIBLE_PX } from './constants.js';
 
 function setDragOverlayActive(active) {
   const overlay = document.querySelector('#dragOverlay');
@@ -15,6 +15,7 @@ export function makeDraggable(titlebarEl, windowEl) {
   let startY;
   let origLeft;
   let origTop;
+  let maxTop;
 
   if (!titlebarEl || !windowEl) {
     return () => {};
@@ -36,6 +37,11 @@ export function makeDraggable(titlebarEl, windowEl) {
     const rect = windowEl.getBoundingClientRect();
     origLeft = rect.left;
     origTop = rect.top;
+
+    // Lowest top that keeps the whole title bar above the rendered taskbar.
+    const taskbarTop =
+      document.querySelector('.taskbar')?.getBoundingClientRect().top ?? window.innerHeight;
+    maxTop = taskbarTop - (titlebarEl.getBoundingClientRect().bottom - rect.top);
 
     const sourceId = windowEl.dataset.windowId || windowEl.id;
     window.WindoesApp?.WindowManager?.bringToFront?.(sourceId);
@@ -61,7 +67,7 @@ export function makeDraggable(titlebarEl, windowEl) {
       -windowEl.offsetWidth + DRAG_MIN_VISIBLE_PX,
       Math.min(newLeft, window.innerWidth - DRAG_MIN_VISIBLE_PX)
     );
-    newTop = Math.max(0, Math.min(newTop, window.innerHeight - TASKBAR_DRAG_RESERVE_PX));
+    newTop = Math.max(0, Math.min(newTop, maxTop));
 
     windowEl.style.left = `${newLeft}px`;
     windowEl.style.top = `${newTop}px`;

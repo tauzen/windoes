@@ -1394,6 +1394,51 @@ async function runTests() {
       reopenedListenerState.addressKeydown === 1,
       `IE address keydown listener is restored once after reopen (got ${reopenedListenerState.addressKeydown})`
     );
+
+    // ── Test 31: Sizes read from CSS on the touch layout ────────────────────
+    console.log('\nTest 31: Touch layout keeps dragged title bars clear; apps open at size');
+
+    const touchCtx = await browser.newContext({ viewport: { width: 600, height: 800 } });
+    const touchPage = await touchCtx.newPage();
+    await touchPage.addInitScript(() => {
+      window.__appSizes = {};
+      window.addEventListener('message', (e) => {
+        const match = /^(minesweeper|solitaire|paint)-resize$/.exec(e.data?.type || '');
+        if (match) window.__appSizes[match[1]] = [e.data.width, e.data.height];
+      });
+    });
+    await waitForBoot(touchPage, baseUrl);
+
+    for (const app of ['minesweeper', 'solitaire', 'paint']) {
+      await touchPage.evaluate((name) => WindoesApp.open[name](), app);
+      await touchPage.waitForFunction((name) => window.__appSizes[name], app);
+      await touchPage.waitForTimeout(100);
+      const fit = await touchPage.evaluate((name) => {
+        const rect = document.getElementById(`${name}Frame`).getBoundingClientRect();
+        return { frame: [rect.width, rect.height], reported: window.__appSizes[name] };
+      }, app);
+      assert(
+        fit.frame[0] === fit.reported[0] && fit.frame[1] === fit.reported[1],
+        `${app} frame matches its reported size (frame ${fit.frame}, reported ${fit.reported})`
+      );
+    }
+
+    await touchPage.evaluate(() => WindoesApp.WindowManager.bringToFront('minesweeper'));
+    const touchTitlebar = await touchPage.locator('#minesweeperTitlebar').boundingBox();
+    await touchPage.mouse.move(touchTitlebar.x + 40, touchTitlebar.y + 5);
+    await touchPage.mouse.down();
+    await touchPage.mouse.move(touchTitlebar.x + 40, 2000, { steps: 5 });
+    await touchPage.mouse.up();
+    const touchDrag = await touchPage.evaluate(() => ({
+      titleBottom: document.getElementById('minesweeperTitlebar').getBoundingClientRect().bottom,
+      taskbarTop: document.querySelector('.taskbar').getBoundingClientRect().top,
+    }));
+    assert(
+      touchDrag.titleBottom <= touchDrag.taskbarTop &&
+        touchDrag.titleBottom > touchDrag.taskbarTop - 4,
+      `Dragged title bar rests on the touch taskbar (bottom ${touchDrag.titleBottom}, taskbar ${touchDrag.taskbarTop})`
+    );
+    await touchCtx.close();
   } finally {
     await browser.close();
     server.close();
