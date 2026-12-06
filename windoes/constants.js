@@ -1,18 +1,8 @@
 // Shared numeric constants pulled out of various modules so the magic numbers
 // live in one place.
 
-// Reserve in pixels at the bottom of the viewport that drag movement keeps a
-// window above. A fixed margin, not read from `--taskbar-height`: it clears the
-// desktop taskbar, but the touch layout's taller taskbar can still cover part
-// of a titlebar dragged to the bottom.
-export const TASKBAR_DRAG_RESERVE_PX = 36;
-
 // Minimum visible portion of a window when dragged near a viewport edge.
 export const DRAG_MIN_VISIBLE_PX = 60;
-
-// Border applied around `.view` (2px inset on each side). Used when sizing
-// embedded apps that report their content size via postMessage.
-export const VIEW_BORDER_PX = 4;
 
 // Base z-index for stacked windows; live z-index is BASE + stack position.
 export const WINDOW_Z_BASE = 10;
