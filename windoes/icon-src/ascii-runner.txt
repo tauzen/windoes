@@ -1,0 +1,61 @@
+# ASCII Runner: a text screen showing a green runner and an obstacle.
+# Drawn for Windoes on this grid; not traced, extracted or converted from any icon.
+# Frame 32 is the large icon, frame 16 the small one, each drawn on its own.
+color . none
+color k #000000
+color s #C0C0C0
+color g #808080
+color l #00FF00
+color w #FFFFFF
+
+frame 32
+................................
+................................
+................................
+................................
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+..kwwwwwwwwwwwwwwwwwwwwwwwwwwk..
+..kwssssssssssssssssssssssssgk..
+..kwskkkkkkkkkkkkkkkkkkkkkksgk..
+..kwskkkkkkllkkkkkkkkkkkkkksgk..
+..kwskkkkkkllkkkkkkkkkkkkkksgk..
+..kwskkkklllllkkkkkkkkkkkkksgk..
+..kwskkklklllklkkkkkkkkkkkksgk..
+..kwskklkkllkkkkkkkkkkkkkkksgk..
+..kwskkkkklllkkkkkkkkkkkkkksgk..
+..kwskkkklkkllkkkkklllkkkkksgk..
+..kwskkklkkkklkkkkklklkkkkksgk..
+..kwskklkkkkklkkkkklllkkkkksgk..
+..kwskkkkkkkkkkkkkkkkkkkkkksgk..
+..kwsklklklklklklklklklklkksgk..
+..kwskkkkkkkkkkkkkkkkkkkkkksgk..
+..kwskklklklkkklklkkkkkkkkksgk..
+..kwskkkkkkkkkkkkkkkkkkkkkksgk..
+..kwskkkkkkkkkkkkkkkkkkkkkksgk..
+..kwssssssssssssssssssssssssgk..
+..kwssssssssssssssssssssssssgk..
+..kwgggggggggggggggggggggggggk..
+..kkkkkkkkkkkkkkkkkkkkkkkkkkkk..
+......kkkkkkkkkkkkkkkkkkkk......
+......kkkkkkkkkkkkkkkkkkkk......
+................................
+................................
+................................
+
+frame 16
+................
+kkkkkkkkkkkkkkkk
+kwwwwwwwwwwwwwwk
+kwkkkkkkkkkkkkgk
+kwkkklkkkkkkkkgk
+kwkklllkkkkkkkgk
+kwklklkkkkllkkgk
+kwkklklkkkllkkgk
+kwkkkkkkkkkkkkgk
+kwklklklklklkkgk
+kwkkkkkkkkkkkkgk
+kwkkkkkkkkkkkkgk
+kwgggggggggggggk
+kkkkkkkkkkkkkkkk
+...gggggggggg...
+...kkkkkkkkkk...

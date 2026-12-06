@@ -251,7 +251,7 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
         {desktopApps.map((app) => (
           <div key={app.id} className="icon" id={app.desktop} data-app={app.id}>
             <div
-              className={app.pixelated ? 'icon-graphic pixelated' : 'icon-graphic'}
+              className="icon-graphic"
               style={appIconStyle(app.id, 'large')}
               aria-hidden={true}
             ></div>

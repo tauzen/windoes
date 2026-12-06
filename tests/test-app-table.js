@@ -3,7 +3,8 @@
  *
  * A test app is added as one table entry, by rewriting the served module. It
  * must then appear on the desktop, in the Start menu, in the Run dialog, in
- * its window caption and on its task button, each with its own icon.
+ * its window caption and on its task button. It has no icon of its own, so each
+ * place shows the generic program icon at that place's size.
  */
 
 const path = require('path');
@@ -18,7 +19,6 @@ const { assert } = tracker;
 const TEST_APP = {
   id: 'testApp',
   label: 'Test App',
-  icon: 'icons/notepad.png',
   page: './applications/ascii-runner/index.html',
   run: ['testapp.exe'],
   desktop: 'iconTestApp',
@@ -42,9 +42,10 @@ function shownIcon(page, selector) {
   });
 }
 
-async function assertShowsTestIcon(page, selector, message) {
+/** The element shows the generic program icon at `size` (32 or 16). */
+async function assertShowsTestIcon(page, selector, size, message) {
   const url = await shownIcon(page, selector);
-  assert(url.endsWith('/icons/notepad.png'), `${message} (${url || 'no image'})`);
+  assert(url.endsWith(`/icons/application-${size}.png`), `${message} (${url || 'no image'})`);
 }
 
 async function assertAppWindowShowsTestApp(page, via) {
@@ -56,6 +57,7 @@ async function assertAppWindowShowsTestApp(page, via) {
   await assertShowsTestIcon(
     page,
     '#appWindow .app-title-logo',
+    16,
     `${via}: caption shows the app icon`
   );
   assert(
@@ -65,6 +67,7 @@ async function assertAppWindowShowsTestApp(page, via) {
   await assertShowsTestIcon(
     page,
     '#appTaskButton .task-icon',
+    16,
     `${via}: task button shows the app icon`
   );
   await page.click('#appCloseBtn');
@@ -99,6 +102,7 @@ async function runTests() {
     await assertShowsTestIcon(
       page,
       `#${TEST_APP.desktop} .icon-graphic`,
+      32,
       'desktop icon shows the app icon'
     );
     await page.dblclick(`#${TEST_APP.desktop}`);
@@ -112,7 +116,7 @@ async function runTests() {
     await page.waitForSelector('#gamesSubmenu.open');
     const item = `#${TEST_APP.startMenu.id}`;
     assert((await page.textContent(item)) === TEST_APP.label, 'Games item is labelled');
-    await assertShowsTestIcon(page, `${item} .submenu-icon`, 'Games item shows the app icon');
+    await assertShowsTestIcon(page, `${item} .submenu-icon`, 16, 'Games item shows the app icon');
     await page.click(item);
     await assertAppWindowShowsTestApp(page, 'Start menu');
 

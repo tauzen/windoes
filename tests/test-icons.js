@@ -5,8 +5,8 @@
  * natural size everywhere they appear: a scaled pixel icon blurs or drops
  * rows. Every task-button icon box is 16x16. Toolbar buttons show the grey
  * image at rest, the colour image on hover and the embossed image when
- * disabled. The icons not yet redrawn must still load (regression test for
- * the Vite migration path issue).
+ * disabled. Every program shows its own 32 px icon on the desktop and its
+ * own 16 px icon in the Start submenus, in its caption and on its task button.
  */
 
 const path = require('path');
@@ -70,11 +70,6 @@ async function assertNatural(page, selector, file, size) {
       r.drawn === r.natural,
     `${selector} draws ${file} at ${size}x${size} (${r.reason || `${r.url} ${r.natural} drawn ${r.drawn}`})`
   );
-}
-
-async function assertLoads(page, selector, name) {
-  const r = await iconImage(page, selector);
-  assert(r.found, `${name} icon loads (${r.reason || r.url})`);
 }
 
 async function runTests() {
@@ -197,13 +192,55 @@ async function runTests() {
     await assertNatural(page, '#runDialog .run-icon', 'run-32.png', 32);
     await page.click('#runCancelBtn');
 
-    console.log('\nTest 9: Icons not yet redrawn still load');
-    await page.dblclick('#iconWinamp');
-    await page.waitForTimeout(300);
-    await assertLoads(page, '#winampTaskBtn .task-icon', 'Taskbar Winamp');
-    await page.dblclick('#iconMinesweeper');
-    await page.waitForTimeout(300);
-    await assertLoads(page, '#minesweeperWindow .app-title-logo', 'Minesweeper title bar');
+    console.log('\nTest 9: Program icons');
+    // Each app's icon file is `<file>-32.png` and `<file>-16.png`; VirtualBoks
+    // keeps its 32 px SVG, so only its 16 px icon is checked.
+    const programs = [
+      { file: 'ascii-runner', desktop: 'iconAsciiRunner', menu: 'subGameAsciiRunner' },
+      { file: 'winamp', desktop: 'iconWinamp' },
+      { file: 'minesweeper', desktop: 'iconMinesweeper', menu: 'subGameMinesweeper' },
+      { file: 'solitaire', desktop: 'iconSolitaire', menu: 'subGameSolitaire' },
+      { file: 'minecraft', desktop: 'iconMinecraft', menu: 'subGameMinecraft' },
+      { file: 'notepad', menu: 'subNotepad' },
+      { file: 'paint', desktop: 'iconPaint', menu: 'subPaint' },
+      { file: 'virtualboks', menu: 'subVirtualBoks' },
+      { file: 'wordpad', menu: 'subWordPad' },
+    ];
+    for (const { file, desktop } of programs) {
+      if (desktop) await assertNatural(page, `#${desktop} .icon-graphic`, `${file}-32.png`, 32);
+    }
+    await page.click('#startButton');
+    await page.hover('#menuPrograms');
+    await page.waitForSelector('#programsSubmenu.open');
+    await page.hover('#subGames');
+    await page.waitForSelector('#gamesSubmenu.open');
+    for (const { file, menu } of programs) {
+      if (menu) await assertNatural(page, `#${menu} .submenu-icon`, `${file}-16.png`, 16);
+    }
+    await page.mouse.click(760, 40);
+    await page.evaluate(() => {
+      for (const name of ['notepad', 'paint', 'minesweeper', 'solitaire', 'minecraft']) {
+        WindoesApp.open[name]();
+      }
+      WindoesApp.open.virtualboks();
+      WindoesApp.open.winamp();
+      WindoesApp.open.app('asciiRunner');
+    });
+    await page.waitForSelector('#appWindow:not(.hidden)');
+    const windows = [
+      ['notepad', 'notepadWindow', 'notepadTaskBtn'],
+      ['paint', 'paintWindow', 'paintTaskBtn'],
+      ['minesweeper', 'minesweeperWindow', 'minesweeperTaskBtn'],
+      ['solitaire', 'solitaireWindow', 'solitaireTaskBtn'],
+      ['minecraft', 'minecraftWindow', 'minecraftTaskBtn'],
+      ['virtualboks', 'virtualboksWindow', 'virtualboksTaskBtn'],
+      ['winamp', null, 'winampTaskBtn'],
+      ['ascii-runner', 'appWindow', 'appTaskButton'],
+    ];
+    for (const [file, win, task] of windows) {
+      if (win) await assertNatural(page, `#${win} .app-title-logo`, `${file}-16.png`, 16);
+      await assertNatural(page, `#${task} .task-icon`, `${file}-16.png`, 16);
+    }
   } finally {
     await browser.close();
     server.close();
