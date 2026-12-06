@@ -12,9 +12,24 @@
  * (large icon, 32x32) and `16` (small icon, 16x16); each is drawn on its own
  * grid, never scaled from the other, as Windows 98 icons are. A glyph that
  * Windows 98 shows only small (the Start flag, a tray icon) has the frame
- * `16` alone. The shell reads each file at its natural size. The output is
- * committed; `--check` (run by the unit tests) keeps it in step with the
- * source.
+ * `16` alone.
+ *
+ * A toolbar button image has the frame `20` (a flat Explorer or Internet
+ * Explorer toolbar button), and may add `16` (the same subject on a raised
+ * dialog button). It is drawn once, in colour; the build derives the other
+ * states Windows 98 shows:
+ *
+ *   <subject>-20.png            colour, shown on hover
+ *   <subject>-20-grey.png       grey, shown at rest
+ *   <subject>-<frame>-disabled.png
+ *                               embossed: the dark pixels in the button
+ *                               shadow, over a copy one pixel down and right
+ *                               in the button highlight
+ *
+ * The last row and column of a toolbar frame stay transparent, so the
+ * embossed copy fits. The shell reads each file at its natural size. The
+ * output is committed; `--check` (run by the unit tests) keeps it in step
+ * with the source.
  *
  * The source format is the Winamp skin's (scripts/build-winamp-skin.mjs):
  * `color C #RRGGBB` or `color C none` lines, then `frame NAME` blocks of grid
@@ -36,7 +51,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC_DIR = join(ROOT, 'windoes/icon-src');
 export const OUT_DIR = join(ROOT, 'windoes/public/icons');
 
-const SIZES = { 32: 32, 16: 16 };
+const SIZES = { 32: 32, 20: 20, 16: 16 };
 
 // The 16 standard VGA colours.
 const VGA = new Set(
@@ -60,14 +75,17 @@ const VGA = new Set(
   ].map((hex) => parseInt(hex, 16))
 );
 
-// The frame lists a source may have: a full icon, or a small-only glyph.
-const FRAME_SETS = ['32 16', '16'];
+// The frame lists a source may have: a full icon, a small-only glyph, or a
+// toolbar button image with an optional dialog-button size.
+const FRAME_SETS = ['32 16', '16', '20', '20 16'];
+
+const isToolbar = (sheet) => sheet.frames[0].name === '20';
 
 function checkIcon(file, sheet) {
   const names = sheet.frames.map((f) => f.name).join(' ');
   if (!FRAME_SETS.includes(names)) {
     throw new SkinSourceError(
-      `${file}: frames must be "32" then "16", or "16" alone, got "${names}"`
+      `${file}: frames must be "32" then "16", "16" alone, or "20" with an optional "16", got "${names}"`
     );
   }
   for (const frame of sheet.frames) {
@@ -80,19 +98,79 @@ function checkIcon(file, sheet) {
     const p = frame.pixels;
     for (let i = 0; i < p.length; i += 4) {
       if (p[i + 3] === 0) continue;
+      const at = i / 4;
+      const x = at % size;
+      const y = Math.floor(at / size);
       if (!VGA.has((p[i] << 16) | (p[i + 1] << 8) | p[i + 2])) {
-        const at = i / 4;
         throw new SkinSourceError(
-          `${file}:${frame.line}: frame ${frame.name} pixel ${at % size},${Math.floor(at / size)} is not a VGA colour`
+          `${file}:${frame.line}: frame ${frame.name} pixel ${x},${y} is not a VGA colour`
+        );
+      }
+      if (isToolbar(sheet) && (x === size - 1 || y === size - 1)) {
+        throw new SkinSourceError(
+          `${file}:${frame.line}: frame ${frame.name} pixel ${x},${y} is in the last row or column, which the embossed state needs`
         );
       }
     }
   }
 }
 
+// The VGA greys of the rest state: black, dark grey, the button face and
+// white.
+const GREYS = [0, 128, 192, 255];
+
+/**
+ * The rest-state grey of the opaque pixel at byte `i`: the VGA grey nearest
+ * the mean of its channels. Navy, maroon and dark green become black; red,
+ * green, blue, olive, teal and purple dark grey; yellow, cyan and magenta the
+ * button face.
+ */
+function restGrey(p, i) {
+  const mean = (p[i] + p[i + 1] + p[i + 2]) / 3;
+  return GREYS.reduce((a, b) => (Math.abs(b - mean) < Math.abs(a - mean) ? b : a));
+}
+
+/** The rest state: every pixel in its rest-state grey. */
+function greyImage(frame) {
+  const pixels = new Uint8Array(frame.pixels);
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (pixels[i + 3] === 0) continue;
+    const grey = restGrey(pixels, i);
+    pixels.set([grey, grey, grey], i);
+  }
+  return { ...frame, pixels };
+}
+
+const SHADOW = [128, 128, 128, 255];
+const HILIGHT = [255, 255, 255, 255];
+
+/**
+ * The disabled state: every pixel that is black or dark grey at rest, in the
+ * button shadow, over a copy one pixel down and right in the button
+ * highlight. Outlines and saturated fills keep their shape; light fills drop
+ * out.
+ */
+function embossedImage(frame) {
+  const { w, h } = frame;
+  const pixels = new Uint8Array(w * h * 4);
+  const dark = (x, y) => {
+    const i = (y * w + x) * 4;
+    return frame.pixels[i + 3] !== 0 && restGrey(frame.pixels, i) <= 128;
+  };
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (dark(x, y)) pixels.set(SHADOW, i);
+      else if (x > 0 && y > 0 && dark(x - 1, y - 1)) pixels.set(HILIGHT, i);
+    }
+  }
+  return { ...frame, pixels };
+}
+
 /**
  * Build every icon in memory.
- * Returns { icons, files }: parsed icons, and output file name → RGBA image.
+ * Returns { icons, files }: parsed icons, and output file name → RGBA image,
+ * each icon's files together in source order.
  */
 export function buildIcons(srcDir = SRC_DIR) {
   const sources = readdirSync(srcDir)
@@ -105,7 +183,18 @@ export function buildIcons(srcDir = SRC_DIR) {
   });
   const files = new Map();
   for (const icon of icons) {
-    for (const frame of icon.frames) files.set(`${icon.name}-${frame.name}.png`, frame);
+    icon.outputs = [];
+    for (const frame of icon.frames) {
+      const base = `${icon.name}-${frame.name}`;
+      const add = (name, image) => {
+        files.set(name, image);
+        icon.outputs.push(image);
+      };
+      add(`${base}.png`, frame);
+      if (!isToolbar(icon)) continue;
+      if (frame.name === '20') add(`${base}-grey.png`, greyImage(frame));
+      add(`${base}-disabled.png`, embossedImage(frame));
+    }
   }
   return { icons, files };
 }
@@ -131,29 +220,34 @@ const BACKGROUNDS = [
   [192, 192, 192, 255],
 ];
 
-/** One image: per background, each icon's 32 and 16 at 1x, then at 8x. */
+/**
+ * One image: a row per icon, a column per background; each holds every file
+ * of the icon at 1x, then at 8x.
+ */
 export function renderPreview(icons) {
   const cell = (size, zoom) => size * zoom + GAP;
-  const rowW = (zoom) => GAP + icons.length * (cell(32, zoom) + cell(16, zoom));
-  const w = rowW(ZOOM);
-  const bandH = GAP + cell(32, 1) + cell(32, ZOOM);
-  const h = bandH * BACKGROUNDS.length;
+  const rowW = (outputs, zoom) => outputs.reduce((sum, f) => sum + cell(f.w, zoom), 0);
+  const columnW = GAP + Math.max(...icons.map((i) => rowW(i.outputs, 1) + rowW(i.outputs, ZOOM)));
+  const rowH = (icon) => GAP + Math.max(...icon.outputs.map((f) => f.h)) * ZOOM;
+  const w = columnW * BACKGROUNDS.length;
+  const h = GAP + icons.reduce((sum, icon) => sum + rowH(icon), 0);
   const image = { w, h, pixels: new Uint8Array(w * h * 4) };
-  BACKGROUNDS.forEach((bg, band) => {
-    const top = band * bandH;
-    for (let y = top; y < top + bandH; y++) {
-      for (let x = 0; x < w; x++) image.pixels.set(bg, (y * w + x) * 4);
+  BACKGROUNDS.forEach((bg, column) => {
+    const left = column * columnW;
+    for (let y = 0; y < h; y++) {
+      for (let x = left; x < left + columnW; x++) image.pixels.set(bg, (y * w + x) * 4);
     }
-    [1, ZOOM].forEach((zoom, row) => {
-      let x = GAP;
-      const y = top + GAP + (row ? cell(32, 1) : 0);
-      for (const icon of icons) {
-        for (const frame of icon.frames) {
+    let y = GAP;
+    for (const icon of icons) {
+      let x = left + GAP;
+      for (const zoom of [1, ZOOM]) {
+        for (const frame of icon.outputs) {
           draw(image, frame, x, y, zoom);
           x += cell(frame.w, zoom);
         }
       }
-    });
+      y += rowH(icon);
+    }
   });
   return image;
 }

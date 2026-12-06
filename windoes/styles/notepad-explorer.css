@@ -88,11 +88,6 @@
   -webkit-touch-callout: none;
 }
 
-/* Up toolbar button icon */
-.tb-icon-up {
-  background-image: url('/icons/up.png');
-}
-
 /* Explorer empty state */
 .explorer-empty {
   color: var(--button-shadow);

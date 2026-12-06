@@ -3,8 +3,10 @@
  *
  * The own pixel-art icons (built from windoes/icon-src/) must draw at their
  * natural size everywhere they appear: a scaled pixel icon blurs or drops
- * rows. Every task-button icon box is 16x16. The icons not yet redrawn must
- * still load (regression test for the Vite migration path issue).
+ * rows. Every task-button icon box is 16x16. Toolbar buttons show the grey
+ * image at rest, the colour image on hover and the embossed image when
+ * disabled. The icons not yet redrawn must still load (regression test for
+ * the Vite migration path issue).
  */
 
 const path = require('path');
@@ -151,26 +153,44 @@ async function runTests() {
     await assertNatural(page, `${myComputer} .folder-icon-file`, 'text-document-32.png', 32);
     await assertNatural(page, `${myComputer} .folder-icon-html`, 'html-document-32.png', 32);
 
-    console.log('\nTest 5: File dialog rows');
+    console.log('\nTest 5: Toolbar button states');
+    await page.mouse.move(400, 590);
+    for (const name of ['back', 'stop', 'refresh', 'home', 'search', 'favorites', 'history']) {
+      await assertNatural(page, `#ieWindow .tb-icon-${name}`, `${name}-20-grey.png`, 20);
+    }
+    await assertNatural(page, `${myComputer} .tb-icon-up`, 'up-20-grey.png', 20);
+    await assertNatural(page, `${myComputer} .tb-icon-forward`, 'forward-20-disabled.png', 20);
+    await page.hover('#explorerBackBtn');
+    await assertNatural(page, `${myComputer} .tb-icon-back`, 'back-20.png', 20);
+    await page.hover('#explorerCutBtn');
+    await assertNatural(page, `${myComputer} .tb-icon-cut`, 'cut-20-disabled.png', 20);
+    for (const name of ['copy', 'paste', 'undo']) {
+      await assertNatural(page, `${myComputer} .tb-icon-${name}`, `${name}-20-disabled.png`, 20);
+    }
+
+    console.log('\nTest 6: File dialog');
     await page.evaluate(() => {
-      WindoesApp.fileChooser.open({ mode: 'open', startPath: '/C:' });
+      WindoesApp.fileChooser.open({ mode: 'open', startPath: '/C:', allowCreateFolder: true });
     });
     await page.waitForSelector('#fileChooserDialog.active .file-chooser-item-icon.is-dir');
     await assertNatural(page, '.file-chooser-item-icon.is-dir', 'folder-16.png', 16);
+    await assertNatural(page, '.fc-icon-up', 'up-16-disabled.png', 16);
+    await assertNatural(page, '.fc-icon-newfolder', 'new-folder-16.png', 16);
     await page.dblclick('.file-chooser-item[data-name="My Documents"]');
     await page.waitForSelector('.file-chooser-item-icon.is-html');
     await assertNatural(page, '.file-chooser-item-icon.is-file', 'text-document-16.png', 16);
     await assertNatural(page, '.file-chooser-item-icon.is-html', 'html-document-16.png', 16);
+    await assertNatural(page, '.fc-icon-up', 'up-16.png', 16);
     await page.click('#fileChooserCloseBtn');
 
-    console.log('\nTest 6: Shut Down dialog');
+    console.log('\nTest 7: Shut Down dialog');
     await page.click('#startButton');
     await page.click('#menuShutdown');
     await page.waitForSelector('#shutdownDialog.active');
     await assertNatural(page, '#shutdownDialog .shutdown-computer-icon', 'my-computer-32.png', 32);
     await page.click('#shutdownCancelBtn');
 
-    console.log('\nTest 7: Icons not yet redrawn still load');
+    console.log('\nTest 8: Icons not yet redrawn still load');
     await page.dblclick('#iconWinamp');
     await page.waitForTimeout(300);
     await assertLoads(page, '.task-icon-winamp', 'Taskbar Winamp');

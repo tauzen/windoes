@@ -295,18 +295,19 @@ body:has(.dialog-overlay.active) .titlebar,
   box-shadow: none;
 }
 
+/* Each icon rule names its three images, built from windoes/icon-src/: grey
+   at rest, colour on hover, embossed when disabled. */
 .tb-icon {
   width: 20px;
   height: 20px;
-  position: relative;
   flex-shrink: 0;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  background: var(--tb-icon-rest) no-repeat;
 }
-
+.tb-btn:hover .tb-icon {
+  background-image: var(--tb-icon-hover);
+}
 .tb-btn:disabled .tb-icon {
-  opacity: 0.45;
+  background-image: var(--tb-icon-disabled);
 }
 
 .tb-sep {
@@ -317,60 +318,70 @@ body:has(.dialog-overlay.active) .titlebar,
   margin: 0 2px;
 }
 
-/* Toolbar icons - HUD icon set */
 .tb-icon-back {
-  background-image: url('/icons/undo.png');
+  --tb-icon-rest: url('/icons/back-20-grey.png');
+  --tb-icon-hover: url('/icons/back-20.png');
+  --tb-icon-disabled: url('/icons/back-20-disabled.png');
 }
 .tb-icon-forward {
-  background-image: url('/icons/redo.png');
+  --tb-icon-rest: url('/icons/forward-20-grey.png');
+  --tb-icon-hover: url('/icons/forward-20.png');
+  --tb-icon-disabled: url('/icons/forward-20-disabled.png');
 }
-.tb-icon-stop {
-  background-image: url('/icons/delete.png');
-}
-.tb-icon-refresh {
-  background-image: url('/icons/refresh.png');
-}
-.tb-icon-home::before {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 3px;
-  width: 0;
-  height: 0;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-bottom: 7px solid #804000;
-}
-.tb-icon-home::after {
-  content: '';
-  position: absolute;
-  bottom: 1px;
-  left: 5px;
-  width: 10px;
-  height: 8px;
-  background: #ffcc00;
-  border: 1px solid #804000;
-}
-.tb-icon-search {
-  background-image: url('/icons/find.png');
-}
-.tb-icon-favorites {
-  background-image: url('/icons/new-folder.png');
-}
-.tb-icon-history {
-  background-image: url('/icons/date-time.png');
+.tb-icon-up {
+  --tb-icon-rest: url('/icons/up-20-grey.png');
+  --tb-icon-hover: url('/icons/up-20.png');
+  --tb-icon-disabled: url('/icons/up-20-disabled.png');
 }
 .tb-icon-cut {
-  background-image: url('/icons/cut.png');
+  --tb-icon-rest: url('/icons/cut-20-grey.png');
+  --tb-icon-hover: url('/icons/cut-20.png');
+  --tb-icon-disabled: url('/icons/cut-20-disabled.png');
 }
 .tb-icon-copy {
-  background-image: url('/icons/copy.png');
+  --tb-icon-rest: url('/icons/copy-20-grey.png');
+  --tb-icon-hover: url('/icons/copy-20.png');
+  --tb-icon-disabled: url('/icons/copy-20-disabled.png');
 }
 .tb-icon-paste {
-  background-image: url('/icons/paste.png');
+  --tb-icon-rest: url('/icons/paste-20-grey.png');
+  --tb-icon-hover: url('/icons/paste-20.png');
+  --tb-icon-disabled: url('/icons/paste-20-disabled.png');
 }
 .tb-icon-undo {
-  background-image: url('/icons/undo.png');
+  --tb-icon-rest: url('/icons/undo-20-grey.png');
+  --tb-icon-hover: url('/icons/undo-20.png');
+  --tb-icon-disabled: url('/icons/undo-20-disabled.png');
+}
+.tb-icon-stop {
+  --tb-icon-rest: url('/icons/stop-20-grey.png');
+  --tb-icon-hover: url('/icons/stop-20.png');
+  --tb-icon-disabled: url('/icons/stop-20-disabled.png');
+}
+.tb-icon-refresh {
+  --tb-icon-rest: url('/icons/refresh-20-grey.png');
+  --tb-icon-hover: url('/icons/refresh-20.png');
+  --tb-icon-disabled: url('/icons/refresh-20-disabled.png');
+}
+.tb-icon-home {
+  --tb-icon-rest: url('/icons/home-20-grey.png');
+  --tb-icon-hover: url('/icons/home-20.png');
+  --tb-icon-disabled: url('/icons/home-20-disabled.png');
+}
+.tb-icon-search {
+  --tb-icon-rest: url('/icons/search-20-grey.png');
+  --tb-icon-hover: url('/icons/search-20.png');
+  --tb-icon-disabled: url('/icons/search-20-disabled.png');
+}
+.tb-icon-favorites {
+  --tb-icon-rest: url('/icons/favorites-20-grey.png');
+  --tb-icon-hover: url('/icons/favorites-20.png');
+  --tb-icon-disabled: url('/icons/favorites-20-disabled.png');
+}
+.tb-icon-history {
+  --tb-icon-rest: url('/icons/history-20-grey.png');
+  --tb-icon-hover: url('/icons/history-20.png');
+  --tb-icon-disabled: url('/icons/history-20-disabled.png');
 }
 
 /* Address bar */
