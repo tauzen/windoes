@@ -19,7 +19,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
 - Shell cleanup: every `spec/quality/2026-11.md` finding has landed, last the window chrome stylesheet (F027). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. The owner kept the random crashes, with 98 wording and longer, more random intervals (F055).
-- Icons (owner request): core icons, taskbar glyphs, Explorer items and toolbars landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Start menu icons run now; program icons and the unused-file cleanup follow, one at a time, because they share the icon CSS.
+- Icons (owner request): core icons, taskbar glyphs, Explorer items, toolbars and Start menu icons landed. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Program icons run now; the icon test change, the codec module and the unused-file cleanup follow, one at a time, because they share the icon build and tests.
 
 ## NOW
 
@@ -28,23 +28,23 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟠 ACTIVE): Boot and blue screen rules have their own stylesheet
 - `F048-sizes-shared-with-css-are-read-from-css` (🟠 ACTIVE): Sizes shared with CSS are read from CSS
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟠 ACTIVE): Taskbar behaviour lives in the taskbar
+- `F042-program-icons-are-our-own-98-style-art` (🟠 ACTIVE): Program icons are our own 98-style art
 
 ## NEXT
 
 Icons, owner request.
 
-- `F042-program-icons-are-our-own-98-style-art` (PLANNED): our own program icons, one per app table entry; after F040.
 - `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F042.
 
 Shell cleanup from `spec/quality/2026-12.md`.
 
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (PLANNED): dead state, handles and restated labels; after F048, which edits `app-windows.jsx`.
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (PLANNED): one item renderer; Start menu closes like other menus; after F040 and F046.
-- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after F040, which edits the icon build script.
+- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after F042, which edits the icon build script.
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (PLANNED): our own 8 x 16 face; after F052.
 - `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after F052, F040 and F046, which edit the same stylesheets.
 - `F053-desktop-icon-positions-and-selection-are-store-state` (PLANNED): desktop slice; after F046.
-- `F054-icon-tests-check-size-not-the-css-file-mapping` (PLANNED): icon test checks size only; after F040.
+- `F054-icon-tests-check-size-not-the-css-file-mapping` (PLANNED): icon test checks size only; after F042, which edits the same test.
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (PLANNED): 98 wording, more messages, longer random intervals; after F046.
 
 ## PROVEN
