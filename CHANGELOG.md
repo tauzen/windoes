@@ -79,6 +79,9 @@ All notable changes to this project are documented in this file.
   `Dialog` component (`windoes/shell/Dialog.jsx`). Shut Down and the "safe to
   turn off" screen live in `windoes/shell/ShutDown.jsx`, not the Start menu.
   Nothing on screen changes.
+- Random crashes use Windows 98 wording and more messages, without consecutive
+  repeats. Blue screens wait 10–40 minutes and error boxes 5–25 minutes; closing
+  either starts a new quiet interval for both.
 
 ### Added
 

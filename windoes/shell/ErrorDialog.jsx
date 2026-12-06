@@ -19,6 +19,9 @@ export default function ErrorDialog() {
 
   function hide() {
     setIsOpen(false);
+    // Every dismissed message box leaves a full quiet interval.
+    WindoesApp.bsod.scheduleRandomBSOD();
+    WindoesApp.bsod.scheduleRandomError();
   }
 
   useEffect(() => {

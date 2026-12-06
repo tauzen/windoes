@@ -6,9 +6,25 @@
 // the timers that raise a random blue screen or message box after boot.
 import WindoesApp from './app-state.js';
 
-const { bsodMessages, randomErrors } = WindoesApp.config;
+const { bsodMessages, randomErrors, bsodTiming, errorTiming } = WindoesApp.config;
 let randomBsodTimerId = null;
 let randomErrorTimerId = null;
+const pickBsod = messagePicker(bsodMessages);
+const pickError = messagePicker(randomErrors);
+
+function messagePicker(messages) {
+  let previous = -1;
+  return () => {
+    let index = Math.floor(Math.random() * (previous < 0 ? messages.length : messages.length - 1));
+    if (previous >= 0 && index >= previous) index += 1;
+    previous = index;
+    return messages[index];
+  };
+}
+
+function randomDelay({ quietMs, spreadMs }) {
+  return quietMs + Math.random() * spreadMs;
+}
 
 function clearTimer(timerId) {
   if (timerId) {
@@ -24,17 +40,20 @@ function triggerBSOD() {
   if (isBsodActive()) return;
   WindoesApp.state.dispatch({
     type: 'BSOD_SHOW',
-    message: bsodMessages[Math.floor(Math.random() * bsodMessages.length)],
+    message: pickBsod(),
   });
   WindoesApp.sound.playBeep(200, 0.5, 'sawtooth');
 }
 
 function scheduleRandomBSOD() {
-  // Random BSOD every 2-6 minutes
-  const delay = (120 + Math.random() * 240) * 1000;
+  const delay = randomDelay(bsodTiming);
   clearTimer(randomBsodTimerId);
   randomBsodTimerId = window.setTimeout(() => {
-    if (WindoesApp.state.get().boot.done) triggerBSOD();
+    if (WindoesApp.state.get().boot.done && !WindoesApp.errorDialog.isOpen()) {
+      triggerBSOD();
+    } else {
+      scheduleRandomBSOD();
+    }
   }, delay);
 }
 
@@ -42,17 +61,19 @@ function scheduleRandomBSOD() {
 let wasBsodActive = isBsodActive();
 const unsubscribe = WindoesApp.state.subscribe(() => {
   const active = isBsodActive();
-  if (wasBsodActive && !active) scheduleRandomBSOD();
+  if (wasBsodActive && !active) {
+    scheduleRandomBSOD();
+    scheduleRandomError();
+  }
   wasBsodActive = active;
 });
 
 function scheduleRandomError() {
-  const delay = (60 + Math.random() * 180) * 1000;
+  const delay = randomDelay(errorTiming);
   clearTimer(randomErrorTimerId);
   randomErrorTimerId = window.setTimeout(() => {
     if (WindoesApp.state.get().boot.done && !isBsodActive() && !WindoesApp.errorDialog.isOpen()) {
-      const err = randomErrors[Math.floor(Math.random() * randomErrors.length)];
-      WindoesApp.errorDialog.show(err);
+      WindoesApp.errorDialog.show(pickError());
     }
     scheduleRandomError();
   }, delay);
