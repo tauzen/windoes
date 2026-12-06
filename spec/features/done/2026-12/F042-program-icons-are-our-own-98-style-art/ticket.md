@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-12-06
 ---
 
 # F042 · Program icons are our own 98-style art
