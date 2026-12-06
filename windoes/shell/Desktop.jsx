@@ -1,44 +1,98 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import WindoesApp from '../app-state.js';
 import { APPS, appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
 
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-const appEventType = isTouchDevice ? 'click' : 'dblclick';
 
 const desktopApps = APPS.filter((app) => app.desktop);
 
+const storageKey = 'windoes.desktopIconPositions';
+
+function readSavedPositions() {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || '{}');
+  } catch {
+    // Unavailable or invalid storage must not prevent desktop use.
+    return {};
+  }
+}
+
+// Save the store's positions after a move, Line Up or Arrange.
+function saveIconPositions() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(WindoesApp.state.get().desktop.positions));
+  } catch {
+    // Moving icons still works when storage is unavailable.
+  }
+}
+
+function samePlacements(a, b) {
+  const ids = Object.keys(a);
+  if (ids.length !== Object.keys(b).length) return false;
+  return ids.every(
+    (id) => b[id] && Math.abs(a[id].x - b[id].x) < 0.01 && Math.abs(a[id].y - b[id].y) < 0.01
+  );
+}
+
+/**
+ * The desktop and its icons. Icon positions and the selected icon come from
+ * the `desktop` store slice; this component measures the default layout and
+ * draws each icon where its saved position puts it.
+ */
 export default function Desktop({ desktopRef, onOpenMenu }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
+  const iconPositions = WindoesApp.state.use((s) => s.desktop.positions);
+  const selectedId = WindoesApp.state.use((s) => s.desktop.selectedId);
   const iconsRef = useRef(null);
+  // Pointer bookkeeping for the drag in progress.
+  const dragRef = useRef(null);
+  const suppressClickRef = useRef(false);
+  const [draggingId, setDraggingId] = useState(null);
+  const [areaSize, setAreaSize] = useState(null);
+  // Where each icon is drawn, by id: `x`/`y` from the icon area's corner and
+  // `dx`/`dy`, the translate away from its default place.
+  const [placements, setPlacements] = useState({});
+
+  useLayoutEffect(() => {
+    WindoesApp.state.dispatch({ type: 'DESKTOP_ICONS_RESTORE', positions: readSavedPositions() });
+  }, []);
 
   useEffect(() => {
+    // Render the new placement before the browser paints the resized area,
+    // so icons never show a frame at their default place.
+    const observer = new ResizeObserver(([entry]) => {
+      flushSync(() => {
+        setAreaSize({ width: entry.contentRect.width, height: entry.contentRect.height });
+      });
+    });
+    observer.observe(iconsRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Clamp every icon into the icon area and move an icon that covers an
+  // earlier one to the first free cell. While a drag runs, only the dragged
+  // icon moves, and it may cover others.
+  useLayoutEffect(() => {
     const iconsEl = iconsRef.current;
-    const desktopEl = desktopRef?.current;
-    if (!iconsEl || !desktopEl) return undefined;
-
-    const storageKey = 'windoes.desktopIconPositions';
-    let positions = {};
-    try {
-      positions = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
-    } catch {
-      // Unavailable or invalid storage must not prevent desktop use.
-    }
-    let drag = null;
-    let suppressClick = false;
-
-    function placeIcon(icon, occupied = []) {
-      const bounds = iconsEl.getBoundingClientRect();
+    if (!iconsEl || !areaSize) return;
+    const bounds = iconsEl.getBoundingClientRect();
+    const occupied = [];
+    const next = {};
+    for (const icon of iconsEl.querySelectorAll('.icon')) {
+      const shown = placements[icon.id];
+      if (draggingId && icon.id !== draggingId && shown) {
+        next[icon.id] = shown;
+        occupied.push(shown);
+        continue;
+      }
       const current = icon.getBoundingClientRect();
-      const previousX = Number(icon.dataset.translateX || 0);
-      const previousY = Number(icon.dataset.translateY || 0);
-      const baseX = current.left - bounds.left - previousX;
-      const baseY = current.top - bounds.top - previousY;
-      const saved = positions[icon.id];
-      const wantedX = Number.isFinite(saved?.x) ? saved.x : baseX;
-      const wantedY = Number.isFinite(saved?.y) ? saved.y : baseY;
-      let x = Math.max(0, Math.min(wantedX, bounds.width - current.width));
-      let y = Math.max(0, Math.min(wantedY, bounds.height - current.height));
+      const baseX = current.left - bounds.left - (shown?.dx ?? 0);
+      const baseY = current.top - bounds.top - (shown?.dy ?? 0);
+      const saved = iconPositions[icon.id];
+      let x = Math.max(0, Math.min(saved?.x ?? baseX, bounds.width - current.width));
+      let y = Math.max(0, Math.min(saved?.y ?? baseY, bounds.height - current.height));
       const overlaps = (left, top) =>
         occupied.some(
           (rect) =>
@@ -47,7 +101,7 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
             top < rect.y + current.height &&
             top + current.height > rect.y
         );
-      if (current.width && current.height && overlaps(x, y)) {
+      if (icon.id !== draggingId && current.width && current.height && overlaps(x, y)) {
         let found = false;
         for (let left = 0; left + current.width <= bounds.width && !found; left += current.width) {
           for (let top = 0; top + current.height <= bounds.height; top += current.height) {
@@ -60,178 +114,117 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
           }
         }
       }
-      const dx = x - baseX;
-      const dy = y - baseY;
-      icon.dataset.translateX = dx;
-      icon.dataset.translateY = dy;
-      icon.style.transform = `translate(${dx}px, ${dy}px)`;
+      next[icon.id] = { x, y, dx: x - baseX, dy: y - baseY };
       occupied.push({ x, y });
     }
+    if (!samePlacements(next, placements)) setPlacements(next);
+  }, [iconPositions, areaSize, draggingId, placements]);
 
-    function placeIcons() {
-      const occupied = [];
-      iconsEl.querySelectorAll('.icon').forEach((icon) => placeIcon(icon, occupied));
-    }
-
-    function onPointerDown(event) {
-      const icon = event.target.closest('.icon');
-      if (!icon || !iconsEl.contains(icon) || !event.isPrimary || event.button !== 0) return;
-      suppressClick = false;
-      const bounds = iconsEl.getBoundingClientRect();
-      const rect = icon.getBoundingClientRect();
-      drag = {
-        icon,
-        id: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-        x: rect.left - bounds.left,
-        y: rect.top - bounds.top,
-        moved: false,
-      };
-      icon.setPointerCapture(event.pointerId);
-    }
-
-    function onPointerMove(event) {
-      if (!drag || drag.id !== event.pointerId) return;
-      const dx = event.clientX - drag.startX;
-      const dy = event.clientY - drag.startY;
-      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
-      drag.moved = true;
-      positions[drag.icon.id] = { x: drag.x + dx, y: drag.y + dy };
-      placeIcon(drag.icon);
-    }
-
-    function onPointerEnd(event) {
-      if (!drag || drag.id !== event.pointerId) return;
-      if (drag.moved) {
-        const bounds = iconsEl.getBoundingClientRect();
-        const rect = drag.icon.getBoundingClientRect();
-        positions[drag.icon.id] = { x: rect.left - bounds.left, y: rect.top - bounds.top };
-        savePositions();
-        suppressClick = true;
-        placeIcons();
+  useEffect(() => {
+    // Line Up Icons and Arrange Icons come from the desktop context menu.
+    return WindoesApp.events.desktopIconInteraction.subscribe((command) => {
+      if (command?.type === 'lineup') lineUpIcons();
+      else if (command?.type === 'arrange') {
+        WindoesApp.state.dispatch({ type: 'DESKTOP_ICONS_ARRANGE' });
+        saveIconPositions();
       }
-      drag = null;
-    }
+    });
+  }, []);
 
-    function savePositions() {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(positions));
-      } catch {
-        // Moving icons still works when storage is unavailable.
-      }
-    }
+  function lineUpIcons() {
+    const iconsEl = iconsRef.current;
+    const icons = [...iconsEl.querySelectorAll('.icon')];
+    const cell = icons[0]?.getBoundingClientRect();
+    const bounds = iconsEl.getBoundingClientRect();
+    const style = getComputedStyle(iconsEl);
+    WindoesApp.state.dispatch({
+      type: 'DESKTOP_ICONS_LINE_UP',
+      grid: {
+        width: bounds.width,
+        height: bounds.height,
+        originX: parseFloat(style.paddingLeft) || 0,
+        originY: parseFloat(style.paddingTop) || 0,
+        cellWidth: cell?.width ?? 0,
+        cellHeight: cell?.height ?? 0,
+        icons: icons.map((icon) => {
+          const rect = icon.getBoundingClientRect();
+          return { id: icon.id, x: rect.left - bounds.left, y: rect.top - bounds.top };
+        }),
+      },
+    });
+    saveIconPositions();
+  }
 
-    // Line Up Icons: move each icon to the nearest free cell of the icon grid.
-    // The grid starts where the default column starts and steps by one icon box.
-    function lineUpIcons() {
-      const icons = [...iconsEl.querySelectorAll('.icon')];
-      const cell = icons[0]?.getBoundingClientRect();
-      if (!cell?.width || !cell.height) return;
-      const bounds = iconsEl.getBoundingClientRect();
-      const style = getComputedStyle(iconsEl);
-      const originX = parseFloat(style.paddingLeft) || 0;
-      const originY = parseFloat(style.paddingTop) || 0;
-      const columns = Math.max(1, Math.floor((bounds.width - originX) / cell.width));
-      const rows = Math.max(1, Math.floor((bounds.height - originY) / cell.height));
-      const taken = new Set();
-      for (const icon of icons) {
-        const rect = icon.getBoundingClientRect();
-        const clamp = (value, max) => Math.max(0, Math.min(Math.round(value), max - 1));
-        const wantedColumn = clamp((rect.left - bounds.left - originX) / cell.width, columns);
-        const wantedRow = clamp((rect.top - bounds.top - originY) / cell.height, rows);
-        let best = null;
-        for (let column = 0; column < columns; column += 1) {
-          for (let row = 0; row < rows; row += 1) {
-            if (taken.has(`${column},${row}`)) continue;
-            const distance = (column - wantedColumn) ** 2 + (row - wantedRow) ** 2;
-            if (!best || distance < best.distance) best = { column, row, distance };
-          }
-        }
-        if (!best) continue;
-        taken.add(`${best.column},${best.row}`);
-        positions[icon.id] = {
-          x: originX + best.column * cell.width,
-          y: originY + best.row * cell.height,
-        };
-      }
-      savePositions();
-      placeIcons();
-    }
-
-    // Arrange Icons: forget every moved position, so the default column order returns.
-    function arrangeIcons() {
-      positions = {};
-      savePositions();
-      placeIcons();
-    }
-
-    const unsubscribeIconInteraction = WindoesApp.events.desktopIconInteraction.subscribe(
-      (command) => {
-        if (command?.type === 'lineup') lineUpIcons();
-        else if (command?.type === 'arrange') arrangeIcons();
-      }
-    );
-
-    function preventDragClick(event) {
-      if (!suppressClick) return;
-      suppressClick = false;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
-
-    const resizeObserver = new ResizeObserver(placeIcons);
-    resizeObserver.observe(iconsEl);
-    iconsEl.addEventListener('pointerdown', onPointerDown);
-    iconsEl.addEventListener('pointermove', onPointerMove);
-    iconsEl.addEventListener('pointerup', onPointerEnd);
-    iconsEl.addEventListener('pointercancel', onPointerEnd);
-    iconsEl.addEventListener('click', preventDragClick, true);
-    placeIcons();
-
-    function clearDesktopSelection() {
-      iconsEl.querySelectorAll('.icon.selected').forEach((icon) => {
-        icon.classList.remove('selected');
-      });
-    }
-
-    function onDesktopIconClick(event) {
-      const icon = event.target.closest('.icon');
-      if (!icon || !iconsEl.contains(icon)) return;
-      clearDesktopSelection();
-      icon.classList.add('selected');
-    }
-
-    function onDesktopIconActivate(event) {
-      const icon = event.target.closest('.icon');
-      if (!icon || !iconsEl.contains(icon)) return;
-
-      launchApp(icon.dataset.app);
-    }
-
-    function onDesktopClick(event) {
-      if (event.target === desktopEl || event.target.classList.contains('desktop-icons')) {
-        clearDesktopSelection();
-      }
-    }
-
-    iconsEl.addEventListener('click', onDesktopIconClick);
-    iconsEl.addEventListener(appEventType, onDesktopIconActivate);
-    desktopEl.addEventListener('click', onDesktopClick);
-
-    return () => {
-      unsubscribeIconInteraction();
-      resizeObserver.disconnect();
-      iconsEl.removeEventListener('pointerdown', onPointerDown);
-      iconsEl.removeEventListener('pointermove', onPointerMove);
-      iconsEl.removeEventListener('pointerup', onPointerEnd);
-      iconsEl.removeEventListener('pointercancel', onPointerEnd);
-      iconsEl.removeEventListener('click', preventDragClick, true);
-      iconsEl.removeEventListener('click', onDesktopIconClick);
-      iconsEl.removeEventListener(appEventType, onDesktopIconActivate);
-      desktopEl.removeEventListener('click', onDesktopClick);
+  function onPointerDown(event) {
+    const icon = event.target.closest('.icon');
+    if (!icon || !event.isPrimary || event.button !== 0) return;
+    suppressClickRef.current = false;
+    const bounds = iconsRef.current.getBoundingClientRect();
+    const rect = icon.getBoundingClientRect();
+    dragRef.current = {
+      iconId: icon.id,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      x: rect.left - bounds.left,
+      y: rect.top - bounds.top,
+      moved: false,
     };
-  }, [desktopRef]);
+    icon.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event) {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.startX;
+    const dy = event.clientY - drag.startY;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    setDraggingId(drag.iconId);
+    WindoesApp.state.dispatch({
+      type: 'DESKTOP_ICON_MOVE',
+      id: drag.iconId,
+      x: drag.x + dx,
+      y: drag.y + dy,
+    });
+  }
+
+  function onPointerEnd(event) {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    if (!drag.moved) return;
+    // Keep the clamped place the icon was dropped at.
+    const dropped = placements[drag.iconId];
+    WindoesApp.state.dispatch({
+      type: 'DESKTOP_ICON_MOVE',
+      id: drag.iconId,
+      x: dropped.x,
+      y: dropped.y,
+    });
+    saveIconPositions();
+    suppressClickRef.current = true;
+    setDraggingId(null);
+  }
+
+  // The click that ends a drag neither selects nor opens the icon.
+  function preventDragClick(event) {
+    if (!suppressClickRef.current) return;
+    suppressClickRef.current = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
+  function onIconClick(app) {
+    WindoesApp.state.dispatch({ type: 'DESKTOP_ICON_SELECT', id: app.desktop });
+    if (isTouchDevice) launchApp(app.id);
+  }
+
+  function onDesktopClick(event) {
+    if (event.target === event.currentTarget || event.target === iconsRef.current) {
+      WindoesApp.state.dispatch({ type: 'DESKTOP_ICON_SELECT', id: null });
+    }
+  }
 
   function openMenu(event) {
     if (event.target.closest('.window') || event.target.closest('.icon')) return;
@@ -245,19 +238,41 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
       className="desktop"
       id="theDesktop"
       style={{ display: bootDone ? '' : 'none' }}
+      onClick={onDesktopClick}
       onContextMenu={openMenu}
     >
-      <div className="desktop-icons" id="desktopIcons" ref={iconsRef}>
-        {desktopApps.map((app) => (
-          <div key={app.id} className="icon" id={app.desktop} data-app={app.id}>
+      <div
+        className="desktop-icons"
+        id="desktopIcons"
+        ref={iconsRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onClickCapture={preventDragClick}
+      >
+        {desktopApps.map((app) => {
+          const placement = placements[app.desktop];
+          return (
             <div
-              className="icon-graphic"
-              style={appIconStyle(app.id, 'large')}
-              aria-hidden={true}
-            ></div>
-            <span className="icon-label">{app.label}</span>
-          </div>
-        ))}
+              key={app.id}
+              className={`icon${selectedId === app.desktop ? ' selected' : ''}`}
+              id={app.desktop}
+              style={
+                placement ? { transform: `translate(${placement.dx}px, ${placement.dy}px)` } : null
+              }
+              onClick={() => onIconClick(app)}
+              onDoubleClick={isTouchDevice ? undefined : () => launchApp(app.id)}
+            >
+              <div
+                className="icon-graphic"
+                style={appIconStyle(app.id, 'large')}
+                aria-hidden={true}
+              ></div>
+              <span className="icon-label">{app.label}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

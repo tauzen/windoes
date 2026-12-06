@@ -65,7 +65,13 @@ async function launchBrowser() {
   }
 
   const attempts = [
-    { label: 'bundled chromium', launcher: chromium, options: { headless: true } },
+    {
+      label: 'bundled chromium',
+      launcher: chromium,
+      // Partial raster makes a repaint's gradient dither depend on paint history,
+      // so two screenshots of the same pixels can differ by one colour step.
+      options: { headless: true, args: ['--disable-partial-raster'] },
+    },
     ...(existingChromiumPath
       ? [
           {
