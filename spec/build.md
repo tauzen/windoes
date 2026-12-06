@@ -25,8 +25,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F031-a-built-in-app-is-added-in-one-table` (🟠 ACTIVE): A built-in app is added in one table
-
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-11.md`, in order.
@@ -44,6 +42,7 @@ Icons, owner request.
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟢 PROVEN): Explorer and Internet Explorer toolbars use 98-style icons; landed 2026-12-06
+- `F031-a-built-in-app-is-added-in-one-table` (🟢 PROVEN): A built-in app is added in one table; landed 2026-12-06
 - `F044-commits-in-job-worktrees-pass-the-pre-commit-hook` (🟢 PROVEN): Commits in job worktrees pass the pre-commit hook; landed 2026-12-05
 - `F041-explorer-content-icons-match-windows-98` (🟢 PROVEN): Explorer content icons match Windows 98; landed 2026-12-05
 - `F038-taskbar-and-tray-glyphs-match-windows-98` (🟢 PROVEN): Taskbar and tray glyphs match Windows 98; landed 2026-12-05
@@ -52,6 +51,5 @@ Icons, owner request.
 - `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟢 PROVEN): Arrange Icons and Line Up Icons rearrange the desktop; landed 2026-12-05
 - `F026-shell-chrome-uses-one-palette-and-one-caption-rule` (🟢 PROVEN): Shell chrome uses one palette and one caption rule; landed 2026-12-05
 - `F036-every-shell-icon-is-reviewed-against-windows-98` (🟢 PROVEN): Every shell icon is reviewed against Windows 98; landed 2026-11-29
-- `F034-the-minecraft-new-world-test-passes-for-every-seed` (🟢 PROVEN): The Minecraft New World test passes for every seed; landed 2026-11-29
-- 2026-12: 8 landed. spec/features/done/2026-12/
+- 2026-12: 9 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
