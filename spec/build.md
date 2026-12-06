@@ -27,7 +27,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟠 ACTIVE): Boot and blue screen rules have their own stylesheet
 - `F048-sizes-shared-with-css-are-read-from-css` (🟠 ACTIVE): Sizes shared with CSS are read from CSS
-- `F046-taskbar-behaviour-lives-in-the-taskbar` (🟠 ACTIVE): Taskbar behaviour lives in the taskbar
 - `F042-program-icons-are-our-own-98-style-art` (🟠 ACTIVE): Program icons are our own 98-style art
 
 ## NEXT
@@ -51,6 +50,7 @@ Shell cleanup from `spec/quality/2026-12.md`.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F046-taskbar-behaviour-lives-in-the-taskbar` (🟢 PROVEN): Taskbar behaviour lives in the taskbar; landed 2026-12-06
 - `F040-start-menu-icons-match-windows-98` (🟢 PROVEN): Start menu icons match Windows 98; landed 2026-12-06
 - `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟢 PROVEN): Explorer and Internet Explorer toolbars use 98-style icons; landed 2026-12-06
 - `F031-a-built-in-app-is-added-in-one-table` (🟢 PROVEN): A built-in app is added in one table; landed 2026-12-06
@@ -60,6 +60,5 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F038-taskbar-and-tray-glyphs-match-windows-98` (🟢 PROVEN): Taskbar and tray glyphs match Windows 98; landed 2026-12-05
 - `F037-shell-icons-look-like-windows-98-icons` (🟢 PROVEN): Core shell icons are our own Windows 98-style art; landed 2026-12-05
 - `F035-window-menu-bars-open-their-menus` (🟢 PROVEN): Window menu bars open their menus; landed 2026-12-05
-- `F032-arrange-icons-and-line-up-icons-rearrange-the-desktop` (🟢 PROVEN): Arrange Icons and Line Up Icons rearrange the desktop; landed 2026-12-05
-- 2026-12: 11 landed. spec/features/done/2026-12/
+- 2026-12: 12 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
