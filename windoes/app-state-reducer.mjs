@@ -68,8 +68,6 @@
 
 /**
  * @typedef {Object} NotepadState
- * @property {boolean} saveDialogOpen
- * @property {string} saveDialogPath
  * @property {string} currentFilePath
  */
 
@@ -138,9 +136,6 @@
  *   | { type: 'EXPLORER_CONTEXT_CLOSE' }
  *   | { type: 'WINDOW_MENU_OPEN', windowId: string, index: number, left: number, top: number, viaKeyboard?: boolean }
  *   | { type: 'WINDOW_MENU_CLOSE' }
- *   | { type: 'NOTEPAD_SAVE_DIALOG_OPEN', path?: string }
- *   | { type: 'NOTEPAD_SAVE_DIALOG_SET_PATH', path: string }
- *   | { type: 'NOTEPAD_SAVE_DIALOG_CLOSE' }
  *   | { type: 'NOTEPAD_SET_FILE_PATH', path: string }
  *   | { type: 'SHUTDOWN_DIALOG_OPEN' }
  *   | { type: 'SHUTDOWN_DIALOG_CLOSE' }
@@ -159,8 +154,6 @@
  *   | { type: 'PAINT_SET_TITLE', title: string, taskLabel: string }
  * )} WindoesAction
  */
-
-import { DEFAULT_NOTEPAD_SAVE_PATH } from './constants.js';
 
 /** @type {State} */
 export const initialState = {
@@ -200,8 +193,6 @@ export const initialState = {
     selectedType: null,
   },
   notepad: {
-    saveDialogOpen: false,
-    saveDialogPath: DEFAULT_NOTEPAD_SAVE_PATH,
     currentFilePath: '',
   },
   browser: {
@@ -623,16 +614,6 @@ export function reduce(current, action) {
       if (current.windowMenu.windowId === null) return current;
       return { ...current, windowMenu: { ...current.windowMenu, windowId: null } };
 
-    case 'NOTEPAD_SAVE_DIALOG_OPEN':
-      return withNotepad(current, {
-        saveDialogOpen: true,
-        saveDialogPath: action.path || current.notepad.saveDialogPath || DEFAULT_NOTEPAD_SAVE_PATH,
-      });
-    case 'NOTEPAD_SAVE_DIALOG_SET_PATH':
-      return withNotepad(current, { saveDialogPath: action.path });
-    case 'NOTEPAD_SAVE_DIALOG_CLOSE':
-      if (!current.notepad.saveDialogOpen) return current;
-      return withNotepad(current, { saveDialogOpen: false });
     case 'NOTEPAD_SET_FILE_PATH':
       if (current.notepad.currentFilePath === action.path) return current;
       return withNotepad(current, { currentFilePath: action.path });

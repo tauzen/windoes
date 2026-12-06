@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export function isTargetWithin(target, elements) {
+function isTargetWithin(target, elements) {
   return elements.some((element) => element && element.contains(target));
 }
 

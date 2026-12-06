@@ -50,10 +50,8 @@ export default function RunDialog() {
 
   useEffect(() => {
     WindoesApp.runDialog.open = openDialog;
-    WindoesApp.runDialog.close = closeDialog;
     return () => {
       delete WindoesApp.runDialog.open;
-      delete WindoesApp.runDialog.close;
     };
   }, []);
 

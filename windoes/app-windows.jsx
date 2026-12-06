@@ -143,7 +143,7 @@ const winampConfig = WindoesApp.WindowManager.register('winamp', {
         </div>
         <iframe
           id="winampFrame"
-          title="Winamp"
+          title={appById('winamp').label}
           referrerPolicy="no-referrer"
           sandbox="allow-scripts"
           allow="autoplay"
@@ -188,7 +188,7 @@ const minesweeperConfig = WindoesApp.WindowManager.register('minesweeper', {
     view: (
       <iframe
         id="minesweeperFrame"
-        title="Minesweeper"
+        title={appById('minesweeper').label}
         referrerPolicy="no-referrer"
         sandbox="allow-scripts"
       ></iframe>
@@ -222,7 +222,7 @@ const solitaireConfig = WindoesApp.WindowManager.register('solitaire', {
     view: (
       <iframe
         id="solitaireFrame"
-        title="Solitaire"
+        title={appById('solitaire').label}
         referrerPolicy="no-referrer"
         sandbox="allow-scripts"
       ></iframe>
@@ -259,7 +259,7 @@ WindoesApp.WindowManager.register('minecraft', {
     view: (
       <iframe
         id="minecraftFrame"
-        title="Minecraft"
+        title={appById('minecraft').label}
         referrerPolicy="no-referrer"
         sandbox="allow-scripts allow-pointer-lock"
       ></iframe>
@@ -297,7 +297,7 @@ const virtualboksConfig = WindoesApp.WindowManager.register('virtualboks', {
     view: (
       <iframe
         id="virtualboksFrame"
-        title="VirtualBoks"
+        title={appById('virtualboks').label}
         referrerPolicy="no-referrer"
         sandbox="allow-scripts allow-downloads allow-forms"
       ></iframe>
@@ -321,7 +321,7 @@ function openVirtualBoks() {
 const paintConfig = WindoesApp.WindowManager.register('paint', {
   template: {
     id: 'paintWindow',
-    ariaLabel: 'Paint',
+    ariaLabel: appById('paint').label,
     title: <PaintTitleText />,
     app: 'paint',
     titleSpanId: 'paintWindowTitle',
@@ -333,7 +333,7 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
     view: (
       <iframe
         id="paintFrame"
-        title="Paint"
+        title={appById('paint').label}
         referrerPolicy="no-referrer"
         sandbox="allow-scripts allow-downloads allow-modals"
       ></iframe>
