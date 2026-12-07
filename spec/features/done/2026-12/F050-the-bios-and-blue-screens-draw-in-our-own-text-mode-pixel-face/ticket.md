@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-07
 ---
 
 # F050 · The BIOS and blue screens draw in our own text-mode pixel face
