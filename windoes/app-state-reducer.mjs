@@ -95,6 +95,30 @@
  */
 
 /**
+ * @typedef {{ x: number, y: number }} DesktopIconPosition
+ * Top-left corner of an icon, in pixels from the icon area's border corner.
+ */
+
+/**
+ * @typedef {Object} DesktopState
+ * @property {Record<string, DesktopIconPosition>} positions - Icons the user moved, by element id.
+ *   An icon without an entry sits where the default column puts it.
+ * @property {string | null} selectedId - Element id of the selected desktop icon.
+ */
+
+/**
+ * @typedef {Object} DesktopIconGrid
+ * The measured icon grid for Line Up Icons.
+ * @property {number} width - Icon area width.
+ * @property {number} height - Icon area height.
+ * @property {number} originX - Left edge of the first grid cell (the area's left padding).
+ * @property {number} originY - Top edge of the first grid cell (the area's top padding).
+ * @property {number} cellWidth - Width of one icon box.
+ * @property {number} cellHeight - Height of one icon box.
+ * @property {Array<{ id: string } & DesktopIconPosition>} icons - Where each icon is drawn now, in desktop order.
+ */
+
+/**
  * @typedef {Object} State
  * @property {BootState} boot
  * @property {MenusState} menus
@@ -107,6 +131,7 @@
  * @property {AppState} app
  * @property {PaintState} paint
  * @property {BsodState} bsod
+ * @property {DesktopState} desktop
  */
 
 // ─── Action union ────────────────────────────────────────────────────────────
@@ -152,6 +177,11 @@
  *   | { type: 'APP_SET_PAGE', appId: string, title: string, taskLabel: string, status: string }
  *   | { type: 'APP_SET_STATUS', status: string }
  *   | { type: 'PAINT_SET_TITLE', title: string, taskLabel: string }
+ *   | { type: 'DESKTOP_ICONS_RESTORE', positions: unknown }
+ *   | { type: 'DESKTOP_ICON_MOVE', id: string, x: number, y: number }
+ *   | { type: 'DESKTOP_ICONS_LINE_UP', grid: DesktopIconGrid }
+ *   | { type: 'DESKTOP_ICONS_ARRANGE' }
+ *   | { type: 'DESKTOP_ICON_SELECT', id: string | null }
  * )} WindoesAction
  */
 
@@ -216,6 +246,10 @@ export const initialState = {
     active: false,
     body: '',
     footer: '',
+  },
+  desktop: {
+    positions: {},
+    selectedId: null,
   },
 };
 
@@ -428,6 +462,78 @@ function withDialogs(current, nextDialogs) {
       ...nextDialogs,
     },
   };
+}
+
+/**
+ * @param {State} current
+ * @param {Partial<DesktopState>} nextDesktop
+ * @returns {State}
+ */
+function withDesktop(current, nextDesktop) {
+  return {
+    ...current,
+    desktop: {
+      ...current.desktop,
+      ...nextDesktop,
+    },
+  };
+}
+
+/**
+ * Keep the entries of a stored positions object that hold a finite x and y.
+ *
+ * @param {unknown} stored
+ * @returns {Record<string, DesktopIconPosition>}
+ */
+function savedDesktopPositions(stored) {
+  /** @type {Record<string, DesktopIconPosition>} */
+  const positions = {};
+  if (!stored || typeof stored !== 'object') return positions;
+  for (const [id, value] of Object.entries(stored)) {
+    if (Number.isFinite(value?.x) && Number.isFinite(value?.y)) {
+      positions[id] = { x: value.x, y: value.y };
+    }
+  }
+  return positions;
+}
+
+/**
+ * Line Up Icons: move each icon to the nearest free cell of the icon grid, in
+ * desktop order. The grid starts where the default column starts and steps by
+ * one icon box.
+ *
+ * @param {DesktopIconGrid} grid
+ * @returns {Record<string, DesktopIconPosition>}
+ */
+function lineUpDesktopIcons(grid) {
+  /** @type {Record<string, DesktopIconPosition>} */
+  const positions = {};
+  const { originX, originY, cellWidth, cellHeight } = grid;
+  if (!cellWidth || !cellHeight) return positions;
+  const columns = Math.max(1, Math.floor((grid.width - originX) / cellWidth));
+  const rows = Math.max(1, Math.floor((grid.height - originY) / cellHeight));
+  const clamp = (/** @type {number} */ value, /** @type {number} */ max) =>
+    Math.max(0, Math.min(Math.round(value), max - 1));
+  const taken = new Set();
+  for (const icon of grid.icons) {
+    const wantedColumn = clamp((icon.x - originX) / cellWidth, columns);
+    const wantedRow = clamp((icon.y - originY) / cellHeight, rows);
+    let best = null;
+    for (let column = 0; column < columns; column += 1) {
+      for (let row = 0; row < rows; row += 1) {
+        if (taken.has(`${column},${row}`)) continue;
+        const distance = (column - wantedColumn) ** 2 + (row - wantedRow) ** 2;
+        if (!best || distance < best.distance) best = { column, row, distance };
+      }
+    }
+    if (!best) continue;
+    taken.add(`${best.column},${best.row}`);
+    positions[icon.id] = {
+      x: originX + best.column * cellWidth,
+      y: originY + best.row * cellHeight,
+    };
+  }
+  return positions;
 }
 
 /**
@@ -684,6 +790,25 @@ export function reduce(current, action) {
         return current;
       }
       return withPaint(current, { title: action.title, taskLabel: action.taskLabel });
+
+    case 'DESKTOP_ICONS_RESTORE':
+      return withDesktop(current, { positions: savedDesktopPositions(action.positions) });
+    case 'DESKTOP_ICON_MOVE': {
+      const old = current.desktop.positions[action.id];
+      if (old?.x === action.x && old?.y === action.y) return current;
+      return withDesktop(current, {
+        positions: { ...current.desktop.positions, [action.id]: { x: action.x, y: action.y } },
+      });
+    }
+    case 'DESKTOP_ICONS_LINE_UP':
+      return withDesktop(current, {
+        positions: { ...current.desktop.positions, ...lineUpDesktopIcons(action.grid) },
+      });
+    case 'DESKTOP_ICONS_ARRANGE':
+      return withDesktop(current, { positions: {} });
+    case 'DESKTOP_ICON_SELECT':
+      if (current.desktop.selectedId === action.id) return current;
+      return withDesktop(current, { selectedId: action.id });
 
     default:
       return current;

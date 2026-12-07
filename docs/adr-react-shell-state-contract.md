@@ -58,6 +58,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | `app`        | Generic app window's title / status / task-button label.            |
 | `paint`      | Paint window title and task-button label.                           |
 | `bsod`       | Blue screen visibility, body text and footer prompt.                |
+| `desktop`    | Desktop icon positions and the selected icon.                       |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -65,16 +66,14 @@ Window focus and z-index are **derived** from `windows.stack` by
 Some shell state predates this rule and lives outside the store. It stays
 where it is until a change moves it into a slice:
 
-| State                             | Owner                                                                                                                |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Desktop context menu              | `useState` (`desktopMenuAt`) in `shell-app.jsx`, passed to `shell/Desktop.jsx` and `shell/DesktopContextMenu.jsx`.   |
-| Clock tip                         | `useState` (`clockTip`) in `shell/Taskbar.jsx`.                                                                      |
-| Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                          |
-| Run dialog                        | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                          |
-| Error dialog                      | `useState` (`isOpen`, `title`, `text`, `icon`) in `shell/ErrorDialog.jsx`.                                           |
-| File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                         |
-| Selected desktop icon             | The `selected` DOM class on `.icon`, set in `shell/Desktop.jsx` (`onDesktopIconClick`).                              |
-| Desktop icon positions            | The `positions` effect closure in `shell/Desktop.jsx`, saved to `localStorage` under `windoes.desktopIconPositions`. |
+| State                             | Owner                                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Desktop context menu              | `useState` (`desktopMenuAt`) in `shell-app.jsx`, passed to `shell/Desktop.jsx` and `shell/DesktopContextMenu.jsx`. |
+| Clock tip                         | `useState` (`clockTip`) in `shell/Taskbar.jsx`.                                                                    |
+| Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                        |
+| Run dialog                        | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                        |
+| Error dialog                      | `useState` (`isOpen`, `title`, `text`, `icon`) in `shell/ErrorDialog.jsx`.                                         |
+| File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                       |
 
 ### 4. Action shape
 
@@ -100,6 +99,10 @@ Action types in use today, grouped by slice:
   `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
 - **paint**: `PAINT_SET_TITLE`
+- **desktop**: `DESKTOP_ICONS_RESTORE`, `DESKTOP_ICON_MOVE`,
+  `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`, `DESKTOP_ICON_SELECT`.
+  `shell/Desktop.jsx` restores positions from `localStorage`
+  (`windoes.desktopIconPositions`) and saves them after each change.
 
 ### 5. The `WindoesApp.*` bridge is legacy-only
 

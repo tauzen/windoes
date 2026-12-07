@@ -430,3 +430,60 @@ test('unknown action returns current state object', async () => {
   const next = reduce(current, { type: 'UNKNOWN_ACTION' });
   assert.equal(next, current);
 });
+
+test('DESKTOP_ICONS_RESTORE keeps only stored positions with a finite x and y', async () => {
+  const { reduce } = await loadReducerModule();
+  const next = reduce(await freshState(), {
+    type: 'DESKTOP_ICONS_RESTORE',
+    positions: { iconPaint: { x: 10.5, y: 20 }, iconWinamp: { x: 'a', y: 1 }, iconBad: null },
+  });
+  assert.deepEqual(next.desktop.positions, { iconPaint: { x: 10.5, y: 20 } });
+  const fromJunk = reduce(next, { type: 'DESKTOP_ICONS_RESTORE', positions: 'junk' });
+  assert.deepEqual(fromJunk.desktop.positions, {});
+});
+
+test('DESKTOP_ICONS_LINE_UP snaps icons in order to the nearest free grid cell', async () => {
+  const { reduce } = await loadReducerModule();
+  const current = await freshState();
+  current.desktop.positions = { iconOther: { x: 500, y: 500 } };
+  const grid = {
+    width: 302,
+    height: 152,
+    originX: 2,
+    originY: 2,
+    cellWidth: 75,
+    cellHeight: 75,
+    icons: [
+      { id: 'iconA', x: 150, y: 70 },
+      { id: 'iconB', x: 160, y: 80 },
+      { id: 'iconC', x: 900, y: -40 },
+    ],
+  };
+  const next = reduce(current, { type: 'DESKTOP_ICONS_LINE_UP', grid });
+  // iconB wants iconA's cell; of the equally near cells, the leftmost wins.
+  // iconC is clamped to the top-right cell. Unlisted icons keep their place.
+  assert.deepEqual(next.desktop.positions, {
+    iconOther: { x: 500, y: 500 },
+    iconA: { x: 152, y: 77 },
+    iconB: { x: 77, y: 77 },
+    iconC: { x: 227, y: 2 },
+  });
+});
+
+test('DESKTOP_ICONS_ARRANGE forgets moved positions and keeps the selection', async () => {
+  const { reduce } = await loadReducerModule();
+  const current = await freshState();
+  current.desktop = { positions: { iconPaint: { x: 1, y: 2 } }, selectedId: 'iconPaint' };
+  const next = reduce(current, { type: 'DESKTOP_ICONS_ARRANGE' });
+  assert.deepEqual(next.desktop, { positions: {}, selectedId: 'iconPaint' });
+});
+
+test('DESKTOP_ICON_MOVE and DESKTOP_ICON_SELECT are no-ops when unchanged', async () => {
+  const { reduce } = await loadReducerModule();
+  const moved = reduce(await freshState(), { type: 'DESKTOP_ICON_MOVE', id: 'iconA', x: 3, y: 4 });
+  assert.deepEqual(moved.desktop.positions, { iconA: { x: 3, y: 4 } });
+  assert.equal(reduce(moved, { type: 'DESKTOP_ICON_MOVE', id: 'iconA', x: 3, y: 4 }), moved);
+  const selected = reduce(moved, { type: 'DESKTOP_ICON_SELECT', id: 'iconA' });
+  assert.equal(selected.desktop.selectedId, 'iconA');
+  assert.equal(reduce(selected, { type: 'DESKTOP_ICON_SELECT', id: 'iconA' }), selected);
+});

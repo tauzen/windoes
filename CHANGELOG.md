@@ -8,6 +8,12 @@ All notable changes to this project are documented in this file.
 
 - Icon browser checks guard loading and natural-size rendering without
   repeating CSS file mappings; the app table checks still guard icon identity.
+- Desktop icon positions and the selected icon live in a new `desktop` store
+  slice (`DESKTOP_ICON_MOVE`, `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`,
+  `DESKTOP_ICON_SELECT`, `DESKTOP_ICONS_RESTORE`) that the desktop renders,
+  replacing the effect closure, `dataset` translate values and outside-React
+  `selected` class writes. Positions still load from and save to
+  `windoes.desktopIconPositions`; nothing visible changes.
 - Notepad, Paint, WordPad, ASCII Runner, Minesweeper, Solitaire, Winamp and
   Minecraft have original Windows 98-style pixel icons drawn for Windoes, at
   32 px and 16 px with no scaling blur; VirtualBoks gains a 16 px drawing.
