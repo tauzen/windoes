@@ -1,7 +1,21 @@
-import { useEffect, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { isHtmlFilePath } from '../browser-url.mjs';
 import { usePopupMenu } from './popup-menu.js';
+import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
+
+// HTML documents get Open (in Internet Explorer) plus an Open With submenu.
+const HTML_FILE_ITEMS = [
+  { label: 'Open', action: 'open', isDefault: true },
+  {
+    label: 'Open With',
+    action: 'open-with',
+    submenu: {
+      id: 'explorerOpenWithSubmenu',
+      items: [{ label: 'Notepad', action: 'open-with-notepad' }],
+    },
+  },
+  MENU_SEPARATOR,
+];
 
 export default function ExplorerContextMenu() {
   const explorerState = WindoesApp.state.use((s) => s.explorer || {});
@@ -11,20 +25,20 @@ export default function ExplorerContextMenu() {
   // System (protected) entries cannot be renamed or deleted.
   const isSystem = !!explorerState.selectedIsSystem;
   const canModify = hasSelection && !isSystem;
-  // HTML documents get Open (in Internet Explorer) plus an Open With submenu.
   const isHtmlFile = explorerState.selectedType === 'file' && isHtmlFilePath(selectedPath);
-
-  // "Open With" expands on hover (desktop) or tap (touch).
-  const [openWithExpanded, setOpenWithExpanded] = useState(false);
-  useEffect(() => {
-    if (!isOpen) setOpenWithExpanded(false);
-  }, [isOpen]);
+  const items = [
+    ...(isHtmlFile ? HTML_FILE_ITEMS : []),
+    { label: 'New Folder', action: 'new-folder' },
+    MENU_SEPARATOR,
+    { label: 'Rename', action: 'rename', disabled: !canModify },
+    { label: 'Delete', action: 'delete', disabled: !canModify },
+  ];
 
   function closeMenu() {
     WindoesApp.state.dispatch({ type: 'EXPLORER_CONTEXT_CLOSE' });
   }
 
-  function runAction(actionType) {
+  function runAction({ action: actionType }) {
     WindoesApp.events.explorerInteraction.emit({
       type: actionType,
       selectedPath,
@@ -46,86 +60,8 @@ export default function ExplorerContextMenu() {
       id="explorerContextMenu"
       role="menu"
     >
-      {isHtmlFile && (
-        <>
-          <button
-            type="button"
-            role="menuitem"
-            className="context-menu-item default-action"
-            data-action="open"
-            onClick={() => runAction('open')}
-          >
-            Open
-          </button>
-          <div
-            className="context-menu-branch"
-            onMouseEnter={() => setOpenWithExpanded(true)}
-            onMouseLeave={() => setOpenWithExpanded(false)}
-          >
-            <button
-              type="button"
-              role="menuitem"
-              aria-haspopup="menu"
-              aria-expanded={openWithExpanded}
-              className="context-menu-item context-menu-item-arrow"
-              data-action="open-with"
-              onClick={() => setOpenWithExpanded(true)}
-            >
-              Open With
-            </button>
-            <div
-              className={`context-menu context-submenu${openWithExpanded ? ' open' : ''}`}
-              id="explorerOpenWithSubmenu"
-              role="menu"
-            >
-              <button
-                type="button"
-                role="menuitem"
-                className="context-menu-item"
-                data-action="open-with-notepad"
-                onClick={() => runAction('open-with-notepad')}
-              >
-                Notepad
-              </button>
-            </div>
-          </div>
-          <div className="menu-separator" role="separator"></div>
-        </>
-      )}
-      <button
-        type="button"
-        role="menuitem"
-        className="context-menu-item"
-        data-action="new-folder"
-        onClick={() => runAction('new-folder')}
-      >
-        New Folder
-      </button>
-      <div className="menu-separator" role="separator"></div>
-      <button
-        type="button"
-        role="menuitem"
-        className={`context-menu-item${canModify ? '' : ' disabled'}`}
-        data-action="rename"
-        disabled={!canModify}
-        onClick={() => {
-          if (canModify) runAction('rename');
-        }}
-      >
-        Rename
-      </button>
-      <button
-        type="button"
-        role="menuitem"
-        className={`context-menu-item${canModify ? '' : ' disabled'}`}
-        data-action="delete"
-        disabled={!canModify}
-        onClick={() => {
-          if (canModify) runAction('delete');
-        }}
-      >
-        Delete
-      </button>
+      {/* Keyed on open, so "Open With" starts collapsed each time the menu opens. */}
+      <PopupMenuItems key={isOpen ? 'open' : 'closed'} items={items} onSelect={runAction} />
     </div>
   );
 }

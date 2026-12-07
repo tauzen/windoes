@@ -1,15 +1,17 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { launchApp } from '../launch-helpers.js';
-import { useOutsideClick } from './outside-click.js';
+import { useMenuDismiss } from './popup-menu.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
-import { ROOT_FAMILY, ROOT_ITEMS, SUBMENUS } from './start-menu-config.js';
 import {
+  ROOT_FAMILY,
+  ROOT_ITEMS,
+  SUBMENUS,
   chainForSubmenu,
-  nextRovingIndex,
   parentChainForSubmenu,
   submenuKeyFromControlsId,
-} from './menu-keyboard.js';
+} from './start-menu-config.js';
+import { nextRovingIndex } from './menu-keyboard.js';
 
 // Focusable entries within a single menu panel, in DOM order.
 function getMenuItems(panelEl) {
@@ -282,20 +284,17 @@ export default function StartMenu({ startButtonRef }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startMenuOpen, programsOpen, gamesOpen, submenuStyles]);
 
-  const getStartMenuElements = useCallback(
-    () => [
+  // The same close rules as every pop-up menu: a press outside the Start
+  // button and the menu panels, or focus moving into an embedded app.
+  useMenuDismiss({
+    open: startMenuOpen,
+    getInside: () => [
       startButtonRef?.current,
       startMenuRef.current,
       programsSubmenuRef.current,
       gamesSubmenuRef.current,
     ],
-    [startButtonRef]
-  );
-
-  useOutsideClick({
-    enabled: startMenuOpen,
-    getElements: getStartMenuElements,
-    onOutsideClick: closeAllMenus,
+    onClose: closeAllMenus,
   });
 
   return (

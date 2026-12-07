@@ -1,8 +1,9 @@
 // One behaviour for every pop-up menu that opens at a point: the desktop and
-// Explorer context menus, the taskbar window menu and the Notepad File menu.
-// While open, the menu stays inside the viewport, closes on a press outside it
-// (or a click into an embedded app's iframe), and takes Down, Up, Home, End and
-// Escape wherever focus is in the page.
+// Explorer context menus, the taskbar window menu and the window menu-bar
+// dropdowns. While open, the menu stays inside the viewport, closes on a press
+// outside it (or a click into an embedded app's iframe), and takes Down, Up,
+// Home, End and Escape wherever focus is in the page. The Start menu shares the
+// close rules through `useMenuDismiss`.
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { nextRovingIndex } from './menu-keyboard.js';
@@ -14,6 +15,40 @@ function menuItems(menu) {
   return [...menu.querySelectorAll(ITEM_SELECTOR)].filter(
     (item) => item.closest('[role="menu"]') === menu
   );
+}
+
+/**
+ * While `open`, close on a pointer press outside `getInside()` (capturing, so
+ * a handler that stops propagation cannot hide it) and when focus moves into an
+ * iframe: a press inside an embedded app never reaches this document, the
+ * window blurs instead.
+ *
+ * @param {object} options
+ * @param {unknown} options.open - Truthy while the menu shows.
+ * @param {() => (Element | null)[]} options.getInside - Elements a press may hit
+ *   without closing the menu.
+ * @param {() => void} options.onClose - Close the menu.
+ */
+export function useMenuDismiss({ open, getInside, onClose }) {
+  const latest = useRef({ getInside, onClose });
+  latest.current = { getInside, onClose };
+
+  useEffect(() => {
+    if (!open) return undefined;
+    function onPointerDown(event) {
+      const inside = latest.current.getInside();
+      if (!inside.some((element) => element?.contains(event.target))) latest.current.onClose();
+    }
+    function onWindowBlur() {
+      if (document.activeElement?.tagName === 'IFRAME') latest.current.onClose();
+    }
+    document.addEventListener('pointerdown', onPointerDown, true);
+    window.addEventListener('blur', onWindowBlur);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('blur', onWindowBlur);
+    };
+  }, [open]);
 }
 
 /**
@@ -31,8 +66,14 @@ function menuItems(menu) {
  */
 export function usePopupMenu({ open, x, y, onClose, getAnchors, focusFirst = false }) {
   const menuRef = useRef(null);
-  const latest = useRef({ onClose, getAnchors });
-  latest.current = { onClose, getAnchors };
+  const latest = useRef({ onClose });
+  latest.current = { onClose };
+
+  useMenuDismiss({
+    open,
+    getInside: () => [menuRef.current, ...(getAnchors?.() ?? [])],
+    onClose,
+  });
 
   // Every render while open: the items can change size with the selection.
   useLayoutEffect(() => {
@@ -49,17 +90,10 @@ export function usePopupMenu({ open, x, y, onClose, getAnchors, focusFirst = fal
     const returnFocus = document.activeElement;
     if (focusFirst) menuItems(menu)[0]?.focus();
 
-    function close() {
-      latest.current.onClose();
-    }
-    function onPointerDown(event) {
-      const inside = [menu, ...(latest.current.getAnchors?.() ?? [])];
-      if (!inside.some((element) => element?.contains(event.target))) close();
-    }
     function onKeyDown(event) {
       if (event.key === 'Escape') {
         event.preventDefault();
-        close();
+        latest.current.onClose();
         if (returnFocus instanceof HTMLElement && returnFocus !== document.body) {
           returnFocus.focus();
         }
@@ -77,20 +111,12 @@ export function usePopupMenu({ open, x, y, onClose, getAnchors, focusFirst = fal
       const item = event.target.closest?.(ITEM_SELECTOR);
       if (item && item !== document.activeElement) item.focus({ preventScroll: true });
     }
-    // A press inside an iframe never reaches this document; the window blurs instead.
-    function onWindowBlur() {
-      if (document.activeElement?.tagName === 'IFRAME') close();
-    }
 
-    document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKeyDown);
     menu.addEventListener('pointermove', onPointerMove);
-    window.addEventListener('blur', onWindowBlur);
     return () => {
-      document.removeEventListener('pointerdown', onPointerDown, true);
       document.removeEventListener('keydown', onKeyDown);
       menu.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('blur', onWindowBlur);
     };
   }, [open, focusFirst]);
 

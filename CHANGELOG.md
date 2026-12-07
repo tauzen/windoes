@@ -39,6 +39,10 @@ All notable changes to this project are documented in this file.
   behaviour: they stay on screen, close on a click outside or into an app, and
   move a navy highlight with Down, Up, Home and End; Escape closes them. Their
   submenu arrows and separators match the Start menu's.
+- The desktop, Explorer, taskbar and window menu-bar menus draw their items
+  from one item list. The Start menu now closes on a press outside it and on a
+  click into an embedded app, the same as every other menu; before, a click
+  into an app left it open.
 - Raised and sunken edges across the shell use one Windows 98 four-colour
   bevel. Default buttons have the black frame, pressed labels move 1 px, menus
   have no drop shadow, and Shut Down uses Windoes' own 98-style radio buttons.

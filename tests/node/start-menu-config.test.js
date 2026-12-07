@@ -85,3 +85,25 @@ test('each chain ends with its own key and extends its parent chain', async () =
     );
   }
 });
+
+test('submenuKeyFromControlsId maps an arrow item back to its submenu key', async () => {
+  const { submenuKeyFromControlsId } = await loadConfig();
+
+  assert.equal(submenuKeyFromControlsId('programsSubmenu'), 'programs');
+  assert.equal(submenuKeyFromControlsId('gamesSubmenu'), 'games');
+  assert.equal(submenuKeyFromControlsId('notARealSubmenu'), null);
+  assert.equal(submenuKeyFromControlsId(null), null);
+});
+
+test('chainForSubmenu opens ancestors; parentChainForSubmenu drops the own key', async () => {
+  const { chainForSubmenu, parentChainForSubmenu } = await loadConfig();
+
+  assert.deepEqual(chainForSubmenu('programs'), ['programs']);
+  assert.deepEqual(chainForSubmenu('games'), ['programs', 'games']);
+
+  assert.deepEqual(parentChainForSubmenu('programs'), []);
+  assert.deepEqual(parentChainForSubmenu('games'), ['programs']);
+
+  assert.equal(chainForSubmenu('mystery'), null);
+  assert.equal(parentChainForSubmenu('mystery'), null);
+});

@@ -1,7 +1,8 @@
 // The desktop, Explorer, taskbar and Notepad File menus share one pop-up
 // behaviour: opened near the bottom-right corner they stay on screen, the
 // arrow keys, Home and End move a navy highlight, Escape closes them, and a
-// press outside them, or into an embedded app, closes them.
+// press outside them, or into an embedded app, closes them. The Start menu
+// closes on the same outside press and app click.
 
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -78,6 +79,21 @@ async function checkMenu(page, { name, menu, open, items, outside }) {
   console.log(`${name}: clamp, keys, Escape, outside click and app click passed`);
 }
 
+async function checkStartMenuCloses(page, outside) {
+  const startMenu = page.locator('#startMenu');
+  await page.click('#startButton');
+  await startMenu.waitFor({ state: 'visible' });
+  await page.mouse.click(outside.x, outside.y);
+  await startMenu.waitFor({ state: 'hidden' });
+
+  await page.click('#startButton');
+  await startMenu.waitFor({ state: 'visible' });
+  const frame = await page.locator('#winampFrame').boundingBox();
+  await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height / 2);
+  await startMenu.waitFor({ state: 'hidden', timeout: 2000 });
+  console.log('Start menu: outside click and app click passed');
+}
+
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
@@ -97,6 +113,7 @@ async function run() {
     await placeWindow(page, 'winamp', { left: 20, top: 20 });
     // Empty desktop, clear of every window and icon.
     const outside = { x: 500, y: 60 };
+    await checkStartMenuCloses(page, outside);
 
     await checkMenu(page, {
       name: 'Desktop menu',
