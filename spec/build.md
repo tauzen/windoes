@@ -30,7 +30,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟠 ACTIVE): Desktop icon positions and selection are store state
-- `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟠 ACTIVE): Every menu renders items from data and closes the same way
 
 ## NEXT
 
@@ -54,6 +53,7 @@ Shell cleanup from `spec/quality/2026-12.md`.
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟢 PROVEN): The BIOS and blue screens draw in our own text-mode pixel face; landed 2026-12-07
+- `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟢 PROVEN): Every menu renders items from data and closes the same way; landed 2026-12-07
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟢 PROVEN): Random crashes read like Windows 98 and come less predictably; landed 2026-12-06
 - `F054-icon-tests-check-size-not-the-css-file-mapping` (🟢 PROVEN): Icon tests check size, not the CSS file mapping; landed 2026-12-06
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟢 PROVEN): Boot and blue screen rules have their own stylesheet; landed 2026-12-06
@@ -62,6 +62,5 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟢 PROVEN): Shell code holds no dead state, handles or restated app labels; landed 2026-12-06
 - `F042-program-icons-are-our-own-98-style-art` (🟢 PROVEN): Program icons are our own 98-style art; landed 2026-12-06
 - `F040-start-menu-icons-match-windows-98` (🟢 PROVEN): Start menu icons match Windows 98; landed 2026-12-06
-- `F039-explorer-and-internet-explorer-toolbars-use-98-style-icons` (🟢 PROVEN): Explorer and Internet Explorer toolbars use 98-style icons; landed 2026-12-06
-- 2026-12: 19 landed. spec/features/done/2026-12/
+- 2026-12: 20 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

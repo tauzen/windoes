@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-07
 ---
 
 # F047 · Every menu renders items from data and closes the same way
