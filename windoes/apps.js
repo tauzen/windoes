@@ -164,6 +164,10 @@ export const APPLICATION_ICON = {
 
 /**
  * Inline style that gives an icon element the app's `--app-icon`.
+ *
+ * The URL is made absolute against the page. A relative `url()` inside a custom
+ * property resolves against the stylesheet that uses the property, and the
+ * production build moves the stylesheets into `assets/`.
  * @param {string | null | undefined} id
  * @param {'large' | 'small'} size
  */
@@ -172,5 +176,5 @@ export function appIconStyle(id, size) {
   if (!app) return undefined;
   const art = app.icon ? app : APPLICATION_ICON;
   const src = size === 'small' ? art.smallIcon || art.icon : art.icon;
-  return { '--app-icon': `url("${src}")` };
+  return { '--app-icon': `url("${new URL(src, document.baseURI).href}")` };
 }
