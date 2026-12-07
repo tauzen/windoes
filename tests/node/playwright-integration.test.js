@@ -21,6 +21,7 @@ const integrationScripts = [
   'test-app-table.js',
   'test-desktop-drag.js',
   'test-desktop-arrange.js',
+  'test-desktop-responsive.js',
   'test-boot-preload.js',
   'test-boot-splash.js',
   'test-notepad-save.js',

@@ -28,11 +28,20 @@ function saveIconPositions() {
   }
 }
 
+// Two placements match when every icon has the same place and the same offset
+// from its default place. The offset changes on its own when the layout moves
+// the default column, for example across the 700 px breakpoint.
 function samePlacements(a, b) {
   const ids = Object.keys(a);
   if (ids.length !== Object.keys(b).length) return false;
+  const near = (p, q) => Math.abs(p - q) < 0.01;
   return ids.every(
-    (id) => b[id] && Math.abs(a[id].x - b[id].x) < 0.01 && Math.abs(a[id].y - b[id].y) < 0.01
+    (id) =>
+      b[id] &&
+      near(a[id].x, b[id].x) &&
+      near(a[id].y, b[id].y) &&
+      near(a[id].dx, b[id].dx) &&
+      near(a[id].dy, b[id].dy)
   );
 }
 
