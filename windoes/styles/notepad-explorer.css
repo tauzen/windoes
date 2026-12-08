@@ -12,8 +12,8 @@
   font-size: 11px;
   padding: 2px 4px;
   outline: none;
-  background: #fff;
-  color: #000;
+  background: var(--window);
+  color: var(--window-text);
   white-space: pre;
   overflow: scroll;
 }
@@ -27,7 +27,7 @@
   align-content: flex-start;
   overflow-y: auto;
   height: 100%;
-  background: #fff;
+  background: var(--window);
 }
 .folder-item {
   width: 70px;

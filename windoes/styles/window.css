@@ -152,7 +152,7 @@ body:has(.dialog-overlay.active) .titlebar,
 .ctrl-btn[aria-label='Minimize']::after {
   width: 6px;
   height: 2px;
-  background-color: #000;
+  background-color: var(--button-text);
   transform: translateY(3px);
 }
 .ctrl-btn[aria-label='Maximize']::after {
@@ -240,7 +240,7 @@ body:has(.dialog-overlay.active) .titlebar,
   padding: 2px 5px;
   cursor: default;
   font: inherit;
-  color: #000;
+  color: var(--button-text);
   gap: 0;
 }
 .tb-btn:hover {

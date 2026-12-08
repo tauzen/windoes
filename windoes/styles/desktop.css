@@ -21,7 +21,7 @@
   width: 75px;
   height: 75px;
   text-align: center;
-  color: #fff;
+  color: var(--desktop-text);
   font-size: 11px;
   user-select: none;
   cursor: default;
@@ -37,7 +37,7 @@
 .icon.selected .icon-label {
   background: var(--highlight);
   color: var(--highlight-text);
-  outline: 1px dotted #fff;
+  outline: 1px dotted var(--highlight-text);
 }
 
 /* 98 tints a selected icon with a 50% navy dither over its opaque pixels. */
