@@ -29,8 +29,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F053-desktop-icon-positions-and-selection-are-store-state` (🟠 ACTIVE): Desktop icon positions and selection are store state
-
 ## NEXT
 
 Icons, owner request.
@@ -52,6 +50,7 @@ Shell cleanup from `spec/quality/2026-12.md`.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F053-desktop-icon-positions-and-selection-are-store-state` (🟢 PROVEN): Desktop icon positions and selection are store state; landed 2026-12-08
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟢 PROVEN): The BIOS and blue screens draw in our own text-mode pixel face; landed 2026-12-07
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟢 PROVEN): Every menu renders items from data and closes the same way; landed 2026-12-07
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟢 PROVEN): Random crashes read like Windows 98 and come less predictably; landed 2026-12-06
@@ -61,6 +60,5 @@ Shell cleanup from `spec/quality/2026-12.md`.
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟢 PROVEN): Taskbar behaviour lives in the taskbar; landed 2026-12-06
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟢 PROVEN): Shell code holds no dead state, handles or restated app labels; landed 2026-12-06
 - `F042-program-icons-are-our-own-98-style-art` (🟢 PROVEN): Program icons are our own 98-style art; landed 2026-12-06
-- `F040-start-menu-icons-match-windows-98` (🟢 PROVEN): Start menu icons match Windows 98; landed 2026-12-06
-- 2026-12: 20 landed. spec/features/done/2026-12/
+- 2026-12: 21 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-08
 ---
 
 # F053 · Desktop icon positions and selection are store state
