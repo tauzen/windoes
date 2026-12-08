@@ -43,25 +43,22 @@ test('non-separator items are an action XOR a submenu, with one icon source + la
   }
 });
 
-test('arrow items reference a real child submenu that points back', async () => {
+test('each submenu is opened by one arrow item in its parent panel', async () => {
   const { ROOT_ITEMS, SUBMENUS } = await loadConfig();
-  const byKey = new Map(SUBMENUS.map((s) => [s.key, s]));
+  const panels = [{ key: null, items: ROOT_ITEMS }, ...SUBMENUS];
+  const arrows = panels.flatMap((panel) =>
+    panel.items.filter((i) => i.submenu).map((item) => ({ panel, item }))
+  );
 
-  // Root "Programs" arrow opens the programs submenu.
-  const programsArrow = ROOT_ITEMS.find((i) => i.submenu);
-  assert.ok(byKey.has(programsArrow.submenu), 'root arrow must open a known submenu');
-
-  for (const submenu of SUBMENUS) {
-    const arrow = submenu.items.find((i) => i.submenu);
-    if (submenu.childKey) {
-      assert.ok(arrow, `submenu ${submenu.key} declares childKey but has no arrow item`);
-      assert.equal(arrow.submenu, submenu.childKey, `arrow in ${submenu.key} must open childKey`);
-      const child = byKey.get(submenu.childKey);
-      assert.ok(child, `childKey ${submenu.childKey} must exist`);
-      assert.equal(child.parentKey, submenu.key, `${child.key} parentKey must point back`);
-    } else {
-      assert.equal(arrow, undefined, `leaf submenu ${submenu.key} must not contain an arrow`);
-    }
+  assert.equal(arrows.length, SUBMENUS.length, 'one arrow item per submenu');
+  assert.equal(new Set(arrows.map(({ item }) => item.submenu)).size, SUBMENUS.length);
+  for (const { panel, item } of arrows) {
+    assert.ok(SUBMENUS.includes(item.submenu), `arrow ${item.id} must open a listed submenu`);
+    assert.equal(
+      item.submenu.parentKey,
+      panel.key,
+      `${item.submenu.key} parentKey must name the panel of arrow ${item.id}`
+    );
   }
 });
 

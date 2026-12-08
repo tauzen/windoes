@@ -96,6 +96,35 @@ async function runTests() {
     assert(hasOpen, 'context menu shows Open for html files');
     assert(hasOpenWith, 'context menu shows Open With for html files');
 
+    console.log('\nTest 3a: Open With opens and closes after the 400 ms hover delay');
+    const openWithIsOpen = () =>
+      page.evaluate(() => document.getElementById('explorerOpenWithSubmenu').matches('.open'));
+    await page.hover('#explorerContextMenu [data-action="open-with"]');
+    await page.waitForTimeout(200);
+    assert(!(await openWithIsOpen()), 'Open With is closed at 200 ms of hover');
+    await page.waitForTimeout(300);
+    assert(await openWithIsOpen(), 'Open With is open at 500 ms of hover');
+    await page.hover('#explorerContextMenu [data-action="open"]');
+    await page.waitForTimeout(200);
+    assert(await openWithIsOpen(), 'Open With is still open 200 ms after the pointer leaves');
+    await page.waitForTimeout(300);
+    assert(!(await openWithIsOpen()), 'Open With is closed 500 ms after the pointer leaves');
+
+    console.log('\nTest 3b: Right opens Open With, Left closes it');
+    const focusedAction = () =>
+      page.evaluate(() => document.activeElement?.getAttribute('data-action'));
+    await page.focus('#explorerContextMenu [data-action="open-with"]');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(50);
+    assert(await openWithIsOpen(), 'Right opens Open With at once');
+    assert((await focusedAction()) === 'open-with-notepad', 'Right focuses Notepad');
+    await page.keyboard.press('ArrowDown');
+    assert((await focusedAction()) === 'open-with-notepad', 'Down stays inside Open With');
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForTimeout(50);
+    assert(!(await openWithIsOpen()), 'Left closes Open With');
+    assert((await focusedAction()) === 'open-with', 'Left focuses Open With');
+
     await page.click('#explorerContextMenu [data-action="open-with"]');
     await page.waitForSelector('#explorerOpenWithSubmenu.open');
     await page.click('#explorerOpenWithSubmenu [data-action="open-with-notepad"]');
