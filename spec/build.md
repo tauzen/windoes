@@ -22,12 +22,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: every `spec/quality/2026-11.md` finding has landed, last the window chrome stylesheet (F027). `spec/quality/2026-12.md` opened ten more (F045–F054); they run in file-disjoint pairs. The owner kept the random crashes, with 98 wording and longer, more random intervals (F055).
-- Icons (owner request): all redraw slices have landed, including program icons. The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. Icon tests now drop CSS file mappings; shared build-codec and unused-file cleanup follow, one at a time.
+- Shell cleanup: every `spec/quality/2026-11.md` finding has landed. Of the `spec/quality/2026-12.md` set, the shared pixel-art codec (F049) and the palette colours (F051) remain and run side by side; a new quality pass is due after the last ten landings.
+- Icons (owner request): all redraw slices have landed, and production loads them again after the icon URL fix (#193). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. The unused-file cleanup (F043) follows the shared codec.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
+
+- `F051-window-colours-come-from-the-palette` (🟠 ACTIVE): Window colours come from the palette
+- `F049-the-pixel-art-build-tools-share-one-codec-module` (🟠 ACTIVE): The pixel-art build tools share one codec module
 
 ## NEXT
 
@@ -37,14 +40,8 @@ Icons, owner request.
 
 Shell cleanup from `spec/quality/2026-12.md`.
 
-- `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels`: remove dead state, handles and restated labels; run alongside the text-mode face and crash timing changes.
-- `F047-every-menu-renders-items-from-data-and-closes-the-same-way`: one item renderer; Start menu closes like other menus; runs beside the desktop slice (F053); no desktop position or selection changes.
-- `F049-the-pixel-art-build-tools-share-one-codec-module` (PLANNED): one pixel-sheet module for icon, font and skin builds; after the text-mode face (F050), which edits the font builder, and the icon test cleanup (F054).
-- `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face`: draw our own 8 x 16 face; keep font build and styles separate from crash messages and scheduling.
-- `F051-window-colours-come-from-the-palette` (PLANNED): `--window` and `--window-text`; after the text-mode face (F050), which edits the same `:root` block.
-- `F053-desktop-icon-positions-and-selection-are-store-state`: desktop slice; runs beside the menu renderer (F047); no context-menu item changes.
-- `F054-icon-tests-check-size-not-the-css-file-mapping`: preserve natural-size and loading checks; drop repeated CSS file mappings.
-- `F055-random-crashes-read-like-windows-98-and-come-less-predictably`: 98 wording, more messages and longer random intervals; keep blue screen font and layout unchanged.
+- `F049-the-pixel-art-build-tools-share-one-codec-module`: one pixel-sheet module for icon, font and skin builds; touches `scripts/` and their tests only; no built file under `windoes/public/` changes.
+- `F051-window-colours-come-from-the-palette`: `--window` and `--window-text`; touches `windoes/styles` only; boot and blue-screen rules stay as they are.
 
 ## PROVEN
 
