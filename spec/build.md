@@ -22,13 +22,18 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: every `spec/quality/2026-11.md` finding has landed. Of the `spec/quality/2026-12.md` set, the shared pixel-art codec (F049) and the palette colours (F051) remain and run side by side; a new quality pass is due after the last ten landings.
+- Shell cleanup: the shared pixel-art codec (F049) and the palette colours (F051) finish the `spec/quality/2026-12.md` set. `spec/quality/2026-12-2.md` opened thirteen more; eight are tickets (F056–F063), three wait for owner decisions (message-box timers, desktop New, the styleguide text-size exception), and the changelog gaps are coordinator work after the current PRs merge.
 - Icons (owner request): all redraw slices have landed, and production loads them again after the icon URL fix (#193). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. The unused-file cleanup (F043) follows the shared codec.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F061-shell-icon-paths-come-from-the-app-table` (🟠 ACTIVE): Shell icon paths come from the app table
+- `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
+- `F058-desktop-icon-positions-are-saved-in-one-place` (🟠 ACTIVE): Desktop icon positions are saved in one place
+- `F057-bios-text-shows-from-the-first-frame-on-a-slow-link` (🟠 ACTIVE): BIOS text shows from the first frame on a slow link
+- `F056-the-production-build-check-catches-every-missing-asset` (🟠 ACTIVE): The production build check catches every missing asset
 - `F051-window-colours-come-from-the-palette` (🟠 ACTIVE): Window colours come from the palette
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (🟠 ACTIVE): The pixel-art build tools share one codec module
 
@@ -42,6 +47,20 @@ Shell cleanup from `spec/quality/2026-12.md`.
 
 - `F049-the-pixel-art-build-tools-share-one-codec-module`: one pixel-sheet module for icon, font and skin builds; touches `scripts/` and their tests only; no built file under `windoes/public/` changes.
 - `F051-window-colours-come-from-the-palette`: `--window` and `--window-text`; touches `windoes/styles` only; boot and blue-screen rules stay as they are.
+
+Shell cleanup from `spec/quality/2026-12-2.md`. First wave, file-disjoint:
+
+- `F056-the-production-build-check-catches-every-missing-asset`: tests and the integration list only.
+- `F057-bios-text-shows-from-the-first-frame-on-a-slow-link`: `windoes/index.html` only.
+- `F058-desktop-icon-positions-are-saved-in-one-place`: the desktop and its store; Arrange only in the context menu.
+- `F060-context-submenus-open-with-the-windows-98-hover-delay`: menu components and Start menu config; no desktop context menu items.
+- `F061-shell-icon-paths-come-from-the-app-table`: `ShutDown.jsx` and `apps.js` only.
+
+Second wave, after the files above are free:
+
+- `F059-the-busy-cursor-is-store-state` (PLANNED): after F058, which edits the desktop context menu.
+- `F062-the-ie-plain-text-page-uses-windoes-mono` (PLANNED): after F059, which edits `ie-window.jsx`.
+- `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (PLANNED): after F058, which edits the desktop context menu.
 
 ## PROVEN
 
