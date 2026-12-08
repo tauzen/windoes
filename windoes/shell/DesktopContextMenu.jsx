@@ -43,7 +43,9 @@ export default function DesktopContextMenu({ position, onClose }) {
       });
     } else if (action === 'new') {
       WindoesApp.open.notepad();
-    } else if (action === 'arrange' || action === 'lineup') {
+    } else if (action === 'arrange') {
+      WindoesApp.state.dispatch({ type: 'DESKTOP_ICONS_ARRANGE' });
+    } else if (action === 'lineup') {
       WindoesApp.events.desktopIconInteraction.emit({ type: action });
     }
   }
