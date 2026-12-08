@@ -1,0 +1,3 @@
+# Outcome
+
+Desktop icon positions and the selected icon live in a `desktop` store slice that the desktop renders; positions still load from `windoes.desktopIconPositions`, and nothing on screen changes. The review bot found that moved icons shifted 2 px across the 700 px touch-layout breakpoint; the fix compares each icon offset as well as its place, and `tests/test-desktop-responsive.js` covers it. The test browser runs with `--disable-partial-raster`, because partial raster made gradient dither depend on paint history in a text-colour test. The owner merged PR #192 as `025332bfac65db7fe2ebfb11b8222ea09ec5f019`.
