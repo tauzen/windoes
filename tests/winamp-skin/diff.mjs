@@ -27,7 +27,8 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSkin, encodePng } from '../../scripts/build-winamp-skin.mjs';
+import { buildSkin } from '../../scripts/build-winamp-skin.mjs';
+import { encodePng } from '../../scripts/pixel-sheet.mjs';
 import { WINDOWS } from './layout.mjs';
 
 const require = createRequire(import.meta.url);

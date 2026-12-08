@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The shell icon, UI font and Winamp skin builds share one pixel-sheet parser
+  and PNG codec (`scripts/pixel-sheet.mjs`, errors `PixelSourceError`), so a
+  Winamp skin change no longer touches the other builds. The icon check also
+  fails on a built PNG in `public/icons/` whose source frame is gone.
 - Icon browser checks guard loading and natural-size rendering without
   repeating CSS file mappings; the app table checks still guard icon identity.
 - Desktop icon positions and the selected icon live in a new `desktop` store
