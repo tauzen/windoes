@@ -22,7 +22,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: the shared pixel-art codec (F049) and the palette colours (F051) finish the `spec/quality/2026-12.md` set. `spec/quality/2026-12-2.md` opened thirteen more; eight are tickets (F056–F063), three wait for owner decisions (message-box timers, desktop New, the styleguide text-size exception), and the changelog gaps are coordinator work after the current PRs merge.
+- Shell cleanup: the shared pixel-art codec (F049) and the palette colours (F051) finish the `spec/quality/2026-12.md` set. `spec/quality/2026-12-2.md` opened thirteen more: ten are tickets (F056–F065), the styleguide text-size exception is PR #196, and the changelog gaps are coordinator work after the current PRs merge.
 - Icons (owner request): all redraw slices have landed, and production loads them again after the icon URL fix (#193). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. The unused-file cleanup (F043) follows the shared codec.
 
 ## NOW
@@ -61,6 +61,11 @@ Second wave, after the files above are free:
 - `F059-the-busy-cursor-is-store-state` (PLANNED): after F058, which edits the desktop context menu.
 - `F062-the-ie-plain-text-page-uses-windoes-mono` (PLANNED): after F059, which edits `ie-window.jsx`.
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (PLANNED): after F058, which edits the desktop context menu.
+- `F065-desktop-new-opens-a-submenu` (PLANNED): owner chose a real submenu; after F058 and F060, which edit the desktop context menu and the submenu branch.
+
+Third wave, alone:
+
+- `F064-only-a-random-crash-restarts-the-quiet-interval` (PLANNED): owner chose random crashes only; message boxes become store state, so it edits every message box caller and runs after the second wave.
 
 ## PROVEN
 
