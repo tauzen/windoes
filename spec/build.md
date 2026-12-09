@@ -29,6 +29,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F066-message-boxes-keep-their-line-breaks` (🟠 ACTIVE): Message boxes keep their line breaks
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟠 ACTIVE): Desktop Properties names Windoes as a 98 SE desktop
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
 - `F059-the-busy-cursor-is-store-state` (🟠 ACTIVE): The busy cursor is store state
@@ -42,6 +43,7 @@ Shell cleanup from `spec/quality/2026-12-2.md`.
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop`: product text in `simulator.config.js`; the desktop context menu changes only Properties.
 - `F062-the-ie-plain-text-page-uses-windoes-mono` (PLANNED): after F059, which edits `ie-window.jsx`.
 - `F065-desktop-new-opens-a-submenu` (PLANNED): owner chose a real submenu; after F060, which edits the submenu branch.
+- `F066-message-boxes-keep-their-line-breaks`: found during the product text change; `windoes/styles/dialogs.css` and a new test only.
 
 Third wave, alone:
 
