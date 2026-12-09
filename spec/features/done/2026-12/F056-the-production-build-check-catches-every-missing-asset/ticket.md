@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-09
 ---
 
 # F056 · The production build check catches every missing asset
