@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Message boxes keep the line breaks in their text, as Windows 98 does. The
+  two-paragraph random errors, such as the Internet Explorer page fault, show
+  each paragraph on its own line instead of running together; long lines still
+  wrap.
 - `windoes/public/icons/` holds only the 92 icon files the shell reads: 61
   unread files are gone, so boot no longer preloads them. The CD-ROM, 3½
   Floppy and Control Panel sources keep only their 32 px frame and My

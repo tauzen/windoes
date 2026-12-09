@@ -14,6 +14,7 @@ const integrationScripts = [
   'test-start-menu.js',
   'test-touch-layout-text.js',
   'test-shutdown-dialog.js',
+  'test-message-box-text.js',
   'test-bsod.js',
   'test-duplicate-windows.js',
   'test-virtualboks-launch.js',
