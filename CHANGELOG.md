@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- `windoes/public/icons/` holds only the 92 icon files the shell reads: 61
+  unread files are gone, so boot no longer preloads them. The CD-ROM, 3½
+  Floppy and Control Panel sources keep only their 32 px frame and My
+  Documents only its 16 px frame, the sizes the shell shows.
 - The shell icon, UI font and Winamp skin builds share one pixel-sheet parser
   and PNG codec (`scripts/pixel-sheet.mjs`, errors `PixelSourceError`), so a
   Winamp skin change no longer touches the other builds. The icon check also
