@@ -22,39 +22,26 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: the palette colours (F051) finish the `spec/quality/2026-12.md` set. `spec/quality/2026-12-2.md` opened thirteen more: ten are tickets (F056–F065), the styleguide text-size exception merged (#196), and the changelog gaps are coordinator work after the current PRs merge.
-- Icons (owner request): all redraw slices have landed, and production loads them again after the icon URL fix (#193). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. The unused-file cleanup (F043) follows the shell icon paths change (F061), which decides which files the shell reads.
+- Shell cleanup: `spec/quality/2026-12.md` is done. `spec/quality/2026-12-2.md` opened thirteen findings: ten are tickets (F056–F065), the styleguide text-size exception merged (#196), and the changelog gaps are coordinator work after the current PRs merge. The first wave has landed except the submenu delay (F060); the second wave runs now.
+- Icons (owner request): all redraw slices have landed, production loads them again after the icon URL fix (#193), and the unread icon files are gone (F043). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟠 ACTIVE): Desktop Properties names Windoes as a 98 SE desktop
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
+- `F059-the-busy-cursor-is-store-state` (🟠 ACTIVE): The busy cursor is store state
 
 ## NEXT
 
-Icons, owner request.
+Shell cleanup from `spec/quality/2026-12-2.md`.
 
-- `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F061, which changes which icon files the shell reads.
-
-Shell cleanup from `spec/quality/2026-12.md`.
-
-- `F051-window-colours-come-from-the-palette`: `--window` and `--window-text`; touches `windoes/styles` only; boot and blue-screen rules stay as they are.
-
-Shell cleanup from `spec/quality/2026-12-2.md`. First wave, file-disjoint:
-
-- `F056-the-production-build-check-catches-every-missing-asset`: tests and the integration list only.
-- `F057-bios-text-shows-from-the-first-frame-on-a-slow-link`: `windoes/index.html` only.
-- `F058-desktop-icon-positions-are-saved-in-one-place`: the desktop and its store; Arrange only in the context menu.
 - `F060-context-submenus-open-with-the-windows-98-hover-delay`: menu components and Start menu config; no desktop context menu items.
-- `F061-shell-icon-paths-come-from-the-app-table`: `ShutDown.jsx` and `apps.js` only.
-
-Second wave, after the files above are free:
-
-- `F059-the-busy-cursor-is-store-state` (PLANNED): after F058, which edits the desktop context menu.
+- `F059-the-busy-cursor-is-store-state`: busy flag in the store; the desktop context menu changes only Refresh; leaves the IE page builders alone.
+- `F063-desktop-properties-names-windoes-as-a-98-se-desktop`: product text in `simulator.config.js`; the desktop context menu changes only Properties.
 - `F062-the-ie-plain-text-page-uses-windoes-mono` (PLANNED): after F059, which edits `ie-window.jsx`.
-- `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (PLANNED): after F058, which edits the desktop context menu.
-- `F065-desktop-new-opens-a-submenu` (PLANNED): owner chose a real submenu; after F058 and F060, which edit the desktop context menu and the submenu branch.
+- `F065-desktop-new-opens-a-submenu` (PLANNED): owner chose a real submenu; after F060, which edits the submenu branch.
 
 Third wave, alone:
 
