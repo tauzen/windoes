@@ -12,11 +12,20 @@
   --text-mode-font: 'Windoes Text', monospace;
   --taskbar-height: 28px;
   --desktop: #008080;
+  /* Desktop icon labels: 98 draws them white on a dark desktop colour. */
+  --desktop-text: #fff;
   --button-face: #c0c0c0;
   --button-hilight: #fff;
   --button-light: #dfdfdf;
   --button-shadow: #808080;
   --button-dk-shadow: #000;
+  /* Text on push buttons, the Start button and the taskbar. */
+  --button-text: #000;
+  /* Lists, edit fields and client areas: background, text, and the plain
+     1 px frame around an in-place rename field. */
+  --window: #fff;
+  --window-text: #000;
+  --window-frame: #000;
   --info-window: #ffffe1;
   /* Selected items: list and desktop selections, hot menu items. */
   --highlight: #000080;
@@ -28,6 +37,13 @@
   --inactive-caption: #808080;
   --gradient-inactive-caption: #c0c0c0;
   --inactive-caption-text: #c0c0c0;
+  /* Inline file chooser error. 98 shows these in a message box; this is the
+     dark red of the 98 20-colour system palette. */
+  --error-text: #800000;
+  /* "It's now safe to turn off your computer": a 98 bitmap screen, not a
+     scheme colour. Orange text on black. */
+  --shutdown-screen: #000;
+  --shutdown-screen-text: #ff8000;
 
   /* Push button: outer white/black, inner light/grey. */
   --edge-raised:
@@ -68,7 +84,7 @@ body {
   font-family: var(--ui-font);
   background: var(--desktop);
   overflow: hidden;
-  color: #000;
+  color: var(--window-text);
   font-size: 11px;
 }
 

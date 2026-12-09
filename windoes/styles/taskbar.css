@@ -20,7 +20,7 @@
   background: var(--button-face);
   border: 0;
   box-shadow: var(--edge-raised);
-  color: #000;
+  color: var(--button-text);
   font: inherit;
   font-weight: bold;
   padding: 0 6px;
@@ -110,7 +110,7 @@
   text-align: left;
   padding: 0 6px;
   font: inherit;
-  color: #000;
+  color: var(--button-text);
   font-weight: normal;
   cursor: default;
   display: flex;
@@ -154,7 +154,7 @@
   padding: 1px 9px;
   box-shadow: var(--edge-thin-sunken);
   font-size: 11px;
-  color: #000;
+  color: var(--button-text);
   flex-shrink: 0;
 }
 

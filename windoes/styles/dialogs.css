@@ -72,7 +72,7 @@
   border: 0;
   box-shadow: var(--edge-raised);
   font: inherit;
-  color: #000;
+  color: var(--button-text);
   cursor: default;
   padding: 0 10px;
 }
@@ -92,7 +92,7 @@
 }
 /* Dotted focus box inside the face, one face pixel clear of the edge. */
 .dialog-btn:focus {
-  outline: 1px dotted #000;
+  outline: 1px dotted var(--button-text);
   outline-offset: -5px;
 }
 
@@ -124,7 +124,7 @@
   box-shadow: var(--edge-field);
   padding: 2px 6px;
   font: inherit;
-  background: #fff;
+  background: var(--window);
   outline: none;
 }
 
@@ -151,7 +151,7 @@
   display: flex;
   align-items: center;
   box-shadow: var(--edge-field);
-  background: #fff;
+  background: var(--window);
   padding: 2px 8px;
   font-size: 11px;
   overflow: hidden;
@@ -198,7 +198,7 @@
   height: 200px;
   padding: 2px;
   box-shadow: var(--edge-field);
-  background: #fff;
+  background: var(--window);
 }
 .file-chooser-list {
   height: 100%;
@@ -212,9 +212,6 @@
   padding: 2px 4px;
   font-size: 11px;
   cursor: default;
-}
-.file-chooser-item:hover {
-  background: #d9e2f3;
 }
 .file-chooser-item.selected {
   background: var(--highlight);
@@ -245,7 +242,7 @@
 .file-chooser-new-folder-input {
   flex: 1;
   font: inherit;
-  border: 1px solid #000;
+  border: 1px solid var(--window-frame);
   padding: 1px 2px;
   outline: none;
 }
@@ -278,7 +275,7 @@
   box-shadow: var(--edge-field);
   padding: 2px 6px;
   font: inherit;
-  background: #fff;
+  background: var(--window);
   outline: none;
 }
 .file-chooser-filetype {
@@ -287,7 +284,7 @@
   display: flex;
   align-items: center;
   box-shadow: var(--edge-field);
-  background: #fff;
+  background: var(--window);
   padding: 2px 8px;
   font-size: 11px;
 }
@@ -296,7 +293,7 @@
   width: 75px;
 }
 .file-chooser-error {
-  color: #a00000;
+  color: var(--error-text);
   font-size: 11px;
   padding: 2px 0 0 78px;
 }
@@ -369,7 +366,7 @@
   padding: 0 1px;
 }
 .shutdown-dialog .shutdown-options input[type='radio']:focus + .shutdown-option-label {
-  outline: 1px dotted #000;
+  outline: 1px dotted var(--window-text);
 }
 .shutdown-dialog .dialog-buttons {
   justify-content: flex-end;
@@ -384,10 +381,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ff8000;
+  color: var(--shutdown-screen-text);
   /* Twice the 11 px UI size keeps the pixel font on the device grid. */
   font-size: 22px;
-  background: #000;
+  background: var(--shutdown-screen);
   z-index: 99998;
   text-align: center;
 }
