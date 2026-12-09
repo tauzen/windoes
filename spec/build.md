@@ -35,7 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F057-bios-text-shows-from-the-first-frame-on-a-slow-link` (🟠 ACTIVE): BIOS text shows from the first frame on a slow link
 - `F056-the-production-build-check-catches-every-missing-asset` (🟠 ACTIVE): The production build check catches every missing asset
 - `F051-window-colours-come-from-the-palette` (🟠 ACTIVE): Window colours come from the palette
-- `F049-the-pixel-art-build-tools-share-one-codec-module` (🟠 ACTIVE): The pixel-art build tools share one codec module
 
 ## NEXT
 
@@ -71,6 +70,7 @@ Third wave, alone:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F049-the-pixel-art-build-tools-share-one-codec-module` (🟢 PROVEN): The pixel-art build tools share one codec module; landed 2026-12-09
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟢 PROVEN): Desktop icon positions and selection are store state; landed 2026-12-08
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟢 PROVEN): The BIOS and blue screens draw in our own text-mode pixel face; landed 2026-12-07
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟢 PROVEN): Every menu renders items from data and closes the same way; landed 2026-12-07
@@ -80,6 +80,5 @@ Third wave, alone:
 - `F048-sizes-shared-with-css-are-read-from-css` (🟢 PROVEN): Sizes shared with CSS are read from CSS; landed 2026-12-06
 - `F046-taskbar-behaviour-lives-in-the-taskbar` (🟢 PROVEN): Taskbar behaviour lives in the taskbar; landed 2026-12-06
 - `F045-shell-code-holds-no-dead-state-handles-or-restated-app-labels` (🟢 PROVEN): Shell code holds no dead state, handles or restated app labels; landed 2026-12-06
-- `F042-program-icons-are-our-own-98-style-art` (🟢 PROVEN): Program icons are our own 98-style art; landed 2026-12-06
-- 2026-12: 21 landed. spec/features/done/2026-12/
+- 2026-12: 22 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
