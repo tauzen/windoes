@@ -32,7 +32,8 @@
  * output is committed; `--check` (run by the unit tests) keeps it in step
  * with the source.
  *
- * The source format is the Winamp skin's (scripts/build-winamp-skin.mjs):
+ * The source format is the one in scripts/pixel-sheet.mjs, shared with the
+ * Winamp skin:
  * `color C #RRGGBB` or `color C none` lines, then `frame NAME` blocks of grid
  * rows. Every colour is one of the 16 standard VGA colours, the palette of a
  * 16-colour Windows 98 icon, and every pixel is fully opaque or fully
@@ -46,7 +47,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SkinSourceError, encodePng, parseSheet, pngMatches } from './build-winamp-skin.mjs';
+import { PixelSourceError, encodePng, parseSheet, pngMatches } from './pixel-sheet.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC_DIR = join(ROOT, 'windoes/icon-src');
@@ -85,14 +86,14 @@ const isToolbar = (sheet) => sheet.frames[0].name === '20';
 function checkIcon(file, sheet) {
   const names = sheet.frames.map((f) => f.name).join(' ');
   if (!FRAME_SETS.includes(names)) {
-    throw new SkinSourceError(
+    throw new PixelSourceError(
       `${file}: frames must be "32" then "16", "16" or "32" alone, or "20" with an optional "16", got "${names}"`
     );
   }
   for (const frame of sheet.frames) {
     const size = SIZES[frame.name];
     if (frame.w !== size || frame.h !== size) {
-      throw new SkinSourceError(
+      throw new PixelSourceError(
         `${file}:${frame.line}: frame ${frame.name} is ${frame.w}x${frame.h}, must be ${size}x${size}`
       );
     }
@@ -103,12 +104,12 @@ function checkIcon(file, sheet) {
       const x = at % size;
       const y = Math.floor(at / size);
       if (!VGA.has((p[i] << 16) | (p[i + 1] << 8) | p[i + 2])) {
-        throw new SkinSourceError(
+        throw new PixelSourceError(
           `${file}:${frame.line}: frame ${frame.name} pixel ${x},${y} is not a VGA colour`
         );
       }
       if (isToolbar(sheet) && (x === size - 1 || y === size - 1)) {
-        throw new SkinSourceError(
+        throw new PixelSourceError(
           `${file}:${frame.line}: frame ${frame.name} pixel ${x},${y} is in the last row or column, which the embossed state needs`
         );
       }
@@ -200,9 +201,20 @@ export function buildIcons(srcDir = SRC_DIR) {
   return { icons, files };
 }
 
-/** Every built icon that is missing from `outDir` or differs from it, as messages. */
+// The file names the build writes: `<subject>-<frame>.png`, with `-grey` or
+// `-disabled` for a toolbar state. Other files in public/icons/ are not built.
+const BUILT_NAME = /^[a-z0-9-]+-(32|20|16)(-grey|-disabled)?\.png$/;
+
+/**
+ * Every built icon that is missing from `outDir` or differs from it, and
+ * every file there with a built name whose source frame no longer exists,
+ * as messages.
+ */
 export function checkIcons(files, outDir = OUT_DIR) {
   const problems = [];
+  for (const name of readdirSync(outDir).sort()) {
+    if (BUILT_NAME.test(name) && !files.has(name)) problems.push(`${name}: no source frame`);
+  }
   for (const [name, image] of files) {
     const path = join(outDir, name);
     if (!existsSync(path)) problems.push(`${name}: missing`);
@@ -272,7 +284,7 @@ function main(argv) {
   try {
     built = buildIcons();
   } catch (err) {
-    if (!(err instanceof SkinSourceError)) throw err;
+    if (!(err instanceof PixelSourceError)) throw err;
     console.error(`icon-src error: ${err.message}`);
     return 1;
   }
