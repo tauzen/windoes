@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-09
 ---
 
 # F061 · Shell icon paths come from the app table

@@ -29,7 +29,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F061-shell-icon-paths-come-from-the-app-table` (🟠 ACTIVE): Shell icon paths come from the app table
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
 - `F058-desktop-icon-positions-are-saved-in-one-place` (🟠 ACTIVE): Desktop icon positions are saved in one place
 - `F057-bios-text-shows-from-the-first-frame-on-a-slow-link` (🟠 ACTIVE): BIOS text shows from the first frame on a slow link
@@ -68,6 +67,7 @@ Third wave, alone:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F061-shell-icon-paths-come-from-the-app-table` (🟢 PROVEN): Shell icon paths come from the app table; landed 2026-12-09
 - `F051-window-colours-come-from-the-palette` (🟢 PROVEN): Window colours come from the palette; landed 2026-12-09
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (🟢 PROVEN): The pixel-art build tools share one codec module; landed 2026-12-09
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟢 PROVEN): Desktop icon positions and selection are store state; landed 2026-12-08
@@ -77,6 +77,5 @@ Third wave, alone:
 - `F054-icon-tests-check-size-not-the-css-file-mapping` (🟢 PROVEN): Icon tests check size, not the CSS file mapping; landed 2026-12-06
 - `F052-boot-and-blue-screen-rules-have-their-own-stylesheet` (🟢 PROVEN): Boot and blue screen rules have their own stylesheet; landed 2026-12-06
 - `F048-sizes-shared-with-css-are-read-from-css` (🟢 PROVEN): Sizes shared with CSS are read from CSS; landed 2026-12-06
-- `F046-taskbar-behaviour-lives-in-the-taskbar` (🟢 PROVEN): Taskbar behaviour lives in the taskbar; landed 2026-12-06
-- 2026-12: 23 landed. spec/features/done/2026-12/
+- 2026-12: 24 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
