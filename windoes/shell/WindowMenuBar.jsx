@@ -15,6 +15,7 @@ import { createPortal } from 'react-dom';
 import WindoesApp from '../app-state.js';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems from './PopupMenuItems.jsx';
+import { productText } from './product-text.js';
 
 /** File > Close: closes the window that owns the menu. */
 export const CLOSE_ITEM = Object.freeze({
@@ -23,7 +24,8 @@ export const CLOSE_ITEM = Object.freeze({
 });
 
 /**
- * Help > About: an information box about `name`.
+ * Help > About: an information box titled `About <name>` that shows the
+ * product text.
  *
  * @param {string} name - Program name, for example 'Notepad'.
  */
@@ -33,7 +35,7 @@ export function aboutItem(name) {
     onSelect: () =>
       WindoesApp.errorDialog.show({
         title: `About ${name}`,
-        text: `${name}\n\nPart of Windoes, a Windows 98 style desktop in the browser.`,
+        text: productText(),
         icon: 'info',
       }),
   };
