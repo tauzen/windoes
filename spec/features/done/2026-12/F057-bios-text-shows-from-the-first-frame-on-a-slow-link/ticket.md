@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-09
 ---
 
 # F057 · BIOS text shows from the first frame on a slow link
