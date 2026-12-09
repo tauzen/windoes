@@ -30,7 +30,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
-- `F043-unused-icon-files-leave-the-build` (🟠 ACTIVE): Unused icon files leave the build
 
 ## NEXT
 
@@ -71,9 +70,9 @@ Third wave, alone:
 - `F056-the-production-build-check-catches-every-missing-asset` (🟢 PROVEN): The production build check catches every missing asset; landed 2026-12-09
 - `F051-window-colours-come-from-the-palette` (🟢 PROVEN): Window colours come from the palette; landed 2026-12-09
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (🟢 PROVEN): The pixel-art build tools share one codec module; landed 2026-12-09
+- `F043-unused-icon-files-leave-the-build` (🟢 PROVEN): Unused icon files leave the build; landed 2026-12-09
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟢 PROVEN): Desktop icon positions and selection are store state; landed 2026-12-08
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟢 PROVEN): The BIOS and blue screens draw in our own text-mode pixel face; landed 2026-12-07
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟢 PROVEN): Every menu renders items from data and closes the same way; landed 2026-12-07
-- `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟢 PROVEN): Random crashes read like Windows 98 and come less predictably; landed 2026-12-06
-- 2026-12: 27 landed. spec/features/done/2026-12/
+- 2026-12: 28 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

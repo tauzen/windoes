@@ -1,5 +1,6 @@
 ---
 opened: 2026-11-29
+landed: 2026-12-09
 ---
 
 # F043 · Unused icon files leave the build
