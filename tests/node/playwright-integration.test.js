@@ -19,7 +19,7 @@ const integrationScripts = [
   'test-virtualboks-launch.js',
   'test-icons.js',
   'test-app-table.js',
-  'test-production-icons.js',
+  'test-production-build.js',
   'test-desktop-drag.js',
   'test-desktop-arrange.js',
   'test-desktop-responsive.js',
