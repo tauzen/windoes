@@ -8,26 +8,6 @@ const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
 const desktopApps = APPS.filter((app) => app.desktop);
 
-const storageKey = 'windoes.desktopIconPositions';
-
-function readSavedPositions() {
-  try {
-    return JSON.parse(localStorage.getItem(storageKey) || '{}');
-  } catch {
-    // Unavailable or invalid storage must not prevent desktop use.
-    return {};
-  }
-}
-
-// Save the store's positions after a move, Line Up or Arrange.
-function saveIconPositions() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(WindoesApp.state.get().desktop.positions));
-  } catch {
-    // Moving icons still works when storage is unavailable.
-  }
-}
-
 // Two placements match when every icon has the same place and the same offset
 // from its default place. The offset changes on its own when the layout moves
 // the default column, for example across the 700 px breakpoint.
@@ -63,10 +43,6 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
   // Where each icon is drawn, by id: `x`/`y` from the icon area's corner and
   // `dx`/`dy`, the translate away from its default place.
   const [placements, setPlacements] = useState({});
-
-  useLayoutEffect(() => {
-    WindoesApp.state.dispatch({ type: 'DESKTOP_ICONS_RESTORE', positions: readSavedPositions() });
-  }, []);
 
   useEffect(() => {
     // Render the new placement before the browser paints the resized area,
@@ -130,13 +106,9 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
   }, [iconPositions, areaSize, draggingId, placements]);
 
   useEffect(() => {
-    // Line Up Icons and Arrange Icons come from the desktop context menu.
+    // Line Up Icons comes from the desktop context menu; it needs the measured grid.
     return WindoesApp.events.desktopIconInteraction.subscribe((command) => {
       if (command?.type === 'lineup') lineUpIcons();
-      else if (command?.type === 'arrange') {
-        WindoesApp.state.dispatch({ type: 'DESKTOP_ICONS_ARRANGE' });
-        saveIconPositions();
-      }
     });
   }, []);
 
@@ -161,7 +133,6 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
         }),
       },
     });
-    saveIconPositions();
   }
 
   function onPointerDown(event) {
@@ -211,7 +182,6 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
       x: dropped.x,
       y: dropped.y,
     });
-    saveIconPositions();
     suppressClickRef.current = true;
     setDraggingId(null);
   }

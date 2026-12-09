@@ -101,8 +101,9 @@ Action types in use today, grouped by slice:
 - **paint**: `PAINT_SET_TITLE`
 - **desktop**: `DESKTOP_ICONS_RESTORE`, `DESKTOP_ICON_MOVE`,
   `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`, `DESKTOP_ICON_SELECT`.
-  `shell/Desktop.jsx` restores positions from `localStorage`
-  (`windoes.desktopIconPositions`) and saves them after each change.
+  `desktop-positions.js` restores positions from `localStorage`
+  (`windoes.desktopIconPositions`) once at start and saves them whenever
+  `desktop.positions` changes, so no action needs its own save call.
 
 ### 5. The `WindoesApp.*` bridge is legacy-only
 

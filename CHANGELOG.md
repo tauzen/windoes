@@ -15,6 +15,11 @@ All notable changes to this project are documented in this file.
   `--button-text`, `--desktop-text`), as do the shut-down screen colours.
   File chooser list items no longer tint on hover, as in 98, and the inline
   file chooser error is 98 dark red (`#800000`) instead of `#a00000`.
+- Desktop icon positions are loaded and saved in one module next to the store
+  (`windoes/desktop-positions.js`), which saves whenever `desktop.positions`
+  changes; the desktop no longer saves after each move, Line Up or Arrange.
+  Arrange Icons dispatches `DESKTOP_ICONS_ARRANGE` from the context menu
+  directly. Saved positions keep the same key and format.
 - Icon browser checks guard loading and natural-size rendering without
   repeating CSS file mappings; the app table checks still guard icon identity.
 - Desktop icon positions and the selected icon live in a new `desktop` store
