@@ -31,6 +31,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
 - `F058-desktop-icon-positions-are-saved-in-one-place` (🟠 ACTIVE): Desktop icon positions are saved in one place
+- `F043-unused-icon-files-leave-the-build` (🟠 ACTIVE): Unused icon files leave the build
 
 ## NEXT
 
