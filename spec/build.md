@@ -22,8 +22,8 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: the shared pixel-art codec (F049) and the palette colours (F051) finish the `spec/quality/2026-12.md` set. `spec/quality/2026-12-2.md` opened thirteen more: ten are tickets (F056–F065), the styleguide text-size exception is PR #196, and the changelog gaps are coordinator work after the current PRs merge.
-- Icons (owner request): all redraw slices have landed, and production loads them again after the icon URL fix (#193). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. The unused-file cleanup (F043) follows the shared codec.
+- Shell cleanup: the palette colours (F051) finish the `spec/quality/2026-12.md` set. `spec/quality/2026-12-2.md` opened thirteen more: ten are tickets (F056–F065), the styleguide text-size exception merged (#196), and the changelog gaps are coordinator work after the current PRs merge.
+- Icons (owner request): all redraw slices have landed, and production loads them again after the icon URL fix (#193). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw. The unused-file cleanup (F043) follows the shell icon paths change (F061), which decides which files the shell reads.
 
 ## NOW
 
@@ -40,11 +40,10 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 Icons, owner request.
 
-- `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after the shared build codec (F049), which edits the icon builder.
+- `F043-unused-icon-files-leave-the-build` (PLANNED): delete unused icon files; after F061, which changes which icon files the shell reads.
 
 Shell cleanup from `spec/quality/2026-12.md`.
 
-- `F049-the-pixel-art-build-tools-share-one-codec-module`: one pixel-sheet module for icon, font and skin builds; touches `scripts/` and their tests only; no built file under `windoes/public/` changes.
 - `F051-window-colours-come-from-the-palette`: `--window` and `--window-text`; touches `windoes/styles` only; boot and blue-screen rules stay as they are.
 
 Shell cleanup from `spec/quality/2026-12-2.md`. First wave, file-disjoint:
