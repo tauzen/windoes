@@ -30,7 +30,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
-- `F058-desktop-icon-positions-are-saved-in-one-place` (🟠 ACTIVE): Desktop icon positions are saved in one place
 - `F043-unused-icon-files-leave-the-build` (🟠 ACTIVE): Unused icon files leave the build
 
 ## NEXT
@@ -67,6 +66,7 @@ Third wave, alone:
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F061-shell-icon-paths-come-from-the-app-table` (🟢 PROVEN): Shell icon paths come from the app table; landed 2026-12-09
+- `F058-desktop-icon-positions-are-saved-in-one-place` (🟢 PROVEN): Desktop icon positions are saved in one place; landed 2026-12-09
 - `F057-bios-text-shows-from-the-first-frame-on-a-slow-link` (🟢 PROVEN): BIOS text shows from the first frame on a slow link; landed 2026-12-09
 - `F056-the-production-build-check-catches-every-missing-asset` (🟢 PROVEN): The production build check catches every missing asset; landed 2026-12-09
 - `F051-window-colours-come-from-the-palette` (🟢 PROVEN): Window colours come from the palette; landed 2026-12-09
@@ -75,6 +75,5 @@ Third wave, alone:
 - `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟢 PROVEN): The BIOS and blue screens draw in our own text-mode pixel face; landed 2026-12-07
 - `F047-every-menu-renders-items-from-data-and-closes-the-same-way` (🟢 PROVEN): Every menu renders items from data and closes the same way; landed 2026-12-07
 - `F055-random-crashes-read-like-windows-98-and-come-less-predictably` (🟢 PROVEN): Random crashes read like Windows 98 and come less predictably; landed 2026-12-06
-- `F054-icon-tests-check-size-not-the-css-file-mapping` (🟢 PROVEN): Icon tests check size, not the CSS file mapping; landed 2026-12-06
-- 2026-12: 26 landed. spec/features/done/2026-12/
+- 2026-12: 27 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

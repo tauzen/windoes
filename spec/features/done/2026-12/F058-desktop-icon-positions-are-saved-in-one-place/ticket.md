@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-09
 ---
 
 # F058 · Desktop icon positions are saved in one place
