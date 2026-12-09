@@ -18,6 +18,12 @@
 // - startMenu: `{ group, id }`, where group is `accessories` or `internet`
 //   (Programs) or `games`, and id is the DOM id of the menu item.
 
+/** The generic program icon, for an app without its own; 98 shows a plain window. */
+export const APPLICATION_ICON = {
+  icon: 'icons/application-32.png',
+  smallIcon: 'icons/application-16.png',
+};
+
 export const APPS = [
   {
     id: 'myComputer',
@@ -139,7 +145,9 @@ export const APPS = [
     // Windoes Explorer opens the My Computer window.
     id: 'explorer',
     label: 'Windoes Explorer',
-    icon: 'icons/explorer-16.png',
+    // No 32 px Explorer art yet; large surfaces show the generic program icon.
+    icon: APPLICATION_ICON.icon,
+    smallIcon: 'icons/explorer-16.png',
     launch: 'myComputer',
     run: ['explorer', 'explorer.exe'],
     startMenu: { group: 'internet', id: 'subExplorer' },
@@ -155,12 +163,6 @@ export function appById(id) {
 export function appForRunCommand(command) {
   return APPS.find((app) => app.run.includes(command));
 }
-
-/** The generic program icon, for an app without its own; 98 shows a plain window. */
-export const APPLICATION_ICON = {
-  icon: 'icons/application-32.png',
-  smallIcon: 'icons/application-16.png',
-};
 
 /**
  * Inline style that gives an icon element the app's `--app-icon`.

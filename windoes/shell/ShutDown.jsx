@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { appById } from '../apps.js';
 import Dialog from './Dialog.jsx';
 
 // The Shut Down dialog's radio options, in 98 order.
@@ -66,7 +67,7 @@ export default function ShutDown() {
         <div className="dialog-body">
           <div className="shutdown-question">
             <img
-              src="icons/my-computer-32.png"
+              src={appById('myComputer').icon}
               className="shutdown-computer-icon"
               alt="My Computer"
               draggable={false}
