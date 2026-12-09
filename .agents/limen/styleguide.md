@@ -13,7 +13,7 @@
 
 - Colours from the `base.css` palette variables; add a variable to `:root` before you use a new colour twice.
 - Edges from the `--edge-*` rules, never hand-drawn `border-*` bevels.
-- `font: inherit` on controls; the font comes from `--ui-font` on `body`. Text sizes that are multiples of 11 px.
+- `font: inherit` on controls; the font comes from `--ui-font` on `body`. Text sizes that are multiples of 11 px. The one exception is Windoes Text (`--text-mode-font`) at 16 px, its native 8 by 16 cell, on the BIOS and blue screens.
 - New shell state as a reducer slice with actions, drawn by a React component (`docs/adr-react-shell-state-contract.md`).
 - Classes for chrome styles; inline `style` only for values computed at run time, such as positions.
 - Delete code, CSS and tests that a change makes dead, in the same change.
