@@ -120,12 +120,12 @@ function openApp(appId) {
   WindoesApp.WindowManager.get('app').iframeSrc = url;
   appFrame.src = url;
   openWindowBoilerplate('app');
-  WindoesApp.ui.setBodyLoading?.(true);
+  WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
 }
 
 function onAppFrameLoad() {
   WindoesApp.state.dispatch({ type: 'APP_SET_STATUS', status: 'Done' });
-  WindoesApp.ui.setBodyLoading?.(false);
+  WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
 // ══════════════════════════════════════════════

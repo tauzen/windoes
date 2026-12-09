@@ -11,11 +11,7 @@ import {
 } from './browser-url.mjs';
 import { VirtualFS } from './virtual-fs.js';
 import { once } from './once.mjs';
-import {
-  IE_LOADING_INDICATOR_MS,
-  IE_TASK_LABEL_MAX_LEN,
-  IE_TASK_LABEL_TRUNCATE_LEN,
-} from './constants.js';
+import { IE_TASK_LABEL_MAX_LEN, IE_TASK_LABEL_TRUNCATE_LEN } from './constants.js';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
@@ -198,7 +194,6 @@ const frame = ieConfig.el.querySelector('#browserFrame');
 const addressInput = ieConfig.el.querySelector('#addressInput');
 
 const homePage = 'https://example.com';
-let bodyLoadingTimeoutId = null;
 
 // Local VFS documents render via `srcdoc`, which would otherwise inherit the
 // shell's origin, so they get an opaque origin (no allow-same-origin) to keep
@@ -282,7 +277,7 @@ function navigate(url, pushHistory = true) {
   }
 
   const finalUrl = normalizeBrowserUrl(url, homePage);
-  body_loading(true);
+  WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
 
   frame.setAttribute('sandbox', sandboxForUrl(finalUrl));
   frame.removeAttribute('srcdoc');
@@ -300,7 +295,7 @@ function navigate(url, pushHistory = true) {
 // as plain text (like classic IE), and missing paths get the retro error page.
 async function navigateToLocalFile(vfsPath, pushHistory = true) {
   const displayUrl = windowsPathFromVfsPath(vfsPath);
-  body_loading(true);
+  WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
   setBrowserPage(displayUrl, pushHistory);
 
   let html;
@@ -321,23 +316,6 @@ async function navigateToLocalFile(vfsPath, pushHistory = true) {
   frame.setAttribute('sandbox', LOCAL_SANDBOX);
   frame.removeAttribute('src');
   frame.srcdoc = html;
-}
-
-function body_loading(on) {
-  if (bodyLoadingTimeoutId) {
-    window.clearTimeout(bodyLoadingTimeoutId);
-    bodyLoadingTimeoutId = null;
-  }
-
-  if (on) {
-    document.body.classList.add('loading');
-    bodyLoadingTimeoutId = window.setTimeout(() => {
-      document.body.classList.remove('loading');
-      bodyLoadingTimeoutId = null;
-    }, IE_LOADING_INDICATOR_MS);
-  } else {
-    document.body.classList.remove('loading');
-  }
 }
 
 function openInternetExplorer() {
@@ -432,7 +410,7 @@ function onForwardClick() {
 
 function onFrameLoad() {
   WindoesApp.state.dispatch({ type: 'BROWSER_SET_STATUS', status: 'Done' });
-  body_loading(false);
+  WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
 const goBtn = ieConfig.el.querySelector('#goBtn');
@@ -473,7 +451,7 @@ function cleanupIEWindowListeners() {
   backBtn.removeEventListener('click', onBackClick);
   forwardBtn.removeEventListener('click', onForwardClick);
   frame.removeEventListener('load', onFrameLoad);
-  body_loading(false);
+  WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
 // Open a VFS file (typically .html) as a page in Internet Explorer.
@@ -489,4 +467,3 @@ function openHtmlFile(options = {}) {
 WindoesApp.open.internetExplorer = openInternetExplorer;
 WindoesApp.open.htmlFile = openHtmlFile;
 WindoesApp.browser.navigate = navigate;
-WindoesApp.ui.setBodyLoading = body_loading;

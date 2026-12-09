@@ -22,6 +22,7 @@ const integrationScripts = [
   'test-production-build.js',
   'test-desktop-drag.js',
   'test-desktop-arrange.js',
+  'test-busy-cursor.js',
   'test-desktop-responsive.js',
   'test-boot-preload.js',
   'test-boot-splash.js',
