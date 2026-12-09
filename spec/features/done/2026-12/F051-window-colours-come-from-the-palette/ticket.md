@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-06
+landed: 2026-12-09
 ---
 
 # F051 · Window colours come from the palette
