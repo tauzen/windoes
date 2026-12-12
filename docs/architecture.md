@@ -19,7 +19,7 @@ WindoesApp (window-global)
    ├─ state  ── useSyncExternalStore store over app-state-reducer.mjs
    ├─ events ── typed one-shot event buses (window/explorer/notepad)
    ├─ config ── simulator.config.js (overridable for tests)
-   └─ open/bsod/ui/browser/... ── legacy imperative service handles (bridge)
+   └─ open/bsod/browser/... ── legacy imperative service handles (bridge)
 
 Embedded apps (standalone, in iframes)
    public/applications/{ascii-runner,minecraft,minesweeper,solitaire,paint,winamp-player}
@@ -45,7 +45,7 @@ Embedded apps (standalone, in iframes)
   `recomputeWindowMeta`, `withDialogs`, `withNotepad`). Unit-tested in
   `tests/node/reducer.test.js`.
 - Canonical state is organized into reducer slices for boot, menus, dialogs,
-  windows, explorer, notepad, browser, app, paint metadata and the blue screen. The ADR lists
+  windows, explorer, notepad, browser, app, paint metadata, the blue screen and the busy cursor. The ADR lists
   each slice and the shell state that still lives in components, the DOM or
   `localStorage`.
 

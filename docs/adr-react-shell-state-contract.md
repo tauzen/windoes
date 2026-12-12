@@ -59,6 +59,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | `paint`      | Paint window title and task-button label.                           |
 | `bsod`       | Blue screen visibility, body text and footer prompt.                |
 | `desktop`    | Desktop icon positions and the selected icon.                       |
+| `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.        |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -104,12 +105,15 @@ Action types in use today, grouped by slice:
   `desktop-positions.js` restores positions from `localStorage`
   (`windoes.desktopIconPositions`) once at start and saves them whenever
   `desktop.positions` changes, so no action needs its own save call.
+- **cursor**: `BUSY_CURSOR_SHOW`, `BUSY_CURSOR_HIDE`. `shell/BusyCursor.jsx`
+  dispatches `BUSY_CURSOR_HIDE` after `IE_LOADING_INDICATOR_MS`; each new
+  show restarts that time.
 
 ### 5. The `WindoesApp.*` bridge is legacy-only
 
 Beyond `WindoesApp.state`, `WindoesApp.config`, and the typed `WindoesApp.events`
 buses, the namespace carries runtime-filled service handles
-(`open`, `bsod`, `ui`, `browser`, `WindowManager`, …) populated by feature
+(`open`, `bsod`, `browser`, `WindowManager`, …) populated by feature
 modules at import time. These exist **only as a compatibility bridge** and are
 burned down one subsystem at a time — e.g. the former `WindoesApp.startMenu`
 imperative handle was removed once the Start menu moved to the `menus` slice.

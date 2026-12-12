@@ -139,8 +139,8 @@ body {
   background: var(--button-face);
 }
 
-/* ── Loading cursor ── */
-body.loading,
-body.loading * {
+/* ── Busy cursor (cursor.busy, drawn by shell/BusyCursor.jsx) ── */
+body.busy,
+body.busy * {
   cursor: wait !important;
 }

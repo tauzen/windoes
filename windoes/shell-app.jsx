@@ -12,6 +12,7 @@ import NotepadShortcuts from './shell/NotepadShortcuts.jsx';
 import FileChooserDialog from './shell/FileChooserDialog.jsx';
 import ExplorerContextMenu from './shell/ExplorerContextMenu.jsx';
 import DragOverlay from './shell/DragOverlay.jsx';
+import BusyCursor from './shell/BusyCursor.jsx';
 
 export default function ShellApp() {
   const startButtonRef = useRef(null);
@@ -33,6 +34,7 @@ export default function ShellApp() {
       <FileChooserDialog />
       <ExplorerContextMenu />
       <DragOverlay />
+      <BusyCursor />
       <RenderRegistryPortals />
     </>
   );

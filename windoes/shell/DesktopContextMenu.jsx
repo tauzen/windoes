@@ -34,7 +34,7 @@ export default function DesktopContextMenu({ position, onClose }) {
   function onMenuAction({ action }) {
     onClose();
     if (action === 'refresh') {
-      WindoesApp.ui.setBodyLoading?.(true);
+      WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
     } else if (action === 'properties') {
       WindoesApp.errorDialog.show({
         title: 'Display Properties',

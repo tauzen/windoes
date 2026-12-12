@@ -107,6 +107,12 @@
  */
 
 /**
+ * @typedef {Object} CursorState
+ * @property {boolean} busy - Show the busy (wait) cursor over the whole shell.
+ * @property {number} busyRequest - Counts BUSY_CURSOR_SHOW actions, so a repeat show restarts the timeout.
+ */
+
+/**
  * @typedef {Object} DesktopIconGrid
  * The measured icon grid for Line Up Icons.
  * @property {number} width - Icon area width.
@@ -132,6 +138,7 @@
  * @property {PaintState} paint
  * @property {BsodState} bsod
  * @property {DesktopState} desktop
+ * @property {CursorState} cursor
  */
 
 // ─── Action union ────────────────────────────────────────────────────────────
@@ -182,6 +189,8 @@
  *   | { type: 'DESKTOP_ICONS_LINE_UP', grid: DesktopIconGrid }
  *   | { type: 'DESKTOP_ICONS_ARRANGE' }
  *   | { type: 'DESKTOP_ICON_SELECT', id: string | null }
+ *   | { type: 'BUSY_CURSOR_SHOW' }
+ *   | { type: 'BUSY_CURSOR_HIDE' }
  * )} WindoesAction
  */
 
@@ -250,6 +259,10 @@ export const initialState = {
   desktop: {
     positions: {},
     selectedId: null,
+  },
+  cursor: {
+    busy: false,
+    busyRequest: 0,
   },
 };
 
@@ -809,6 +822,15 @@ export function reduce(current, action) {
     case 'DESKTOP_ICON_SELECT':
       if (current.desktop.selectedId === action.id) return current;
       return withDesktop(current, { selectedId: action.id });
+
+    case 'BUSY_CURSOR_SHOW':
+      return {
+        ...current,
+        cursor: { busy: true, busyRequest: current.cursor.busyRequest + 1 },
+      };
+    case 'BUSY_CURSOR_HIDE':
+      if (!current.cursor.busy) return current;
+      return { ...current, cursor: { ...current.cursor, busy: false } };
 
     default:
       return current;

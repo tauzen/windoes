@@ -85,7 +85,6 @@ const WindoesApp = {
   runDialog: {},
   errorDialog: {},
   browser: {},
-  ui: {},
   fileChooser: {},
 };
 
