@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-12
 ---
 
 # F059 · The busy cursor is store state
