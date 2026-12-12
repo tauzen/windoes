@@ -371,7 +371,8 @@ function onSearchClick() {
 }
 
 function onFavoritesClick() {
-  WindoesApp.errorDialog.show({
+  WindoesApp.state.dispatch({
+    type: 'MESSAGE_BOX_SHOW',
     title: 'Favorites',
     text: `Favorites\n\n${FAVORITES.map((url) => `• ${url}`).join('\n')}`,
     icon: 'info',
@@ -381,13 +382,15 @@ function onFavoritesClick() {
 function onHistoryClick() {
   const { historyStack, historyIndex } = getHistory();
   if (historyStack.length === 0) {
-    WindoesApp.errorDialog.show({
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
       title: 'History',
       text: 'History is empty.',
       icon: 'info',
     });
   } else {
-    WindoesApp.errorDialog.show({
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
       title: 'History',
       text:
         'History\n\n' +

@@ -48,7 +48,8 @@ export default function DesktopContextMenu({ position, onClose }) {
     if (action === 'refresh') {
       WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
     } else if (action === 'properties') {
-      WindoesApp.errorDialog.show({
+      WindoesApp.state.dispatch({
+        type: 'MESSAGE_BOX_SHOW',
         title: 'Display Properties',
         text: productText(),
         icon: 'info',

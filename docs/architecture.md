@@ -33,12 +33,14 @@ Embedded apps (standalone, in iframes)
   kicks off the boot sequence after `BOOT_SEQUENCE_DELAY_MS`.
 - `windoes/boot.js` drives the BIOS POST + splash animation by dispatching
   `BOOT_*` actions. The blue screen is the `bsod` slice, drawn by
-  `windoes/shell/BootScreens.jsx`; `windoes/bsod.js` picks its message and runs
-  the random blue-screen and message-box timers.
+  `windoes/shell/BootScreens.jsx`. `windoes/crash-timers.mjs` runs the random
+  blue-screen and message-box timers against the store; `windoes/bsod.js` binds
+  them to the shell store. Only closing a random crash restarts them.
 
 ## Shell state
 
-- **Store:** `windoes/app-state.ts` (`useSyncExternalStore`), exposed as
+- **Store:** `windoes/store.mjs` (`createStore`), made once in
+  `windoes/app-state.ts` (`useSyncExternalStore`) and exposed as
   `WindoesApp.state` (`get` / `dispatch` / `subscribe` / `use`).
 - **Reducer:** `windoes/app-state-reducer.mjs` — a pure `switch`-based reducer
   with immutable updates and helper combinators (`withWindowState`,

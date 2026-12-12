@@ -29,6 +29,16 @@
  */
 
 /**
+ * @typedef {Object} MessageBoxState
+ * The one shell message box, drawn by `shell/ErrorDialog.jsx`.
+ * @property {boolean} open
+ * @property {string} title
+ * @property {string} text
+ * @property {string} icon - A `MessageBoxIcon` name.
+ * @property {boolean} random - Raised by the random crash timer, not by a user action.
+ */
+
+/**
  * @typedef {Object} WindowState
  * @property {string} id
  * @property {boolean} open
@@ -137,6 +147,7 @@
  * @property {AppState} app
  * @property {PaintState} paint
  * @property {BsodState} bsod
+ * @property {MessageBoxState} messageBox
  * @property {DesktopState} desktop
  * @property {CursorState} cursor
  */
@@ -175,6 +186,8 @@
  *   | { type: 'SHUTDOWN_SCREEN_HIDE' }
  *   | { type: 'BSOD_SHOW', message: string }
  *   | { type: 'BSOD_DISMISS' }
+ *   | { type: 'MESSAGE_BOX_SHOW', title: string, text: string, icon: string, random?: boolean }
+ *   | { type: 'MESSAGE_BOX_DISMISS' }
  *   | { type: 'BROWSER_NAVIGATE', url: string }
  *   | { type: 'BROWSER_BACK' }
  *   | { type: 'BROWSER_FORWARD' }
@@ -255,6 +268,13 @@ export const initialState = {
     active: false,
     body: '',
     footer: '',
+  },
+  messageBox: {
+    open: false,
+    title: 'Windoes',
+    text: '',
+    icon: 'error',
+    random: false,
   },
   desktop: {
     positions: {},
@@ -756,6 +776,20 @@ export function reduce(current, action) {
     case 'BSOD_DISMISS':
       if (!current.bsod.active) return current;
       return { ...current, bsod: { ...current.bsod, active: false } };
+    case 'MESSAGE_BOX_SHOW':
+      return {
+        ...current,
+        messageBox: {
+          open: true,
+          title: action.title,
+          text: action.text,
+          icon: action.icon,
+          random: !!action.random,
+        },
+      };
+    case 'MESSAGE_BOX_DISMISS':
+      if (!current.messageBox.open) return current;
+      return { ...current, messageBox: { ...current.messageBox, open: false } };
 
     case 'BROWSER_NAVIGATE': {
       // Drop any forward entries past the current position, then append.

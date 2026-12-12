@@ -20,7 +20,8 @@ function formatDate(now) {
 }
 
 function showVolumeMessage() {
-  WindoesApp.errorDialog.show({
+  WindoesApp.state.dispatch({
+    type: 'MESSAGE_BOX_SHOW',
     title: 'Volume Control',
     text: 'There are no active mixer devices available. To install mixer devices, open Control Panel, and then double-click Add New Hardware.\n\nThis program will now close.',
     icon: 'error',

@@ -33,7 +33,8 @@ export function aboutItem(name) {
   return {
     label: `About ${name}`,
     onSelect: () =>
-      WindoesApp.errorDialog.show({
+      WindoesApp.state.dispatch({
+        type: 'MESSAGE_BOX_SHOW',
         title: `About ${name}`,
         text: productText(),
         icon: 'info',

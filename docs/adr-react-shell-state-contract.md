@@ -58,6 +58,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | `app`        | Generic app window's title / status / task-button label.            |
 | `paint`      | Paint window title and task-button label.                           |
 | `bsod`       | Blue screen visibility, body text and footer prompt.                |
+| `messageBox` | The shell message box: open flag, title, text, icon, random flag.   |
 | `desktop`    | Desktop icon positions and the selected icon.                       |
 | `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.        |
 
@@ -73,7 +74,6 @@ where it is until a change moves it into a slice:
 | Clock tip                         | `useState` (`clockTip`) in `shell/Taskbar.jsx`.                                                                    |
 | Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                        |
 | Run dialog                        | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                        |
-| Error dialog                      | `useState` (`isOpen`, `title`, `text`, `icon`) in `shell/ErrorDialog.jsx`.                                         |
 | File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                       |
 
 ### 4. Action shape
@@ -93,6 +93,10 @@ Action types in use today, grouped by slice:
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
   `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
+- **messageBox**: `MESSAGE_BOX_SHOW`, `MESSAGE_BOX_DISMISS`. Any code shows a
+  message box by dispatching `MESSAGE_BOX_SHOW`; `shell/ErrorDialog.jsx` draws
+  it and beeps. Only the crash timers set `random`, and only closing a random
+  box (or a blue screen) restarts them.
 - **windowMenu**: `WINDOW_MENU_OPEN`, `WINDOW_MENU_CLOSE`
 - **explorer**: `EXPLORER_CONTEXT_OPEN`, `EXPLORER_CONTEXT_CLOSE`
 - **notepad**: `NOTEPAD_SET_FILE_PATH`

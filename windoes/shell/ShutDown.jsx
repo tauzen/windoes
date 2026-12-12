@@ -24,7 +24,8 @@ function performRestart() {
 }
 
 function showHelp() {
-  WindoesApp.errorDialog.show({
+  WindoesApp.state.dispatch({
+    type: 'MESSAGE_BOX_SHOW',
     title: 'Windoes Help',
     text: 'Help is not available for Shut Down.\n\nFor more information, click Start, and then click Help.',
     icon: 'info',

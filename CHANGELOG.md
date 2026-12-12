@@ -6,6 +6,10 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Only a random crash starts a new quiet interval. Closing a random error box
+  or a random blue screen still restarts both crash timers; closing any other
+  message box, such as a Run error, Help, the volume message or an About box,
+  no longer does.
 - A text file opened in Internet Explorer shows in Windoes Mono at 11 px, the
   same face as Notepad, on every OS. It used the OS monospace font at 13 px.
 - Desktop right-click > New opens a submenu, as in Windows 98: pointing at it

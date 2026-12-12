@@ -1,125 +1,153 @@
+// The random blue screen and random message box wait a random quiet interval
+// after boot. Closing a random crash starts a new full interval for both
+// timers; closing any other message box leaves both deadlines alone. The
+// timers run against the real shell store with a fake clock and a fixed
+// random source.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const vm = require('node:vm');
 
-async function simulator(draw = 0, kind) {
-  const { default: defaults } = await import('../../windoes/simulator.config.js');
-  const config = { ...defaults };
-  // Isolate each timer's full range from the other kind of interruption.
-  config[kind === 'bsod' ? 'errorTiming' : 'bsodTiming'] = {
-    quietMs: 1e12,
-    spreadMs: 0,
-  };
-  const timers = new Map();
-  const state = { boot: { done: true }, bsod: { active: false } };
-  const shown = { bsod: [], errors: [] };
+const RUN_ERROR = { type: 'MESSAGE_BOX_SHOW', title: 'Run', text: 'Not found.', icon: 'error' };
+const NEVER = { quietMs: 1e12, spreadMs: 0 };
+
+async function simulator(t, draw, timing = {}) {
+  const [{ default: defaults }, { createStore }, { createCrashTimers }] = await Promise.all([
+    import('../../windoes/simulator.config.js'),
+    import('../../windoes/store.mjs'),
+    import('../../windoes/crash-timers.mjs'),
+  ]);
+  // A fake clock that runs each due timer at its own deadline, so a timer set
+  // inside a callback counts from that callback, not from the end of the step.
+  // (node:test's mock timers count from the end of the tick.)
+  const pending = new Map();
   let now = 0;
-  let id = 0;
-  let listener;
-  let dialogOpen = false;
-  const app = {
-    config,
-    state: {
-      get: () => state,
-      dispatch: ({ message }) => {
-        state.bsod.active = true;
-        shown.bsod.push(message);
-        listener();
-      },
-      subscribe: (fn) => {
-        listener = fn;
-      },
-    },
-    sound: { playBeep() {} },
-    errorDialog: {
-      isOpen: () => dialogOpen,
-      show: (error) => {
-        shown.errors.push(error);
-        dialogOpen = true;
-      },
-    },
-  };
-  const source = fs
-    .readFileSync(require.resolve('../../windoes/bsod.js'), 'utf8')
-    .replace("import WindoesApp from './app-state.js';", '')
-    .replaceAll('import.meta.hot', 'false');
-  vm.runInNewContext(source, {
-    WindoesApp: app,
-    Math: { random: () => draw, floor: Math.floor },
-    window: {
-      setTimeout: (callback, delay) => {
-        timers.set(++id, { callback, at: now + delay });
-        return id;
-      },
-      clearTimeout: (timer) => timers.delete(timer),
-    },
+  let lastId = 0;
+  t.mock.method(globalThis, 'setTimeout', (callback, delay) => {
+    pending.set(++lastId, { callback, at: now + delay });
+    return lastId;
   });
+  t.mock.method(globalThis, 'clearTimeout', (id) => pending.delete(id));
+  t.mock.method(Math, 'random', () => draw);
+  const config = { ...defaults, ...timing };
+  const store = createStore();
+  store.dispatch({ type: 'BOOT_FINISH' });
+  const shown = { bsod: [], errors: [] };
+  store.subscribe(() => {
+    const { bsod, messageBox } = store.get();
+    if (bsod.active && shown.bsod.at(-1) !== bsod) shown.bsod.push(bsod);
+    if (messageBox.open && messageBox.random && shown.errors.at(-1) !== messageBox) {
+      shown.errors.push(messageBox);
+    }
+  });
+  const timers = createCrashTimers({ store, config, beep() {} });
+  t.after(timers.stop);
   return {
-    app,
     config,
     shown,
+    timers,
+    dispatch: store.dispatch,
     advance(ms) {
       const end = now + ms;
       for (;;) {
-        const next = [...timers].sort((a, b) => a[1].at - b[1].at)[0];
-        if (!next || next[1].at > end) break;
-        now = next[1].at;
-        timers.delete(next[0]);
-        next[1].callback();
+        const [id, next] = [...pending].sort((a, b) => a[1].at - b[1].at)[0] ?? [];
+        if (!next || next.at > end) break;
+        now = next.at;
+        pending.delete(id);
+        next.callback();
       }
       now = end;
-    },
-    dismissBsod() {
-      state.bsod.active = false;
-      listener();
-    },
-    dismissError() {
-      dialogOpen = false;
-      app.bsod.scheduleRandomBSOD();
-      app.bsod.scheduleRandomError();
     },
   };
 }
 
-for (const [kind, timingKey, schedule, dismiss] of [
-  ['bsod', 'bsodTiming', 'scheduleRandomBSOD', 'dismissBsod'],
-  ['errors', 'errorTiming', 'scheduleRandomError', 'dismissError'],
-]) {
-  test(`${kind}: boot and dismissal quiet times span the configured random range`, async () => {
-    for (const draw of [0, 0.25, 0.5, 0.999999]) {
-      const sim = await simulator(draw, kind);
+const kinds = [
+  {
+    kind: 'bsod',
+    timingKey: 'bsodTiming',
+    schedule: 'scheduleRandomBSOD',
+    isolate: { errorTiming: NEVER },
+    dismiss: { type: 'BSOD_DISMISS' },
+  },
+  {
+    kind: 'errors',
+    timingKey: 'errorTiming',
+    schedule: 'scheduleRandomError',
+    isolate: { bsodTiming: NEVER },
+    dismiss: { type: 'MESSAGE_BOX_DISMISS' },
+  },
+];
+
+for (const { kind, timingKey, schedule, isolate, dismiss } of kinds) {
+  for (const draw of [0, 0.25, 0.5, 0.999999]) {
+    test(`${kind} draw=${draw}: boot and dismissal quiet times span the random range`, async (t) => {
+      const sim = await simulator(t, draw, isolate);
       const { quietMs, spreadMs } = sim.config[timingKey];
       const delay = quietMs + draw * spreadMs;
-      sim.app.bsod[schedule]();
+      sim.timers[schedule]();
       sim.advance(quietMs - 1);
       assert.equal(sim.shown[kind].length, 0, 'boot quiet period');
       sim.advance(delay - quietMs);
       assert.equal(sim.shown[kind].length, 0, 'not before the sampled deadline');
       sim.advance(1);
       assert.equal(sim.shown[kind].length, 1, 'fires at sampled deadline');
-      // Leave the message open past the next deadline, then dismiss it.
+      // Leave the crash up past the next deadline, then dismiss it.
       sim.advance(delay + 1000);
-      sim[dismiss]();
+      sim.dispatch(dismiss);
       sim.advance(delay - 1);
       assert.equal(sim.shown[kind].length, 1, 'full quiet period after dismissal');
       sim.advance(1);
       assert.equal(sim.shown[kind].length, 2);
-      console.log(`${kind} draw=${draw}: ${delay} ms after boot and dismissal`);
-    }
-  });
+    });
 
-  test(`${kind}: even a constant random source cannot repeat adjacent messages`, async () => {
-    for (const draw of [0, 0.5, 0.999999]) {
-      const sim = await simulator(draw, kind);
-      sim.app.bsod[schedule]();
+    test(`${kind} draw=${draw}: closing a Run error leaves the deadline alone`, async (t) => {
+      const sim = await simulator(t, draw, isolate);
       const { quietMs, spreadMs } = sim.config[timingKey];
-      for (let i = 0; i < 20; i++) {
-        sim.advance(quietMs + draw * spreadMs);
-        assert.equal(sim.shown[kind].length, i + 1);
-        if (i) assert.notEqual(sim.shown[kind][i], sim.shown[kind][i - 1]);
-        sim[dismiss]();
-      }
+      const delay = quietMs + draw * spreadMs;
+      sim.timers[schedule]();
+      sim.advance(quietMs / 2);
+      sim.dispatch(RUN_ERROR);
+      sim.advance(1000);
+      sim.dispatch({ type: 'MESSAGE_BOX_DISMISS' });
+      sim.advance(delay - quietMs / 2 - 1001);
+      assert.equal(sim.shown[kind].length, 0, 'not before the boot deadline');
+      sim.advance(1);
+      assert.equal(sim.shown[kind].length, 1, 'fires at the boot deadline');
+    });
+  }
+
+  test(`${kind}: even a constant random source cannot repeat adjacent messages`, async (t) => {
+    for (const draw of [0, 0.5, 0.999999]) {
+      await t.test(`draw=${draw}`, async (t) => {
+        const sim = await simulator(t, draw, isolate);
+        sim.timers[schedule]();
+        const { quietMs, spreadMs } = sim.config[timingKey];
+        for (let i = 0; i < 20; i++) {
+          sim.advance(quietMs + draw * spreadMs);
+          assert.equal(sim.shown[kind].length, i + 1);
+          // A blue screen shows its body; a message box its text.
+          const message = (shown) => shown.body ?? shown.text;
+          if (i) assert.notEqual(message(sim.shown[kind][i]), message(sim.shown[kind][i - 1]));
+          sim.dispatch(dismiss);
+        }
+      });
     }
   });
 }
+
+// The error timer starts first, so its box comes up before the blue screen is
+// due; closing that box must push the blue screen a full interval out.
+test('closing a random error box starts a full blue screen interval', async (t) => {
+  const bsodTiming = { quietMs: 1500, spreadMs: 0 };
+  const errorTiming = { quietMs: 2000, spreadMs: 0 };
+  const sim = await simulator(t, 0, { bsodTiming, errorTiming });
+  sim.timers.scheduleRandomError();
+  sim.advance(1000);
+  sim.timers.scheduleRandomBSOD(); // Due at 2500.
+  sim.advance(1000);
+  assert.equal(sim.shown.errors.length, 1, 'the random error box is up at 2000');
+  sim.advance(100);
+  sim.dispatch({ type: 'MESSAGE_BOX_DISMISS' }); // At 2100.
+  sim.advance(bsodTiming.quietMs - 1);
+  assert.equal(sim.shown.bsod.length, 0, 'no blue screen at the old 2500 deadline');
+  sim.advance(1);
+  assert.equal(sim.shown.bsod.length, 1, 'blue screen a full interval after the close');
+});
