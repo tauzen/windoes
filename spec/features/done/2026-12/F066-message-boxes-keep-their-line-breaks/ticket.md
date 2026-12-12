@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-09
+landed: 2026-12-12
 ---
 
 # F066 · Message boxes keep their line breaks
