@@ -6,7 +6,7 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 const CELL = 7;
@@ -68,25 +68,7 @@ async function runTests() {
         height: t.clientHeight,
       };
     });
-    const png = await page.screenshot({ clip: box });
-    const colours = await page.evaluate(async (b64) => {
-      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }), {
-        colorSpaceConversion: 'none',
-        premultiplyAlpha: 'none',
-      });
-      const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-      ctx.drawImage(bitmap, 0, 0);
-      const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
-      const counts = {};
-      for (let i = 0; i < data.length; i += 4) {
-        const hex = [data[i], data[i + 1], data[i + 2]]
-          .map((v) => v.toString(16).padStart(2, '0'))
-          .join('');
-        counts[hex] = (counts[hex] || 0) + 1;
-      }
-      return counts;
-    }, png.toString('base64'));
+    const colours = await captureColours(page, box);
     const ink = colours['000000'] || 0;
     const other = Object.keys(colours).filter((c) => c !== '000000' && c !== 'ffffff');
     assert(ink > 500, `the capture holds the sample text (${ink} black pixels)`);

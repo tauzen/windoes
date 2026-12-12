@@ -236,7 +236,14 @@ function cannotDisplayPage(displayUrl) {
 }
 
 function plainTextPage(text) {
-  return `<!doctype html><html><body><pre style="font-family: monospace; font-size: 13px; white-space: pre-wrap; margin: 8px;">${escapeHtml(text)}</pre></body></html>`;
+  const monoFont = escapeHtml(
+    getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim()
+  ).replace(/"/g, '&quot;');
+  return [
+    `<!doctype html><html><head><link rel="stylesheet" href="${fontStylesUrl}"></head><body>`,
+    `<pre style="font-family: ${monoFont}; font-size: 11px; white-space: pre-wrap; margin: 8px;">`,
+    `${escapeHtml(text)}</pre></body></html>`,
+  ].join('');
 }
 
 // Browser history lives in the canonical store (`state.browser`), not in
