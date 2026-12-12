@@ -30,14 +30,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F065-desktop-new-opens-a-submenu` (🟠 ACTIVE): Desktop New opens a submenu
+- `F062-the-ie-plain-text-page-uses-windoes-mono` (🟠 ACTIVE): The IE plain-text page uses Windoes Mono
 
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-12-2.md`.
 
-- `F059-the-busy-cursor-is-store-state`: busy flag in the store; the desktop context menu changes only Refresh; leaves the IE page builders alone.
-- `F063-desktop-properties-names-windoes-as-a-98-se-desktop`: product text in `simulator.config.js`; the desktop context menu changes only Properties.
-- `F062-the-ie-plain-text-page-uses-windoes-mono` (PLANNED): after F059, which edits `ie-window.jsx`.
+- `F062-the-ie-plain-text-page-uses-windoes-mono`: the IE plain-text page builder in `ie-window.jsx` only.
 - `F065-desktop-new-opens-a-submenu`: owner chose a real submenu; the desktop context menu changes only New; reuses the shared submenu branch.
 
 Third wave, alone:
