@@ -29,6 +29,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F065-desktop-new-opens-a-submenu` (🟠 ACTIVE): Desktop New opens a submenu
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟠 ACTIVE): Desktop Properties names Windoes as a 98 SE desktop
 - `F059-the-busy-cursor-is-store-state` (🟠 ACTIVE): The busy cursor is store state
 
@@ -36,12 +37,10 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 Shell cleanup from `spec/quality/2026-12-2.md`.
 
-- `F060-context-submenus-open-with-the-windows-98-hover-delay`: menu components and Start menu config; no desktop context menu items.
 - `F059-the-busy-cursor-is-store-state`: busy flag in the store; the desktop context menu changes only Refresh; leaves the IE page builders alone.
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop`: product text in `simulator.config.js`; the desktop context menu changes only Properties.
 - `F062-the-ie-plain-text-page-uses-windoes-mono` (PLANNED): after F059, which edits `ie-window.jsx`.
-- `F065-desktop-new-opens-a-submenu` (PLANNED): owner chose a real submenu; after F060, which edits the submenu branch.
-- `F066-message-boxes-keep-their-line-breaks`: found during the product text change; `windoes/styles/dialogs.css` and a new test only.
+- `F065-desktop-new-opens-a-submenu`: owner chose a real submenu; the desktop context menu changes only New; reuses the shared submenu branch.
 
 Third wave, alone:
 
