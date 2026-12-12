@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-12
 ---
 
 # F062 · The IE plain-text page uses Windoes Mono
