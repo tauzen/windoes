@@ -38,12 +38,16 @@ All notable changes to this project are documented in this file.
   Start menu states each submenu's element id once, in its config entry.
 - Icon browser checks guard loading and natural-size rendering without
   repeating CSS file mappings; the app table checks still guard icon identity.
-- Desktop icon positions and the selected icon live in a new `desktop` store
-  slice (`DESKTOP_ICON_MOVE`, `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`,
-  `DESKTOP_ICON_SELECT`, `DESKTOP_ICONS_RESTORE`) that the desktop renders,
-  replacing the effect closure, `dataset` translate values and outside-React
-  `selected` class writes. Positions still load from and save to
-  `windoes.desktopIconPositions`; nothing visible changes.
+- Moved desktop icons keep their saved places when the window crosses the 700
+  px touch-layout width, and reload where they were left.
+- App icons load on the deployed site again. After the move to our own icon
+  art, their paths resolved against the stylesheet folder and every app icon
+  was missing in production.
+- A window dragged toward the bottom keeps its title bar above the taskbar,
+  also with the taller touch-layout taskbar.
+- The Start menu items Windoes Update, Programs, Help, Run and Shut Down, and
+  Windoes Explorer in Programs, show original 98-style pixel icons drawn for
+  Windoes.
 - Notepad, Paint, WordPad, ASCII Runner, Minesweeper, Solitaire, Winamp and
   Minecraft have original Windows 98-style pixel icons drawn for Windoes, at
   32 px and 16 px with no scaling blur; VirtualBoks gains a 16 px drawing.
