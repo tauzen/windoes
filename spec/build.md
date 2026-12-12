@@ -36,7 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 Shell cleanup from `spec/quality/2026-12-2.md`.
 
-- `F062-the-ie-plain-text-page-uses-windoes-mono`: the IE plain-text page builder in `ie-window.jsx` only.
 - `F065-desktop-new-opens-a-submenu`: owner chose a real submenu; the desktop context menu changes only New; reuses the shared submenu branch.
 
 Third wave, alone:
