@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file.
 
 - A text file opened in Internet Explorer shows in Windoes Mono at 11 px, the
   same face as Notepad, on every OS. It used the OS monospace font at 13 px.
+- Desktop right-click > New opens a submenu, as in Windows 98: pointing at it
+  for 400 ms, clicking it or pressing Right opens Folder (disabled until the
+  desktop can hold files) and Text Document, which opens Notepad. Clicking New
+  no longer opens Notepad directly.
 - Message boxes keep the line breaks in their text, as Windows 98 does. The
   two-paragraph random errors, such as the Internet Explorer page fault, show
   each paragraph on its own line instead of running together; long lines still

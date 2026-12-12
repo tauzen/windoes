@@ -2,8 +2,9 @@
 // behaviour: opened near the bottom-right corner they stay on screen, the
 // arrow keys, Home and End move a navy highlight, Escape closes them, and a
 // press outside them, or into an embedded app, closes them. The Start menu
-// closes on the same outside press and app click. Desktop Properties and an
-// About box show the same product text.
+// closes on the same outside press and app click. Desktop New opens a submenu
+// on hover, click or Right. Desktop Properties and an About box show the same
+// product text.
 
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -123,6 +124,95 @@ async function checkProductText(page) {
   console.log('Desktop Properties and About Notepad: same product text passed');
 }
 
+// Desktop New is a submenu: it opens after the 400 ms hover delay or at once on
+// Right, Left closes it, Folder is disabled and Text Document opens Notepad.
+async function checkDesktopNew(page, outside) {
+  const menu = page.locator('#contextMenu');
+  const submenu = page.locator('#desktopNewSubmenu');
+  const newItem = menu.locator('[data-action="new"]');
+  const isOpen = () => submenu.evaluate((el) => el.matches('.open'));
+  const focusedAction = () =>
+    page.evaluate(() => document.activeElement?.getAttribute('data-action'));
+
+  await page.mouse.click(outside.x, outside.y, { button: 'right' });
+  await menu.waitFor({ state: 'visible' });
+  assert.equal(await newItem.getAttribute('aria-haspopup'), 'menu', 'New is a submenu item');
+  await newItem.hover();
+  await page.waitForTimeout(200);
+  assert.equal(await isOpen(), false, 'New submenu is closed at 200 ms of hover');
+  await page.waitForTimeout(300);
+  assert.equal(await isOpen(), true, 'New submenu is open at 500 ms of hover');
+  assert.deepEqual(
+    await submenu
+      .getByRole('menuitem')
+      .evaluateAll((items) =>
+        items.map((el) => ({ text: el.textContent.trim(), disabled: el.disabled }))
+      ),
+    [
+      { text: 'Folder', disabled: true },
+      { text: 'Text Document', disabled: false },
+    ],
+    'New submenu lists Folder (disabled) and Text Document'
+  );
+  assert.equal(
+    await page.evaluate(() => !!window.WindoesApp.state.get().windows?.byId?.notepad?.open),
+    false,
+    'Hovering New does not open Notepad'
+  );
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+
+  await page.mouse.click(outside.x, outside.y, { button: 'right' });
+  await menu.waitFor({ state: 'visible' });
+  await newItem.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(50);
+  assert.equal(await isOpen(), true, 'Right opens New at once');
+  assert.equal(await focusedAction(), 'new-text-document', 'Right focuses Text Document');
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForTimeout(50);
+  assert.equal(await isOpen(), false, 'Left closes New');
+  assert.equal(await focusedAction(), 'new', 'Left focuses New');
+
+  await newItem.click();
+  await submenu.waitFor({ state: 'visible' });
+  await submenu.locator('[data-action="new-text-document"]').click();
+  await page.waitForFunction(() => !!window.WindoesApp.state.get().windows?.byId?.notepad?.open);
+  await menu.waitFor({ state: 'hidden' });
+  await page.evaluate(() => window.WindoesApp.WindowManager.close('notepad'));
+
+  // Near the bottom-right corner, just above the taskbar, New opens to the left
+  // and moves up, on screen.
+  const taskbar = await page.locator('#theTaskbar').boundingBox();
+  const viewport = page.viewportSize();
+  await page.mouse.click(viewport.width - 4, taskbar.y - 4, { button: 'right' });
+  await menu.waitFor({ state: 'visible' });
+  await newItem.click();
+  await submenu.waitFor({ state: 'visible' });
+  const placed = await page.evaluate(() => {
+    const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+    const sub = box('#desktopNewSubmenu');
+    const parent = box('#contextMenu');
+    return {
+      sub: { left: sub.left, right: sub.right, top: sub.top, bottom: sub.bottom },
+      parentLeft: parent.left,
+      width: window.innerWidth,
+      height: window.innerHeight,
+    };
+  });
+  assert.ok(
+    placed.sub.left >= 0 &&
+      placed.sub.right <= placed.width &&
+      placed.sub.top >= 0 &&
+      placed.sub.bottom <= placed.height,
+    `New submenu stays on screen at the corner (${JSON.stringify(placed.sub)})`
+  );
+  assert.ok(placed.sub.left < placed.parentLeft, 'New submenu opens to the left at the right edge');
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+  console.log('Desktop New: hover delay, Right/Left, Folder disabled, Text Document passed');
+}
+
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
@@ -151,6 +241,7 @@ async function run() {
       items: ['Arrange Icons', 'Line Up Icons', 'Refresh', 'New', 'Properties'],
       outside,
     });
+    await checkDesktopNew(page, outside);
 
     const winampButton = page.locator('#winampTaskBtn');
     await checkMenu(page, {

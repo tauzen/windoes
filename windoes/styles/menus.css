@@ -242,3 +242,8 @@
   min-width: 120px;
   z-index: 31;
 }
+/* No room on the right: open to the left of the parent menu, as 98 does. */
+.context-menu.context-submenu.flip-left {
+  left: auto;
+  right: calc(100% - 4px);
+}
