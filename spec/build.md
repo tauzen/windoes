@@ -30,7 +30,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F065-desktop-new-opens-a-submenu` (🟠 ACTIVE): Desktop New opens a submenu
-- `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟠 ACTIVE): Desktop Properties names Windoes as a 98 SE desktop
 
 ## NEXT
 
@@ -50,6 +49,7 @@ Third wave, alone:
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F066-message-boxes-keep-their-line-breaks` (🟢 PROVEN): Message boxes keep their line breaks; landed 2026-12-12
+- `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟢 PROVEN): Desktop Properties names Windoes as a 98 SE desktop; landed 2026-12-12
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟢 PROVEN): Context submenus open with the Windows 98 hover delay; landed 2026-12-12
 - `F059-the-busy-cursor-is-store-state` (🟢 PROVEN): The busy cursor is store state; landed 2026-12-12
 - `F061-shell-icon-paths-come-from-the-app-table` (🟢 PROVEN): Shell icon paths come from the app table; landed 2026-12-09
@@ -58,6 +58,5 @@ Third wave, alone:
 - `F056-the-production-build-check-catches-every-missing-asset` (🟢 PROVEN): The production build check catches every missing asset; landed 2026-12-09
 - `F051-window-colours-come-from-the-palette` (🟢 PROVEN): Window colours come from the palette; landed 2026-12-09
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (🟢 PROVEN): The pixel-art build tools share one codec module; landed 2026-12-09
-- `F043-unused-icon-files-leave-the-build` (🟢 PROVEN): Unused icon files leave the build; landed 2026-12-09
-- 2026-12: 31 landed. spec/features/done/2026-12/
+- 2026-12: 32 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

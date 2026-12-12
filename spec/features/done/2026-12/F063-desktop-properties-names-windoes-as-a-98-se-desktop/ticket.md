@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-12
 ---
 
 # F063 · Desktop Properties names Windoes as a 98 SE desktop
