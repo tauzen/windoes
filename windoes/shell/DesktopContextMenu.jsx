@@ -12,7 +12,18 @@ const ITEMS = [
   { label: 'Paste', action: 'paste', disabled: true },
   { label: 'Paste Shortcut', action: 'paste-shortcut', disabled: true },
   MENU_SEPARATOR,
-  { label: 'New', action: 'new', arrow: true },
+  {
+    label: 'New',
+    action: 'new',
+    submenu: {
+      id: 'desktopNewSubmenu',
+      items: [
+        { label: 'Folder', action: 'new-folder', disabled: true },
+        MENU_SEPARATOR,
+        { label: 'Text Document', action: 'new-text-document' },
+      ],
+    },
+  },
   MENU_SEPARATOR,
   { label: 'Properties', action: 'properties' },
 ];
@@ -42,7 +53,7 @@ export default function DesktopContextMenu({ position, onClose }) {
         text: productText(),
         icon: 'info',
       });
-    } else if (action === 'new') {
+    } else if (action === 'new-text-document') {
       WindoesApp.open.notepad();
     } else if (action === 'arrange') {
       WindoesApp.state.dispatch({ type: 'DESKTOP_ICONS_ARRANGE' });
@@ -58,7 +69,8 @@ export default function DesktopContextMenu({ position, onClose }) {
       id="contextMenu"
       role="menu"
     >
-      <PopupMenuItems items={ITEMS} onSelect={onMenuAction} />
+      {/* Keyed on open, so "New" starts collapsed each time the menu opens. */}
+      <PopupMenuItems key={position ? 'open' : 'closed'} items={ITEMS} onSelect={onMenuAction} />
     </div>
   );
 }

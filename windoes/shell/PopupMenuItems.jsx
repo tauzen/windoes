@@ -4,9 +4,8 @@
 //
 //   [{ label: 'Refresh', action: 'refresh' }, MENU_SEPARATOR, { label: 'Paste', disabled: true }]
 //
-// `action` becomes the item's `data-action`. `isDefault` draws the item bold;
-// `arrow` draws the cascade arrow on an item that has no submenu of its own.
-// An item with `submenu: { id, items }` is an arrow item that opens a nested
+// `action` becomes the item's `data-action`. `isDefault` draws the item bold.
+// An item with `submenu: { id, items }` draws the cascade mark and opens a nested
 // list: on click or Right at once, on hover after the menu show delay. Left in
 // the nested list closes it. Activating any other enabled item calls `onSelect`.
 
@@ -15,8 +14,8 @@ import { useMenuHoverDelay } from './popup-menu.js';
 
 export const MENU_SEPARATOR = Object.freeze({ separator: true });
 
-function itemClass(item, arrow) {
-  return `context-menu-item${arrow ? ' context-menu-item-arrow' : ''}${
+function itemClass(item) {
+  return `context-menu-item${item.submenu ? ' context-menu-item-arrow' : ''}${
     item.isDefault ? ' default-action' : ''
   }`;
 }
@@ -69,7 +68,7 @@ function MenuBranch({ item, onSelect }) {
         aria-haspopup="menu"
         aria-controls={item.submenu.id}
         aria-expanded={expanded}
-        className={itemClass(item, true)}
+        className={itemClass(item)}
         data-action={item.action}
         disabled={item.disabled}
         onClick={openNow}
@@ -106,7 +105,7 @@ export default function PopupMenuItems({ items, onSelect }) {
         key={item.label}
         type="button"
         role="menuitem"
-        className={itemClass(item, item.arrow)}
+        className={itemClass(item)}
         data-action={item.action}
         disabled={item.disabled}
         onClick={() => onSelect(item)}
