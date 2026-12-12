@@ -30,15 +30,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F064-only-a-random-crash-restarts-the-quiet-interval` (🟠 ACTIVE): Only a random crash restarts the quiet interval
+
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-12-2.md`.
 
-- `F065-desktop-new-opens-a-submenu`: owner chose a real submenu; the desktop context menu changes only New; reuses the shared submenu branch.
-
 Third wave, alone:
 
-- `F064-only-a-random-crash-restarts-the-quiet-interval` (PLANNED): owner chose random crashes only; message boxes become store state, so it edits every message box caller and runs after the second wave.
+- `F064-only-a-random-crash-restarts-the-quiet-interval`: owner chose random crashes only; message boxes become store state; runs alone because it edits every message box caller.
 
 ## PROVEN
 
