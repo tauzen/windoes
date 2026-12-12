@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-08
+landed: 2026-12-12
 ---
 
 # F060 · Context submenus open with the Windows 98 hover delay

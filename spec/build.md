@@ -30,7 +30,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟠 ACTIVE): Desktop Properties names Windoes as a 98 SE desktop
-- `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟠 ACTIVE): Context submenus open with the Windows 98 hover delay
 - `F059-the-busy-cursor-is-store-state` (🟠 ACTIVE): The busy cursor is store state
 
 ## NEXT
@@ -53,6 +52,7 @@ Third wave, alone:
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F066-message-boxes-keep-their-line-breaks` (🟢 PROVEN): Message boxes keep their line breaks; landed 2026-12-12
+- `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟢 PROVEN): Context submenus open with the Windows 98 hover delay; landed 2026-12-12
 - `F061-shell-icon-paths-come-from-the-app-table` (🟢 PROVEN): Shell icon paths come from the app table; landed 2026-12-09
 - `F058-desktop-icon-positions-are-saved-in-one-place` (🟢 PROVEN): Desktop icon positions are saved in one place; landed 2026-12-09
 - `F057-bios-text-shows-from-the-first-frame-on-a-slow-link` (🟢 PROVEN): BIOS text shows from the first frame on a slow link; landed 2026-12-09
@@ -61,6 +61,5 @@ Third wave, alone:
 - `F049-the-pixel-art-build-tools-share-one-codec-module` (🟢 PROVEN): The pixel-art build tools share one codec module; landed 2026-12-09
 - `F043-unused-icon-files-leave-the-build` (🟢 PROVEN): Unused icon files leave the build; landed 2026-12-09
 - `F053-desktop-icon-positions-and-selection-are-store-state` (🟢 PROVEN): Desktop icon positions and selection are store state; landed 2026-12-08
-- `F050-the-bios-and-blue-screens-draw-in-our-own-text-mode-pixel-face` (🟢 PROVEN): The BIOS and blue screens draw in our own text-mode pixel face; landed 2026-12-07
-- 2026-12: 29 landed. spec/features/done/2026-12/
+- 2026-12: 30 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
