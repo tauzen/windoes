@@ -8,8 +8,10 @@
 // An item with `submenu: { id, items }` draws the cascade mark and opens a nested
 // list: on click or Right at once, on hover after the menu show delay. Left in
 // the nested list closes it. Activating any other enabled item calls `onSelect`.
+// As in Windows 98, a nested list that would leave the screen opens to the left
+// of its menu, and moves up as far as needed to stay above the bottom edge.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useMenuHoverDelay } from './popup-menu.js';
 
 export const MENU_SEPARATOR = Object.freeze({ separator: true });
@@ -27,6 +29,22 @@ function MenuBranch({ item, onSelect }) {
   const panelRef = useRef(null);
   // Set by Right: focus the first nested item once the open list can take focus.
   const focusFirstRef = useRef(false);
+  // Where the open nested list sits: `flip` opens it to the left, `top` moves it up.
+  const [placement, setPlacement] = useState(null);
+
+  // Measure the open list at its default place, then keep it on screen.
+  useLayoutEffect(() => {
+    if (!expanded) {
+      setPlacement(null);
+      return;
+    }
+    if (placement) return;
+    const rect = panelRef.current.getBoundingClientRect();
+    const below = rect.bottom - window.innerHeight;
+    const up = below > 0 ? Math.min(below, rect.top) : 0;
+    const defaultTop = parseFloat(getComputedStyle(panelRef.current).top) || 0;
+    setPlacement({ flip: rect.right > window.innerWidth, top: defaultTop - up });
+  }, [expanded, placement]);
 
   useEffect(() => {
     if (!expanded || !focusFirstRef.current) return;
@@ -77,7 +95,10 @@ function MenuBranch({ item, onSelect }) {
       </button>
       <div
         ref={panelRef}
-        className={`context-menu context-submenu${expanded ? ' open' : ''}`}
+        className={`context-menu context-submenu${expanded ? ' open' : ''}${
+          placement?.flip ? ' flip-left' : ''
+        }`}
+        style={placement ? { top: placement.top } : undefined}
         id={item.submenu.id}
         role="menu"
       >

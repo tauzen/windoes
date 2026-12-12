@@ -180,6 +180,36 @@ async function checkDesktopNew(page, outside) {
   await page.waitForFunction(() => !!window.WindoesApp.state.get().windows?.byId?.notepad?.open);
   await menu.waitFor({ state: 'hidden' });
   await page.evaluate(() => window.WindoesApp.WindowManager.close('notepad'));
+
+  // Near the bottom-right corner, just above the taskbar, New opens to the left
+  // and moves up, on screen.
+  const taskbar = await page.locator('#theTaskbar').boundingBox();
+  const viewport = page.viewportSize();
+  await page.mouse.click(viewport.width - 4, taskbar.y - 4, { button: 'right' });
+  await menu.waitFor({ state: 'visible' });
+  await newItem.click();
+  await submenu.waitFor({ state: 'visible' });
+  const placed = await page.evaluate(() => {
+    const box = (sel) => document.querySelector(sel).getBoundingClientRect();
+    const sub = box('#desktopNewSubmenu');
+    const parent = box('#contextMenu');
+    return {
+      sub: { left: sub.left, right: sub.right, top: sub.top, bottom: sub.bottom },
+      parentLeft: parent.left,
+      width: window.innerWidth,
+      height: window.innerHeight,
+    };
+  });
+  assert.ok(
+    placed.sub.left >= 0 &&
+      placed.sub.right <= placed.width &&
+      placed.sub.top >= 0 &&
+      placed.sub.bottom <= placed.height,
+    `New submenu stays on screen at the corner (${JSON.stringify(placed.sub)})`
+  );
+  assert.ok(placed.sub.left < placed.parentLeft, 'New submenu opens to the left at the right edge');
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
   console.log('Desktop New: hover delay, Right/Left, Folder disabled, Text Document passed');
 }
 
