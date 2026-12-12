@@ -248,7 +248,8 @@ try {
   for (const icon of ['error', 'warning', 'info']) {
     await app(
       (i) =>
-        window.WindoesApp.errorDialog.show({
+        window.WindoesApp.state.dispatch({
+          type: 'MESSAGE_BOX_SHOW',
           title: 'Windoes',
           text: 'This program has performed an illegal operation and will be shut down.',
           icon: i,

@@ -156,12 +156,13 @@ function openMyComputer() {
       navigateTo(null);
     })
     .catch((error) => {
-      WindoesApp.errorDialog.show(
-        describeFsError(error, {
+      WindoesApp.state.dispatch({
+        type: 'MESSAGE_BOX_SHOW',
+        ...describeFsError(error, {
           title: appById('myComputer').label,
           action: `open ${appById('myComputer').label}`,
-        })
-      );
+        }),
+      });
     });
 }
 
@@ -268,9 +269,10 @@ async function openNotepadDocument() {
     await openFile(selectedPath);
     WindoesApp.sound.playClickSound();
   } catch (e) {
-    WindoesApp.errorDialog.show(
-      describeFsError(e, { title: 'Open Error', action: 'open the file' })
-    );
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
+      ...describeFsError(e, { title: 'Open Error', action: 'open the file' }),
+    });
   }
 }
 
@@ -295,9 +297,10 @@ async function saveNotepadDocument(forceSaveAs = false) {
 
     WindoesApp.sound.playClickSound();
   } catch (e) {
-    WindoesApp.errorDialog.show(
-      describeFsError(e, { title: 'Save Error', action: 'save the file' })
-    );
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
+      ...describeFsError(e, { title: 'Save Error', action: 'save the file' }),
+    });
   }
 }
 

@@ -14,7 +14,7 @@ async function showError(page, title, firstWords) {
       const err = window.WindoesApp.config.randomErrors.find(
         (e) => e.title === title && e.text.startsWith(firstWords)
       );
-      window.WindoesApp.errorDialog.show(err);
+      window.WindoesApp.state.dispatch({ type: 'MESSAGE_BOX_SHOW', ...err });
       return err.text;
     },
     { title, firstWords }
@@ -46,8 +46,7 @@ async function measure(page, text) {
 
 async function closeError(page) {
   await page.click('#errorOkBtn');
-  await page.waitForSelector('#errorDialog.active', { state: 'detached' }).catch(() => {});
-  await page.waitForFunction(() => !window.WindoesApp.errorDialog.isOpen());
+  await page.waitForFunction(() => !window.WindoesApp.state.get().messageBox.open);
 }
 
 async function run() {

@@ -122,7 +122,8 @@ export default function StartMenu({ startButtonRef }) {
   }
 
   function showHelpDialog() {
-    WindoesApp.errorDialog.show({
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
       title: 'Windoes Help',
       text: 'Help is not available for this program.\n\nTry searching online at microsoft.com for help topics.',
       icon: 'info',
@@ -142,7 +143,8 @@ export default function StartMenu({ startButtonRef }) {
         return () => launchApp(action.app);
       case 'error':
         return () =>
-          WindoesApp.errorDialog.show({
+          WindoesApp.state.dispatch({
+            type: 'MESSAGE_BOX_SHOW',
             title: action.title,
             text: action.text,
             icon: action.icon,
