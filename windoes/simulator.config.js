@@ -1,4 +1,10 @@
 const config = {
+  // The product identity that Desktop Properties and every About box show.
+  product: {
+    name: 'Windoes',
+    description: 'a Windows 98 SE style desktop in the browser',
+    version: '4.10.2222 A',
+  },
   // Uniform delays: blue screens 10–40 minutes, error boxes 5–25 minutes.
   // The quiet interval starts at boot and again after either kind is dismissed.
   bsodTiming: { quietMs: 10 * 60 * 1000, spreadMs: 30 * 60 * 1000 },

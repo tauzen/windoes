@@ -10,6 +10,10 @@ All notable changes to this project are documented in this file.
   two-paragraph random errors, such as the Internet Explorer page fault, show
   each paragraph on its own line instead of running together; long lines still
   wrap.
+- Desktop Properties and every Help > About box show one product text: "Windoes,
+  a Windows 98 SE style desktop in the browser. Version 4.10.2222 A". The
+  Millennium Edition version, the Microsoft copyright line and the OEM product
+  id are gone.
 - `windoes/public/icons/` holds only the 92 icon files the shell reads: 61
   unread files are gone, so boot no longer preloads them. The CD-ROM, 3½
   Floppy and Control Panel sources keep only their 32 px frame and My

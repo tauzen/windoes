@@ -1,6 +1,7 @@
 import WindoesApp from '../app-state.js';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
+import { productText } from './product-text.js';
 
 const ITEMS = [
   { label: 'Arrange Icons', action: 'arrange' },
@@ -38,7 +39,7 @@ export default function DesktopContextMenu({ position, onClose }) {
     } else if (action === 'properties') {
       WindoesApp.errorDialog.show({
         title: 'Display Properties',
-        text: 'Windoes XD\nMillennium Edition\n\nVersion 4.90.3000\n\nCopyright © Microsoft Corp. 1981-2000\n\nRegistered to: User\nProduct ID: 55274-OEM-0011903-00102',
+        text: productText(),
         icon: 'info',
       });
     } else if (action === 'new') {

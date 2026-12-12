@@ -2,7 +2,8 @@
 // behaviour: opened near the bottom-right corner they stay on screen, the
 // arrow keys, Home and End move a navy highlight, Escape closes them, and a
 // press outside them, or into an embedded app, closes them. The Start menu
-// closes on the same outside press and app click.
+// closes on the same outside press and app click. Desktop Properties and an
+// About box show the same product text.
 
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -94,6 +95,34 @@ async function checkStartMenuCloses(page, outside) {
   console.log('Start menu: outside click and app click passed');
 }
 
+async function dialogText(page, open) {
+  const dialog = page.locator('#errorDialog');
+  await open();
+  await dialog.waitFor({ state: 'visible' });
+  const text = await page.locator('#errorDialogText').textContent();
+  await page.click('#errorOkBtn');
+  await dialog.waitFor({ state: 'hidden' });
+  return text;
+}
+
+// Desktop Properties and every About box name the product from
+// `product` in `simulator.config.js`.
+async function checkProductText(page) {
+  const product = 'Windoes, a Windows 98 SE style desktop in the browser. Version 4.10.2222 A';
+  const properties = await dialogText(page, async () => {
+    await page.mouse.click(500, 60, { button: 'right' });
+    await page.locator('#contextMenu').getByRole('menuitem', { name: 'Properties' }).click();
+  });
+  assert.equal(properties, product, 'Desktop Properties shows the product text');
+  await placeWindow(page, 'notepad', { left: 300, top: 200 });
+  const about = await dialogText(page, async () => {
+    await page.locator('#notepadWindowHelpMenu').click();
+    await page.getByRole('menuitem', { name: 'About Notepad' }).click();
+  });
+  assert.equal(about, product, 'About Notepad shows the same product text');
+  console.log('Desktop Properties and About Notepad: same product text passed');
+}
+
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
@@ -141,6 +170,7 @@ async function run() {
       items: ['New', 'Open...', 'Save', 'Save As...', 'Exit'],
       outside,
     });
+    await checkProductText(page);
     await page.evaluate(() => window.WindoesApp.WindowManager.close('notepad'));
 
     await page.evaluate(() => window.WindoesApp.open.myComputer());
