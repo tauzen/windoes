@@ -23,7 +23,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: `spec/quality/2026-12.md` is done. `spec/quality/2026-12-2.md` opened thirteen findings: ten are tickets (F056–F066 with one found later), the styleguide text-size exception merged (#196), and the changelog gaps are PR #206. The second wave is in review; the crash timer change (F064) runs last, alone.
+- Shell cleanup: both `spec/quality/2026-12.md` and `spec/quality/2026-12-2.md` are done; every finding landed (F043–F066). Fourteen landings since the last pass, so the next quality pass is due.
 - Icons (owner request): all redraw slices have landed, production loads them again after the icon URL fix (#193), and the unread icon files are gone (F043). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw.
 
 ## NOW
@@ -32,11 +32,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Shell cleanup from `spec/quality/2026-12-2.md`.
-
-Third wave, alone:
-
-- `F064-only-a-random-crash-restarts-the-quiet-interval`: owner chose random crashes only; message boxes become store state; runs alone because it edits every message box caller.
+Empty. The owner picks the next direction.
 
 ## PROVEN
 
