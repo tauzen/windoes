@@ -1,54 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import WindoesApp from '../app-state.js';
 import Dialog from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 
+// The shell message box: the `messageBox` store slice. Callers dispatch
+// MESSAGE_BOX_SHOW; OK and the close button dispatch MESSAGE_BOX_DISMISS.
 export default function ErrorDialog() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [title, setTitle] = useState('Windoes');
-  const [text, setText] = useState('An error has occurred.');
-  const [icon, setIcon] = useState('error');
+  const box = WindoesApp.state.use((s) => s.messageBox);
 
-  function show(err) {
-    setTitle(err.title);
-    setText(err.text);
-    setIcon(err.icon);
-    setIsOpen(true);
-    WindoesApp.sound.playErrorSound();
-  }
+  // Each MESSAGE_BOX_SHOW makes a new open slice, so each show beeps once.
+  useEffect(() => {
+    if (box.open) WindoesApp.sound.playErrorSound();
+  }, [box]);
 
   function hide() {
-    setIsOpen(false);
-    // Every dismissed message box leaves a full quiet interval.
-    WindoesApp.bsod.scheduleRandomBSOD();
-    WindoesApp.bsod.scheduleRandomError();
+    WindoesApp.state.dispatch({ type: 'MESSAGE_BOX_DISMISS' });
   }
-
-  useEffect(() => {
-    WindoesApp.errorDialog.show = show;
-    WindoesApp.errorDialog.isOpen = () => isOpen;
-
-    return () => {
-      delete WindoesApp.errorDialog.show;
-      delete WindoesApp.errorDialog.isOpen;
-    };
-  }, [isOpen]);
 
   return (
     <Dialog
       id="errorDialog"
-      open={isOpen}
+      open={box.open}
       boxClassName="message-box"
-      title={title}
+      title={box.title}
       titleId="errorDialogTitle"
       closeId="errorCloseBtn"
       onClose={hide}
       buttons={[{ id: 'errorOkBtn', label: 'OK', onClick: hide, isDefault: true }]}
     >
       <div className="dialog-body">
-        <MessageBoxIcon name={icon} id="errorDialogIcon" />
+        <MessageBoxIcon name={box.icon} id="errorDialogIcon" />
         <div className="dialog-text" id="errorDialogText">
-          {text}
+          {box.text}
         </div>
       </div>
     </Dialog>

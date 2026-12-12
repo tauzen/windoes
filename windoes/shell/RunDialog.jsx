@@ -31,7 +31,8 @@ export default function RunDialog() {
     if (app) {
       launchApp(app.id);
     } else if (cmd === 'calc' || cmd === 'calc.exe') {
-      WindoesApp.errorDialog.show({
+      WindoesApp.state.dispatch({
+        type: 'MESSAGE_BOX_SHOW',
         title: 'Calculator',
         text: "Windoes cannot find 'calc.exe'. Make sure you typed the name correctly, and then try again.",
         icon: 'error',
@@ -40,7 +41,8 @@ export default function RunDialog() {
       WindoesApp.open.internetExplorer();
       WindoesApp.browser.navigate?.(cmd);
     } else {
-      WindoesApp.errorDialog.show({
+      WindoesApp.state.dispatch({
+        type: 'MESSAGE_BOX_SHOW',
         title: 'Run',
         text: `Windoes cannot find '${rawCommand}'. Make sure you typed the name correctly, and then try again. To search for a file, click the Start button, and then click Search.`,
         icon: 'error',

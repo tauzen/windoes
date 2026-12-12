@@ -3,12 +3,10 @@
 // ══════════════════════════════════════════════
 import { useSyncExternalStore } from 'react';
 import defaultConfig from './simulator.config.js';
-import { initialState, reduce } from './app-state-reducer.mjs';
+import { createStore } from './store.mjs';
 import { createEventBus } from './event-bus.js';
 
-type Action = import('./app-state-reducer.mjs').WindoesAction;
-type Listener = () => void;
-type State = typeof initialState;
+type State = ReturnType<typeof store.get>;
 
 declare global {
   interface Window {
@@ -21,37 +19,13 @@ declare global {
 const runtimeOverride = window.WIN_ME_SIMULATOR_CONFIG;
 const config = runtimeOverride ? { ...defaultConfig, ...runtimeOverride } : defaultConfig;
 
-let state: State = initialState;
-const listeners = new Set<Listener>();
-
-function emit() {
-  for (const listener of listeners) {
-    listener();
-  }
-}
-
-function dispatch(action: Action) {
-  const next = reduce(state, action);
-  if (next !== state) {
-    state = next;
-    emit();
-  }
-}
-
-function getState() {
-  return state;
-}
-
-function subscribe(listener: Listener) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
+const store = createStore();
 
 function useWindoesState<T = State>(selector: (state: State) => T = (s) => s as T) {
   return useSyncExternalStore(
-    subscribe,
-    () => selector(state),
-    () => selector(state)
+    store.subscribe,
+    () => selector(store.get()),
+    () => selector(store.get())
   );
 }
 
@@ -62,9 +36,9 @@ const WindoesApp = {
   // Canonical shell state store.
   // Allowed imperative API long-term: get/dispatch/subscribe/use
   state: {
-    get: getState,
-    subscribe,
-    dispatch,
+    get: store.get,
+    subscribe: store.subscribe,
+    dispatch: store.dispatch,
     use: useWindoesState,
   },
 
@@ -83,7 +57,6 @@ const WindoesApp = {
   bsod: {},
   open: {},
   runDialog: {},
-  errorDialog: {},
   browser: {},
   fileChooser: {},
 };
