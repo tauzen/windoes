@@ -18,11 +18,12 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - Merge conflicts (owner, 2026-12-06): each PR state check also reads `mergeable`. A PR that conflicts with `main` is rebased and its conflicts resolved before anything else is done on it; then its checks run again on the new head.
 - PR check budget (owner, 2026-12-06): poll PR state, CI and bot comments with plain `gh` commands, not model jobs. When a PR task needs a model (triage of a bot finding, a small repair), use the cheapest route that can do it: `--engine omp --provider openai-codex --model gpt-6-luna --thinking low`, or `--provider anthropic --model claude-haiku-4-5 --thinking low`. Feature work keeps the Models line.
 - Worktrees: every job has its own worktree, but all worktrees share one `refs/stash`. Workers never run `git stash`; to set work aside, commit it on the job branch or copy it outside the worktree.
+- Evidence (coordinator, 2026-12-12): workers save logs, captures and probe scripts in their job folder (`.limen/jobs/<id>/`), never in the ticket folder or the commit. Every handoff names the job folder.
 
 ## TRACK
 
 - Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: `spec/quality/2026-12.md` is done. `spec/quality/2026-12-2.md` opened thirteen findings: ten are tickets (F056–F065), the styleguide text-size exception merged (#196), and the changelog gaps are coordinator work after the current PRs merge. The first wave has landed except the submenu delay (F060); the second wave runs now.
+- Shell cleanup: `spec/quality/2026-12.md` is done. `spec/quality/2026-12-2.md` opened thirteen findings: ten are tickets (F056–F066 with one found later), the styleguide text-size exception merged (#196), and the changelog gaps are PR #206. The second wave is in review; the crash timer change (F064) runs last, alone.
 - Icons (owner request): all redraw slices have landed, production loads them again after the icon URL fix (#193), and the unread icon files are gone (F043). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw.
 
 ## NOW
