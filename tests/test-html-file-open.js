@@ -7,7 +7,7 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 
@@ -24,7 +24,7 @@ const HTML_SOURCE = [
 async function runTests() {
   const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
   const browser = await launchBrowser();
-  const ctx = await browser.newContext();
+  const ctx = await browser.newContext({ deviceScaleFactor: 1 });
   const page = await ctx.newPage();
 
   try {
@@ -144,6 +144,44 @@ async function runTests() {
     await page.waitForSelector('#explorerContextMenu.open');
     const txtHasOpen = await page.isVisible('#explorerContextMenu [data-action="open"]');
     assert(!txtHasOpen, 'context menu hides Open/Open With for non-html files');
+    await page.keyboard.press('Escape');
+
+    console.log('\nTest 5: a text file shows in Windoes Mono at 11 px');
+    await page.evaluate(() => {
+      WindoesApp.open.internetExplorer();
+      WindoesApp.browser.navigate('C:\\My Documents\\Hello.txt');
+    });
+    const textFrame = await (await page.waitForSelector('#browserFrame')).contentFrame();
+    await textFrame.waitForSelector('pre');
+    const font = await textFrame.evaluate(async () => {
+      await document.fonts.ready;
+      const pre = document.querySelector('pre');
+      const style = getComputedStyle(pre);
+      const mono = [...document.fonts].find((face) => face.family.includes('Windoes Mono'));
+      return { family: style.fontFamily, size: style.fontSize, status: mono?.status };
+    });
+    assert(
+      font.family.startsWith('"Windoes Mono"'),
+      `text uses Windoes Mono (got: ${font.family})`
+    );
+    assert(font.size === '11px', `text is 11 px (got: ${font.size})`);
+    assert(font.status === 'loaded', `Windoes Mono is loaded in the frame (got: ${font.status})`);
+
+    const frameBox = await (await page.$('#browserFrame')).boundingBox();
+    const preBox = await textFrame.evaluate(() => {
+      const r = document.querySelector('pre').getBoundingClientRect();
+      return { x: r.left, y: r.top, width: r.width, height: r.height };
+    });
+    const colours = await captureColours(page, {
+      x: frameBox.x + preBox.x,
+      y: frameBox.y + preBox.y,
+      width: preBox.width,
+      height: preBox.height,
+    });
+    const ink = colours['000000'] || 0;
+    const other = Object.keys(colours).filter((c) => c !== '000000' && c !== 'ffffff');
+    assert(ink > 50, `the capture holds the text (${ink} black pixels)`);
+    assert(other.length === 0, `only black and white pixels (others: ${other.slice(0, 8)})`);
   } finally {
     await browser.close();
     server.close();

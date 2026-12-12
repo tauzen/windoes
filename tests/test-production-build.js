@@ -77,6 +77,17 @@ async function run() {
     assert.deepEqual(report, [], 'every file loads in the production build');
     assert.ok(checked >= 50, `checked ${checked} responses`);
     console.log(`PASS: ${checked} responses load in the production build`);
+
+    // A text file shows in Windoes Mono, loaded inside the opaque-origin frame.
+    await page.evaluate(() => window.WindoesApp.browser.navigate('C:\\My Documents\\Hello.txt'));
+    const textFrame = await (await page.$('#browserFrame')).contentFrame();
+    await textFrame.waitForSelector('pre');
+    const monoStatus = await textFrame.evaluate(async () => {
+      await document.fonts.ready;
+      return [...document.fonts].find((face) => face.family.includes('Windoes Mono'))?.status;
+    });
+    assert.equal(monoStatus, 'loaded', 'Windoes Mono loads in the IE text page');
+    console.log('PASS: Windoes Mono loads in the IE text page');
   } finally {
     await browser?.close();
     await server?.close();
