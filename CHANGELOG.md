@@ -28,6 +28,10 @@ All notable changes to this project are documented in this file.
   changes; the desktop no longer saves after each move, Line Up or Arrange.
   Arrange Icons dispatches `DESKTOP_ICONS_ARRANGE` from the context menu
   directly. Saved positions keep the same key and format.
+- Context submenus such as Explorer's Open With open and close after the
+  same 400 ms hover delay as the Start menu, and Right and Left open and
+  close them from the keyboard; Up and Down stay inside an open submenu. The
+  Start menu states each submenu's element id once, in its config entry.
 - Icon browser checks guard loading and natural-size rendering without
   repeating CSS file mappings; the app table checks still guard icon identity.
 - Desktop icon positions and the selected icon live in a new `desktop` store

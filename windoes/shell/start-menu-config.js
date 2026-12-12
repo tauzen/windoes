@@ -1,8 +1,10 @@
 // Data-driven model for the Start menu and its cascading submenus.
 //
-// Each entry is plain, serializable data: an `id`/`label`, an icon, and either
-// an `action` descriptor (resolved to a handler in `StartMenu.jsx`), a `submenu`
-// key (an arrow item that opens a nested panel), or `{ separator: true }`.
+// Each entry is plain data: an `id`/`label`, an icon, and either an `action`
+// descriptor (resolved to a handler in `StartMenu.jsx`), a `submenu` (an arrow
+// item that opens a nested panel), or `{ separator: true }`. A `submenu` has
+// the pop-up menu shape `{ id, items }`, plus the Start menu fields below; its
+// `id` is the panel's element id and the arrow item's `aria-controls`.
 // An item names its icon with `app` (the image comes from the app table in
 // `apps.js`) or, for a shell item that is not an app, with `icon`.
 //
@@ -26,6 +28,37 @@ function appItems(group) {
   }));
 }
 
+/**
+ * Cascading submenus. `key` names the submenu in the `menus` reducer state;
+ * `chain` lists the open submenu keys for this panel (ancestors included);
+ * `parentKey` names the panel it cascades from, for positioning.
+ */
+const GAMES_SUBMENU = {
+  key: 'games',
+  id: 'gamesSubmenu',
+  ariaLabel: 'Games',
+  className: 'programs-submenu games-submenu',
+  chain: ['programs', 'games'],
+  parentKey: 'programs',
+  items: appItems('games'),
+};
+
+const PROGRAMS_SUBMENU = {
+  key: 'programs',
+  id: 'programsSubmenu',
+  ariaLabel: 'Programs',
+  className: 'programs-submenu',
+  chain: ['programs'],
+  parentKey: null,
+  items: [
+    { id: 'subGames', icon: 'folder', label: 'Games', submenu: GAMES_SUBMENU },
+    { separator: true },
+    ...appItems('accessories'),
+    { separator: true },
+    ...appItems('internet'),
+  ],
+};
+
 /** Top-level Start-menu items (rendered with the `menu-*` class family). */
 export const ROOT_ITEMS = [
   {
@@ -35,7 +68,7 @@ export const ROOT_ITEMS = [
     action: { kind: 'launch', app: 'internetExplorer' },
   },
   { separator: true },
-  { id: 'menuPrograms', icon: 'programs', label: 'Programs', submenu: 'programs' },
+  { id: 'menuPrograms', icon: 'programs', label: 'Programs', submenu: PROGRAMS_SUBMENU },
   { id: 'menuHelp', icon: 'help', label: 'Help', action: { kind: 'help' } },
   { id: 'menuRun', icon: 'run', label: 'Run...', action: { kind: 'run' } },
   { separator: true },
@@ -47,47 +80,16 @@ export const ROOT_ITEMS = [
   },
 ];
 
-/**
- * Cascading submenus, parent-before-child. `chain` lists the open submenu keys
- * for this panel (ancestors included); `parentKey`/`childKey` describe the
- * cascade used for positioning.
- */
-export const SUBMENUS = [
-  {
-    key: 'programs',
-    domId: 'programsSubmenu',
-    ariaLabel: 'Programs',
-    className: 'programs-submenu',
-    chain: ['programs'],
-    parentKey: null,
-    childKey: 'games',
-    items: [
-      { id: 'subGames', icon: 'folder', label: 'Games', submenu: 'games' },
-      { separator: true },
-      ...appItems('accessories'),
-      { separator: true },
-      ...appItems('internet'),
-    ],
-  },
-  {
-    key: 'games',
-    domId: 'gamesSubmenu',
-    ariaLabel: 'Games',
-    className: 'programs-submenu games-submenu',
-    chain: ['programs', 'games'],
-    parentKey: 'programs',
-    childKey: null,
-    items: appItems('games'),
-  },
-];
+/** Every cascading submenu, parent before child. */
+export const SUBMENUS = [PROGRAMS_SUBMENU, GAMES_SUBMENU];
 
 const SUBMENU_BY_KEY = new Map(SUBMENUS.map((submenu) => [submenu.key, submenu]));
-// Each submenu's panel `domId` is also the `aria-controls` target of the arrow
-// item that opens it, so this maps an arrow's controls-id back to its key.
-const KEY_BY_CONTROLS_ID = new Map(SUBMENUS.map((submenu) => [submenu.domId, submenu.key]));
+// An arrow item's `aria-controls` is its submenu's `id`, so this maps the
+// focused arrow item back to the submenu key.
+const KEY_BY_CONTROLS_ID = new Map(SUBMENUS.map((submenu) => [submenu.id, submenu.key]));
 
 /**
- * The submenu key an arrow item opens, derived from its `aria-controls` id
+ * The submenu key an arrow item opens, from its `aria-controls` id
  * (e.g. `"programsSubmenu"` → `"programs"`). Returns `null` for non-arrow ids.
  *
  * @param {string | null | undefined} controlsId

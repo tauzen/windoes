@@ -3,10 +3,43 @@
 // dropdowns. While open, the menu stays inside the viewport, closes on a press
 // outside it (or a click into an embedded app's iframe), and takes Down, Up,
 // Home, End and Escape wherever focus is in the page. The Start menu shares the
-// close rules through `useMenuDismiss`.
+// close rules through `useMenuDismiss`, and every cascading submenu shares the
+// hover delay through `useMenuHoverDelay`.
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { nextRovingIndex } from './menu-keyboard.js';
+
+// Windows 98 `MenuShowDelay`: the pointer must rest this long before a
+// submenu opens, closes, or switches to another item's submenu.
+const MENU_SHOW_DELAY_MS = 400;
+
+/**
+ * One pending hover change at a time. `later(change)` runs `change` after the
+ * menu show delay and drops any change still pending; `cancel()` drops it
+ * without a replacement. A pending change never runs after unmount.
+ *
+ * @returns {{ later: (change: () => void) => void, cancel: () => void }}
+ */
+export function useMenuHoverDelay() {
+  const delay = useRef(null);
+  if (!delay.current) {
+    let timer = null;
+    const cancel = () => {
+      clearTimeout(timer);
+      timer = null;
+    };
+    const later = (change) => {
+      cancel();
+      timer = setTimeout(() => {
+        timer = null;
+        change();
+      }, MENU_SHOW_DELAY_MS);
+    };
+    delay.current = { later, cancel };
+  }
+  useEffect(() => delay.current.cancel, []);
+  return delay.current;
+}
 
 const ITEM_SELECTOR = '[role="menuitem"]:not(:disabled)';
 
@@ -99,7 +132,9 @@ export function usePopupMenu({ open, x, y, onClose, getAnchors, focusFirst = fal
         }
         return;
       }
-      const items = menuItems(menu);
+      // Rove within the menu that holds focus: an open submenu, or the menu.
+      const focusedMenu = document.activeElement?.closest?.('[role="menu"]');
+      const items = menuItems(menu.contains(focusedMenu) ? focusedMenu : menu);
       const next = nextRovingIndex(event.key, items.indexOf(document.activeElement), items.length);
       if (next === null) return;
       event.preventDefault();

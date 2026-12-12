@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { launchApp } from '../launch-helpers.js';
-import { useMenuDismiss } from './popup-menu.js';
+import { useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
 import {
   ROOT_FAMILY,
@@ -28,10 +28,6 @@ function focusPanelItemSoon(panelEl, index = 0) {
     items[Math.max(0, Math.min(index, items.length - 1))]?.focus();
   });
 }
-
-// Windows 98 `MenuShowDelay`: the pointer must rest this long on an item before
-// its submenu opens, or before the open submenu switches to another item's.
-const MENU_SHOW_DELAY_MS = 400;
 
 const DEFAULT_SUBMENU_STYLES = {
   programs: {},
@@ -89,7 +85,7 @@ export default function StartMenu({ startButtonRef }) {
   const openByKey = { programs: programsOpen, games: gamesOpen };
   const [submenuStyles, setSubmenuStyles] = useState(DEFAULT_SUBMENU_STYLES);
   // Pending hover change of the open submenus (see `keepSubmenusAfterHover`).
-  const hoverTimerRef = useRef(null);
+  const hover = useMenuHoverDelay();
 
   // Per-submenu DOM handles, keyed so the config-driven render and the
   // positioning effect can look them up without bespoke per-panel wiring.
@@ -102,15 +98,10 @@ export default function StartMenu({ startButtonRef }) {
     games: subGamesRef,
   };
 
-  function cancelHoverTimer() {
-    clearTimeout(hoverTimerRef.current);
-    hoverTimerRef.current = null;
-  }
-
   // Set the open submenus now. Any pending hover change is dropped, so a
   // keyboard or click choice is not undone by an older hover.
   function keepSubmenus(keepKeys = []) {
-    cancelHoverTimer();
+    hover.cancel();
     WindoesApp.state.dispatch({ type: 'MENU_SUBMENUS_KEEP', keep: keepKeys });
   }
 
@@ -118,12 +109,12 @@ export default function StartMenu({ startButtonRef }) {
   // becomes the open submenus. Each new item restarts the delay, so a pointer
   // that only crosses other items leaves the open submenu as it is.
   function keepSubmenusAfterHover(keepKeys) {
-    cancelHoverTimer();
+    hover.cancel();
     const alreadyOpen =
       keepKeys.length === SUBMENUS.filter((s) => openByKey[s.key]).length &&
       keepKeys.every((key) => openByKey[key]);
     if (alreadyOpen) return;
-    hoverTimerRef.current = setTimeout(() => keepSubmenus(keepKeys), MENU_SHOW_DELAY_MS);
+    hover.later(() => keepSubmenus(keepKeys));
   }
 
   function closeAllMenus() {
@@ -259,8 +250,8 @@ export default function StartMenu({ startButtonRef }) {
   // A hover change pending when the Start menu closes or unmounts never runs.
   useEffect(() => {
     if (!startMenuOpen) return undefined;
-    return () => clearTimeout(hoverTimerRef.current);
-  }, [startMenuOpen]);
+    return hover.cancel;
+  }, [startMenuOpen, hover]);
 
   useLayoutEffect(() => {
     let nextStyles = submenuStyles;
@@ -307,7 +298,7 @@ export default function StartMenu({ startButtonRef }) {
         aria-label="Start menu"
         style={{ display: shellVisible ? '' : 'none' }}
         onKeyDown={(e) => onMenuKeyDown(e, null)}
-        onMouseLeave={cancelHoverTimer}
+        onMouseLeave={hover.cancel}
       >
         <div className="start-rail" aria-hidden={true}>
           <span className="rail-windoes">Windoes</span>
@@ -319,9 +310,9 @@ export default function StartMenu({ startButtonRef }) {
               key={item.id || `sep-${i}`}
               item={item}
               family={ROOT_FAMILY}
-              keep={item.submenu ? [item.submenu] : []}
-              expanded={item.submenu ? openByKey[item.submenu] : undefined}
-              triggerRef={item.submenu ? triggerRefs[item.submenu] : undefined}
+              keep={item.submenu ? [item.submenu.key] : []}
+              expanded={item.submenu ? openByKey[item.submenu.key] : undefined}
+              triggerRef={item.submenu ? triggerRefs[item.submenu.key] : undefined}
               onHover={keepSubmenusAfterHover}
               onOpen={keepSubmenus}
               onSelect={onSelect}
@@ -337,12 +328,12 @@ export default function StartMenu({ startButtonRef }) {
           open={openByKey[submenu.key]}
           style={submenuStyles[submenu.key]}
           panelRef={panelRefs[submenu.key]}
-          childTriggerRef={submenu.childKey ? triggerRefs[submenu.childKey] : null}
+          triggerRefs={triggerRefs}
           openByKey={openByKey}
           onHover={keepSubmenusAfterHover}
           onOpen={keepSubmenus}
           onSelect={onSelect}
-          onPointerLeave={cancelHoverTimer}
+          onPointerLeave={hover.cancel}
           onKeyDown={(e) => onMenuKeyDown(e, submenu.key)}
         />
       ))}

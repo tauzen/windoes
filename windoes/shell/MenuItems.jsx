@@ -49,7 +49,7 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
         className={className}
         id={item.id}
         aria-haspopup="menu"
-        aria-controls={`${item.submenu}Submenu`}
+        aria-controls={item.submenu.id}
         aria-expanded={expanded ? 'true' : 'false'}
         onMouseEnter={() => onHover(keep)}
         onClick={() => onOpen(keep)}
@@ -80,11 +80,11 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
  * panel only reports `onPointerLeave`, so the open submenus stay as they are.
  *
  * @param {object} props
- * @param {object} props.submenu - Submenu config (`key`, `chain`, `items`, …).
+ * @param {object} props.submenu - Submenu config (`key`, `id`, `chain`, `items`, …).
  * @param {boolean} props.open
  * @param {object} props.style - Positioning style for this panel.
  * @param {import('react').Ref<HTMLDivElement>} props.panelRef
- * @param {import('react').Ref<HTMLButtonElement>|null} props.childTriggerRef - Ref for the arrow item, if any.
+ * @param {Record<string, import('react').Ref<HTMLButtonElement>>} props.triggerRefs - Arrow item ref per submenu key.
  * @param {Record<string, boolean>} props.openByKey - Open flag per submenu key (for aria-expanded).
  * @param {(keep: string[]) => void} props.onHover
  * @param {(keep: string[]) => void} props.onOpen
@@ -97,7 +97,7 @@ export function Submenu({
   open,
   style,
   panelRef,
-  childTriggerRef,
+  triggerRefs,
   openByKey,
   onHover,
   onOpen,
@@ -109,7 +109,7 @@ export function Submenu({
     <div
       ref={panelRef}
       className={`${submenu.className}${open ? ' open' : ''}`}
-      id={submenu.domId}
+      id={submenu.id}
       role="menu"
       aria-label={submenu.ariaLabel}
       style={style}
@@ -121,9 +121,9 @@ export function Submenu({
           key={item.id || `sep-${i}`}
           item={item}
           family={SUBMENU_FAMILY}
-          keep={item.submenu ? [...submenu.chain, item.submenu] : submenu.chain}
-          expanded={item.submenu ? openByKey[item.submenu] : undefined}
-          triggerRef={item.submenu ? childTriggerRef : undefined}
+          keep={item.submenu ? [...submenu.chain, item.submenu.key] : submenu.chain}
+          expanded={item.submenu ? openByKey[item.submenu.key] : undefined}
+          triggerRef={item.submenu ? triggerRefs[item.submenu.key] : undefined}
           onHover={onHover}
           onOpen={onOpen}
           onSelect={onSelect}
