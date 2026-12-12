@@ -30,8 +30,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F065-desktop-new-opens-a-submenu` (🟠 ACTIVE): Desktop New opens a submenu
-
 ## NEXT
 
 Shell cleanup from `spec/quality/2026-12-2.md`.
@@ -47,6 +45,7 @@ Third wave, alone:
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F066-message-boxes-keep-their-line-breaks` (🟢 PROVEN): Message boxes keep their line breaks; landed 2026-12-12
+- `F065-desktop-new-opens-a-submenu` (🟢 PROVEN): Desktop New opens a submenu; landed 2026-12-12
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟢 PROVEN): Desktop Properties names Windoes as a 98 SE desktop; landed 2026-12-12
 - `F062-the-ie-plain-text-page-uses-windoes-mono` (🟢 PROVEN): The IE plain-text page uses Windoes Mono; landed 2026-12-12
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟢 PROVEN): Context submenus open with the Windows 98 hover delay; landed 2026-12-12
@@ -55,6 +54,5 @@ Third wave, alone:
 - `F058-desktop-icon-positions-are-saved-in-one-place` (🟢 PROVEN): Desktop icon positions are saved in one place; landed 2026-12-09
 - `F057-bios-text-shows-from-the-first-frame-on-a-slow-link` (🟢 PROVEN): BIOS text shows from the first frame on a slow link; landed 2026-12-09
 - `F056-the-production-build-check-catches-every-missing-asset` (🟢 PROVEN): The production build check catches every missing asset; landed 2026-12-09
-- `F051-window-colours-come-from-the-palette` (🟢 PROVEN): Window colours come from the palette; landed 2026-12-09
-- 2026-12: 33 landed. spec/features/done/2026-12/
+- 2026-12: 34 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
