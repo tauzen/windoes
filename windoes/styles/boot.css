@@ -4,7 +4,7 @@
 .boot-screen {
   position: fixed;
   inset: 0;
-  background: #000;
+  background: var(--text-mode-black);
   z-index: 9999;
   overflow: hidden;
 }
@@ -15,8 +15,8 @@
 .boot-bios {
   position: fixed;
   inset: 0;
-  background: #000;
-  color: #aaaaaa;
+  background: var(--text-mode-black);
+  color: var(--text-mode-grey);
   font-family: var(--text-mode-font);
   font-size: 16px;
   line-height: 16px;
@@ -74,13 +74,13 @@
 
 /* ── BSOD ──
    A Win9x text-mode page: 80 columns of 16 px rows, centred on the screen.
-   Body text is VGA light grey (#AAAAAA); the footer prompt is white. */
+   Body text is VGA light grey; the footer prompt is white. */
 .bsod {
   --bsod-row: 16px;
   position: fixed;
   inset: 0;
-  background: #0000aa;
-  color: #aaaaaa;
+  background: var(--text-mode-blue);
+  color: var(--text-mode-grey);
   font-family: var(--text-mode-font);
   font-size: 16px;
   line-height: var(--bsod-row);
@@ -106,8 +106,8 @@
   white-space: pre;
 }
 .bsod-header {
-  background: #aaaaaa;
-  color: #0000aa;
+  background: var(--text-mode-grey);
+  color: var(--text-mode-blue);
 }
 .bsod-body {
   margin: var(--bsod-row) 0;
@@ -115,7 +115,7 @@
   font: inherit;
 }
 .bsod-footer {
-  color: #ffffff;
+  color: var(--text-mode-white);
 }
 .bsod-footer:empty {
   display: none;
