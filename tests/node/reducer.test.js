@@ -363,11 +363,11 @@ test('BROWSER_SET_PAGE updates IE title, task label, and status together', async
   const { reduce } = await loadReducerModule();
   const next = reduce(await freshState(), {
     type: 'BROWSER_SET_PAGE',
-    title: 'https://example.com - Microsoft Internet Explorer',
+    title: 'https://example.com - Windoes Internet Explorer',
     taskLabel: 'https://example.com - M...',
     status: 'Opening page...',
   });
-  assert.equal(next.browser.title, 'https://example.com - Microsoft Internet Explorer');
+  assert.equal(next.browser.title, 'https://example.com - Windoes Internet Explorer');
   assert.equal(next.browser.taskLabel, 'https://example.com - M...');
   assert.equal(next.browser.status, 'Opening page...');
 });

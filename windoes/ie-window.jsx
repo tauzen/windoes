@@ -253,7 +253,7 @@ function getHistory() {
 }
 
 function formatBrowserTitle(url) {
-  return url + ' - Microsoft Internet Explorer';
+  return url + ' - Windoes Internet Explorer';
 }
 
 function setBrowserPage(finalUrl, pushHistory) {
