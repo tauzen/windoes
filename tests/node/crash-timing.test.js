@@ -1,5 +1,5 @@
-// The random blue screen and random message box wait a random quiet interval
-// after boot. Closing a random crash starts a new full interval for both
+// The random blue screen and random message box start themselves when the
+// store reports boot finished, and wait a random quiet interval. Closing a random crash starts a new full interval for both
 // timers; closing any other message box leaves both deadlines alone. The
 // timers run against the real shell store with a fake clock and a fixed
 // random source.
@@ -26,10 +26,10 @@ async function simulator(t, draw, timing = {}) {
     return lastId;
   });
   t.mock.method(globalThis, 'clearTimeout', (id) => pending.delete(id));
-  t.mock.method(Math, 'random', () => draw);
+  let current = draw;
+  t.mock.method(Math, 'random', () => current);
   const config = { ...defaults, ...timing };
   const store = createStore();
-  store.dispatch({ type: 'BOOT_FINISH' });
   const shown = { bsod: [], errors: [] };
   store.subscribe(() => {
     const { bsod, messageBox } = store.get();
@@ -43,8 +43,11 @@ async function simulator(t, draw, timing = {}) {
   return {
     config,
     shown,
-    timers,
     dispatch: store.dispatch,
+    boot: () => store.dispatch({ type: 'BOOT_FINISH' }),
+    setDraw(value) {
+      current = value;
+    },
     advance(ms) {
       const end = now + ms;
       for (;;) {
@@ -63,26 +66,26 @@ const kinds = [
   {
     kind: 'bsod',
     timingKey: 'bsodTiming',
-    schedule: 'scheduleRandomBSOD',
     isolate: { errorTiming: NEVER },
     dismiss: { type: 'BSOD_DISMISS' },
   },
   {
     kind: 'errors',
     timingKey: 'errorTiming',
-    schedule: 'scheduleRandomError',
     isolate: { bsodTiming: NEVER },
     dismiss: { type: 'MESSAGE_BOX_DISMISS' },
   },
 ];
 
-for (const { kind, timingKey, schedule, isolate, dismiss } of kinds) {
+for (const { kind, timingKey, isolate, dismiss } of kinds) {
   for (const draw of [0, 0.25, 0.5, 0.999999]) {
     test(`${kind} draw=${draw}: boot and dismissal quiet times span the random range`, async (t) => {
       const sim = await simulator(t, draw, isolate);
       const { quietMs, spreadMs } = sim.config[timingKey];
       const delay = quietMs + draw * spreadMs;
-      sim.timers[schedule]();
+      sim.advance(3 * delay);
+      assert.equal(sim.shown[kind].length, 0, 'nothing before boot finishes');
+      sim.boot();
       sim.advance(quietMs - 1);
       assert.equal(sim.shown[kind].length, 0, 'boot quiet period');
       sim.advance(delay - quietMs);
@@ -102,7 +105,7 @@ for (const { kind, timingKey, schedule, isolate, dismiss } of kinds) {
       const sim = await simulator(t, draw, isolate);
       const { quietMs, spreadMs } = sim.config[timingKey];
       const delay = quietMs + draw * spreadMs;
-      sim.timers[schedule]();
+      sim.boot();
       sim.advance(quietMs / 2);
       sim.dispatch(RUN_ERROR);
       sim.advance(1000);
@@ -118,7 +121,7 @@ for (const { kind, timingKey, schedule, isolate, dismiss } of kinds) {
     for (const draw of [0, 0.5, 0.999999]) {
       await t.test(`draw=${draw}`, async (t) => {
         const sim = await simulator(t, draw, isolate);
-        sim.timers[schedule]();
+        sim.boot();
         const { quietMs, spreadMs } = sim.config[timingKey];
         for (let i = 0; i < 20; i++) {
           sim.advance(quietMs + draw * spreadMs);
@@ -133,18 +136,18 @@ for (const { kind, timingKey, schedule, isolate, dismiss } of kinds) {
   });
 }
 
-// The error timer starts first, so its box comes up before the blue screen is
-// due; closing that box must push the blue screen a full interval out.
+// Both timers start at boot and the error box comes up first. Closing it must
+// push the blue screen a full interval out; the next error box waits longer,
+// so it cannot block the blue screen.
 test('closing a random error box starts a full blue screen interval', async (t) => {
-  const bsodTiming = { quietMs: 1500, spreadMs: 0 };
-  const errorTiming = { quietMs: 2000, spreadMs: 0 };
+  const bsodTiming = { quietMs: 2500, spreadMs: 0 };
+  const errorTiming = { quietMs: 2000, spreadMs: 2000 };
   const sim = await simulator(t, 0, { bsodTiming, errorTiming });
-  sim.timers.scheduleRandomError();
-  sim.advance(1000);
-  sim.timers.scheduleRandomBSOD(); // Due at 2500.
-  sim.advance(1000);
+  sim.boot(); // The blue screen is due at 2500.
+  sim.advance(2000);
   assert.equal(sim.shown.errors.length, 1, 'the random error box is up at 2000');
   sim.advance(100);
+  sim.setDraw(0.5); // The next error box waits 3000.
   sim.dispatch({ type: 'MESSAGE_BOX_DISMISS' }); // At 2100.
   sim.advance(bsodTiming.quietMs - 1);
   assert.equal(sim.shown.bsod.length, 0, 'no blue screen at the old 2500 deadline');

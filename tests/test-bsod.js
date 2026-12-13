@@ -10,16 +10,11 @@ async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
-  const showBsod = () =>
-    page.evaluate(() => {
-      const random = Math.random;
-      Math.random = () => 0; // The first message of the configured list.
-      try {
-        window.WindoesApp.bsod.triggerBSOD();
-      } finally {
-        Math.random = random;
-      }
-    });
+  const showBsod = (index = 0) =>
+    page.evaluate((index) => {
+      const { config, state } = window.WindoesApp;
+      state.dispatch({ type: 'BSOD_SHOW', message: config.bsodMessages[index] });
+    }, index);
   try {
     await waitForBoot(page, baseUrl);
     assert.equal(await page.isVisible('#bsod'), false, 'The blue screen is hidden after boot');
@@ -74,20 +69,12 @@ async function run() {
       );
     }
 
-    // A second trigger while it is up does not replace the message.
-    await page.evaluate(() => {
-      const random = Math.random;
-      Math.random = () => 0.99;
-      try {
-        window.WindoesApp.bsod.triggerBSOD();
-      } finally {
-        Math.random = random;
-      }
-    });
+    // A second blue screen while it is up does not replace the message.
+    await showBsod(1);
     assert.equal(
       await page.textContent('#bsodText'),
       layout.body,
-      'A second trigger keeps the shown message'
+      'A second blue screen keeps the shown message'
     );
 
     await page.keyboard.press('Space');

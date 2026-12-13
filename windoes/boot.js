@@ -44,8 +44,4 @@ function finishBoot() {
 
   // Trigger startup sound after user interaction enables audio
   WindoesApp.sound.playStartupSound();
-
-  // Schedule random events
-  WindoesApp.bsod.scheduleRandomBSOD();
-  WindoesApp.bsod.scheduleRandomError();
 }
