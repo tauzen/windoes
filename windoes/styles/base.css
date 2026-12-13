@@ -40,9 +40,14 @@
   /* Inline file chooser error. 98 shows these in a message box; this is the
      dark red of the 98 20-colour system palette. */
   --error-text: #800000;
+  /* Text mode (BIOS and blue screen): colours of the 16-colour VGA palette. */
+  --text-mode-black: #000;
+  --text-mode-grey: #aaaaaa;
+  --text-mode-blue: #0000aa;
+  --text-mode-white: #ffffff;
   /* "It's now safe to turn off your computer": a 98 bitmap screen, not a
      scheme colour. Orange text on black. */
-  --shutdown-screen: #000;
+  --shutdown-screen: var(--text-mode-black);
   --shutdown-screen-text: #ff8000;
 
   /* Push button: outer white/black, inner light/grey. */
