@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════
 // Random blue screen and random message-box timers
 // ══════════════════════════════════════════════
-// After boot, each timer waits a random quiet interval and then raises a
+// When the store reports boot finished, each timer waits a random quiet interval and then raises a
 // random blue screen or a random message box. Dismissing a random crash (a
 // blue screen, or a message box this module raised) starts a new quiet
 // interval for both timers. Other message boxes do not touch the timers.
@@ -50,13 +50,20 @@ export function createCrashTimers({ store, config, beep }) {
     }, randomDelay(errorTiming));
   }
 
+  function startQuietInterval() {
+    scheduleRandomBSOD();
+    scheduleRandomError();
+  }
+
+  // Timers made after boot finished (a hot reload) start at once.
+  let wasBootDone = store.get().boot.done;
   let wasRandomCrashUp = isRandomCrashUp();
+  if (wasBootDone) startQuietInterval();
   const unsubscribe = store.subscribe(() => {
+    const bootDone = store.get().boot.done;
     const up = isRandomCrashUp();
-    if (wasRandomCrashUp && !up) {
-      scheduleRandomBSOD();
-      scheduleRandomError();
-    }
+    if ((bootDone && !wasBootDone) || (wasRandomCrashUp && !up)) startQuietInterval();
+    wasBootDone = bootDone;
     wasRandomCrashUp = up;
   });
 
@@ -66,7 +73,7 @@ export function createCrashTimers({ store, config, beep }) {
     clearTimeout(timerIds.error);
   }
 
-  return { scheduleRandomBSOD, scheduleRandomError, triggerBSOD, stop };
+  return { stop };
 }
 
 function messagePicker(messages) {

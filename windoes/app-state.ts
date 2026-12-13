@@ -54,7 +54,6 @@ const WindoesApp = {
   sound: {},
 
   // ── runtime service APIs (filled by feature modules) ────────
-  bsod: {},
   open: {},
   runDialog: {},
   browser: {},

@@ -4,7 +4,7 @@
 // The blue screen is the `bsod` store slice, drawn by shell/BootScreens.jsx;
 // message boxes are the `messageBox` slice, drawn by shell/ErrorDialog.jsx.
 // The timers themselves live in crash-timers.mjs; this module binds them to
-// the shell store and starts them from boot.js.
+// the shell store. They start themselves when the store reports boot finished.
 import WindoesApp from './app-state.js';
 import { createCrashTimers } from './crash-timers.mjs';
 
@@ -17,10 +17,3 @@ const timers = createCrashTimers({
 if (import.meta.hot) {
   import.meta.hot.dispose(timers.stop);
 }
-
-// Register on shared namespace
-WindoesApp.bsod = {
-  scheduleRandomBSOD: timers.scheduleRandomBSOD,
-  scheduleRandomError: timers.scheduleRandomError,
-  triggerBSOD: timers.triggerBSOD,
-};
