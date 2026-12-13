@@ -1,4 +1,5 @@
 import { useRef, useSyncExternalStore } from 'react';
+import WindoesApp from './app-state.js';
 import {
   activateExplorerItem,
   getExplorerViewState,
@@ -76,6 +77,7 @@ function useLongPressContextMenu() {
 export function MyComputerView() {
   const explorerView = useExplorerViewState();
   const longPressHandlers = useLongPressContextMenu();
+  const selectedItemKey = WindoesApp.state.use((s) => s.explorer.selectedItemKey);
 
   if (!explorerView.items.length) {
     return (
@@ -90,23 +92,32 @@ export function MyComputerView() {
     );
   }
 
+  // Clicking empty space in the view clears the selection, as on the desktop.
+  function onViewClick(event) {
+    if (event.target === event.currentTarget) {
+      WindoesApp.state.dispatch({ type: 'EXPLORER_ITEM_SELECT', key: null });
+    }
+  }
+
   return (
     <div
       className="folder-view explorer-folder-view"
       data-my-computer-view-component="true"
+      onClick={onViewClick}
       onContextMenu={openExplorerContextMenu}
       {...longPressHandlers}
     >
       {explorerView.items.map((item) => (
         <div
           key={item.key}
-          className="folder-item"
+          className={`folder-item${selectedItemKey === item.key ? ' selected' : ''}`}
           data-path={item.path || ''}
           data-type={item.type}
+          onClick={() => WindoesApp.state.dispatch({ type: 'EXPLORER_ITEM_SELECT', key: item.key })}
           onDoubleClick={() => activateExplorerItem(item)}
         >
-          <div className={`folder-item-icon ${item.icon}`}></div>
-          <div>{item.label}</div>
+          <div className={`icon-graphic folder-item-icon ${item.icon}`}></div>
+          <span className="icon-label">{item.label}</span>
         </div>
       ))}
     </div>

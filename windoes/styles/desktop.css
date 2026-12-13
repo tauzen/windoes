@@ -33,15 +33,16 @@
   gap: 2px;
 }
 
-/* Hover changes nothing; only selection highlights, as in 98's double-click mode. */
-.icon.selected .icon-label {
+/* Hover changes nothing; only selection highlights, as in 98's double-click mode.
+   Folder view items (.folder-item, notepad-explorer.css) share these rules. */
+:is(.icon, .folder-item).selected .icon-label {
   background: var(--highlight);
   color: var(--highlight-text);
   outline: 1px dotted var(--highlight-text);
 }
 
 /* 98 tints a selected icon with a 50% navy dither over its opaque pixels. */
-.icon.selected .icon-graphic::after {
+:is(.icon, .folder-item).selected .icon-graphic::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -57,8 +58,8 @@
   word-wrap: break-word;
 }
 
-/* The desktop sets each icon's --app-icon from the app table (apps.js); the
-   selected overlay masks with the same image. */
+/* The desktop sets each icon's --app-icon from the app table (apps.js), a folder
+   item from its icon class; the selected overlay masks with the same image. */
 .icon-graphic {
   width: 32px;
   height: 32px;

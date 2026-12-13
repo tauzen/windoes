@@ -130,6 +130,47 @@ async function runTests() {
     await assertNatural(page, `${myComputer} .drive-icon-hdd`, 32);
     await assertNatural(page, `${myComputer} .drive-icon-cdrom`, 32);
     await assertNatural(page, `${myComputer} .folder-icon-cp`, 32);
+
+    console.log('\nTest 4a: Explorer selection');
+    const itemLook = () =>
+      page.$$eval(`${myComputer} .folder-item`, (items) =>
+        items.map((item) => {
+          const label = getComputedStyle(item.querySelector('.icon-label'));
+          const tint = getComputedStyle(item.querySelector('.icon-graphic'), '::after');
+          return {
+            selected: item.classList.contains('selected'),
+            look: [
+              getComputedStyle(item).backgroundColor,
+              label.backgroundColor,
+              label.color,
+              tint.content,
+            ].join(' '),
+          };
+        })
+      );
+    const unselected = await itemLook();
+    await page.locator(`${myComputer} .folder-item`).nth(1).click();
+    const afterClick = await itemLook();
+    assert(
+      afterClick.map((item) => item.selected).join() === 'false,true,false,false',
+      'a click selects only that item'
+    );
+    assert(
+      afterClick[1].look === `rgba(0, 0, 0, 0) rgb(0, 0, 128) rgb(255, 255, 255) ""`,
+      `the selected item has a navy label and a tinted icon (${afterClick[1].look})`
+    );
+    await page.locator(`${myComputer} .folder-item`).nth(0).hover();
+    const hovered = await itemLook();
+    assert(
+      hovered[0].look === unselected[0].look,
+      `hover leaves an item unchanged (${hovered[0].look})`
+    );
+    const view = await page.locator(`${myComputer} .folder-view`).boundingBox();
+    await page.mouse.click(view.x + view.width - 10, view.y + view.height - 10);
+    assert(
+      JSON.stringify(await itemLook()) === JSON.stringify(unselected),
+      'a click on empty space clears the selection'
+    );
     await page.locator(`${myComputer} .folder-item`).nth(1).dblclick();
     await page.waitForSelector(`${myComputer} .folder-icon-folder`);
     await assertNatural(page, `${myComputer} .folder-icon-folder`, 32);
