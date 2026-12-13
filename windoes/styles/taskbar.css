@@ -47,17 +47,23 @@
   background: url('/icons/start-flag-16.png') no-repeat;
 }
 
+/* Band grip: the Windows 98 3 px raised handle at the left of a band. */
+.quick-launch::before,
+.task-divider {
+  content: '';
+  flex-shrink: 0;
+  width: 3px;
+  height: 22px;
+  box-shadow: var(--edge-thin-raised);
+}
+
 /* Quick Launch */
 .quick-launch {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 0 4px;
+  padding: 0 4px 0 0;
   height: 22px;
-  border-left: 3px solid transparent;
-  box-shadow:
-    inset 1px 0 var(--button-hilight),
-    inset 2px 0 var(--button-shadow);
   margin-left: 2px;
 }
 
@@ -86,10 +92,7 @@
 }
 
 .task-divider {
-  width: 2px;
-  height: 22px;
-  border-left: 2px groove var(--button-face);
-  margin: 0 2px;
+  margin: 0 2px 0 0;
 }
 
 .task-area {

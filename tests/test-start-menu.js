@@ -4,7 +4,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { waitForBoot } = require('./helpers/test-harness');
+const { captureColours, waitForBoot } = require('./helpers/test-harness');
 
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
@@ -103,6 +103,24 @@ async function run() {
       await sized.close();
     }
     console.log('Start menu: sits on the taskbar in desktop and touch layouts');
+
+    // Quick Launch and the task buttons each start with the 3 px raised
+    // Windows 98 grip: hilight, face, shadow columns in palette colours.
+    const grips = await page.evaluate(() =>
+      ['.quick-launch', '.task-divider'].map((selector) => {
+        const rect = document.querySelector(selector).getBoundingClientRect();
+        return { selector, x: rect.left, y: Math.round(rect.top + rect.height / 2) };
+      })
+    );
+    for (const { selector, x, y } of grips) {
+      const columns = [];
+      for (let dx = 0; dx < 3; dx++) {
+        const colours = await captureColours(page, { x: x + dx, y, width: 1, height: 1 });
+        columns.push(Object.keys(colours)[0]);
+      }
+      assert.deepEqual(columns, ['ffffff', 'c0c0c0', '808080'], `${selector} starts with a grip`);
+    }
+    console.log('Taskbar: Quick Launch and task buttons start with raised grips');
   } finally {
     await browser.close();
     server.close();
