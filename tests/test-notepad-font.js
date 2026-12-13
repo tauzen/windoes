@@ -1,12 +1,18 @@
 /**
  * Playwright check that Notepad text renders in Windoes Mono: every character
- * has one 7 px advance, and a 1x capture of the text has only the text colour
- * and the background colour (no anti-aliased grey or coloured pixels).
+ * has one 7 px advance, a 1x capture of the text has only the text colour
+ * and the background colour (no anti-aliased grey or coloured pixels), and
+ * lines start 15 px apart, as Fixedsys sets them in Windows 98.
  */
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const {
+  captureColours,
+  createAssertTracker,
+  inkRowStarts,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 const CELL = 7;
@@ -75,6 +81,16 @@ async function runTests() {
     assert(
       other.length === 0,
       `only black and white pixels (others: ${other.slice(0, 8).join(', ')}${other.length > 8 ? ', ...' : ''})`
+    );
+
+    console.log('\nTest 3: three lines start 15 px apart in a 1x capture');
+    await page.fill('#notepadText', 'Abcdef\nBcdefg\nCdefgh');
+    await page.evaluate(() => document.activeElement?.blur());
+    const starts = await inkRowStarts(page, { ...box, height: 60 }, '000000');
+    const pitch = starts.slice(1).map((s, i) => s - starts[i]);
+    assert(
+      starts.length === 3 && pitch.every((p) => p === 15),
+      `line starts ${JSON.stringify(starts)} are 15 px apart`
     );
   } finally {
     await browser.close();

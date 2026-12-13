@@ -52,10 +52,11 @@
   align-self: flex-start;
 }
 
-/* A message keeps the line breaks in its text and wraps long lines. */
+/* A message keeps the line breaks in its text and wraps long lines. Lines
+   are 13 px apart, as in Windows 98. */
 .dialog-text {
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 13px;
   flex: 1;
   white-space: pre-line;
 }

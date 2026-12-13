@@ -12,6 +12,9 @@ All notable changes to this project are documented in this file.
   before the BIOS screen draws.
 - A cascading submenu near the right or bottom edge of the screen opens to the
   left or moves up, as in Windows 98, so it stays on screen.
+- Text lines use the Windows 98 line pitch: message box lines and desktop icon
+  label lines start 13 px apart, and Notepad lines 15 px apart. Message box
+  lines were 15 and 16 px apart, labels 13 and 14 px, and Notepad 13 px.
 - Only a random crash starts a new quiet interval. Closing a random error box
   or a random blue screen still restarts both crash timers; closing any other
   message box, such as a Run error, Help, the volume message or an About box,

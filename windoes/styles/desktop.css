@@ -49,9 +49,10 @@
   mask: var(--app-icon) center / contain no-repeat;
 }
 
+/* Label lines are 13 px apart, as in Windows 98. */
 .icon-label {
   padding: 1px 2px;
-  line-height: 1.2;
+  line-height: 13px;
   max-width: 72px;
   word-wrap: break-word;
 }
