@@ -19,9 +19,9 @@ export const BOOT_SEQUENCE_DELAY_MS = 300;
 // cache still shows the splash and its colour band for a moment.
 export const BOOT_SPLASH_MIN_MS = 2000;
 
-// How long the Internet Explorer window shows its busy/loading indicator
-// before clearing it automatically, in ms.
-export const IE_LOADING_INDICATOR_MS = 2000;
+// How long the shell busy cursor shows after Refresh, an app launch or an
+// Internet Explorer navigation before it clears automatically, in ms.
+export const BUSY_CURSOR_MS = 2000;
 
 // Default path proposed in the Notepad "Save As" flow (and the reducer's
 // initial save-dialog state). Lives in the sandboxed VirtualFS.

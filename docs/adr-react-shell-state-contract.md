@@ -110,7 +110,7 @@ Action types in use today, grouped by slice:
   (`windoes.desktopIconPositions`) once at start and saves them whenever
   `desktop.positions` changes, so no action needs its own save call.
 - **cursor**: `BUSY_CURSOR_SHOW`, `BUSY_CURSOR_HIDE`. `shell/BusyCursor.jsx`
-  dispatches `BUSY_CURSOR_HIDE` after `IE_LOADING_INDICATOR_MS`; each new
+  dispatches `BUSY_CURSOR_HIDE` after `BUSY_CURSOR_MS`; each new
   show restarts that time.
 
 ### 5. The `WindoesApp.*` bridge is legacy-only
