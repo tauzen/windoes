@@ -294,8 +294,11 @@ try {
   await settle();
   await shot('29-shutdown-cancelled');
 
-  // Blue screen.
-  await app(() => window.WindoesApp.bsod.triggerBSOD());
+  // Blue screen, with the first configured message.
+  await app(() => {
+    const { config, state } = window.WindoesApp;
+    state.dispatch({ type: 'BSOD_SHOW', message: config.bsodMessages[0] });
+  });
   await settle();
   await shot('30-bsod');
   await page.keyboard.press('Space');
