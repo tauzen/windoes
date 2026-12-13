@@ -22,17 +22,42 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## TRACK
 
-- Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. The shared 98 edges (F011), Windoes Sans (F013) and Windoes Mono (F022) have landed.
-- Shell cleanup: both `spec/quality/2026-12.md` and `spec/quality/2026-12-2.md` are done; every finding landed (F043–F066). Fourteen landings since the last pass, so the next quality pass is due.
+- Shell fidelity stretch: bring the Windoes shell close to Windows 98 SE with our own art and fonts. `spec/quality/2026-12-3.md` ranks the twelve remaining visual gaps by gain per unit of work; the small ones run now.
+- Shell cleanup: the first two December passes are done (F043–F066). `spec/quality/2026-12-3.md` opened eight code findings; the small file-disjoint ones run beside the visual gaps.
+- Owner decisions, 2026-12-13: the boot splash image stays as it is; the IE window title says "Windoes Internet Explorer"; the Start menu gains Documents, Settings and Find.
 - Icons (owner request): all redraw slices have landed, production loads them again after the icon URL fix (#193), and the unread icon files are gone (F043). The owner chose our own art for every icon of unknown origin, with product marks kept as logos we draw.
 
 ## NOW
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F073-taskbar-bands-have-windows-98-grips` (🟠 ACTIVE): Taskbar bands have Windows 98 grips
+- `F072-the-run-dialog-has-windows-98-proportions` (🟠 ACTIVE): The Run dialog has Windows 98 proportions
+- `F071-explorer-items-select-on-click-as-in-windows-98` (🟠 ACTIVE): Explorer items select on click as in Windows 98
+- `F070-text-lines-use-the-windows-98-line-pitch` (🟠 ACTIVE): Text lines use the Windows 98 line pitch
+- `F069-text-mode-colours-come-from-the-palette` (🟠 ACTIVE): Text-mode colours come from the palette
+- `F068-the-busy-cursor-time-has-a-shell-name` (🟠 ACTIVE): The busy cursor time has a shell name
+- `F067-crash-timers-start-themselves-when-boot-finishes` (🟠 ACTIVE): Crash timers start themselves when boot finishes
+
 ## NEXT
 
-Empty. The owner picks the next direction.
+From `spec/quality/2026-12-3.md`. First wave, file-disjoint:
+
+- `F067-crash-timers-start-themselves-when-boot-finishes`: crash timers and boot only.
+- `F068-the-busy-cursor-time-has-a-shell-name`: the constant, its users, the busy cursor test and the ADR.
+- `F069-text-mode-colours-come-from-the-palette`: `boot.css` and the `:root` block only.
+- `F070-text-lines-use-the-windows-98-line-pitch`: line heights in `dialogs.css`, `desktop.css` and the Notepad rule only.
+- `F071-explorer-items-select-on-click-as-in-windows-98`: folder views and the `.folder-item` rules only.
+- `F072-the-run-dialog-has-windows-98-proportions`: the Run dialog and its width rule only.
+- `F073-taskbar-bands-have-windows-98-grips`: `taskbar.css` divider rules only.
+- Coordinator PR: the IE window title, the stale product-text comment (finding 5) and the changelog gaps (finding 6).
+
+Later, tickets written when they start: one placement rule and one open-submenu list for every cascading menu (finding 2), then the Start menu items Documents, Settings and Find (finding 12); the message box has one name (finding 3); rules stop restating the 11 px body size (finding 8); a 98 size grip (finding 13); access-key underlines (finding 14); the IE address combo and status panels (finding 16); Explorer toolbar Delete, Properties and Views (finding 18).
+
+## PARKED
+
+- Menu slide and window zoom animations (finding 19): low gain at the 800x600 reference.
+- The Explorer Web view left pane (finding 20): the largest change on the list for medium gain.
 
 ## PROVEN
 
