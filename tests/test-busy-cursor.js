@@ -3,8 +3,6 @@ const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
 const { waitForBoot } = require('./helpers/test-harness');
 
-// Must match IE_LOADING_INDICATOR_MS in windoes/constants.js.
-const BUSY_MS = 2000;
 const SLACK_MS = 400;
 
 function cursorOn(page, selector) {
@@ -29,15 +27,16 @@ function busyDuration(page) {
   );
 }
 
-function assertBusyFor(duration, what) {
+function assertBusyFor(duration, busyMs, what) {
   assert(
-    duration >= BUSY_MS - 50 && duration <= BUSY_MS + SLACK_MS,
-    `${what}: busy cursor lasted ${Math.round(duration)} ms, wanted about ${BUSY_MS} ms`
+    duration >= busyMs - 50 && duration <= busyMs + SLACK_MS,
+    `${what}: busy cursor lasted ${Math.round(duration)} ms, wanted about ${busyMs} ms`
   );
   console.log(`  PASS: ${what}: busy cursor lasted ${Math.round(duration)} ms`);
 }
 
 async function run() {
+  const { BUSY_CURSOR_MS } = await import('../windoes/constants.js');
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   let browser;
   try {
@@ -55,12 +54,12 @@ async function run() {
     await page.getByRole('menuitem', { name: 'Refresh' }).click();
     assert.equal(await cursorOn(page, '#theDesktop'), 'wait', 'Refresh shows the busy cursor');
     assert.equal(await cursorOn(page, '#theTaskbar'), 'wait', 'busy cursor covers the taskbar');
-    assertBusyFor(await busyDuration(page), 'Refresh');
+    assertBusyFor(await busyDuration(page), BUSY_CURSOR_MS, 'Refresh');
     assert.equal(await page.evaluate(() => WindoesApp.state.get().cursor.busy), false);
 
     // Opening an app whose page is slow: the timeout clears the cursor.
     await page.route('**/applications/ascii-runner/**', async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, BUSY_MS + 2000));
+      await new Promise((resolve) => setTimeout(resolve, BUSY_CURSOR_MS + 2000));
       await route.continue();
     });
     await page.evaluate(() => {
@@ -72,7 +71,7 @@ async function run() {
       'wait',
       'opening an app shows the busy cursor'
     );
-    assertBusyFor(await busyDuration(page), 'App open');
+    assertBusyFor(await busyDuration(page), BUSY_CURSOR_MS, 'App open');
 
     console.log('ALL TESTS PASSED');
   } finally {
