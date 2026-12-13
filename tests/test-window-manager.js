@@ -1056,6 +1056,31 @@ async function runTests() {
     assert(runDialogFocusState.isOpen, 'Run dialog opens');
     assert(runDialogFocusState.activeId === 'runInput', 'Run dialog initially focuses input');
 
+    // 98 proportions: a ~347 px box whose Open combo ends at the right margin,
+    // in line with the buttons, with a 16x16 drop button at the field's end.
+    const runLayout = await page.evaluate(() => {
+      const rect = (sel) => document.querySelector(sel).getBoundingClientRect();
+      const box = rect('#runDialog .dialog-box');
+      const combo = rect('#runDialog .run-combo');
+      const drop = rect('#runDialog .run-drop-btn');
+      const lastButton = rect('#runDialog .dialog-btn:last-child');
+      return { box, combo, drop, lastButton };
+    });
+    assert(
+      runLayout.box.width >= 340 && runLayout.box.width <= 355,
+      `Run dialog is 340 to 355 px wide (got ${runLayout.box.width})`
+    );
+    assert(
+      runLayout.combo.right === runLayout.lastButton.right,
+      'Run Open field reaches the right margin, in line with the buttons'
+    );
+    assert(
+      runLayout.drop.width === 16 &&
+        runLayout.drop.height === 16 &&
+        runLayout.combo.right - runLayout.drop.right === 2,
+      'Run Open field ends in a 16x16 drop button inside its edge'
+    );
+
     await page.keyboard.press('Tab'); // runOkBtn
     await page.keyboard.press('Tab'); // runCancelBtn
     await page.keyboard.press('Tab'); // Browse...

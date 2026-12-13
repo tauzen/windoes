@@ -82,17 +82,21 @@ export default function RunDialog() {
         </div>
         <div className="run-row">
           <label>Open:</label>
-          <input
-            ref={runInputRef}
-            type="text"
-            id="runInput"
-            value={runValue}
-            onChange={(e) => setRunValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') runCommand();
-              if (e.key === 'Escape') closeDialog();
-            }}
-          />
+          <div className="run-combo">
+            <input
+              ref={runInputRef}
+              type="text"
+              id="runInput"
+              value={runValue}
+              onChange={(e) => setRunValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') runCommand();
+                if (e.key === 'Escape') closeDialog();
+              }}
+            />
+            {/* 98 drops a command history list here; Windoes keeps none yet. */}
+            <span className="run-drop-btn" aria-hidden={true} />
+          </div>
         </div>
       </div>
     </Dialog>
