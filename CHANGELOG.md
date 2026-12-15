@@ -6,6 +6,15 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Internet Explorer's address field has a drop button that lists the pages
+  visited in this window; choosing one opens it. The Go button shows an arrow,
+  and the status bar has the four IE5 panels.
+- Resizable windows show the Windows 98 size grip in the bottom-right corner,
+  drawn in the shell palette on every browser, instead of the browser's own
+  resizer; drag it to resize the window, by mouse or touch. Maximised and
+  fixed-size windows show no grip.
+- A Start menu submenu with no room on the right opens to the left, as
+  right-click submenus already did, and every submenu stays above the taskbar.
 - In My Computer and Explorer folders a click selects one item as in Windows
   98: its label turns navy and its icon gets the navy tint. A click on empty
   space clears the selection. Hovering no longer paints the whole item navy.
