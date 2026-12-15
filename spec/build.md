@@ -36,7 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F071-explorer-items-select-on-click-as-in-windows-98` (🟠 ACTIVE): Explorer items select on click as in Windows 98
 - `F070-text-lines-use-the-windows-98-line-pitch` (🟠 ACTIVE): Text lines use the Windows 98 line pitch
 - `F069-text-mode-colours-come-from-the-palette` (🟠 ACTIVE): Text-mode colours come from the palette
-- `F068-the-busy-cursor-time-has-a-shell-name` (🟠 ACTIVE): The busy cursor time has a shell name
 
 ## NEXT
 
@@ -62,6 +61,7 @@ Later, tickets written when they start: one placement rule and one open-submenu 
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F068-the-busy-cursor-time-has-a-shell-name` (🟢 PROVEN): The busy cursor time has a shell name; landed 2026-12-15
 - `F067-crash-timers-start-themselves-when-boot-finishes` (🟢 PROVEN): Crash timers start themselves when boot finishes; landed 2026-12-15
 - `F066-message-boxes-keep-their-line-breaks` (🟢 PROVEN): Message boxes keep their line breaks; landed 2026-12-12
 - `F065-desktop-new-opens-a-submenu` (🟢 PROVEN): Desktop New opens a submenu; landed 2026-12-12
@@ -71,6 +71,5 @@ Later, tickets written when they start: one placement rule and one open-submenu 
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟢 PROVEN): Context submenus open with the Windows 98 hover delay; landed 2026-12-12
 - `F059-the-busy-cursor-is-store-state` (🟢 PROVEN): The busy cursor is store state; landed 2026-12-12
 - `F061-shell-icon-paths-come-from-the-app-table` (🟢 PROVEN): Shell icon paths come from the app table; landed 2026-12-09
-- `F058-desktop-icon-positions-are-saved-in-one-place` (🟢 PROVEN): Desktop icon positions are saved in one place; landed 2026-12-09
-- 2026-12: 36 landed. spec/features/done/2026-12/
+- 2026-12: 37 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-13
+landed: 2026-12-15
 ---
 
 # F068 · The busy cursor time has a shell name
