@@ -99,12 +99,16 @@
   outline-offset: -5px;
 }
 
-/* ── Run Dialog ── */
+/* ── Run Dialog ──
+   98 Run is a fixed 347 px box; its Open combo fills the row to the right
+   margin, with a 16x16 drop button inside the field edge. */
 .run-dialog .dialog-box {
-  min-width: 380px;
+  width: 347px;
+  min-width: 0;
 }
 .run-dialog .dialog-body {
   flex-direction: column;
+  align-items: stretch;
   gap: 8px;
 }
 .run-dialog .dialog-buttons {
@@ -120,15 +124,42 @@
   align-items: center;
   gap: 12px;
 }
-.run-dialog input {
+.run-dialog .run-combo {
   flex: 1;
-  height: 22px;
-  border: 0;
+  min-width: 0;
+  display: flex;
+  padding: 2px;
   box-shadow: var(--edge-field);
-  padding: 2px 6px;
-  font: inherit;
   background: var(--window);
+}
+.run-dialog .run-combo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0 2px;
+  font: inherit;
+  background: transparent;
   outline: none;
+}
+/* Raised 16x16 face with a solid 7x4 down triangle, as the 98 combo draws it. */
+.run-dialog .run-drop-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background: var(--button-face);
+  box-shadow: var(--edge-raised);
+}
+.run-dialog .run-drop-btn::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  width: 7px;
+  height: 4px;
+  background: var(--button-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E")
+    no-repeat;
 }
 
 /* ── File Chooser Dialog (Open / Save As) ── */
