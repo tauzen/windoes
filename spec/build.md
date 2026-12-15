@@ -35,7 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟠 ACTIVE): The IE address bar is a Windows 98 combo with status panels
 - `F075-resizable-windows-show-a-windows-98-size-grip` (🟠 ACTIVE): Resizable windows show a Windows 98 size grip
-- `F074-every-cascading-submenu-is-placed-by-one-rule` (🟠 ACTIVE): Every cascading submenu is placed by one rule
 
 ## NEXT
 
@@ -56,6 +55,7 @@ Later, each after the files it needs are free: a Start submenu's top aligns with
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F074-every-cascading-submenu-is-placed-by-one-rule` (🟢 PROVEN): Every cascading submenu is placed by one rule; landed 2026-12-15
 - `F073-taskbar-bands-have-windows-98-grips` (🟢 PROVEN): Taskbar bands have Windows 98 grips; landed 2026-12-15
 - `F072-the-run-dialog-has-windows-98-proportions` (🟢 PROVEN): The Run dialog has Windows 98 proportions; landed 2026-12-15
 - `F071-explorer-items-select-on-click-as-in-windows-98` (🟢 PROVEN): Explorer items select on click as in Windows 98; landed 2026-12-15
@@ -65,6 +65,5 @@ Later, each after the files it needs are free: a Start submenu's top aligns with
 - `F067-crash-timers-start-themselves-when-boot-finishes` (🟢 PROVEN): Crash timers start themselves when boot finishes; landed 2026-12-15
 - `F066-message-boxes-keep-their-line-breaks` (🟢 PROVEN): Message boxes keep their line breaks; landed 2026-12-12
 - `F065-desktop-new-opens-a-submenu` (🟢 PROVEN): Desktop New opens a submenu; landed 2026-12-12
-- `F064-only-a-random-crash-restarts-the-quiet-interval` (🟢 PROVEN): Only a random crash restarts the quiet interval; landed 2026-12-12
-- 2026-12: 42 landed. spec/features/done/2026-12/
+- 2026-12: 43 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

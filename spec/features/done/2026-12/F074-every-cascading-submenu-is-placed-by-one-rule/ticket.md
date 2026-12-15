@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-15
+landed: 2026-12-15
 ---
 
 # F074 · Every cascading submenu is placed by one rule
