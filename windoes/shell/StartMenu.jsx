@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { launchApp } from '../launch-helpers.js';
-import { useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
+import { placeSubmenu, useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
 import {
   ROOT_FAMILY,
@@ -29,74 +29,50 @@ function focusPanelItemSoon(panelEl, index = 0) {
   });
 }
 
-const DEFAULT_SUBMENU_STYLES = {
-  programs: {},
-  games: {},
-};
-
-function areStylesEqual(a = {}, b = {}) {
-  return a.left === b.left && a.bottom === b.bottom;
+// One ref per submenu, keyed by the submenu's config `key`.
+function refsBySubmenu() {
+  return Object.fromEntries(SUBMENUS.map((submenu) => [submenu.key, createRef()]));
 }
 
-function calcSubmenuStyle({ submenuEl, triggerEl, parentSubmenuEl, taskbarEl }) {
-  if (!submenuEl || !triggerEl) return null;
+function arePlacesEqual(a = {}, b = {}) {
+  return a.left === b.left && a.top === b.top && a.flip === b.flip;
+}
 
-  const triggerRect = triggerEl.getBoundingClientRect();
-  const submenuRect = submenuEl.getBoundingClientRect();
-
-  let left;
-  if (parentSubmenuEl) {
-    const parentRect = parentSubmenuEl.getBoundingClientRect();
-    left = parentRect.right;
-    if (left + submenuRect.width > window.innerWidth) {
-      left = parentRect.left - submenuRect.width;
-    }
-  }
-
-  let bottom = window.innerHeight - triggerRect.top - triggerRect.height;
-  // Keep the submenu above the taskbar's rendered top edge, whatever height the
-  // active layout gives `--taskbar-height`.
-  const minBottom = taskbarEl ? window.innerHeight - taskbarEl.getBoundingClientRect().top : 0;
-  const maxBottom = Math.max(minBottom, window.innerHeight - submenuRect.height);
-  bottom = Math.max(minBottom, Math.min(bottom, maxBottom));
-
-  return {
-    ...(typeof left === 'number' ? { left: `${left}px` } : {}),
-    bottom: `${bottom}px`,
-  };
+// A Start submenu cascades from its parent panel (the Start menu for the top
+// level) with its bottom level with the item that opens it.
+function placeStartSubmenu({ panelEl, triggerEl, parentEl, leftward }) {
+  if (!panelEl || !triggerEl || !parentEl) return null;
+  const panel = panelEl.getBoundingClientRect();
+  return placeSubmenu({
+    parent: parentEl.getBoundingClientRect(),
+    panel,
+    top: triggerEl.getBoundingClientRect().bottom - panel.height,
+    leftward,
+  });
 }
 
 export default function StartMenu({ startButtonRef }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const startMenuRef = useRef(null);
-  const programsSubmenuRef = useRef(null);
-  const gamesSubmenuRef = useRef(null);
-  const menuProgramsRef = useRef(null);
-  const subGamesRef = useRef(null);
+  // Per-submenu DOM handles, keyed so the config-driven render and the
+  // positioning effect can look them up without bespoke per-panel wiring.
+  const [panelRefs] = useState(refsBySubmenu);
+  const [triggerRefs] = useState(refsBySubmenu);
 
   const shutdownScreenVisible = WindoesApp.state.use((s) => s.dialogs.shutdownScreenVisible);
   const shellVisible = bootDone && !shutdownScreenVisible;
 
-  // Start-menu and submenu open flags are canonical reducer state (`menus`).
+  // Start-menu open flag and open submenus are canonical reducer state (`menus`).
   // Submenu positioning, derived from DOM measurement, stays local.
   const startMenuOpen = WindoesApp.state.use((s) => s.menus.startOpen);
-  const programsOpen = WindoesApp.state.use((s) => s.menus.programsOpen);
-  const gamesOpen = WindoesApp.state.use((s) => s.menus.gamesOpen);
-  const openByKey = { programs: programsOpen, games: gamesOpen };
-  const [submenuStyles, setSubmenuStyles] = useState(DEFAULT_SUBMENU_STYLES);
+  const openSubmenus = WindoesApp.state.use((s) => s.menus.openSubmenus);
+  const openByKey = Object.fromEntries(
+    SUBMENUS.map((submenu) => [submenu.key, openSubmenus.includes(submenu.key)])
+  );
+  // Where each open submenu sits (`placeSubmenu`), by submenu key.
+  const [submenuPlaces, setSubmenuPlaces] = useState({});
   // Pending hover change of the open submenus (see `keepSubmenusAfterHover`).
   const hover = useMenuHoverDelay();
-
-  // Per-submenu DOM handles, keyed so the config-driven render and the
-  // positioning effect can look them up without bespoke per-panel wiring.
-  const panelRefs = {
-    programs: programsSubmenuRef,
-    games: gamesSubmenuRef,
-  };
-  const triggerRefs = {
-    programs: menuProgramsRef,
-    games: subGamesRef,
-  };
 
   // Set the open submenus now. Any pending hover change is dropped, so a
   // keyboard or click choice is not undone by an older hover.
@@ -111,8 +87,7 @@ export default function StartMenu({ startButtonRef }) {
   function keepSubmenusAfterHover(keepKeys) {
     hover.cancel();
     const alreadyOpen =
-      keepKeys.length === SUBMENUS.filter((s) => openByKey[s.key]).length &&
-      keepKeys.every((key) => openByKey[key]);
+      keepKeys.length === openSubmenus.length && keepKeys.every((key) => openByKey[key]);
     if (alreadyOpen) return;
     hover.later(() => keepSubmenus(keepKeys));
   }
@@ -256,26 +231,27 @@ export default function StartMenu({ startButtonRef }) {
   }, [startMenuOpen, hover]);
 
   useLayoutEffect(() => {
-    let nextStyles = submenuStyles;
+    let nextPlaces = submenuPlaces;
 
+    // SUBMENUS lists parents first, so a child reads its parent's new place.
     for (const submenu of SUBMENUS) {
       if (!openByKey[submenu.key]) continue;
-      const style = calcSubmenuStyle({
-        submenuEl: panelRefs[submenu.key].current,
+      const place = placeStartSubmenu({
+        panelEl: panelRefs[submenu.key].current,
         triggerEl: triggerRefs[submenu.key].current,
-        parentSubmenuEl: submenu.parentKey ? panelRefs[submenu.parentKey].current : null,
-        taskbarEl: startButtonRef?.current?.closest('.taskbar'),
+        parentEl: submenu.parentKey ? panelRefs[submenu.parentKey].current : startMenuRef.current,
+        leftward: Boolean(submenu.parentKey && nextPlaces[submenu.parentKey]?.flip),
       });
-      if (style && !areStylesEqual(submenuStyles[submenu.key], style)) {
-        nextStyles = { ...nextStyles, [submenu.key]: style };
+      if (place && !arePlacesEqual(submenuPlaces[submenu.key], place)) {
+        nextPlaces = { ...nextPlaces, [submenu.key]: place };
       }
     }
 
-    if (nextStyles !== submenuStyles) {
-      setSubmenuStyles(nextStyles);
+    if (nextPlaces !== submenuPlaces) {
+      setSubmenuPlaces(nextPlaces);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [startMenuOpen, programsOpen, gamesOpen, submenuStyles]);
+  }, [startMenuOpen, openSubmenus, submenuPlaces]);
 
   // The same close rules as every pop-up menu: a press outside the Start
   // button and the menu panels, or focus moving into an embedded app.
@@ -284,8 +260,7 @@ export default function StartMenu({ startButtonRef }) {
     getInside: () => [
       startButtonRef?.current,
       startMenuRef.current,
-      programsSubmenuRef.current,
-      gamesSubmenuRef.current,
+      ...SUBMENUS.map((submenu) => panelRefs[submenu.key].current),
     ],
     onClose: closeAllMenus,
   });
@@ -328,7 +303,12 @@ export default function StartMenu({ startButtonRef }) {
           key={submenu.key}
           submenu={submenu}
           open={openByKey[submenu.key]}
-          style={submenuStyles[submenu.key]}
+          style={
+            submenuPlaces[submenu.key] && {
+              left: `${submenuPlaces[submenu.key].left}px`,
+              top: `${submenuPlaces[submenu.key].top}px`,
+            }
+          }
           panelRef={panelRefs[submenu.key]}
           triggerRefs={triggerRefs}
           openByKey={openByKey}

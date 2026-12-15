@@ -104,6 +104,38 @@ async function run() {
     }
     console.log('Start menu: sits on the taskbar in desktop and touch layouts');
 
+    // With the Start menu near the right edge, Programs and Games have no room
+    // on the right: each opens to the left of its parent, above the taskbar.
+    const edge = await browser.newPage({ viewport: { width: 720, height: 300 } });
+    await waitForBoot(edge, baseUrl);
+    await edge.addStyleTag({ content: '#startMenu { left: auto; right: 2px; }' });
+    await edge.click('#startButton');
+    await edge.mouse.move(5, 5);
+    for (const key of ['ArrowDown', 'ArrowDown', 'ArrowRight', 'Enter']) {
+      await edge.keyboard.press(key);
+      await edge.waitForTimeout(50);
+    }
+    const flipped = await edge.evaluate(() => {
+      const rect = (selector) => document.querySelector(selector).getBoundingClientRect();
+      return {
+        taskbarTop: rect('.taskbar').top,
+        menu: rect('#startMenu'),
+        programs: rect('#programsSubmenu'),
+        games: rect('#gamesSubmenu'),
+      };
+    });
+    assert.equal(
+      flipped.programs.right,
+      flipped.menu.left,
+      'Programs opens left of the Start menu'
+    );
+    assert.equal(flipped.games.right, flipped.programs.left, 'Games opens left of Programs');
+    assert.ok(flipped.games.left >= 0, 'Games stays on screen');
+    assert.ok(flipped.programs.bottom <= flipped.taskbarTop, 'Programs stays above the taskbar');
+    assert.ok(flipped.games.bottom <= flipped.taskbarTop, 'Games stays above the taskbar');
+    await edge.close();
+    console.log('Start menu: submenus open to the left at the right edge');
+
     // Quick Launch and the task buttons each start with the 3 px raised
     // Windows 98 grip: hilight, face, shadow columns in palette colours.
     const grips = await page.evaluate(() =>

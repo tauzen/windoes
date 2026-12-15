@@ -229,53 +229,48 @@ test('START_MENU_TOGGLE collapses any open submenus', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
   current.menus.startOpen = true;
-  current.menus.programsOpen = true;
-  current.menus.gamesOpen = true;
+  current.menus.openSubmenus = ['programs', 'games'];
   const next = reduce(current, { type: 'START_MENU_TOGGLE' });
   assert.equal(next.menus.startOpen, false);
-  assert.equal(next.menus.programsOpen, false);
-  assert.equal(next.menus.gamesOpen, false);
+  assert.deepEqual(next.menus.openSubmenus, []);
 });
 
 test('START_MENU_CLOSE closes the menu and submenus, and is a no-op when already closed', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
   current.menus.startOpen = true;
-  current.menus.programsOpen = true;
+  current.menus.openSubmenus = ['programs'];
   const next = reduce(current, { type: 'START_MENU_CLOSE' });
   assert.equal(next.menus.startOpen, false);
-  assert.equal(next.menus.programsOpen, false);
+  assert.deepEqual(next.menus.openSubmenus, []);
   const same = reduce(next, { type: 'START_MENU_CLOSE' });
   assert.equal(same, next);
 });
 
-test('MENU_SUBMENUS_KEEP opens only the kept submenus', async () => {
+test('MENU_SUBMENUS_KEEP makes the kept chain the open submenus', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
   current.menus.startOpen = true;
-  const next = reduce(current, {
-    type: 'MENU_SUBMENUS_KEEP',
-    keep: ['programs', 'games'],
-  });
-  assert.equal(next.menus.programsOpen, true);
-  assert.equal(next.menus.gamesOpen, true);
+  current.menus.openSubmenus = ['programs', 'games'];
+  const next = reduce(current, { type: 'MENU_SUBMENUS_KEEP', keep: ['programs'] });
+  assert.deepEqual(next.menus.openSubmenus, ['programs']);
 });
 
 test('MENU_SUBMENUS_KEEP cannot open submenus while the start menu is closed', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
   current.menus.startOpen = false;
-  current.menus.programsOpen = true;
+  current.menus.openSubmenus = ['programs'];
   const next = reduce(current, { type: 'MENU_SUBMENUS_KEEP', keep: ['programs'] });
-  assert.equal(next.menus.programsOpen, false);
+  assert.deepEqual(next.menus.openSubmenus, []);
 });
 
-test('MENU_SUBMENUS_KEEP is a no-op when the submenu set is unchanged', async () => {
+test('MENU_SUBMENUS_KEEP is a no-op when the submenu list is unchanged', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
   current.menus.startOpen = true;
-  current.menus.programsOpen = true;
-  const next = reduce(current, { type: 'MENU_SUBMENUS_KEEP', keep: ['programs'] });
+  current.menus.openSubmenus = ['programs', 'games'];
+  const next = reduce(current, { type: 'MENU_SUBMENUS_KEEP', keep: ['programs', 'games'] });
   assert.equal(next, current);
 });
 
