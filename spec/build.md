@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟠 ACTIVE): The IE address bar is a Windows 98 combo with status panels
-
 ## NEXT
 
 From `spec/quality/2026-12-3.md`. Second wave, file-disjoint:
@@ -54,6 +52,7 @@ Later, each after the files it needs are free: a Start submenu's top aligns with
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟢 PROVEN): The IE address bar is a Windows 98 combo with status panels; landed 2026-12-15
 - `F075-resizable-windows-show-a-windows-98-size-grip` (🟢 PROVEN): Resizable windows show a Windows 98 size grip; landed 2026-12-15
 - `F074-every-cascading-submenu-is-placed-by-one-rule` (🟢 PROVEN): Every cascading submenu is placed by one rule; landed 2026-12-15
 - `F073-taskbar-bands-have-windows-98-grips` (🟢 PROVEN): Taskbar bands have Windows 98 grips; landed 2026-12-15
@@ -63,6 +62,5 @@ Later, each after the files it needs are free: a Start submenu's top aligns with
 - `F069-text-mode-colours-come-from-the-palette` (🟢 PROVEN): Text-mode colours come from the palette; landed 2026-12-15
 - `F068-the-busy-cursor-time-has-a-shell-name` (🟢 PROVEN): The busy cursor time has a shell name; landed 2026-12-15
 - `F067-crash-timers-start-themselves-when-boot-finishes` (🟢 PROVEN): Crash timers start themselves when boot finishes; landed 2026-12-15
-- `F066-message-boxes-keep-their-line-breaks` (🟢 PROVEN): Message boxes keep their line breaks; landed 2026-12-12
-- 2026-12: 44 landed. spec/features/done/2026-12/
+- 2026-12: 45 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

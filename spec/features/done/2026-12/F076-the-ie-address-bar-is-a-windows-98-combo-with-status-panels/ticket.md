@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-15
+landed: 2026-12-15
 ---
 
 # F076 · The IE address bar is a Windows 98 combo with status panels
