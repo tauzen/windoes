@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-13
+landed: 2026-12-15
 ---
 
 # F073 · Taskbar bands have Windows 98 grips
