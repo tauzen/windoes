@@ -64,14 +64,19 @@ async function runTests() {
     assert(off.length === 0, `every character advances ${CELL} px (off: ${JSON.stringify(off)})`);
 
     console.log('\nTest 2: a 1x capture of the text has no anti-aliased pixels');
+    // The box stops above the size grip, which covers the window's corner.
     const box = await page.evaluate(() => {
       const t = document.getElementById('notepadText');
       const r = t.getBoundingClientRect();
+      const y = r.top + t.clientTop;
+      const gripTop = document
+        .querySelector('#notepadWindow > .size-grip')
+        .getBoundingClientRect().top;
       return {
         x: r.left + t.clientLeft,
-        y: r.top + t.clientTop,
+        y,
         width: t.clientWidth,
-        height: t.clientHeight,
+        height: Math.min(t.clientHeight, gripTop - y),
       };
     });
     const colours = await captureColours(page, box);

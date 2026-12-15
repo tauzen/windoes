@@ -1306,9 +1306,11 @@ async function runTests() {
     await page.waitForTimeout(400);
 
     const resizePolicyState = await page.evaluate(() => {
+      // A resizable window carries the size grip; the others carry none.
       function getResizeMode(id) {
         const el = document.getElementById(id);
-        return el ? window.getComputedStyle(el).resize : 'missing';
+        if (!el) return 'missing';
+        return el.querySelector(':scope > .size-grip') ? 'grip' : 'none';
       }
 
       const notepadWindow = document.getElementById('notepadWindow');
@@ -1343,24 +1345,24 @@ async function runTests() {
     });
 
     assert(
-      resizePolicyState.notepad === 'both',
+      resizePolicyState.notepad === 'grip',
       `Notepad is resizable (got ${resizePolicyState.notepad})`
     );
-    assert(resizePolicyState.ie === 'both', `IE is resizable (got ${resizePolicyState.ie})`);
+    assert(resizePolicyState.ie === 'grip', `IE is resizable (got ${resizePolicyState.ie})`);
     assert(
-      resizePolicyState.paint === 'both',
+      resizePolicyState.paint === 'grip',
       `Paint is resizable (got ${resizePolicyState.paint})`
     );
     assert(
-      resizePolicyState.myComputer === 'both',
+      resizePolicyState.myComputer === 'grip',
       `My Computer is resizable (got ${resizePolicyState.myComputer})`
     );
     assert(
-      resizePolicyState.recycleBin === 'both',
+      resizePolicyState.recycleBin === 'grip',
       `Recycle Bin is resizable (got ${resizePolicyState.recycleBin})`
     );
     assert(
-      resizePolicyState.app === 'both',
+      resizePolicyState.app === 'grip',
       `Generic app window is resizable (got ${resizePolicyState.app})`
     );
     assert(

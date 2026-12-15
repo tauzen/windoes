@@ -1,5 +1,6 @@
 import WindoesApp from '../app-state.js';
 import { makeDraggable } from '../dragging.js';
+import { makeResizable } from './size-grip.jsx';
 
 export function trackListener(cleanups, element, eventName, handler, options) {
   if (!element) return;
@@ -63,6 +64,9 @@ export function setupRegistrationListeners(manager, id, config, cleanups) {
       }
     }
   }
+
+  const grip = config.el.querySelector(':scope > .size-grip');
+  if (grip) cleanups.push(makeResizable(grip, config.el, () => manager.bringToFront(id)));
 
   if (config.setup) {
     const customCleanup = config.setup(config);
