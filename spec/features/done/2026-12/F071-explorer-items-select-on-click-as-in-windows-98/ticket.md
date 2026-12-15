@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-13
+landed: 2026-12-15
 ---
 
 # F071 · Explorer items select on click as in Windows 98
