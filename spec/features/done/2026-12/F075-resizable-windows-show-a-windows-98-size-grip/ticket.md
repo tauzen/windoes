@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-15
+landed: 2026-12-15
 ---
 
 # F075 · Resizable windows show a Windows 98 size grip
