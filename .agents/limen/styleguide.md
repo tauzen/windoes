@@ -17,7 +17,8 @@
 - New shell state as a reducer slice with actions, drawn by a React component (`docs/adr-react-shell-state-contract.md`).
 - Classes for chrome styles; inline `style` only for values computed at run time, such as positions.
 - Delete code, CSS and tests that a change makes dead, in the same change.
-- A test that fails on the old code and passes on the new; browser tests go in the integration list.
+- A test that fails on the old code and passes on the new; a browser test is a `tests/test-*.js` script, which the integration lane runs by name.
+- Feature changes leave `CHANGELOG.md` alone; the coordinator writes the changelog after several land.
 
 ## Avoid
 
