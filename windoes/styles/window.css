@@ -20,8 +20,31 @@
 }
 
 .window.window-resizable {
-  resize: both;
   overflow: hidden;
+}
+
+/* The 98 size grip in the bottom-right corner of the frame. Dragging it
+   resizes the window; a maximised window has no grip. */
+.size-grip {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  z-index: 1;
+  background: var(--button-face);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.size-grip-hilight {
+  fill: var(--button-hilight);
+}
+
+.size-grip-shadow {
+  fill: var(--button-shadow);
+}
+
+.window.maximized .size-grip {
+  display: none;
 }
 
 .window.window-headless {

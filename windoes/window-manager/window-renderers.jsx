@@ -2,6 +2,7 @@ import WindoesApp from '../app-state.js';
 import { appById, appIconStyle } from '../apps.js';
 import { renderIntoSync } from '../react-view.js';
 import WindowMenuBar from '../shell/WindowMenuBar.jsx';
+import { SizeGrip } from './size-grip.jsx';
 
 // A window template and its task button name their app with `app`: an app id
 // from `apps.js`, or a selector `(state) => appId` for a window that shows
@@ -10,6 +11,10 @@ import WindowMenuBar from '../shell/WindowMenuBar.jsx';
 
 function appLabel(app) {
   return typeof app === 'string' ? appById(app)?.label : undefined;
+}
+
+function isResizable(template) {
+  return template.resizable !== false;
 }
 
 function templateTitle(template) {
@@ -91,6 +96,8 @@ function WindowShell({ windowId, template }) {
       {template.view !== undefined && <div className="view">{template.view}</div>}
 
       {template.statusBar && <div className="status">{template.statusBar}</div>}
+
+      {isResizable(template) && <SizeGrip />}
     </>
   );
 }
@@ -116,7 +123,7 @@ export function buildWindowEl(tmpl, windowId) {
   section.className =
     'window hidden' +
     (tmpl.className ? ' ' + tmpl.className : '') +
-    (tmpl.resizable === false ? '' : ' window-resizable');
+    (isResizable(tmpl) ? ' window-resizable' : '');
   section.id = tmpl.id;
   section.setAttribute('aria-label', tmpl.ariaLabel || templateTitle(tmpl));
   if (tmpl.style) section.style.cssText = tmpl.style;
