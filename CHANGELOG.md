@@ -6,6 +6,15 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- In My Computer and Explorer folders a click selects one item as in Windows
+  98: its label turns navy and its icon gets the navy tint. A click on empty
+  space clears the selection. Hovering no longer paints the whole item navy.
+- The Run dialog has Windows 98 proportions: it is 347 px wide instead of
+  480 px, and its Open field spans to the right margin, ending in a 16x16 drop
+  button. The drop button opens no list yet.
+- Quick Launch and the task buttons each start with the Windows 98 raised
+  grip, drawn in the shell palette. The etched line before Quick Launch and
+  the browser-coloured groove before the task buttons are gone.
 - The Internet Explorer window title ends with "Windoes Internet Explorer"
   instead of "Microsoft Internet Explorer".
 - On a slow connection, BIOS text shows from the first frame; the fonts load
