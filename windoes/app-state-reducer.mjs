@@ -250,7 +250,7 @@ export const initialState = {
   browser: {
     historyStack: [],
     historyIndex: -1,
-    title: 'about:blank - Microsoft Internet Explorer',
+    title: 'about:blank - Windoes Internet Explorer',
     status: 'Done',
     taskLabel: 'about:blank - Microsoft Int...',
   },

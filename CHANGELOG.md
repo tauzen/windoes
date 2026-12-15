@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The Internet Explorer window title ends with "Windoes Internet Explorer"
+  instead of "Microsoft Internet Explorer".
+- On a slow connection, BIOS text shows from the first frame; the fonts load
+  before the BIOS screen draws.
+- A cascading submenu near the right or bottom edge of the screen opens to the
+  left or moves up, as in Windows 98, so it stays on screen.
 - Only a random crash starts a new quiet interval. Closing a random error box
   or a random blue screen still restarts both crash timers; closing any other
   message box, such as a Run error, Help, the volume message or an About box,
@@ -25,29 +31,12 @@ All notable changes to this project are documented in this file.
   Millennium Edition version, the Microsoft copyright line and the OEM product
   id are gone.
 - `windoes/public/icons/` holds only the 92 icon files the shell reads: 61
-  unread files are gone, so boot no longer preloads them. The CD-ROM, 3½
-  Floppy and Control Panel sources keep only their 32 px frame and My
-  Documents only its 16 px frame, the sizes the shell shows.
-- The shell icon, UI font and Winamp skin builds share one pixel-sheet parser
-  and PNG codec (`scripts/pixel-sheet.mjs`, errors `PixelSourceError`), so a
-  Winamp skin change no longer touches the other builds. The icon check also
-  fails on a built PNG in `public/icons/` whose source frame is gone.
-- List, edit field, dialog and button whites and blacks come from named palette
-  variables in `base.css` (`--window`, `--window-text`, `--window-frame`,
-  `--button-text`, `--desktop-text`), as do the shut-down screen colours.
-  File chooser list items no longer tint on hover, as in 98, and the inline
-  file chooser error is 98 dark red (`#800000`) instead of `#a00000`.
-- Desktop icon positions are loaded and saved in one module next to the store
-  (`windoes/desktop-positions.js`), which saves whenever `desktop.positions`
-  changes; the desktop no longer saves after each move, Line Up or Arrange.
-  Arrange Icons dispatches `DESKTOP_ICONS_ARRANGE` from the context menu
-  directly. Saved positions keep the same key and format.
+  unread files are gone, so boot no longer downloads them.
+- File chooser list items no longer tint on hover, as in 98, and the inline
+  file chooser error is 98 dark red instead of a brighter red.
 - Context submenus such as Explorer's Open With open and close after the
   same 400 ms hover delay as the Start menu, and Right and Left open and
-  close them from the keyboard; Up and Down stay inside an open submenu. The
-  Start menu states each submenu's element id once, in its config entry.
-- Icon browser checks guard loading and natural-size rendering without
-  repeating CSS file mappings; the app table checks still guard icon identity.
+  close them from the keyboard; Up and Down stay inside an open submenu.
 - Moved desktop icons keep their saved places when the window crosses the 700
   px touch-layout width, and reload where they were left.
 - App icons load on the deployed site again. After the move to our own icon

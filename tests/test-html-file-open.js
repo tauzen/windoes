@@ -69,7 +69,7 @@ async function runTests() {
 
     const ieTitle = await page.evaluate(() => WindoesApp.state.get().browser.title);
     assert(
-      ieTitle === 'C:\\My Documents\\it-test-page.html - Microsoft Internet Explorer',
+      ieTitle === 'C:\\My Documents\\it-test-page.html - Windoes Internet Explorer',
       `IE window title includes the file path (got: ${ieTitle})`
     );
 
