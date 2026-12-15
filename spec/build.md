@@ -33,15 +33,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F078-the-size-grip-sits-only-in-a-status-bar-corner` (🟠 ACTIVE): The size grip sits only in a status bar corner
+- `F077-a-start-submenu-opens-level-with-the-item-that-opens-it` (🟠 ACTIVE): A Start submenu opens level with the item that opens it
+
 ## NEXT
 
-From `spec/quality/2026-12-3.md`. Second wave, file-disjoint:
+Follow-ups found in the second wave's captures, file-disjoint:
 
-- `F074-every-cascading-submenu-is-placed-by-one-rule`: Start and popup menu files in `windoes/shell/`, the reducer and their tests.
-- `F075-resizable-windows-show-a-windows-98-size-grip`: `window.css` and `windoes/window-manager/` only.
-- `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels`: `ie-window.jsx`, `windows-ie.css` and the IE rules in `responsive.css` only.
+- `F077-a-start-submenu-opens-level-with-the-item-that-opens-it`: `StartMenu.jsx`, `popup-menu.js`, Start menu CSS and `tests/test-start-menu.js` only.
+- `F078-the-size-grip-sits-only-in-a-status-bar-corner`: `windoes/window-manager/`, `window.css`, status bar rules and the grip tests only.
 
-Later, each after the files it needs are free: a Start submenu's top aligns with the item that opens it, as in 98, not its bottom (found in F074's captures; after F074, one line in its placement rule); the size grip shows only in a status bar corner, as in 98, so it stops covering Notepad's text corner (found in F075's captures; after F075); the message box has one name (finding 3; after F074, shares the reducer); the Start menu items Documents, Settings and Find (finding 12) and access-key underlines (finding 14), after F074; Explorer toolbar Delete, Properties and Views (finding 18), after F075; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
+Later, from `spec/quality/2026-12-3.md`, each after the files it needs are free: the message box has one name (finding 3; shares the reducer); the Start menu items Documents, Settings and Find (finding 12) and access-key underlines (finding 14), after F077; Explorer toolbar Delete, Properties and Views (finding 18), after F078; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
 ## PARKED
 
