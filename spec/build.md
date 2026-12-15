@@ -34,7 +34,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F073-taskbar-bands-have-windows-98-grips` (🟠 ACTIVE): Taskbar bands have Windows 98 grips
-- `F072-the-run-dialog-has-windows-98-proportions` (🟠 ACTIVE): The Run dialog has Windows 98 proportions
 
 ## NEXT
 
@@ -60,6 +59,7 @@ Later, tickets written when they start: one placement rule and one open-submenu 
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F072-the-run-dialog-has-windows-98-proportions` (🟢 PROVEN): The Run dialog has Windows 98 proportions; landed 2026-12-15
 - `F071-explorer-items-select-on-click-as-in-windows-98` (🟢 PROVEN): Explorer items select on click as in Windows 98; landed 2026-12-15
 - `F070-text-lines-use-the-windows-98-line-pitch` (🟢 PROVEN): Text lines use the Windows 98 line pitch; landed 2026-12-15
 - `F069-text-mode-colours-come-from-the-palette` (🟢 PROVEN): Text-mode colours come from the palette; landed 2026-12-15
@@ -69,6 +69,5 @@ Later, tickets written when they start: one placement rule and one open-submenu 
 - `F065-desktop-new-opens-a-submenu` (🟢 PROVEN): Desktop New opens a submenu; landed 2026-12-12
 - `F064-only-a-random-crash-restarts-the-quiet-interval` (🟢 PROVEN): Only a random crash restarts the quiet interval; landed 2026-12-12
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟢 PROVEN): Desktop Properties names Windoes as a 98 SE desktop; landed 2026-12-12
-- `F062-the-ie-plain-text-page-uses-windoes-mono` (🟢 PROVEN): The IE plain-text page uses Windoes Mono; landed 2026-12-12
-- 2026-12: 40 landed. spec/features/done/2026-12/
+- 2026-12: 41 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
