@@ -36,7 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F073-taskbar-bands-have-windows-98-grips` (🟠 ACTIVE): Taskbar bands have Windows 98 grips
 - `F072-the-run-dialog-has-windows-98-proportions` (🟠 ACTIVE): The Run dialog has Windows 98 proportions
 - `F071-explorer-items-select-on-click-as-in-windows-98` (🟠 ACTIVE): Explorer items select on click as in Windows 98
-- `F070-text-lines-use-the-windows-98-line-pitch` (🟠 ACTIVE): Text lines use the Windows 98 line pitch
 
 ## NEXT
 
@@ -62,6 +61,7 @@ Later, tickets written when they start: one placement rule and one open-submenu 
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F070-text-lines-use-the-windows-98-line-pitch` (🟢 PROVEN): Text lines use the Windows 98 line pitch; landed 2026-12-15
 - `F069-text-mode-colours-come-from-the-palette` (🟢 PROVEN): Text-mode colours come from the palette; landed 2026-12-15
 - `F068-the-busy-cursor-time-has-a-shell-name` (🟢 PROVEN): The busy cursor time has a shell name; landed 2026-12-15
 - `F067-crash-timers-start-themselves-when-boot-finishes` (🟢 PROVEN): Crash timers start themselves when boot finishes; landed 2026-12-15
@@ -71,6 +71,5 @@ Later, tickets written when they start: one placement rule and one open-submenu 
 - `F063-desktop-properties-names-windoes-as-a-98-se-desktop` (🟢 PROVEN): Desktop Properties names Windoes as a 98 SE desktop; landed 2026-12-12
 - `F062-the-ie-plain-text-page-uses-windoes-mono` (🟢 PROVEN): The IE plain-text page uses Windoes Mono; landed 2026-12-12
 - `F060-context-submenus-open-with-the-windows-98-hover-delay` (🟢 PROVEN): Context submenus open with the Windows 98 hover delay; landed 2026-12-12
-- `F059-the-busy-cursor-is-store-state` (🟢 PROVEN): The busy cursor is store state; landed 2026-12-12
-- 2026-12: 38 landed. spec/features/done/2026-12/
+- 2026-12: 39 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

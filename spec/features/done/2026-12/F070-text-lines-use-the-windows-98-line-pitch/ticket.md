@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-13
+landed: 2026-12-15
 ---
 
 # F070 · Text lines use the Windows 98 line pitch
