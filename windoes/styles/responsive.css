@@ -71,6 +71,23 @@
     min-width: 48px;
     padding: 0 8px;
   }
+  .ie-address-combo {
+    height: 34px;
+  }
+  .address-row .ie-address-combo input {
+    height: 30px;
+    padding: 0 4px 0 22px;
+  }
+  .ie-address-drop {
+    width: 30px;
+  }
+  .ie-address-item {
+    height: 34px;
+    font-size: 22px;
+  }
+  .ie-address-list {
+    max-height: 50vh;
+  }
 
   .taskbar {
     height: var(--taskbar-height);

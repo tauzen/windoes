@@ -1,0 +1,156 @@
+/**
+ * Playwright tests for Internet Explorer's address combo and status bar.
+ *
+ * The drop button at the end of the address field lists the pages this window
+ * has visited; choosing one loads it, and Escape or an outside press closes the
+ * list. Go carries its arrow and the status bar has IE5's four panels.
+ */
+
+const path = require('path');
+const { launchBrowser, startStaticServer } = require('./launch-browser');
+const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+
+const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
+
+const tracker = createAssertTracker();
+const { assert } = tracker;
+
+const PAGES = [
+  { vfs: '/C:/My Documents/combo-first.html', address: 'C:\\My Documents\\combo-first.html' },
+  { vfs: '/C:/My Documents/combo-second.html', address: 'C:\\My Documents\\combo-second.html' },
+];
+
+// Button face, highlight, light, shadow and dark shadow.
+const CHROME_COLOURS = ['c0c0c0', 'ffffff', 'dfdfdf', '808080', '000000'];
+
+async function runTests() {
+  const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
+  const browser = await launchBrowser();
+  const ctx = await browser.newContext({ deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+
+  try {
+    await waitForBoot(page, baseUrl);
+
+    await page.evaluate(async (pages) => {
+      const { VirtualFS } = await import('./virtual-fs.js');
+      const fs = new VirtualFS();
+      await fs.init();
+      if (!(await fs.exists('/C:'))) await fs.mkdir('/C:');
+      if (!(await fs.exists('/C:/My Documents'))) await fs.mkdir('/C:/My Documents');
+      for (const [i, p] of pages.entries()) {
+        await fs.writeFile(p.vfs, `<h1 id="headline">Page ${i + 1}</h1>`);
+      }
+    }, PAGES);
+
+    // The address updates before the frame finishes loading, so wait for the
+    // page itself; reading the headline at once can still see the last page.
+    const pageLoads = (n) =>
+      page
+        .frameLocator('#browserFrame')
+        .locator('#headline', { hasText: `Page ${n}` })
+        .waitFor({ timeout: 5000 })
+        .then(() => true)
+        .catch(() => false);
+
+    const listItems = () =>
+      page.$$eval('#addressHistoryList .ie-address-item', (els) => els.map((el) => el.textContent));
+    const listOpen = () => page.evaluate(() => !!document.getElementById('addressHistoryList'));
+
+    console.log('\nTest 1: the drop button lists the pages this window visited');
+    await page.evaluate(() => WindoesApp.open.internetExplorer());
+    for (const [i, p] of PAGES.entries()) {
+      await page.evaluate((address) => WindoesApp.browser.navigate(address), p.address);
+      assert(await pageLoads(i + 1), `page ${i + 1} loads`);
+    }
+
+    await page.click('#addressDropBtn');
+    await page.waitForSelector('#addressHistoryList');
+    const items = await listItems();
+    assert(
+      items.length === 2 && items[0] === PAGES[1].address && items[1] === PAGES[0].address,
+      `the list holds both pages, newest first (got: ${JSON.stringify(items)})`
+    );
+
+    const combo = await page.$eval('.ie-address-combo', (el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, bottom: r.bottom, width: r.width };
+    });
+    const listBox = await page.$eval('#addressHistoryList', (el) => {
+      const r = el.getBoundingClientRect();
+      return { left: r.left, top: r.top, width: r.width };
+    });
+    assert(
+      listBox.left === combo.left && listBox.top === combo.bottom && listBox.width === combo.width,
+      `the list opens under the combo at its width (${JSON.stringify({ combo, listBox })})`
+    );
+
+    console.log('\nTest 2: Escape closes the list');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(50);
+    assert(!(await listOpen()), 'Escape closes the list');
+
+    console.log('\nTest 3: an outside press closes the list');
+    await page.click('#addressDropBtn');
+    await page.waitForSelector('#addressHistoryList');
+    await page.click('#ieWindow .status-left');
+    await page.waitForTimeout(50);
+    assert(!(await listOpen()), 'a press outside the list closes it');
+
+    console.log('\nTest 4: the drop button toggles the list');
+    await page.click('#addressDropBtn');
+    await page.waitForSelector('#addressHistoryList');
+    await page.click('#addressDropBtn');
+    await page.waitForTimeout(50);
+    assert(!(await listOpen()), 'a second press on the drop button closes the list');
+
+    console.log('\nTest 5: choosing the first page loads it');
+    await page.click('#addressDropBtn');
+    await page.waitForSelector('#addressHistoryList');
+    await page.click(
+      `#addressHistoryList .ie-address-item:text-is("${PAGES[0].address.replace(/\\/g, '\\\\')}")`
+    );
+    assert(await pageLoads(1), 'choosing the first page loads it');
+    assert(!(await listOpen()), 'choosing a page closes the list');
+
+    console.log('\nTest 6: Go has its arrow and the status bar has four panels');
+    const arrow = await page.$eval('#goBtn .ie-go-arrow', (el) => {
+      const r = el.getBoundingClientRect();
+      return { width: r.width, height: r.height };
+    });
+    assert(
+      arrow.width === 8 && arrow.height === 7,
+      `Go shows an 8x7 arrow (${JSON.stringify(arrow)})`
+    );
+    const panels = await page.$$eval('#ieWindow .status > *', (els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().width))
+    );
+    assert(
+      panels.length === 4 && panels[1] === panels[2] && panels[1] < 40 && panels[3] > panels[1],
+      `four status panels: text, two small, zone (widths: ${panels})`
+    );
+
+    console.log('\nTest 7: the drop button and Go are drawn in palette colours');
+    for (const selector of ['#addressDropBtn', '#goBtn']) {
+      const box = await (await page.$(selector)).boundingBox();
+      const colours = await captureColours(page, box);
+      const other = Object.keys(colours).filter((c) => !CHROME_COLOURS.includes(c));
+      assert(other.length === 0, `${selector} uses palette colours only (others: ${other})`);
+      assert((colours['000000'] || 0) > 0, `${selector} draws its black glyph`);
+    }
+    const dropBox = await (await page.$('#addressDropBtn')).boundingBox();
+    assert(
+      dropBox.width === 16 && dropBox.height === 16,
+      `the drop button is 16x16 (${dropBox.width}x${dropBox.height})`
+    );
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  tracker.exitWithSummary();
+}
+
+runTests().catch((err) => {
+  console.error('Test runner error:', err);
+  process.exit(1);
+});
