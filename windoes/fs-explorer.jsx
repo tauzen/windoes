@@ -231,32 +231,38 @@ async function refreshExplorerView() {
   }
 }
 
+// A new location starts with nothing selected.
+function showNewLocation() {
+  WindoesApp.state.dispatch({ type: 'EXPLORER_ITEM_SELECT', key: null });
+  refreshExplorerView();
+}
+
 function navigateTo(path, addToHistory = true) {
   navigation.navigateTo(path, addToHistory);
-  refreshExplorerView();
+  showNewLocation();
 }
 
 function goBack() {
   if (!navigation.getState().canGoBack) return;
   navigation.goBack();
-  refreshExplorerView();
+  showNewLocation();
 }
 
 function goForward() {
   if (!navigation.getState().canGoForward) return;
   navigation.goForward();
-  refreshExplorerView();
+  showNewLocation();
 }
 
 function goUp() {
   if (navigation.getState().path === null) return;
   navigation.goUp();
-  refreshExplorerView();
+  showNewLocation();
 }
 
 function resetNavigationState() {
   navigation.reset();
-  refreshExplorerView();
+  showNewLocation();
 }
 
 // Shared by right-click and touch long-press: open the context menu at the

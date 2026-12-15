@@ -64,6 +64,7 @@
  * @property {string | null} selectedPath
  * @property {boolean} selectedIsSystem
  * @property {'file' | 'directory' | null} selectedType
+ * @property {string | null} selectedItemKey - Key of the folder view item a click selected.
  */
 
 /**
@@ -177,6 +178,7 @@
  *   | { type: 'WINDOW_MAXIMIZE_TOGGLE', id: string }
  *   | { type: 'EXPLORER_CONTEXT_OPEN', x?: number, y?: number, selectedPath?: string | null, selectedIsSystem?: boolean, selectedType?: 'file' | 'directory' | null }
  *   | { type: 'EXPLORER_CONTEXT_CLOSE' }
+ *   | { type: 'EXPLORER_ITEM_SELECT', key: string | null }
  *   | { type: 'WINDOW_MENU_OPEN', windowId: string, index: number, left: number, top: number, viaKeyboard?: boolean }
  *   | { type: 'WINDOW_MENU_CLOSE' }
  *   | { type: 'NOTEPAD_SET_FILE_PATH', path: string }
@@ -243,6 +245,7 @@ export const initialState = {
     selectedPath: null,
     selectedIsSystem: false,
     selectedType: null,
+    selectedItemKey: null,
   },
   notepad: {
     currentFilePath: '',
@@ -737,6 +740,9 @@ export function reduce(current, action) {
           selectedType: null,
         },
       };
+    case 'EXPLORER_ITEM_SELECT':
+      if (current.explorer.selectedItemKey === action.key) return current;
+      return { ...current, explorer: { ...current.explorer, selectedItemKey: action.key } };
 
     case 'WINDOW_MENU_OPEN':
       return {
