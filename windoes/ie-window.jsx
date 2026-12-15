@@ -1,6 +1,8 @@
 // ══════════════════════════════════════════════
 // IE Window
 // ══════════════════════════════════════════════
+import { useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import WindoesApp from './app-state.js';
 import { openWindowBoilerplate } from './launch-helpers.js';
 import {
@@ -13,6 +15,7 @@ import { VirtualFS } from './virtual-fs.js';
 import { once } from './once.mjs';
 import { IE_TASK_LABEL_MAX_LEN, IE_TASK_LABEL_TRUNCATE_LEN } from './constants.js';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
+import { usePopupMenu } from './shell/popup-menu.js';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 
@@ -30,6 +33,123 @@ function IeStatusText() {
 
 function IeTaskLabel() {
   return <>{WindoesApp.state.use((s) => s.browser.taskLabel)}</>;
+}
+
+// The pages this window has visited, newest first, each once. The blank start
+// page is not a visited page.
+function addressHistoryEntries(historyStack) {
+  const entries = [];
+  for (let i = historyStack.length - 1; i >= 0; i--) {
+    const url = historyStack[i];
+    if (url !== 'about:blank' && !entries.includes(url)) entries.push(url);
+  }
+  return entries;
+}
+
+function AddressHistoryList({ open, entries, onClose, onChoose, getAnchors }) {
+  const listRef = usePopupMenu({
+    open,
+    x: open.left,
+    y: open.top,
+    onClose,
+    getAnchors,
+    focusFirst: open.viaKeyboard,
+  });
+  return (
+    <div
+      ref={listRef}
+      className="ie-address-list"
+      id="addressHistoryList"
+      role="menu"
+      aria-label="Address history"
+      style={{ width: open.width }}
+    >
+      {entries.map((url) => (
+        <button
+          key={url}
+          type="button"
+          role="menuitem"
+          className="ie-address-item"
+          onClick={() => onChoose(url)}
+        >
+          {url}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// The Windows 98 address combo: page icon, the typed address, and a drop
+// button that lists the pages this window has visited.
+function IeAddressCombo() {
+  const historyStack = WindoesApp.state.use((s) => s.browser.historyStack);
+  const entries = useMemo(() => addressHistoryEntries(historyStack), [historyStack]);
+  const [list, setList] = useState(null);
+  const comboRef = useRef(null);
+  const dropRef = useRef(null);
+
+  function openList(viaKeyboard) {
+    const rect = comboRef.current.getBoundingClientRect();
+    setList({ left: rect.left, top: rect.bottom, width: rect.width, viaKeyboard });
+  }
+
+  function closeList() {
+    setList(null);
+  }
+
+  function onDropClick() {
+    if (list) closeList();
+    else openList(false);
+  }
+
+  // F4 and Alt+Down open the list from the field, as in every 98 combo.
+  function onInputKeyDown(event) {
+    if (event.key === 'F4' || (event.altKey && event.key === 'ArrowDown')) {
+      event.preventDefault();
+      if (list) closeList();
+      else openList(true);
+    }
+  }
+
+  function choose(url) {
+    closeList();
+    navigate(url);
+  }
+
+  return (
+    <div className="address-input-wrap ie-address-combo" ref={comboRef}>
+      <span className="address-icon" aria-hidden="true"></span>
+      <input
+        id="addressInput"
+        defaultValue="about:blank"
+        aria-label="Address bar"
+        aria-haspopup="menu"
+        aria-expanded={list ? 'true' : 'false'}
+        onKeyDown={onInputKeyDown}
+      />
+      <button
+        ref={dropRef}
+        type="button"
+        className="ie-address-drop"
+        id="addressDropBtn"
+        tabIndex={-1}
+        aria-label="Show address history"
+        aria-expanded={list ? 'true' : 'false'}
+        onClick={onDropClick}
+      ></button>
+      {list &&
+        createPortal(
+          <AddressHistoryList
+            open={list}
+            entries={entries}
+            onClose={closeList}
+            onChoose={choose}
+            getAnchors={() => [dropRef.current]}
+          />,
+          document.body
+        )}
+    </div>
+  );
 }
 
 // Register IE shell window with JSX-rendered chrome
@@ -152,12 +272,9 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
         <div className="address-row">
           <div className="toolbar-grip"></div>
           <label htmlFor="addressInput">Address</label>
-          <div className="address-input-wrap">
-            <span className="address-icon" aria-hidden="true"></span>
-            <input id="addressInput" defaultValue="about:blank" aria-label="Address bar" />
-          </div>
+          <IeAddressCombo />
           <button className="go-btn" id="goBtn">
-            Go
+            <span className="ie-go-arrow" aria-hidden="true"></span>Go
           </button>
         </div>
       </>
@@ -175,7 +292,9 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
         <span className="status-left" id="statusText">
           <IeStatusText />
         </span>
-        <span className="status-right">
+        <span className="ie-status-panel"></span>
+        <span className="ie-status-panel"></span>
+        <span className="status-right ie-status-zone">
           <span className="status-icon"></span>Internet
         </span>
       </>
