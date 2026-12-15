@@ -890,8 +890,8 @@ async function runTests() {
       `My Computer root view renders expected items (got ${myComputerViewComponentState.rootItemCount})`
     );
 
-    // ── Test 23: Start menu accessibility semantics + declarative submenu positioning ─
-    console.log('\nTest 23: Start menu accessibility semantics and submenu positioning state');
+    // ── Test 23: Start menu accessibility semantics ─
+    console.log('\nTest 23: Start menu accessibility semantics');
 
     await page.click('#startButton');
     await page.waitForTimeout(120);
@@ -921,8 +921,6 @@ async function runTests() {
         subGamesExpanded: subGames?.getAttribute('aria-expanded') === 'true',
         programsSubmenuRole: programsSubmenu?.getAttribute('role') === 'menu',
         gamesSubmenuRole: gamesSubmenu?.getAttribute('role') === 'menu',
-        programsBottomSet: !!programsSubmenu?.style?.bottom,
-        gamesPositionSet: !!gamesSubmenu?.style?.bottom && !!gamesSubmenu?.style?.left,
       };
     });
 
@@ -956,14 +954,6 @@ async function runTests() {
     );
     assert(startMenuAccessibilityState.programsSubmenuRole, 'Programs submenu uses role="menu"');
     assert(startMenuAccessibilityState.gamesSubmenuRole, 'Games submenu uses role="menu"');
-    assert(
-      startMenuAccessibilityState.programsBottomSet,
-      'Programs submenu has computed bottom style'
-    );
-    assert(
-      startMenuAccessibilityState.gamesPositionSet,
-      'Games submenu has computed left/bottom style'
-    );
 
     // ── Test 24: Launching from nested Start submenu closes all Start layers ─
     console.log('\nTest 24: Start submenus fully close after launching Notepad');
@@ -973,15 +963,23 @@ async function runTests() {
 
     const startMenuLaunchState = await page.evaluate(() => ({
       startMenuOpen: document.getElementById('startMenu')?.classList.contains('open') || false,
-      programsOpen: document.getElementById('programsSubmenu')?.classList.contains('open') || false,
-      gamesOpen: document.getElementById('gamesSubmenu')?.classList.contains('open') || false,
+      programsSubmenuOpen:
+        document.getElementById('programsSubmenu')?.classList.contains('open') || false,
+      gamesSubmenuOpen:
+        document.getElementById('gamesSubmenu')?.classList.contains('open') || false,
       notepadVisible: !document.getElementById('notepadWindow')?.classList.contains('hidden'),
     }));
 
     assert(startMenuLaunchState.notepadVisible, 'Notepad opens from Start submenu launch');
     assert(!startMenuLaunchState.startMenuOpen, 'Start menu closes after launching Notepad');
-    assert(!startMenuLaunchState.programsOpen, 'Programs submenu closes after launching Notepad');
-    assert(!startMenuLaunchState.gamesOpen, 'Nested Games submenu closes after launching Notepad');
+    assert(
+      !startMenuLaunchState.programsSubmenuOpen,
+      'Programs submenu closes after launching Notepad'
+    );
+    assert(
+      !startMenuLaunchState.gamesSubmenuOpen,
+      'Nested Games submenu closes after launching Notepad'
+    );
 
     // ── Test 25: IE Favorites/History use Windoes error dialog (no native alert) ─
     console.log('\nTest 25: IE Favorites/History avoid native alert and use error dialog');

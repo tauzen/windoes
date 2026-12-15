@@ -11,8 +11,7 @@
 /**
  * @typedef {Object} MenusState
  * @property {boolean} startOpen
- * @property {boolean} programsOpen
- * @property {boolean} gamesOpen
+ * @property {string[]} openSubmenus - Keys of the open Start submenus, outermost first.
  */
 
 /**
@@ -219,8 +218,7 @@ export const initialState = {
   },
   menus: {
     startOpen: false,
-    programsOpen: false,
-    gamesOpen: false,
+    openSubmenus: [],
   },
   dialogs: {
     shutdownOpen: false,
@@ -635,27 +633,20 @@ export function reduce(current, action) {
       // Toggling always collapses submenus; they reopen on hover.
       return withMenus(current, {
         startOpen: !current.menus.startOpen,
-        programsOpen: false,
-        gamesOpen: false,
+        openSubmenus: [],
       });
     case 'START_MENU_CLOSE':
-      if (!current.menus.startOpen && !current.menus.programsOpen && !current.menus.gamesOpen) {
+      if (!current.menus.startOpen && current.menus.openSubmenus.length === 0) {
         return current;
       }
-      return withMenus(current, {
-        startOpen: false,
-        programsOpen: false,
-        gamesOpen: false,
-      });
+      return withMenus(current, { startOpen: false, openSubmenus: [] });
     case 'MENU_SUBMENUS_KEEP': {
       // Submenus can only be open while the Start menu itself is open.
-      const keep = new Set(current.menus.startOpen ? action.keep || [] : []);
-      const programsOpen = keep.has('programs');
-      const gamesOpen = keep.has('games');
-      if (programsOpen === current.menus.programsOpen && gamesOpen === current.menus.gamesOpen) {
-        return current;
-      }
-      return withMenus(current, { programsOpen, gamesOpen });
+      const openSubmenus = current.menus.startOpen ? [...new Set(action.keep || [])] : [];
+      const same =
+        openSubmenus.length === current.menus.openSubmenus.length &&
+        openSubmenus.every((key, i) => key === current.menus.openSubmenus[i]);
+      return same ? current : withMenus(current, { openSubmenus });
     }
 
     case 'WINDOW_REGISTER':

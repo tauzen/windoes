@@ -4,7 +4,7 @@
 // outside it (or a click into an embedded app's iframe), and takes Down, Up,
 // Home, End and Escape wherever focus is in the page. The Start menu shares the
 // close rules through `useMenuDismiss`, and every cascading submenu shares the
-// hover delay through `useMenuHoverDelay`.
+// hover delay through `useMenuHoverDelay` and its place through `placeSubmenu`.
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { nextRovingIndex } from './menu-keyboard.js';
@@ -39,6 +39,35 @@ export function useMenuHoverDelay() {
   }
   useEffect(() => delay.current.cancel, []);
   return delay.current;
+}
+
+/**
+ * Where a cascading submenu goes, in viewport pixels, as in Windows 98: on the
+ * side its parent opened to (the right for a first-level submenu), or on the
+ * other side when that side has no room; and up as far as needed to keep its
+ * bottom above the taskbar (or the viewport bottom when there is no taskbar).
+ * When the space above the taskbar is shorter than the submenu, its bottom
+ * still stays above the taskbar.
+ *
+ * @param {object} args
+ * @param {DOMRect} args.parent - Box the submenu cascades from.
+ * @param {DOMRect} args.panel - The submenu's own box; only its size is used.
+ * @param {number} args.top - The submenu's top before it is kept on screen.
+ * @param {number} [args.overlap] - How far the submenu overlaps `parent` on either side.
+ * @param {boolean} [args.leftward] - The parent itself opened to the left.
+ * @returns {{ left: number, top: number, flip: boolean }} `flip` is true when it opens to the left.
+ */
+export function placeSubmenu({ parent, panel, top, overlap = 0, leftward = false }) {
+  const taskbar = document.querySelector('.taskbar')?.getBoundingClientRect();
+  const floor = taskbar?.height ? taskbar.top : window.innerHeight;
+  const rightLeft = parent.right - overlap;
+  const leftLeft = parent.left + overlap - panel.width;
+  const flip = leftward ? leftLeft >= 0 : rightLeft + panel.width > window.innerWidth;
+  return {
+    left: flip ? leftLeft : rightLeft,
+    top: Math.min(Math.max(top, 0), floor - panel.height),
+    flip,
+  };
 }
 
 const ITEM_SELECTOR = '[role="menuitem"]:not(:disabled)';

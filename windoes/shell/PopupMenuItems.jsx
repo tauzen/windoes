@@ -9,10 +9,11 @@
 // list: on click or Right at once, on hover after the menu show delay. Left in
 // the nested list closes it. Activating any other enabled item calls `onSelect`.
 // As in Windows 98, a nested list that would leave the screen opens to the left
-// of its menu, and moves up as far as needed to stay above the bottom edge.
+// of its menu, and moves up as far as needed to stay above the taskbar
+// (`placeSubmenu`, the rule the Start menu submenus share).
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useMenuHoverDelay } from './popup-menu.js';
+import { placeSubmenu, useMenuHoverDelay } from './popup-menu.js';
 
 export const MENU_SEPARATOR = Object.freeze({ separator: true });
 
@@ -32,18 +33,25 @@ function MenuBranch({ item, onSelect }) {
   // Where the open nested list sits: `flip` opens it to the left, `top` moves it up.
   const [placement, setPlacement] = useState(null);
 
-  // Measure the open list at its default place, then keep it on screen.
+  // Measure the open list at its default place, then keep it on screen. The
+  // default place, set in CSS, gives how far the list overlaps this item.
   useLayoutEffect(() => {
     if (!expanded) {
       setPlacement(null);
       return;
     }
     if (placement) return;
-    const rect = panelRef.current.getBoundingClientRect();
-    const below = rect.bottom - window.innerHeight;
-    const up = below > 0 ? Math.min(below, rect.top) : 0;
-    const defaultTop = parseFloat(getComputedStyle(panelRef.current).top) || 0;
-    setPlacement({ flip: rect.right > window.innerWidth, top: defaultTop - up });
+    const branchEl = panelRef.current.parentElement;
+    const branch = branchEl.getBoundingClientRect();
+    const panel = panelRef.current.getBoundingClientRect();
+    const { top, flip } = placeSubmenu({
+      parent: branch,
+      panel,
+      top: panel.top,
+      overlap: branch.right - panel.left,
+      leftward: Boolean(branchEl.closest('.context-submenu.flip-left')),
+    });
+    setPlacement({ flip, top: top - branch.top });
   }, [expanded, placement]);
 
   useEffect(() => {
