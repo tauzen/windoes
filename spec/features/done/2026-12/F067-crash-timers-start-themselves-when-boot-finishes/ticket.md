@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-13
+landed: 2026-12-15
 ---
 
 # F067 · Crash timers start themselves when boot finishes
