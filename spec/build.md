@@ -19,6 +19,8 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - PR check budget (owner, 2026-12-06): poll PR state, CI and bot comments with plain `gh` commands, not model jobs. When a PR task needs a model (triage of a bot finding, a small repair), use the cheapest route that can do it: `--engine omp --provider openai-codex --model gpt-6-luna --thinking low`, or `--provider anthropic --model claude-haiku-4-5 --thinking low`. Feature work keeps the Models line.
 - Worktrees: every job has its own worktree, but all worktrees share one `refs/stash`. Workers never run `git stash`; to set work aside, commit it on the job branch or copy it outside the worktree.
 - Evidence (coordinator, 2026-12-12): workers save logs, captures and probe scripts in their job folder (`.limen/jobs/<id>/`), never in the ticket folder or the commit. Every handoff names the job folder.
+- Changelog (owner, 2026-12-15): feature PRs never edit `CHANGELOG.md`. A worker writes its user-visible entry in its job folder as `changelog.md`, and the coordinator puts it in the PR body. After several feature PRs merge, the coordinator opens one changelog-only PR with their entries; the entries wait in `.limen/changelog-pending.md` until then.
+- Parallel handout (owner, 2026-12-15): jobs and PRs that are open at the same time touch disjoint files, not only disjoint rules in a shared file. Before each spawn, the coordinator lists the files the ticket's seam will touch and holds back any ticket whose files overlap an open job or open PR; it starts after that PR merges. Once PR #218 merges, the integration lane finds browser tests by name, so a new `tests/test-*.js` does not count as shared.
 
 ## TRACK
 
@@ -38,7 +40,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-From `spec/quality/2026-12-3.md`. First wave, file-disjoint:
+From `spec/quality/2026-12-3.md`. First wave (F070, F071 and F072 shared stylesheets; later waves are file-disjoint under the Parallel handout policy):
 
 - `F067-crash-timers-start-themselves-when-boot-finishes`: crash timers and boot only.
 - `F068-the-busy-cursor-time-has-a-shell-name`: the constant, its users, the busy cursor test and the ADR.
