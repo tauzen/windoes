@@ -79,8 +79,41 @@ async function captureColours(page, clip) {
   }, png.toString('base64'));
 }
 
+// The first row of each run of rows that hold ink ('rrggbb') in a screenshot of
+// `clip`. When every text line starts with a capital, these are line starts.
+async function inkRowStarts(page, clip, ink) {
+  const png = await page.screenshot({ clip });
+  return page.evaluate(
+    async ({ b64, ink }) => {
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }), {
+        colorSpaceConversion: 'none',
+        premultiplyAlpha: 'none',
+      });
+      const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+      ctx.drawImage(bitmap, 0, 0);
+      const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+      const rgb = [0, 2, 4].map((i) => parseInt(ink.slice(i, i + 2), 16));
+      const starts = [];
+      let above = false;
+      for (let y = 0; y < bitmap.height; y++) {
+        let hit = false;
+        for (let x = 0; x < bitmap.width && !hit; x++) {
+          const i = (y * bitmap.width + x) * 4;
+          hit = data[i] === rgb[0] && data[i + 1] === rgb[1] && data[i + 2] === rgb[2];
+        }
+        if (hit && !above) starts.push(y);
+        above = hit;
+      }
+      return starts;
+    },
+    { b64: png.toString('base64'), ink }
+  );
+}
+
 module.exports = {
   captureColours,
+  inkRowStarts,
   createAssertTracker,
   waitForBoot,
   DEFAULT_BOOT_TIMEOUT_MS,

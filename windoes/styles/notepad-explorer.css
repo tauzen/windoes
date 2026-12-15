@@ -10,6 +10,8 @@
   resize: none;
   font-family: var(--mono-font);
   font-size: 11px;
+  /* Lines are 15 px apart, as Fixedsys sets them in Windows 98. */
+  line-height: 15px;
   padding: 2px 4px;
   outline: none;
   background: var(--window);

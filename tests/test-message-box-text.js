@@ -1,10 +1,11 @@
 // A message box keeps the line breaks in its text, as Windows 98 does: each
 // paragraph of a two-paragraph message starts on its own line, with a blank
 // line between them. A single line wider than the box still wraps inside it.
+// Lines start 13 px apart in a 1x capture, as in Windows 98.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { waitForBoot } = require('./helpers/test-harness');
+const { inkRowStarts, waitForBoot } = require('./helpers/test-harness');
 
 // Shows a configured random error and measures its text. `top` of each
 // paragraph and `lines` are in units of the text line height.
@@ -83,6 +84,23 @@ async function run() {
     const shortText = await showError(page, 'Copying', 'Cannot copy');
     const short = await measure(page, shortText);
     assert.equal(short.lines, 1, 'A short message is one line');
+    await closeError(page);
+
+    // Two lines start exactly 13 px apart in a 1x capture.
+    await page.evaluate(() =>
+      window.WindoesApp.state.dispatch({
+        type: 'MESSAGE_BOX_SHOW',
+        title: 'Pitch',
+        text: 'Abcdef ghijk\nBcdefg hijkl',
+      })
+    );
+    await page.waitForSelector('#errorDialog.active');
+    const clip = await page.evaluate(() => {
+      const r = document.getElementById('errorDialogText').getBoundingClientRect();
+      return { x: r.left, y: r.top, width: r.width, height: r.height };
+    });
+    const [top1, top2] = await inkRowStarts(page, clip, '000000');
+    assert.equal(top2 - top1, 13, 'The second line starts 13 px below the first');
     await closeError(page);
 
     console.log('Message box text: all checks passed');
