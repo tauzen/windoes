@@ -39,14 +39,17 @@ function arePlacesEqual(a = {}, b = {}) {
 }
 
 // A Start submenu cascades from its parent panel (the Start menu for the top
-// level) with its bottom level with the item that opens it.
+// level) with its first item level with the item that opens it, as in
+// Windows 98; `placeSubmenu` moves it up when it would reach the taskbar.
 function placeStartSubmenu({ panelEl, triggerEl, parentEl, leftward }) {
   if (!panelEl || !triggerEl || !parentEl) return null;
   const panel = panelEl.getBoundingClientRect();
+  const firstItem = panelEl.querySelector('[role="menuitem"]');
+  const inset = firstItem ? firstItem.getBoundingClientRect().top - panel.top : 0;
   return placeSubmenu({
     parent: parentEl.getBoundingClientRect(),
     panel,
-    top: triggerEl.getBoundingClientRect().bottom - panel.height,
+    top: triggerEl.getBoundingClientRect().top - inset,
     leftward,
   });
 }
