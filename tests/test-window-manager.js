@@ -1107,7 +1107,13 @@ async function runTests() {
         startPath: '/C:/My Documents/Untitled.txt',
       });
     });
-    await page.waitForTimeout(150);
+    // Wait for the dialog to open and settle its initial focus; a fixed 150 ms
+    // wait failed on a slow CI runner.
+    await page
+      .waitForFunction(() => document.activeElement?.id === 'fileChooserNameInput', null, {
+        timeout: 3000,
+      })
+      .catch(() => {});
 
     const saveDialogOpenState = await page.evaluate(() => ({
       activeId: document.activeElement?.id || '',
