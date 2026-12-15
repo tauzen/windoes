@@ -20,7 +20,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - Worktrees: every job has its own worktree, but all worktrees share one `refs/stash`. Workers never run `git stash`; to set work aside, commit it on the job branch or copy it outside the worktree.
 - Evidence (coordinator, 2026-12-12): workers save logs, captures and probe scripts in their job folder (`.limen/jobs/<id>/`), never in the ticket folder or the commit. Every handoff names the job folder.
 - Changelog (owner, 2026-12-15): feature PRs never edit `CHANGELOG.md`. A worker writes its user-visible entry in its job folder as `changelog.md`, and the coordinator puts it in the PR body. After several feature PRs merge, the coordinator opens one changelog-only PR with their entries; the entries wait in `.limen/changelog-pending.md` until then.
-- Parallel handout (owner, 2026-12-15): jobs and PRs that are open at the same time touch disjoint files, not only disjoint rules in a shared file. Before each spawn, the coordinator lists the files the ticket's seam will touch and holds back any ticket whose files overlap an open job or open PR; it starts after that PR merges. Once PR #218 merges, the integration lane finds browser tests by name, so a new `tests/test-*.js` does not count as shared.
+- Parallel handout (owner, 2026-12-15): jobs and PRs that are open at the same time touch disjoint files, not only disjoint rules in a shared file. Before each spawn, the coordinator lists the files the ticket's seam will touch and holds back any ticket whose files overlap an open job or open PR; it starts after that PR merges. The integration lane finds browser tests by name, so a new `tests/test-*.js` does not count as shared.
 
 ## TRACK
 
@@ -33,20 +33,19 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟠 ACTIVE): The IE address bar is a Windows 98 combo with status panels
+- `F075-resizable-windows-show-a-windows-98-size-grip` (🟠 ACTIVE): Resizable windows show a Windows 98 size grip
+- `F074-every-cascading-submenu-is-placed-by-one-rule` (🟠 ACTIVE): Every cascading submenu is placed by one rule
+
 ## NEXT
 
-From `spec/quality/2026-12-3.md`. First wave (F070, F071 and F072 shared stylesheets; later waves are file-disjoint under the Parallel handout policy):
+From `spec/quality/2026-12-3.md`. Second wave, file-disjoint:
 
-- `F067-crash-timers-start-themselves-when-boot-finishes`: crash timers and boot only.
-- `F068-the-busy-cursor-time-has-a-shell-name`: the constant, its users, the busy cursor test and the ADR.
-- `F069-text-mode-colours-come-from-the-palette`: `boot.css` and the `:root` block only.
-- `F070-text-lines-use-the-windows-98-line-pitch`: line heights in `dialogs.css`, `desktop.css` and the Notepad rule only.
-- `F071-explorer-items-select-on-click-as-in-windows-98`: folder views and the `.folder-item` rules only.
-- `F072-the-run-dialog-has-windows-98-proportions`: the Run dialog and its width rule only.
-- `F073-taskbar-bands-have-windows-98-grips`: `taskbar.css` divider rules only.
-- Coordinator PR: the IE window title, the stale product-text comment (finding 5) and the changelog gaps (finding 6).
+- `F074-every-cascading-submenu-is-placed-by-one-rule`: Start and popup menu files in `windoes/shell/`, the reducer and their tests.
+- `F075-resizable-windows-show-a-windows-98-size-grip`: `window.css` and `windoes/window-manager/` only.
+- `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels`: `ie-window.jsx`, `windows-ie.css` and the IE rules in `responsive.css` only.
 
-Later, tickets written when they start: one placement rule and one open-submenu list for every cascading menu (finding 2), then the Start menu items Documents, Settings and Find (finding 12); the message box has one name (finding 3); rules stop restating the 11 px body size (finding 8); a 98 size grip (finding 13); access-key underlines (finding 14); the IE address combo and status panels (finding 16); Explorer toolbar Delete, Properties and Views (finding 18).
+Later, each after the files it needs are free: the message box has one name (finding 3; after F074, shares the reducer); the Start menu items Documents, Settings and Find (finding 12) and access-key underlines (finding 14), after F074; Explorer toolbar Delete, Properties and Views (finding 18), after F075; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
 ## PARKED
 
