@@ -45,7 +45,7 @@ From `spec/quality/2026-12-3.md`. Second wave, file-disjoint:
 - `F075-resizable-windows-show-a-windows-98-size-grip`: `window.css` and `windoes/window-manager/` only.
 - `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels`: `ie-window.jsx`, `windows-ie.css` and the IE rules in `responsive.css` only.
 
-Later, each after the files it needs are free: the message box has one name (finding 3; after F074, shares the reducer); the Start menu items Documents, Settings and Find (finding 12) and access-key underlines (finding 14), after F074; Explorer toolbar Delete, Properties and Views (finding 18), after F075; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
+Later, each after the files it needs are free: a Start submenu's top aligns with the item that opens it, as in 98, not its bottom (found in F074's captures; after F074, one line in its placement rule); the message box has one name (finding 3; after F074, shares the reducer); the Start menu items Documents, Settings and Find (finding 12) and access-key underlines (finding 14), after F074; Explorer toolbar Delete, Properties and Views (finding 18), after F075; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
 ## PARKED
 
