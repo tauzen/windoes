@@ -33,14 +33,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟠 ACTIVE): The Explorer toolbar has Delete, Properties and Views
+- `F079-the-message-box-has-one-name` (🟠 ACTIVE): The message box has one name
+
 ## NEXT
 
-Follow-ups found in the second wave's captures, file-disjoint:
+Third wave from `spec/quality/2026-12-3.md`, file-disjoint:
 
-- `F077-a-start-submenu-opens-level-with-the-item-that-opens-it`: `StartMenu.jsx`, `popup-menu.js`, Start menu CSS and `tests/test-start-menu.js` only.
-- `F078-the-size-grip-sits-only-in-a-status-bar-corner`: `windoes/window-manager/`, `window.css`, status bar rules and the grip tests only.
+- `F079-the-message-box-has-one-name`: the message box component, `shell-app.jsx`, `bsod.js` and reducer comments, the ADR and the three tests that read its ids.
+- `F080-the-explorer-toolbar-has-delete-properties-and-views`: `my-computer-toolbar.jsx`, `fs-explorer.jsx`, toolbar rules in `window.css`, new icon sources and a new test.
 
-Later, from `spec/quality/2026-12-3.md`, each after the files it needs are free: the message box has one name (finding 3; shares the reducer); the Start menu items Documents, Settings and Find (finding 12) and access-key underlines (finding 14), after F077; Explorer toolbar Delete, Properties and Views (finding 18), after F078; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
+Later: the Start menu items Documents, Settings and Find (finding 12), with a ticket that settles what each opens; access-key underlines (finding 14), after the Start menu items, because both edit the menu config; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
 ## PARKED
 
