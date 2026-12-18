@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-18
+landed: 2026-12-18
 ---
 
 # F081 · The Start menu has Documents, Settings and Find
