@@ -1,5 +1,6 @@
 import { createRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { initFS, navigateTo, resetNavigationState } from '../fs-explorer.jsx';
 import { launchApp } from '../launch-helpers.js';
 import { placeSubmenu, useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
@@ -52,6 +53,20 @@ function placeStartSubmenu({ panelEl, triggerEl, parentEl, leftward }) {
     top: triggerEl.getBoundingClientRect().top - inset,
     leftward,
   });
+}
+
+// Open the Explorer window at a folder, as Documents > My Documents does.
+// Opening My Computer shows its top level once the file system is ready (and
+// reports a failure); this then starts a fresh history at the folder. Both
+// wait on the same single-flight `initFS`, so this runs after that.
+function exploreFolder(path) {
+  launchApp('myComputer');
+  initFS()
+    .then(() => {
+      resetNavigationState();
+      navigateTo(path);
+    })
+    .catch(() => {});
 }
 
 export default function StartMenu({ startButtonRef }) {
@@ -119,6 +134,8 @@ export default function StartMenu({ startButtonRef }) {
     switch (action.kind) {
       case 'launch':
         return () => launchApp(action.app);
+      case 'explore':
+        return () => exploreFolder(action.path);
       case 'error':
         return () =>
           WindoesApp.state.dispatch({

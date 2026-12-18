@@ -28,15 +28,20 @@ test('every menu item has a unique DOM id', async () => {
   }
 });
 
-test('non-separator items are an action XOR a submenu, with one icon source + label', async () => {
+test('items are an action XOR a submenu with one icon source, or a bare greyed row', async () => {
   const { ROOT_ITEMS, SUBMENUS } = await loadConfig();
   const { appById } = await import('../../windoes/apps.js');
   const allItems = [...ROOT_ITEMS, ...SUBMENUS.flatMap((s) => s.items)];
   for (const item of allItems) {
     if (item.separator) continue;
+    assert.ok(item.label, `item ${item.id} missing label`);
+    if (item.disabled) {
+      const extras = ['icon', 'app', 'action', 'submenu'].filter((key) => key in item);
+      assert.deepEqual(extras, [], `greyed item ${item.id} has no icon, action or submenu`);
+      continue;
+    }
     assert.ok(Boolean(item.icon) !== Boolean(item.app), `item ${item.id} needs icon XOR app`);
     if (item.app) assert.ok(appById(item.app), `item ${item.id} names unknown app ${item.app}`);
-    assert.ok(item.label, `item ${item.id} missing label`);
     const hasAction = Boolean(item.action);
     const hasSubmenu = Boolean(item.submenu);
     assert.ok(hasAction !== hasSubmenu, `item ${item.id} must be action XOR submenu`);

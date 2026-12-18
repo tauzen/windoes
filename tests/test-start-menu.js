@@ -1,6 +1,8 @@
 // The Start menu opens submenus like Windows 98: only after the pointer rests
 // 400 ms on an item, without closing the open submenu when the pointer merely
 // crosses another item. Click and keyboard still open submenus at once.
+// Its items follow the Windows 98 order, and each Documents, Settings and Find
+// entry opens its Windoes target or a "not available" message box.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -10,8 +12,9 @@ async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
-  const isOpen = (id) =>
-    page.evaluate((el) => document.getElementById(el).classList.contains('open'), id);
+  const isOpenOn = (tab, id) =>
+    tab.evaluate((el) => document.getElementById(el).classList.contains('open'), id);
+  const isOpen = (id) => isOpenOn(page, id);
   const focusedId = () => page.evaluate(() => document.activeElement?.id);
   const desktop = () => page.mouse.move(800, 200);
   try {
@@ -72,6 +75,70 @@ async function run() {
     assert.equal(await focusedId(), 'startButton', 'Escape returns focus to the Start button');
 
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
+
+    // At 800x600 the root items follow the 98 order. My Documents and On the
+    // Internet open their windows; every other new entry shows a message box
+    // whose OK leaves the shell as it was.
+    const small = await browser.newPage({ viewport: { width: 800, height: 600 } });
+    await waitForBoot(small, baseUrl);
+    const labels = await small.$$eval('#startMenu .menu-list [role="menuitem"]', (items) =>
+      items.map((item) => item.textContent.trim())
+    );
+    assert.deepEqual(labels, [
+      'Windoes Update',
+      'Programs',
+      'Documents',
+      'Settings',
+      'Find',
+      'Help',
+      'Run...',
+      'Shut Down...',
+    ]);
+
+    const choose = async (rootId, itemId) => {
+      await small.click('#startButton');
+      await small.click(`#${rootId}`);
+      await small.click(`#${itemId}`);
+    };
+    const shell = () =>
+      small.evaluate(() => {
+        const { windows, menus, messageBox } = window.WindoesApp.state.get();
+        return { stack: windows.stack, menus, messageBox: messageBox.open };
+      });
+    const before = await shell();
+    for (const [rootId, itemId] of [
+      ['menuSettings', 'subControlPanel'],
+      ['menuSettings', 'subPrinters'],
+      ['menuSettings', 'subTaskbar'],
+      ['menuSettings', 'subFolderOptions'],
+      ['menuFind', 'subFindFiles'],
+    ]) {
+      await choose(rootId, itemId);
+      await small.waitForSelector('#messageBox.active');
+      const text = await small.textContent('#messageBoxText');
+      assert.match(text, /is not available in this version of Windoes\.$/, `${itemId}: ${text}`);
+      await small.click('#messageBoxOkBtn');
+      await small.waitForFunction(() => !window.WindoesApp.state.get().messageBox.open);
+      assert.deepEqual(await shell(), before, `${itemId}: OK leaves the shell as it was`);
+    }
+
+    await small.click('#startButton');
+    await small.click('#menuDocuments');
+    // Playwright waits for an aria-disabled row to become enabled; click anyway.
+    await small.click('#subDocumentsEmpty', { force: true });
+    assert.equal(await isOpenOn(small, 'documentsSubmenu'), true, '(Empty) does nothing');
+    await small.click('#subMyDocuments');
+    await small.waitForFunction(
+      () =>
+        document.querySelector('#myComputerWindow .address-input-wrap input')?.value ===
+        'C:\\My Documents'
+    );
+    assert.equal(await isOpenOn(small, 'startMenu'), false, 'My Documents closes the menu');
+
+    await choose('menuFind', 'subFindInternet');
+    await small.waitForSelector('#ieWindow', { state: 'visible' });
+    await small.close();
+    console.log('Start menu: 98 order, Documents, Settings and Find targets passed');
 
     // The Start menu sits on the taskbar, and Programs and Games stay above it,
     // in the desktop and the touch (<700px) layout. At 800x600 Games has room,

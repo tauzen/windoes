@@ -72,8 +72,8 @@
 }
 
 /* An app item gets --app-icon from the app table (apps.js); a shell item
-   (Windoes Update, Programs, Help, Run, Shut Down) sets its image with a
-   modifier class. */
+   (Windoes Update, Programs, Documents, Settings, Find, Help, Run, Shut Down)
+   sets its image with a modifier class. */
 .menu-icon {
   width: 32px;
   height: 32px;
@@ -90,6 +90,18 @@
 
 .menu-icon-programs {
   background-image: url('/icons/programs-32.png');
+}
+
+.menu-icon-documents {
+  background-image: url('/icons/documents-32.png');
+}
+
+.menu-icon-settings {
+  background-image: url('/icons/settings-32.png');
+}
+
+.menu-icon-find {
+  background-image: url('/icons/find-32.png');
 }
 
 .menu-icon-help {
@@ -173,6 +185,17 @@
   color: var(--highlight-text);
   outline: none;
 }
+/* A greyed row (Documents' empty list): embossed grey at rest, plain grey on
+   the highlight, as 98 draws a disabled menu item. */
+.submenu-item[aria-disabled='true'] {
+  color: var(--button-shadow);
+  text-shadow: 1px 1px 0 var(--button-hilight);
+}
+.submenu-item[aria-disabled='true']:hover,
+.submenu-item[aria-disabled='true']:focus {
+  color: var(--button-shadow);
+  text-shadow: none;
+}
 
 .submenu-icon {
   width: 16px;
@@ -186,6 +209,30 @@
 
 .submenu-icon-folder {
   background-image: url('/icons/folder-16.png');
+}
+
+.submenu-icon-my-documents {
+  background-image: url('/icons/my-documents-16.png');
+}
+
+.submenu-icon-control-panel {
+  background-image: url('/icons/control-panel-16.png');
+}
+
+.submenu-icon-printers {
+  background-image: url('/icons/printers-16.png');
+}
+
+.submenu-icon-taskbar {
+  background-image: url('/icons/taskbar-16.png');
+}
+
+.submenu-icon-folder-options {
+  background-image: url('/icons/folder-options-16.png');
+}
+
+.submenu-icon-find-files {
+  background-image: url('/icons/find-files-16.png');
 }
 
 /* ── Right-click context menu ── */

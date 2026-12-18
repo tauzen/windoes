@@ -1,0 +1,27 @@
+# Folder Options: a closed folder with a page that holds a check box.
+# Drawn for Windoes on this grid; not traced, extracted or converted from any icon.
+# Frame 16 alone: the shell shows this icon only small (a Start submenu item).
+color . none
+color k #000000
+color w #FFFFFF
+color g #808080
+color y #FFFF00
+color o #808000
+
+frame 16
+................
+.......kkkkkkkk.
+.kkkk..kwwwwwwk.
+kwwwwk.kwkkkwwk.
+kwyyyykkwkwkggk.
+kwyyyyykwkkkwwk.
+kwykkkkkwwwwwwk.
+kwkwwwwkkkkkkkk.
+kkwyyyyyyyyyyok.
+kwyyyyyyyyyyyok.
+kwyyyyyyyyyyyok.
+kwyyyyyyyyyyyok.
+koooooooooooook.
+kkkkkkkkkkkkkkk.
+................
+................
