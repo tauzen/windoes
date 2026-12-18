@@ -35,12 +35,10 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Third wave from `spec/quality/2026-12-3.md`, file-disjoint:
+- Coordinator PR: the My Computer opener takes a start folder (follow-up from F081); `utility-windows.jsx` and `StartMenu.jsx`.
+- `F082-menus-and-dialog-labels-underline-their-access-keys` (PLANNED): after the opener PR merges, because it edits the window menus in `utility-windows.jsx`; it runs alone, because it touches every menu.
 
-- `F080-the-explorer-toolbar-has-delete-properties-and-views`: `my-computer-toolbar.jsx`, `fs-explorer.jsx`, toolbar rules in `window.css`, new icon sources and a new test.
-- `F081-the-start-menu-has-documents-settings-and-find`: Start menu files in `windoes/shell/`, `menus.css`, new icon sources and the Start menu and icon tests.
-
-Later: the My Computer opener takes a start folder, so Start > Documents > My Documents stops navigating Explorer from `StartMenu.jsx` (after F080 and F081, which edit the Explorer and Start menu files); access-key underlines (finding 14), after F081, because both edit the menu config; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
+Later: rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet. After that, a fresh quality pass ranks what is left.
 
 ## PARKED
 
