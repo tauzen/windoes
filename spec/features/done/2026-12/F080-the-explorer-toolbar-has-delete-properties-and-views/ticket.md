@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-18
+landed: 2026-12-18
 ---
 
 # F080 · The Explorer toolbar has Delete, Properties and Views

@@ -34,7 +34,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F081-the-start-menu-has-documents-settings-and-find` (🟠 ACTIVE): The Start menu has Documents, Settings and Find
-- `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟠 ACTIVE): The Explorer toolbar has Delete, Properties and Views
 
 ## NEXT
 
@@ -54,6 +53,7 @@ Later: the My Computer opener takes a start folder, so Start > Documents > My Do
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟢 PROVEN): The Explorer toolbar has Delete, Properties and Views; landed 2026-12-18
 - `F079-the-message-box-has-one-name` (🟢 PROVEN): The message box has one name; landed 2026-12-18
 - `F078-the-size-grip-sits-only-in-a-status-bar-corner` (🟢 PROVEN): The size grip sits only in a status bar corner; landed 2026-12-18
 - `F077-a-start-submenu-opens-level-with-the-item-that-opens-it` (🟢 PROVEN): A Start submenu opens level with the item that opens it; landed 2026-12-18
@@ -63,6 +63,5 @@ Later: the My Computer opener takes a start folder, so Start > Documents > My Do
 - `F073-taskbar-bands-have-windows-98-grips` (🟢 PROVEN): Taskbar bands have Windows 98 grips; landed 2026-12-15
 - `F072-the-run-dialog-has-windows-98-proportions` (🟢 PROVEN): The Run dialog has Windows 98 proportions; landed 2026-12-15
 - `F071-explorer-items-select-on-click-as-in-windows-98` (🟢 PROVEN): Explorer items select on click as in Windows 98; landed 2026-12-15
-- `F070-text-lines-use-the-windows-98-line-pitch` (🟢 PROVEN): Text lines use the Windows 98 line pitch; landed 2026-12-15
-- 2026-12: 48 landed. spec/features/done/2026-12/
+- 2026-12: 49 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
