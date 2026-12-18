@@ -95,17 +95,17 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
   const canMaximize = !!(template?.maximizeBtn || template?.maximizeBtnId);
   const items = [
     {
-      label: 'Restore',
+      label: '&Restore',
       action: 'restore',
       disabled: !windowState || (!windowState.minimized && !windowState.maximized),
     },
-    { label: 'Minimize', action: 'minimize', disabled: !windowState || windowState.minimized },
+    { label: 'Mi&nimize', action: 'minimize', disabled: !windowState || windowState.minimized },
     {
-      label: 'Maximize',
+      label: 'Ma&ximize',
       action: 'maximize',
       disabled: !windowState || !canMaximize || windowState.maximized,
     },
-    { label: 'Close', action: 'close', disabled: !windowState },
+    { label: '&Close', action: 'close', disabled: !windowState },
   ];
 
   useEffect(() => {

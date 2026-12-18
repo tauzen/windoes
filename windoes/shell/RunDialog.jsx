@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { appForRunCommand } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
-import Dialog from './Dialog.jsx';
+import Dialog, { DialogLabel } from './Dialog.jsx';
 
 export default function RunDialog() {
   const runInputRef = useRef(null);
@@ -81,7 +81,7 @@ export default function RunDialog() {
           </div>
         </div>
         <div className="run-row">
-          <label>Open:</label>
+          <DialogLabel htmlFor="runInput" label="&Open:" />
           <div className="run-combo">
             <input
               ref={runInputRef}

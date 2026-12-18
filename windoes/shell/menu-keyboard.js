@@ -1,4 +1,4 @@
-// Roving-focus arithmetic shared by every menu. Free of React, the DOM and
+// Roving-focus and access-key arithmetic shared by every menu. Free of React, the DOM and
 // menu data, so it is unit-testable in isolation.
 
 /**
@@ -26,4 +26,24 @@ export function nextRovingIndex(key, currentIndex, length) {
     default:
       return null;
   }
+}
+
+/**
+ * Resolve a letter keypress to an item, as in Windows 98 menus: the one item
+ * with that access letter is chosen; with several, focus moves to the next of
+ * them after `currentIndex` (the first when focus is before them all), and
+ * nothing is chosen. Returns `null` when no item has the letter.
+ *
+ * @param {string} key - `KeyboardEvent.key`.
+ * @param {string[]} accessKeys - Lower-case access letter of each item.
+ * @param {number} currentIndex - Index of the focused item, or -1.
+ * @returns {{ index: number, choose: boolean } | null}
+ */
+export function accessKeyTarget(key, accessKeys, currentIndex) {
+  if (key.length !== 1) return null;
+  const letter = key.toLowerCase();
+  const matches = accessKeys.flatMap((accessKey, index) => (accessKey === letter ? [index] : []));
+  if (matches.length === 0) return null;
+  if (matches.length === 1) return { index: matches[0], choose: true };
+  return { index: matches.find((index) => index > currentIndex) ?? matches[0], choose: false };
 }

@@ -1,7 +1,9 @@
 // The menu bar of a chrome window (File, Edit, View, ...) and the dropdown of
 // its open menu. Each window template lists its menus as data:
 //
-//   menubar: [{ label: 'File', items: [{ label: 'Close', onSelect: closeWindow }] }]
+//   menubar: [{ label: '&File', items: [{ label: '&Close', onSelect: closeWindow }] }]
+//
+// `&` marks the access letter of a title or item (`AccessLabel.jsx`).
 //
 // An item without `onSelect`, or whose `enabled()` returns false, shows as a
 // disabled, embossed item. `MENU_SEPARATOR` (from `PopupMenuItems.jsx`) draws
@@ -14,12 +16,13 @@ import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import WindoesApp from '../app-state.js';
 import { usePopupMenu } from './popup-menu.js';
+import AccessLabel from './AccessLabel.jsx';
 import PopupMenuItems from './PopupMenuItems.jsx';
 import { productText } from './product-text.js';
 
 /** File > Close: closes the window that owns the menu. */
 export const CLOSE_ITEM = Object.freeze({
-  label: 'Close',
+  label: '&Close',
   onSelect: (windowId) => WindoesApp.WindowManager.close(windowId),
 });
 
@@ -31,7 +34,7 @@ export const CLOSE_ITEM = Object.freeze({
  */
 export function aboutItem(name) {
   return {
-    label: `About ${name}`,
+    label: `&About ${name}`,
     onSelect: () =>
       WindoesApp.state.dispatch({
         type: 'MESSAGE_BOX_SHOW',
@@ -170,7 +173,7 @@ export default function WindowMenuBar({ windowId, template, label }) {
             onClick={(event) => onClick(event, index)}
             onPointerEnter={(event) => onPointerEnter(event, index)}
           >
-            {menu.label}
+            <AccessLabel label={menu.label} />
           </button>
         );
       })}

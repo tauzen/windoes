@@ -322,6 +322,14 @@
   padding: 2px 8px;
   font-size: 11px;
 }
+/* Focused, as a 98 drop-down list: the chosen type is highlighted. */
+.file-chooser-filetype:focus {
+  outline: none;
+}
+.file-chooser-filetype:focus .file-chooser-filetype-text {
+  background: var(--highlight);
+  color: var(--highlight-text);
+}
 .file-chooser-row .dialog-btn {
   min-width: 75px;
   width: 75px;
