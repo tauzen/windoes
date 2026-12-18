@@ -352,6 +352,59 @@ body:has(.dialog-overlay.active) .titlebar,
   --tb-icon-hover: url('/icons/undo-20.png');
   --tb-icon-disabled: url('/icons/undo-20-disabled.png');
 }
+.tb-icon-delete {
+  --tb-icon-rest: url('/icons/delete-20-grey.png');
+  --tb-icon-hover: url('/icons/delete-20.png');
+  --tb-icon-disabled: url('/icons/delete-20-disabled.png');
+}
+.tb-icon-properties {
+  --tb-icon-rest: url('/icons/properties-20-grey.png');
+  --tb-icon-hover: url('/icons/properties-20.png');
+  --tb-icon-disabled: url('/icons/properties-20-disabled.png');
+}
+.tb-icon-views {
+  --tb-icon-rest: url('/icons/views-20-grey.png');
+  --tb-icon-hover: url('/icons/views-20.png');
+  --tb-icon-disabled: url('/icons/views-20-disabled.png');
+}
+
+/* A button that opens a menu (Views) carries a 5x3 down triangle right of its
+   icon. Disabled, it is embossed as the icons are: the button shadow over a
+   copy one pixel down and right in the button highlight. */
+.tb-icon-row {
+  display: flex;
+  align-items: center;
+}
+.tb-drop-arrow {
+  position: relative;
+  width: 6px;
+  height: 4px;
+  margin-left: 2px;
+}
+.tb-drop-arrow::before,
+.tb-drop-arrow::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 3px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M0 0h5v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E")
+    no-repeat;
+}
+.tb-drop-arrow::before {
+  left: 1px;
+  top: 1px;
+}
+.tb-drop-arrow::after {
+  left: 0;
+  top: 0;
+  background: var(--button-text);
+}
+.tb-btn:disabled .tb-drop-arrow::before {
+  background: var(--button-hilight);
+}
+.tb-btn:disabled .tb-drop-arrow::after {
+  background: var(--button-shadow);
+}
 .tb-icon-stop {
   --tb-icon-rest: url('/icons/stop-20-grey.png');
   --tb-icon-hover: url('/icons/stop-20.png');

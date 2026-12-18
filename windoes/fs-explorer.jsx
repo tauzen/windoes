@@ -303,6 +303,15 @@ function openExplorerContextMenu(event) {
   openExplorerContextMenuAt(event.clientX, event.clientY, itemEl ? itemEl.dataset.path : null);
 }
 
+// The path the selected item would be deleted at, or null when the folder view
+// has no selection the context menu would let you delete: nothing selected, a
+// My Computer entry, or a protected system entry.
+function deletablePath(view, selectedKey) {
+  if (view.currentPath === null || selectedKey == null) return null;
+  const item = view.items.find((candidate) => candidate.key === selectedKey);
+  return item && item.path && !item.system ? item.path : null;
+}
+
 function isPaintFile(path) {
   const name = basename(path || '').toLowerCase();
   return name.endsWith('.png');
@@ -465,6 +474,7 @@ async function saveTextFile(path, content) {
 
 export {
   activateExplorerItem,
+  deletablePath,
   getExplorerViewState,
   getNavigationViewState,
   goBack,

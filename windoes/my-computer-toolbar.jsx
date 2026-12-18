@@ -1,9 +1,13 @@
 import { useSyncExternalStore } from 'react';
+import WindoesApp from './app-state.js';
 import {
+  deletablePath,
+  getExplorerViewState,
   goBack,
   goForward,
   goUp,
   getNavigationViewState,
+  subscribeExplorerView,
   subscribeNavigationView,
 } from './fs-explorer.jsx';
 
@@ -13,6 +17,18 @@ export default function MyComputerToolbar() {
     getNavigationViewState,
     getNavigationViewState
   );
+  const explorerView = useSyncExternalStore(
+    subscribeExplorerView,
+    getExplorerViewState,
+    getExplorerViewState
+  );
+  const selectedItemKey = WindoesApp.state.use((s) => s.explorer.selectedItemKey);
+  const deletePath = deletablePath(explorerView, selectedItemKey);
+
+  // The same command as the folder view's right-click Delete.
+  function deleteSelected() {
+    WindoesApp.events.explorerInteraction.emit({ type: 'delete', selectedPath: deletePath });
+  }
 
   return (
     <>
@@ -56,6 +72,27 @@ export default function MyComputerToolbar() {
         <button className="tb-btn" id="explorerUndoBtn" disabled>
           <span className="tb-icon tb-icon-undo"></span>
           Undo
+        </button>
+        <div className="tb-sep"></div>
+        <button
+          className="tb-btn"
+          id="explorerDeleteBtn"
+          disabled={!deletePath}
+          onClick={deleteSelected}
+        >
+          <span className="tb-icon tb-icon-delete"></span>
+          Delete
+        </button>
+        <button className="tb-btn" id="explorerPropertiesBtn" disabled>
+          <span className="tb-icon tb-icon-properties"></span>
+          Properties
+        </button>
+        <button className="tb-btn" id="explorerViewsBtn" disabled>
+          <span className="tb-icon-row">
+            <span className="tb-icon tb-icon-views"></span>
+            <span className="tb-drop-arrow" aria-hidden="true"></span>
+          </span>
+          Views
         </button>
       </div>
       <div className="address-row">
