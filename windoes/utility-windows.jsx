@@ -147,13 +147,15 @@ WindoesApp.WindowManager.register('myComputer', {
   hasChrome: true,
 });
 
-function openMyComputer() {
+// Open My Computer at `startPath` (a VirtualFS folder such as
+// '/C:/My Documents'), or at its top level, with a fresh history.
+function openMyComputer(startPath = null) {
   openWindowBoilerplate('myComputer');
 
   initFS()
     .then(() => {
       resetNavigationState();
-      navigateTo(null);
+      navigateTo(startPath);
     })
     .catch((error) => {
       WindoesApp.state.dispatch({
