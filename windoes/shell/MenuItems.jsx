@@ -27,18 +27,44 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
 
   const isArrow = Boolean(item.submenu);
   const className = `${family.itemBase}${isArrow ? ` ${family.itemBase}-arrow` : ''}`;
-  const icon = item.app ? (
-    <span
-      className={family.iconBase}
-      style={appIconStyle(item.app, family.iconSize)}
-      aria-hidden={true}
-    ></span>
-  ) : (
-    <span
-      className={`${family.iconBase} ${family.iconBase}-${item.icon}`}
-      aria-hidden={true}
-    ></span>
-  );
+  let icon;
+  if (item.disabled) {
+    // An empty icon slot keeps the label in line with its neighbours.
+    icon = <span className={family.iconBase} aria-hidden={true}></span>;
+  } else if (item.app) {
+    icon = (
+      <span
+        className={family.iconBase}
+        style={appIconStyle(item.app, family.iconSize)}
+        aria-hidden={true}
+      ></span>
+    );
+  } else {
+    icon = (
+      <span
+        className={`${family.iconBase} ${family.iconBase}-${item.icon}`}
+        aria-hidden={true}
+      ></span>
+    );
+  }
+
+  if (item.disabled) {
+    // `aria-disabled`, not `disabled`, so the row still takes keyboard focus
+    // as a greyed 98 menu row does; it has no click action.
+    return (
+      <button
+        type="button"
+        role="menuitem"
+        className={className}
+        id={item.id}
+        aria-disabled="true"
+        onMouseEnter={() => onHover(keep)}
+      >
+        {icon}
+        {item.label}
+      </button>
+    );
+  }
 
   if (isArrow) {
     return (

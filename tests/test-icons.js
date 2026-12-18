@@ -11,7 +11,7 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 
@@ -89,16 +89,48 @@ async function runTests() {
     console.log('\nTest 2: Start menu');
     await page.click('#startButton');
     await page.waitForTimeout(300);
-    await assertNatural(page, '#menuWindoesUpdate .menu-icon', 32);
-    await assertNatural(page, '#menuPrograms .menu-icon', 32);
-    await assertNatural(page, '#menuHelp .menu-icon', 32);
-    await assertNatural(page, '#menuRun .menu-icon', 32);
-    await assertNatural(page, '#menuShutdown .menu-icon', 32);
+    for (const id of [
+      'menuWindoesUpdate',
+      'menuPrograms',
+      'menuDocuments',
+      'menuSettings',
+      'menuFind',
+      'menuHelp',
+      'menuRun',
+      'menuShutdown',
+    ]) {
+      await assertNatural(page, `#${id} .menu-icon`, 32);
+    }
     await page.hover('#menuPrograms');
     await page.waitForSelector('#programsSubmenu.open');
     await assertNatural(page, '#subIE .submenu-icon', 16);
     await assertNatural(page, '#subGames .submenu-icon', 16);
     await assertNatural(page, '#subExplorer .submenu-icon', 16);
+    // Documents, Settings and Find: crisp 16 px icons, and a 1x capture of each
+    // panel holds only the 16 icon colours and the button light.
+    const MENU_COLOURS = [
+      ...['000000', '800000', '008000', '808000', '000080', '800080', '008080', 'c0c0c0'],
+      ...['808080', 'ff0000', '00ff00', 'ffff00', '0000ff', 'ff00ff', '00ffff', 'ffffff'],
+      'dfdfdf',
+    ];
+    for (const [rootId, panelId, itemIds] of [
+      ['menuDocuments', 'documentsSubmenu', ['subMyDocuments']],
+      [
+        'menuSettings',
+        'settingsSubmenu',
+        ['subControlPanel', 'subPrinters', 'subTaskbar', 'subFolderOptions'],
+      ],
+      ['menuFind', 'findSubmenu', ['subFindFiles', 'subFindInternet']],
+    ]) {
+      await page.click(`#${rootId}`);
+      await page.waitForSelector(`#${panelId}.open`);
+      for (const itemId of itemIds) await assertNatural(page, `#${itemId} .submenu-icon`, 16);
+      const box = await (await page.$(`#${panelId}`)).boundingBox();
+      const other = Object.keys(await captureColours(page, box)).filter(
+        (c) => !MENU_COLOURS.includes(c)
+      );
+      assert(other.length === 0, `#${panelId} uses palette colours only (others: ${other})`);
+    }
     await page.mouse.click(760, 40);
     await page.waitForTimeout(200);
 
