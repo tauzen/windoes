@@ -55,7 +55,6 @@
 /* A message keeps the line breaks in its text and wraps long lines. Lines
    are 13 px apart, as in Windows 98. */
 .dialog-text {
-  font-size: 11px;
   line-height: 13px;
   flex: 1;
   white-space: pre-line;
@@ -176,7 +175,6 @@
   padding: 8px 10px 6px;
 }
 .file-chooser-look-label {
-  font-size: 11px;
   white-space: nowrap;
 }
 .file-chooser-location {
@@ -187,7 +185,6 @@
   box-shadow: var(--edge-field);
   background: var(--window);
   padding: 2px 8px;
-  font-size: 11px;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -244,7 +241,6 @@
   align-items: center;
   gap: 6px;
   padding: 2px 4px;
-  font-size: 11px;
   cursor: default;
 }
 .file-chooser-item.selected {
@@ -282,7 +278,6 @@
 }
 .file-chooser-empty {
   color: var(--button-shadow);
-  font-size: 11px;
   padding: 20px;
   text-align: center;
 }
@@ -298,7 +293,6 @@
   gap: 8px;
 }
 .file-chooser-row label {
-  font-size: 11px;
   white-space: nowrap;
   width: 70px;
 }
@@ -320,7 +314,6 @@
   box-shadow: var(--edge-field);
   background: var(--window);
   padding: 2px 8px;
-  font-size: 11px;
 }
 /* Focused, as a 98 drop-down list: the chosen type is highlighted. */
 .file-chooser-filetype:focus {
@@ -336,7 +329,6 @@
 }
 .file-chooser-error {
   color: var(--error-text);
-  font-size: 11px;
   padding: 2px 0 0 78px;
 }
 
@@ -366,7 +358,6 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11px;
 }
 .shutdown-dialog .shutdown-computer-icon {
   width: 32px;
@@ -380,7 +371,6 @@
   gap: 6px;
 }
 .shutdown-dialog .shutdown-options label {
-  font-size: 11px;
   cursor: default;
   display: flex;
   align-items: center;

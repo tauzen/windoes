@@ -58,7 +58,6 @@
   color: inherit;
   min-height: 36px;
   padding: 2px 20px 2px 4px;
-  font-size: 11px;
   cursor: default;
   white-space: nowrap;
   position: relative;
@@ -174,7 +173,6 @@
   min-height: 20px;
   padding: 2px 20px 2px 4px;
   position: relative;
-  font-size: 11px;
   cursor: default;
   white-space: nowrap;
 }
@@ -259,7 +257,6 @@
   text-align: left;
   font: inherit;
   color: inherit;
-  font-size: 11px;
   cursor: default;
   white-space: nowrap;
 }

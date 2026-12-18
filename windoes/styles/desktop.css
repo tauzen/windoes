@@ -22,7 +22,6 @@
   height: 75px;
   text-align: center;
   color: var(--desktop-text);
-  font-size: 11px;
   user-select: none;
   cursor: default;
   touch-action: none;
