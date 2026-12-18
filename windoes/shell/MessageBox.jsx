@@ -5,7 +5,7 @@ import MessageBoxIcon from './MessageBoxIcon.jsx';
 
 // The shell message box: the `messageBox` store slice. Callers dispatch
 // MESSAGE_BOX_SHOW; OK and the close button dispatch MESSAGE_BOX_DISMISS.
-export default function ErrorDialog() {
+export default function MessageBox() {
   const box = WindoesApp.state.use((s) => s.messageBox);
 
   // Each MESSAGE_BOX_SHOW makes a new open slice, so each show beeps once.
@@ -19,18 +19,18 @@ export default function ErrorDialog() {
 
   return (
     <Dialog
-      id="errorDialog"
+      id="messageBox"
       open={box.open}
       boxClassName="message-box"
       title={box.title}
-      titleId="errorDialogTitle"
-      closeId="errorCloseBtn"
+      titleId="messageBoxTitle"
+      closeId="messageBoxCloseBtn"
       onClose={hide}
-      buttons={[{ id: 'errorOkBtn', label: 'OK', onClick: hide, isDefault: true }]}
+      buttons={[{ id: 'messageBoxOkBtn', label: 'OK', onClick: hide, isDefault: true }]}
     >
       <div className="dialog-body">
-        <MessageBoxIcon name={box.icon} id="errorDialogIcon" />
-        <div className="dialog-text" id="errorDialogText">
+        <MessageBoxIcon name={box.icon} id="messageBoxIcon" />
+        <div className="dialog-text" id="messageBoxText">
           {box.text}
         </div>
       </div>

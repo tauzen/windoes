@@ -271,7 +271,7 @@ try {
       await page.mouse.up();
       await settle();
     }
-    await page.click('#errorOkBtn');
+    await page.click('#messageBoxOkBtn');
     await settle();
   }
 

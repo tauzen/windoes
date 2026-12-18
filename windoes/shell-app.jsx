@@ -7,7 +7,7 @@ import StartMenu from './shell/StartMenu.jsx';
 import ShutDown from './shell/ShutDown.jsx';
 import DesktopContextMenu from './shell/DesktopContextMenu.jsx';
 import RunDialog from './shell/RunDialog.jsx';
-import ErrorDialog from './shell/ErrorDialog.jsx';
+import MessageBox from './shell/MessageBox.jsx';
 import NotepadShortcuts from './shell/NotepadShortcuts.jsx';
 import FileChooserDialog from './shell/FileChooserDialog.jsx';
 import ExplorerContextMenu from './shell/ExplorerContextMenu.jsx';
@@ -29,7 +29,7 @@ export default function ShellApp() {
       <ShutDown />
       <DesktopContextMenu position={desktopMenuAt} onClose={() => setDesktopMenuAt(null)} />
       <RunDialog />
-      <ErrorDialog />
+      <MessageBox />
       <NotepadShortcuts />
       <FileChooserDialog />
       <ExplorerContextMenu />

@@ -29,7 +29,7 @@
 
 /**
  * @typedef {Object} MessageBoxState
- * The one shell message box, drawn by `shell/ErrorDialog.jsx`.
+ * The one shell message box, drawn by `shell/MessageBox.jsx`.
  * @property {boolean} open
  * @property {string} title
  * @property {string} text

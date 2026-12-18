@@ -993,10 +993,10 @@ async function runTests() {
     await page.waitForTimeout(150);
 
     const favoritesDialogState = await page.evaluate(() => {
-      const dialog = document.getElementById('errorDialog');
+      const dialog = document.getElementById('messageBox');
       return {
         open: dialog?.classList.contains('active') || false,
-        title: document.getElementById('errorDialogTitle')?.textContent || '',
+        title: document.getElementById('messageBoxTitle')?.textContent || '',
       };
     });
 
@@ -1007,7 +1007,7 @@ async function runTests() {
       `Favorites dialog title is descriptive (got: ${favoritesDialogState.title})`
     );
 
-    await page.click('#errorOkBtn');
+    await page.click('#messageBoxOkBtn');
     await page.waitForTimeout(100);
 
     const alertCountAfterFavorites = nativeAlertCount;
@@ -1016,10 +1016,10 @@ async function runTests() {
     await page.waitForTimeout(150);
 
     const historyDialogState = await page.evaluate(() => {
-      const dialog = document.getElementById('errorDialog');
+      const dialog = document.getElementById('messageBox');
       return {
         open: dialog?.classList.contains('active') || false,
-        title: document.getElementById('errorDialogTitle')?.textContent || '',
+        title: document.getElementById('messageBoxTitle')?.textContent || '',
       };
     });
 
@@ -1033,7 +1033,7 @@ async function runTests() {
       `History dialog title is descriptive (got: ${historyDialogState.title})`
     );
 
-    await page.click('#errorOkBtn');
+    await page.click('#messageBoxOkBtn');
     await page.waitForTimeout(100);
 
     // ── Test 26: Dialog focus trap + focus restore across Run/Error/Notepad/Shutdown ─
@@ -1098,13 +1098,13 @@ async function runTests() {
     await page.click('#favoritesBtn');
     await page.waitForTimeout(120);
 
-    const errorDialogOpenState = await page.evaluate(() => ({
+    const messageBoxOpenState = await page.evaluate(() => ({
       activeId: document.activeElement?.id || '',
-      isOpen: document.getElementById('errorDialog')?.classList.contains('active') || false,
+      isOpen: document.getElementById('messageBox')?.classList.contains('active') || false,
     }));
-    assert(errorDialogOpenState.isOpen, 'Error dialog opens');
+    assert(messageBoxOpenState.isOpen, 'Error dialog opens');
     assert(
-      errorDialogOpenState.activeId === 'errorOkBtn',
+      messageBoxOpenState.activeId === 'messageBoxOkBtn',
       'Error dialog initially focuses OK button'
     );
 
@@ -1112,9 +1112,9 @@ async function runTests() {
     await page.keyboard.press('Tab');
 
     const errorLoopFocusId = await page.evaluate(() => document.activeElement?.id || '');
-    assert(errorLoopFocusId === 'errorOkBtn', 'Error dialog traps Tab focus within dialog');
+    assert(errorLoopFocusId === 'messageBoxOkBtn', 'Error dialog traps Tab focus within dialog');
 
-    await page.click('#errorOkBtn');
+    await page.click('#messageBoxOkBtn');
     await page.waitForTimeout(100);
 
     const errorRestoreFocusId = await page.evaluate(() => document.activeElement?.id || '');
@@ -1220,7 +1220,7 @@ async function runTests() {
       const selectors = {
         desktopIconGraphic: '.desktop-icons .icon .icon-graphic',
         runDialogIcon: '#runDialog .dialog-icon',
-        errorDialogIcon: '#errorDialogIcon',
+        messageBoxIcon: '#messageBoxIcon',
         titlebarLogo: '#ieWindow .app-title-logo',
         taskbarWindowIcon: '#taskButton .task-icon',
       };
