@@ -47,7 +47,7 @@ Third wave from `spec/quality/2026-12-3.md`, file-disjoint:
 
 Later: access-key underlines (finding 14), after F081, because both edit the menu config; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
-## PARKED
+Later: the My Computer opener takes a start folder, so Start > Documents > My Documents stops navigating Explorer from `StartMenu.jsx` (after F080 and F081, which edit the Explorer and Start menu files); access-key underlines (finding 14), after F081, because both edit the menu config; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
 - Menu slide and window zoom animations (finding 19): low gain at the 800x600 reference.
 - The Explorer Web view left pane (finding 20): the largest change on the list for medium gain.
