@@ -73,8 +73,9 @@ async function run() {
 
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
 
-    // The Start menu sits on the taskbar, and a Games submenu clamped by a short
-    // viewport stays above it, in the desktop and the touch (<700px) layout.
+    // The Start menu sits on the taskbar, and Programs and Games stay above it,
+    // in the desktop and the touch (<700px) layout. At 800x600 Games has room,
+    // so its first item is level with the Games item that opens it.
     for (const viewport of [
       { width: 800, height: 600 },
       { width: 800, height: 110 },
@@ -94,12 +95,25 @@ async function run() {
         return {
           taskbarTop: rect('.taskbar').top,
           menuBottom: rect('#startMenu').bottom,
+          programsBottom: rect('#programsSubmenu').bottom,
           gamesBottom: rect('#gamesSubmenu').bottom,
+          gamesItemTop: rect('#subGames').top,
+          gamesFirstTop: rect('#gamesSubmenu [role="menuitem"]').top,
         };
       });
       const size = `${viewport.width}x${viewport.height}`;
       assert.equal(edges.menuBottom, edges.taskbarTop, `${size}: Start menu meets the taskbar`);
+      assert.ok(
+        edges.programsBottom <= edges.taskbarTop,
+        `${size}: Programs stays above the taskbar`
+      );
       assert.ok(edges.gamesBottom <= edges.taskbarTop, `${size}: Games stays above the taskbar`);
+      if (size === '800x600') {
+        assert.ok(
+          Math.abs(edges.gamesFirstTop - edges.gamesItemTop) <= 1,
+          `${size}: Games opens level with its item (${edges.gamesFirstTop} vs ${edges.gamesItemTop})`
+        );
+      }
       await sized.close();
     }
     console.log('Start menu: sits on the taskbar in desktop and touch layouts');
