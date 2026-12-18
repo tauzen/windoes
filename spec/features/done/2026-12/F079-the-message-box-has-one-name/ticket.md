@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-18
+landed: 2026-12-18
 ---
 
 # F079 · The message box has one name
