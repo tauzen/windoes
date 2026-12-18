@@ -17,17 +17,14 @@ All notable changes to this project are documented in this file.
   greyed out.
 - A Start submenu opens with its first item level with the item that opens it,
   as in Windows 98, and still stays above the taskbar.
-- The size grip sits only in the bottom-right corner of a window's status bar,
-  as in Windows 98. Windows without a status bar, such as Notepad, no longer
-  draw a grip over their content; dragging the frame's bottom-right corner
-  still resizes them.
 - Internet Explorer's address field has a drop button that lists the pages
   visited in this window; choosing one opens it. The Go button shows an arrow,
   and the status bar has the four IE5 panels.
-- Resizable windows show the Windows 98 size grip in the bottom-right corner,
-  drawn in the shell palette on every browser, instead of the browser's own
-  resizer; drag it to resize the window, by mouse or touch. Maximised and
-  fixed-size windows show no grip.
+- Resizable windows no longer use the browser's own resizer. A window with a
+  status bar shows the Windows 98 size grip at the bottom-right corner of that
+  bar, drawn in the shell palette on every browser; a window without one, such
+  as Notepad, draws no grip, and its frame's bottom-right corner resizes it.
+  Drag by mouse or touch. Maximised and fixed-size windows cannot be resized.
 - A Start menu submenu with no room on the right opens to the left, as
   right-click submenus already did, and every submenu stays above the taskbar.
 - In My Computer and Explorer folders a click selects one item as in Windows
