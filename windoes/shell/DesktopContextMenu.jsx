@@ -4,28 +4,29 @@ import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
 import { productText } from './product-text.js';
 
 const ITEMS = [
-  { label: 'Arrange Icons', action: 'arrange' },
-  { label: 'Line Up Icons', action: 'lineup' },
+  { label: 'Arrange &Icons', action: 'arrange' },
+  { label: 'Line &Up Icons', action: 'lineup' },
   MENU_SEPARATOR,
-  { label: 'Refresh', action: 'refresh' },
+  { label: 'R&efresh', action: 'refresh' },
   MENU_SEPARATOR,
-  { label: 'Paste', action: 'paste', disabled: true },
-  { label: 'Paste Shortcut', action: 'paste-shortcut', disabled: true },
+  { label: '&Paste', action: 'paste', disabled: true },
+  { label: 'Paste &Shortcut', action: 'paste-shortcut', disabled: true },
   MENU_SEPARATOR,
   {
-    label: 'New',
+    label: 'Ne&w',
     action: 'new',
     submenu: {
       id: 'desktopNewSubmenu',
       items: [
-        { label: 'Folder', action: 'new-folder', disabled: true },
+        { label: '&Folder', action: 'new-folder', disabled: true },
         MENU_SEPARATOR,
+        // A document type has no access letter, as in 98.
         { label: 'Text Document', action: 'new-text-document' },
       ],
     },
   },
   MENU_SEPARATOR,
-  { label: 'Properties', action: 'properties' },
+  { label: 'P&roperties', action: 'properties' },
 ];
 
 /**

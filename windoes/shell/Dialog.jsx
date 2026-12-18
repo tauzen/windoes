@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import AccessLabel, { accessKeyOf } from './AccessLabel.jsx';
 import { useDialogFocus } from './dialog-focus.js';
 
 // The frame every shell dialog shares: overlay, caption, close button, focus
@@ -6,6 +7,50 @@ import { useDialogFocus } from './dialog-focus.js';
 //
 // `buttons` is a list of `{ id, label, onClick, isDefault }`. The default
 // button takes initial focus unless `initialFocusRef` names another control.
+//
+// A body label is a `DialogLabel`: its access letter, marked with `&`, draws
+// underlined. As in 98, Alt and the letter, or the letter alone when focus is
+// not in a text field, focuses the label's control; a radio button is chosen
+// too.
+
+function isTextField(element) {
+  return (
+    element instanceof HTMLTextAreaElement ||
+    (element instanceof HTMLInputElement && element.type === 'text')
+  );
+}
+
+/** The control of the dialog label whose access letter `event` types, if any. */
+function accessKeyControl(event, box) {
+  if (event.ctrlKey || event.metaKey || (!event.altKey && isTextField(event.target))) return null;
+  // With Alt, some layouts change `key` (Alt+O types `ø` on a Mac); `code` keeps the letter.
+  const letter = (
+    event.altKey && /^Key[A-Z]$/.test(event.code) ? event.code.slice(3) : event.key
+  ).toLowerCase();
+  if (letter.length !== 1) return null;
+  const label = [...box.querySelectorAll('label[data-access-key]')].find(
+    (element) => element.dataset.accessKey === letter
+  );
+  return label ? (label.control ?? document.getElementById(label.htmlFor)) : null;
+}
+
+/**
+ * A dialog body label with an access letter.
+ *
+ * @param {object} props
+ * @param {string} props.label - Label text with its `&` mark, for example '&Open:'.
+ * @param {import('react').ReactNode} [props.children] - Content that replaces the
+ *   plain label text, for a label that wraps its control; it draws the text
+ *   with `AccessLabel` itself.
+ */
+export function DialogLabel({ label, children, ...props }) {
+  return (
+    <label {...props} data-access-key={accessKeyOf(label)}>
+      {children ?? <AccessLabel label={label} />}
+    </label>
+  );
+}
+
 export default function Dialog({
   id,
   open,
@@ -39,7 +84,15 @@ export default function Dialog({
       <div
         ref={boxRef}
         className={['dialog-box', boxClassName].filter(Boolean).join(' ')}
-        onKeyDown={onKeyDown}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          if (event.defaultPrevented) return;
+          const control = accessKeyControl(event, event.currentTarget);
+          if (!control) return;
+          event.preventDefault();
+          control.focus();
+          if (control instanceof HTMLInputElement && control.type === 'radio') control.click();
+        }}
       >
         <div className="dialog-titlebar">
           <span id={titleId}>{title}</span>

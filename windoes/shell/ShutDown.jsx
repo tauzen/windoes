@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { appById } from '../apps.js';
-import Dialog from './Dialog.jsx';
+import AccessLabel from './AccessLabel.jsx';
+import Dialog, { DialogLabel } from './Dialog.jsx';
 
 // The Shut Down dialog's radio options, in 98 order.
 const SHUTDOWN_OPTIONS = [
-  { value: 'shutdown', label: 'Shut down' },
-  { value: 'restart', label: 'Restart' },
-  { value: 'msdos', label: 'Restart in MS-DOS mode' },
+  { value: 'shutdown', label: '&Shut down' },
+  { value: 'restart', label: '&Restart' },
+  { value: 'msdos', label: 'Restart in &MS-DOS mode' },
 ];
 
 function closeDialog() {
@@ -77,7 +78,7 @@ export default function ShutDown() {
           </div>
           <div className="shutdown-options">
             {SHUTDOWN_OPTIONS.map(({ value, label }) => (
-              <label key={value}>
+              <DialogLabel key={value} label={label}>
                 <input
                   type="radio"
                   name="shutdownOption"
@@ -85,8 +86,10 @@ export default function ShutDown() {
                   checked={shutdownOption === value}
                   onChange={() => setShutdownOption(value)}
                 />
-                <span className="shutdown-option-label">{label}</span>
-              </label>
+                <span className="shutdown-option-label">
+                  <AccessLabel label={label} />
+                </span>
+              </DialogLabel>
             ))}
           </div>
         </div>

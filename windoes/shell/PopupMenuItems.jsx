@@ -2,8 +2,10 @@
 // the taskbar window menu and the window menu-bar dropdowns. Each menu lists
 // its items as data:
 //
-//   [{ label: 'Refresh', action: 'refresh' }, MENU_SEPARATOR, { label: 'Paste', disabled: true }]
+//   [{ label: '&Refresh', action: 'refresh' }, MENU_SEPARATOR, { label: '&Paste', disabled: true }]
 //
+// `&` marks the item's access letter (`AccessLabel.jsx`); while the menu is
+// open, that letter chooses the item.
 // `action` becomes the item's `data-action`. `isDefault` draws the item bold.
 // An item with `submenu: { id, items }` draws the cascade mark and opens a nested
 // list: on click or Right at once, on hover after the menu show delay. Left in
@@ -13,6 +15,7 @@
 // (`placeSubmenu`, the rule the Start menu submenus share).
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import AccessLabel, { accessKeyOf } from './AccessLabel.jsx';
 import { placeSubmenu, useMenuHoverDelay } from './popup-menu.js';
 
 export const MENU_SEPARATOR = Object.freeze({ separator: true });
@@ -96,10 +99,16 @@ function MenuBranch({ item, onSelect }) {
         aria-expanded={expanded}
         className={itemClass(item)}
         data-action={item.action}
+        data-access-key={accessKeyOf(item.label)}
         disabled={item.disabled}
-        onClick={openNow}
+        onClick={(event) => {
+          // A click from the keyboard (Enter, or the item's letter) has no
+          // pointer press (`detail` 0) and moves focus into the nested list.
+          if (event.detail === 0) focusFirstRef.current = true;
+          openNow();
+        }}
       >
-        {item.label}
+        <AccessLabel label={item.label} />
       </button>
       <div
         ref={panelRef}
@@ -136,10 +145,11 @@ export default function PopupMenuItems({ items, onSelect }) {
         role="menuitem"
         className={itemClass(item)}
         data-action={item.action}
+        data-access-key={accessKeyOf(item.label)}
         disabled={item.disabled}
         onClick={() => onSelect(item)}
       >
-        {item.label}
+        <AccessLabel label={item.label} />
       </button>
     );
   });

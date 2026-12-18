@@ -5,6 +5,8 @@
 // item that opens a nested panel), or `{ separator: true }`. A `submenu` has
 // the pop-up menu shape `{ id, items }`, plus the Start menu fields below; its
 // `id` is the panel's element id and the arrow item's `aria-controls`.
+// `&` in a label marks its access letter (`AccessLabel.jsx`). Shortcuts, such
+// as the app items, have none, as in 98; their first letter chooses them.
 // A greyed entry that does nothing, such as the empty recent-documents list,
 // has `disabled: true` and neither icon nor action.
 // An item names its icon with `app` (the image comes from the app table in
@@ -101,20 +103,20 @@ const SETTINGS_SUBMENU = {
     {
       id: 'subControlPanel',
       icon: 'control-panel',
-      label: 'Control Panel',
+      label: '&Control Panel',
       action: notAvailable('Control Panel'),
     },
-    { id: 'subPrinters', icon: 'printers', label: 'Printers', action: notAvailable('Printers') },
+    { id: 'subPrinters', icon: 'printers', label: '&Printers', action: notAvailable('Printers') },
     {
       id: 'subTaskbar',
       icon: 'taskbar',
-      label: 'Taskbar & Start Menu...',
+      label: '&Taskbar && Start Menu...',
       action: notAvailable('Taskbar & Start Menu'),
     },
     {
       id: 'subFolderOptions',
       icon: 'folder-options',
-      label: 'Folder Options...',
+      label: '&Folder Options...',
       action: notAvailable('Folder Options'),
     },
   ],
@@ -131,13 +133,13 @@ const FIND_SUBMENU = {
     {
       id: 'subFindFiles',
       icon: 'find-files',
-      label: 'Files or Folders...',
+      label: '&Files or Folders...',
       action: notAvailable('Find Files or Folders'),
     },
     {
       id: 'subFindInternet',
       app: 'internetExplorer',
-      label: 'On the Internet...',
+      label: 'On the &Internet...',
       action: { kind: 'launch', app: 'internetExplorer' },
     },
   ],
@@ -152,17 +154,17 @@ export const ROOT_ITEMS = [
     action: { kind: 'launch', app: 'internetExplorer' },
   },
   { separator: true },
-  { id: 'menuPrograms', icon: 'programs', label: 'Programs', submenu: PROGRAMS_SUBMENU },
-  { id: 'menuDocuments', icon: 'documents', label: 'Documents', submenu: DOCUMENTS_SUBMENU },
-  { id: 'menuSettings', icon: 'settings', label: 'Settings', submenu: SETTINGS_SUBMENU },
-  { id: 'menuFind', icon: 'find', label: 'Find', submenu: FIND_SUBMENU },
-  { id: 'menuHelp', icon: 'help', label: 'Help', action: { kind: 'help' } },
-  { id: 'menuRun', icon: 'run', label: 'Run...', action: { kind: 'run' } },
+  { id: 'menuPrograms', icon: 'programs', label: '&Programs', submenu: PROGRAMS_SUBMENU },
+  { id: 'menuDocuments', icon: 'documents', label: '&Documents', submenu: DOCUMENTS_SUBMENU },
+  { id: 'menuSettings', icon: 'settings', label: '&Settings', submenu: SETTINGS_SUBMENU },
+  { id: 'menuFind', icon: 'find', label: '&Find', submenu: FIND_SUBMENU },
+  { id: 'menuHelp', icon: 'help', label: '&Help', action: { kind: 'help' } },
+  { id: 'menuRun', icon: 'run', label: '&Run...', action: { kind: 'run' } },
   { separator: true },
   {
     id: 'menuShutdown',
     icon: 'shutdown',
-    label: 'Shut Down...',
+    label: 'Sh&ut Down...',
     action: { kind: 'shutdown' },
   },
 ];

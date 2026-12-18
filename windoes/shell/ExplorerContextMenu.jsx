@@ -5,9 +5,9 @@ import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
 
 // HTML documents get Open (in Internet Explorer) plus an Open With submenu.
 const HTML_FILE_ITEMS = [
-  { label: 'Open', action: 'open', isDefault: true },
+  { label: '&Open', action: 'open', isDefault: true },
   {
-    label: 'Open With',
+    label: 'Open Wit&h',
     action: 'open-with',
     submenu: {
       id: 'explorerOpenWithSubmenu',
@@ -28,10 +28,10 @@ export default function ExplorerContextMenu() {
   const isHtmlFile = explorerState.selectedType === 'file' && isHtmlFilePath(selectedPath);
   const items = [
     ...(isHtmlFile ? HTML_FILE_ITEMS : []),
-    { label: 'New Folder', action: 'new-folder' },
+    { label: '&New Folder', action: 'new-folder' },
     MENU_SEPARATOR,
-    { label: 'Rename', action: 'rename', disabled: !canModify },
-    { label: 'Delete', action: 'delete', disabled: !canModify },
+    { label: 'Rena&me', action: 'rename', disabled: !canModify },
+    { label: '&Delete', action: 'delete', disabled: !canModify },
   ];
 
   function closeMenu() {

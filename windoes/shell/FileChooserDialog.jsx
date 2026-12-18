@@ -17,7 +17,7 @@ import { VirtualFS, basename, normalizePath, parentPath } from '../virtual-fs.js
 import { once } from '../once.mjs';
 import { describeFsError } from '../fs-errors.mjs';
 import { isHtmlFilePath } from '../browser-url.mjs';
-import Dialog from './Dialog.jsx';
+import Dialog, { DialogLabel } from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 
 // Top of the navigable tree. The VirtualFS root ('/') only holds the C: drive,
@@ -467,7 +467,7 @@ export default function FileChooserDialog() {
 
         <div className="file-chooser-fields">
           <div className="file-chooser-row">
-            <label htmlFor="fileChooserNameInput">File name:</label>
+            <DialogLabel htmlFor="fileChooserNameInput" label="File &name:" />
             <input
               ref={nameInputRef}
               type="text"
@@ -498,9 +498,22 @@ export default function FileChooserDialog() {
             </button>
           </div>
           <div className="file-chooser-row">
-            <label htmlFor="fileChooserFileType">Files of type:</label>
-            <span className="file-chooser-filetype" id="fileChooserFileType">
-              {filterLabel}
+            <DialogLabel
+              id="fileChooserFileTypeLabel"
+              htmlFor="fileChooserFileType"
+              label="Files of &type:"
+            />
+            {/* 98's read-only type list: it takes focus but has one type. */}
+            <span
+              className="file-chooser-filetype"
+              id="fileChooserFileType"
+              role="combobox"
+              aria-readonly="true"
+              aria-expanded="false"
+              aria-labelledby="fileChooserFileTypeLabel"
+              tabIndex={0}
+            >
+              <span className="file-chooser-filetype-text">{filterLabel}</span>
             </span>
             <button
               type="button"

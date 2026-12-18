@@ -149,3 +149,8 @@ body.busy,
 body.busy * {
   cursor: wait !important;
 }
+
+/* ── Access letter of a menu or dialog label (shell/AccessLabel.jsx) ── */
+.access-key {
+  text-decoration: underline;
+}

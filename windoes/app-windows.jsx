@@ -54,11 +54,11 @@ const appConfig = WindoesApp.WindowManager.register('app', {
     closeBtnId: 'appCloseBtn',
     style: 'left: clamp(110px, 15vw, 190px); top: 28px;',
     menubar: [
-      { label: 'File', items: [CLOSE_ITEM] },
-      { label: 'View', items: [{ label: 'Status Bar' }, { label: 'Refresh' }] },
+      { label: '&File', items: [CLOSE_ITEM] },
+      { label: '&View', items: [{ label: 'Status &Bar' }, { label: '&Refresh' }] },
       {
-        label: 'Help',
-        items: [{ label: 'Help Topics' }, MENU_SEPARATOR, aboutItem('Windoes')],
+        label: '&Help',
+        items: [{ label: '&Help Topics' }, MENU_SEPARATOR, aboutItem('Windoes')],
       },
     ],
     view: (

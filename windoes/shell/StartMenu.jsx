@@ -1,7 +1,7 @@
-import { createRef, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createRef, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { launchApp } from '../launch-helpers.js';
-import { placeSubmenu, useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
+import { accessKeyItem, placeSubmenu, useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
 import {
   ROOT_FAMILY,
@@ -162,6 +162,20 @@ export default function StartMenu({ startButtonRef }) {
     return true;
   }
 
+  // A letter key in a Start menu panel whose items are `items`: focus the item
+  // with that letter and, when no other item shares it, choose it. Returns
+  // whether the key was a letter of an item.
+  function chooseByAccessKey(event, items) {
+    const picked = accessKeyItem(event, items);
+    if (!picked) return false;
+    event.preventDefault();
+    picked.item.focus();
+    if (picked.choose && !openSubmenuFromArrow(picked.item.getAttribute('aria-controls'))) {
+      picked.item.click();
+    }
+    return true;
+  }
+
   // Roving keyboard navigation for the Start menu and its cascading submenus.
   // `panelKey` is the submenu key for a cascading panel, or null for the root
   // menu. Attached at the panel level so it sees keys from any focused item.
@@ -185,6 +199,8 @@ export default function StartMenu({ startButtonRef }) {
       return;
     }
 
+    if (chooseByAccessKey(event, items)) return;
+
     const controlsId = document.activeElement?.getAttribute?.('aria-controls');
 
     if (key === 'ArrowRight') {
@@ -206,9 +222,13 @@ export default function StartMenu({ startButtonRef }) {
     }
   }
 
-  // While the Start menu is open, Arrow keys on the Start button move focus into
-  // the menu (the button lives in the taskbar, outside the menu's keydown
-  // scope), and Escape closes it.
+  const onStartButtonLetter = useEffectEvent((event) =>
+    chooseByAccessKey(event, getMenuItems(startMenuRef.current))
+  );
+
+  // While the Start menu is open, Arrow keys and item letters on the Start
+  // button move focus into the menu (the button lives in the taskbar, outside
+  // the menu's keydown scope), and Escape closes it.
   useEffect(() => {
     const button = startButtonRef?.current;
     if (!button || !startMenuOpen) return undefined;
@@ -222,6 +242,8 @@ export default function StartMenu({ startButtonRef }) {
       } else if (e.key === 'Escape') {
         e.preventDefault();
         closeAllMenus();
+      } else {
+        onStartButtonLetter(e);
       }
     }
 

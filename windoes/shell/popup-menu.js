@@ -2,12 +2,13 @@
 // Explorer context menus, the taskbar window menu and the window menu-bar
 // dropdowns. While open, the menu stays inside the viewport, closes on a press
 // outside it (or a click into an embedded app's iframe), and takes Down, Up,
-// Home, End and Escape wherever focus is in the page. The Start menu shares the
-// close rules through `useMenuDismiss`, and every cascading submenu shares the
-// hover delay through `useMenuHoverDelay` and its place through `placeSubmenu`.
+// Home, End, Escape and the item letters wherever focus is in the page. The
+// Start menu shares the close rules through `useMenuDismiss` and the letters
+// through `accessKeyItem`, and every cascading submenu shares the hover delay
+// through `useMenuHoverDelay` and its place through `placeSubmenu`.
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import { nextRovingIndex } from './menu-keyboard.js';
+import { accessKeyTarget, nextRovingIndex } from './menu-keyboard.js';
 
 // Windows 98 `MenuShowDelay`: the pointer must rest this long before a
 // submenu opens, closes, or switches to another item's submenu.
@@ -68,6 +69,25 @@ export function placeSubmenu({ parent, panel, top, overlap = 0, leftward = false
     top: Math.min(Math.max(top, 0), floor - panel.height),
     flip,
   };
+}
+
+/**
+ * The item a letter keypress picks among `items`, by their `data-access-key`
+ * (see `accessKeyTarget`): `choose` is false when several items share the
+ * letter and the item only takes focus. Null for any other key.
+ *
+ * @param {KeyboardEvent | import('react').KeyboardEvent} event
+ * @param {HTMLElement[]} items - The menu's items, in order.
+ * @returns {{ item: HTMLElement, choose: boolean } | null}
+ */
+export function accessKeyItem(event, items) {
+  if (event.altKey || event.ctrlKey || event.metaKey) return null;
+  const target = accessKeyTarget(
+    event.key,
+    items.map((item) => item.dataset.accessKey ?? ''),
+    items.indexOf(/** @type {HTMLElement} */ (document.activeElement))
+  );
+  return target && { item: items[target.index], choose: target.choose };
 }
 
 const ITEM_SELECTOR = '[role="menuitem"]:not(:disabled)';
@@ -165,9 +185,18 @@ export function usePopupMenu({ open, x, y, onClose, getAnchors, focusFirst = fal
       const focusedMenu = document.activeElement?.closest?.('[role="menu"]');
       const items = menuItems(menu.contains(focusedMenu) ? focusedMenu : menu);
       const next = nextRovingIndex(event.key, items.indexOf(document.activeElement), items.length);
-      if (next === null) return;
+      if (next !== null) {
+        event.preventDefault();
+        items[next].focus();
+        return;
+      }
+      // A letter: focus its item, and choose it when no other item shares the
+      // letter. A submenu item opens its submenu with the first item focused.
+      const picked = accessKeyItem(event, items);
+      if (!picked) return;
       event.preventDefault();
-      items[next].focus();
+      picked.item.focus();
+      if (picked.choose) picked.item.click();
     }
     // The pointer and the keyboard share one highlight: moving over an item
     // focuses it. A menu that opens under a still pointer highlights nothing.

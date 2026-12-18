@@ -4,6 +4,7 @@
 // same components serve both the root menu and every nested submenu.
 
 import { appIconStyle } from '../apps.js';
+import AccessLabel, { accessKeyOf } from './AccessLabel.jsx';
 import { SUBMENU_FAMILY } from './start-menu-config.js';
 
 /**
@@ -61,7 +62,7 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
         onMouseEnter={() => onHover(keep)}
       >
         {icon}
-        {item.label}
+        <AccessLabel label={item.label} />
       </button>
     );
   }
@@ -77,11 +78,12 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
         aria-haspopup="menu"
         aria-controls={item.submenu.id}
         aria-expanded={expanded ? 'true' : 'false'}
+        data-access-key={accessKeyOf(item.label)}
         onMouseEnter={() => onHover(keep)}
         onClick={() => onOpen(keep)}
       >
         {icon}
-        {item.label}
+        <AccessLabel label={item.label} />
       </button>
     );
   }
@@ -92,11 +94,12 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
       role="menuitem"
       className={className}
       id={item.id}
+      data-access-key={accessKeyOf(item.label)}
       onMouseEnter={() => onHover(keep)}
       onClick={() => onSelect(item)}
     >
       {icon}
-      {item.label}
+      <AccessLabel label={item.label} />
     </button>
   );
 }
