@@ -2,7 +2,7 @@ import WindoesApp from '../app-state.js';
 import { appById, appIconStyle } from '../apps.js';
 import { renderIntoSync } from '../react-view.js';
 import WindowMenuBar from '../shell/WindowMenuBar.jsx';
-import { SizeGrip } from './size-grip.jsx';
+import { FrameResizeCorner, SizeGrip } from './size-grip.jsx';
 
 // A window template and its task button name their app with `app`: an app id
 // from `apps.js`, or a selector `(state) => appId` for a window that shows
@@ -95,9 +95,14 @@ function WindowShell({ windowId, template }) {
 
       {template.view !== undefined && <div className="view">{template.view}</div>}
 
-      {template.statusBar && <div className="status">{template.statusBar}</div>}
+      {template.statusBar && (
+        <div className="status">
+          {template.statusBar}
+          {isResizable(template) && <SizeGrip />}
+        </div>
+      )}
 
-      {isResizable(template) && <SizeGrip />}
+      {isResizable(template) && !template.statusBar && <FrameResizeCorner />}
     </>
   );
 }

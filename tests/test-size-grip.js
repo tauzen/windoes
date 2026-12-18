@@ -1,8 +1,10 @@
 /**
- * Playwright check of the Windows 98 size grip: a resizable window draws a
- * 12x12 grip in palette colours in its bottom-right corner, dragging the grip
- * resizes the window, the browser's own resizer is off on every window, and
- * windows that cannot resize, or are maximised, show no grip.
+ * Playwright check of the Windows 98 size grip: a resizable window with a
+ * status bar draws a 12x12 grip in palette colours in the bar's bottom-right
+ * corner; a resizable window without one draws no grip but resizes from its
+ * frame corner. Dragging either resizes the window, the browser's own resizer
+ * is off on every window, and windows that cannot resize, or are maximised,
+ * have no handle.
  */
 
 const path = require('path');
@@ -60,6 +62,21 @@ async function capturePixels(page, clip) {
 const tracker = createAssertTracker();
 const { assert } = tracker;
 
+// Drags from (x, y) by 50x40 and returns how much the window grew and moved.
+async function dragBy50x40(page, win, x, y) {
+  const before = await win.boundingBox();
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 25, y + 20, { steps: 3 });
+  await page.mouse.move(x + 50, y + 40, { steps: 3 });
+  await page.mouse.up();
+  const after = await win.boundingBox();
+  return {
+    grew: [after.width - before.width, after.height - before.height],
+    moved: after.x !== before.x || after.y !== before.y,
+  };
+}
+
 async function runTests() {
   const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
   const browser = await launchBrowser();
@@ -72,11 +89,14 @@ async function runTests() {
     await waitForBoot(page, baseUrl);
     await page.evaluate(() => {
       WindoesApp.open.notepad({ filePath: '/C:/My Documents/grip.txt', content: '' });
+      WindoesApp.open.internetExplorer();
       WindoesApp.open.minesweeper();
     });
     await page.waitForSelector('#notepadText');
+    await page.waitForSelector('#ieWindow .status');
     await page.evaluate(() => document.activeElement?.blur());
     const notepad = page.locator('section.window', { has: page.locator('#notepadText') });
+    const ie = page.locator('#ieWindow');
 
     console.log('\nTest 1: the browser resizer is off on every window');
     const resizers = await page.evaluate(() =>
@@ -86,16 +106,52 @@ async function runTests() {
     );
     assert(resizers.length === 0, `resize is none on every window (${JSON.stringify(resizers)})`);
 
-    console.log('\nTest 2: Notepad draws the 98 grip in palette colours');
+    console.log('\nTest 2: Notepad has no status bar, so it draws no grip');
     await notepad.evaluate((el) => WindoesApp.WindowManager.bringToFront(el.dataset.windowId));
-    const grip = notepad.locator(':scope > .size-grip');
-    assert((await grip.count()) === 1, 'Notepad has one size grip');
-    const gripBox = await grip.boundingBox();
+    assert((await notepad.locator('.size-grip').count()) === 0, 'Notepad has no size grip');
     const winBox = await notepad.boundingBox();
+    // Inside the 4 px frame the corner is the text area's field edge and
+    // white text area only: no face or shadow pixels from a grip.
+    const inner = await captureColours(page, {
+      x: winBox.x + winBox.width - 16,
+      y: winBox.y + winBox.height - 16,
+      width: 12,
+      height: 12,
+    });
+    const notField = Object.keys(inner).filter((c) => !['ffffff', 'dfdfdf'].includes(c));
+    assert(notField.length === 0, `the corner holds only the text area (${notField})`);
+
+    console.log("\nTest 3: dragging Notepad's frame corner by 50x40 grows it by 50x40");
+    const cornerX = winBox.x + winBox.width - 2;
+    const cornerY = winBox.y + winBox.height - 2;
+    const cornerCursor = await page.evaluate(
+      ({ x, y }) => getComputedStyle(document.elementFromPoint(x, y)).cursor,
+      { x: cornerX, y: cornerY }
+    );
+    assert(cornerCursor === 'nwse-resize', `the frame corner shows ${cornerCursor}`);
+    const notepadDrag = await dragBy50x40(page, notepad, cornerX, cornerY);
     assert(
-      gripBox.x + gripBox.width === winBox.x + winBox.width - 4 &&
-        gripBox.y + gripBox.height === winBox.y + winBox.height - 4,
-      'the grip sits inside the frame in the bottom-right corner'
+      notepadDrag.grew[0] === 50 && notepadDrag.grew[1] === 40,
+      `Notepad grew by ${notepadDrag.grew.join('x')}`
+    );
+    assert(!notepadDrag.moved, 'Notepad did not move');
+
+    console.log('\nTest 4: Internet Explorer draws the 98 grip in its status bar corner');
+    await ie.evaluate((el) => WindoesApp.WindowManager.bringToFront(el.dataset.windowId));
+    const grip = ie.locator(':scope > .status > .size-grip');
+    assert((await ie.locator('.size-grip').count()) === 1, 'IE has one size grip');
+    assert((await grip.count()) === 1, 'the grip is in the status bar');
+    const gripBox = await grip.boundingBox();
+    const statusBox = await ie.locator(':scope > .status').boundingBox();
+    assert(
+      gripBox.x + gripBox.width === statusBox.x + statusBox.width &&
+        gripBox.y + gripBox.height === statusBox.y + statusBox.height,
+      'the grip sits in the bottom-right corner of the status bar'
+    );
+    const lastPanel = await ie.locator('.ie-status-zone').boundingBox();
+    assert(
+      lastPanel.x + lastPanel.width <= gripBox.x,
+      'the last status panel leaves room for the grip'
     );
     const pixels = await capturePixels(page, gripBox);
     const expected = expectedGrip();
@@ -103,43 +159,46 @@ async function runTests() {
       JSON.stringify(pixels) === JSON.stringify(expected),
       `grip pixels match the 98 pattern\n${pixels.join('\n')}`
     );
+    const ieBox = await ie.boundingBox();
     const corner = {
-      x: winBox.x + winBox.width - 40,
-      y: winBox.y + winBox.height - 40,
+      x: ieBox.x + ieBox.width - 40,
+      y: ieBox.y + ieBox.height - 40,
       width: 40,
       height: 40,
     };
     const colours = Object.keys(await captureColours(page, corner));
     const offPalette = colours.filter((c) => !PALETTE.includes(c));
     assert(offPalette.length === 0, `the corner has only palette colours (${offPalette})`);
-
-    console.log('\nTest 3: dragging the grip by 50x40 grows the window by 50x40');
-    const before = await notepad.boundingBox();
-    const startX = gripBox.x + 6;
-    const startY = gripBox.y + 6;
-    await page.mouse.move(startX, startY);
-    await page.mouse.down();
-    await page.mouse.move(startX + 25, startY + 20, { steps: 3 });
-    await page.mouse.move(startX + 50, startY + 40, { steps: 3 });
-    await page.mouse.up();
-    const after = await notepad.boundingBox();
     assert(
-      after.width - before.width === 50 && after.height - before.height === 40,
-      `window grew by ${after.width - before.width}x${after.height - before.height}`
+      (await ie.locator('.frame-resize-corner').count()) === 0,
+      'IE has no frame corner handle besides the grip'
     );
-    assert(after.x === before.x && after.y === before.y, 'the window did not move');
 
-    console.log('\nTest 4: a window that cannot resize shows no grip');
-    const minesweeperGrips = await page.locator('#minesweeperWindow .size-grip').count();
-    assert(minesweeperGrips === 0, 'Minesweeper has no grip');
+    console.log("\nTest 5: dragging IE's grip by 50x40 grows it by 50x40");
+    const ieDrag = await dragBy50x40(page, ie, gripBox.x + 6, gripBox.y + 6);
+    assert(ieDrag.grew[0] === 50 && ieDrag.grew[1] === 40, `IE grew by ${ieDrag.grew.join('x')}`);
+    assert(!ieDrag.moved, 'IE did not move');
 
-    console.log('\nTest 5: a maximised window shows no grip');
-    await notepad.locator('.ctrl-max').click();
-    await page.waitForFunction(
-      (el) => el.classList.contains('maximized'),
-      await notepad.elementHandle()
+    console.log('\nTest 6: a window that cannot resize has no handle');
+    const minesweeperHandles = await page
+      .locator('#minesweeperWindow .size-grip, #minesweeperWindow .frame-resize-corner')
+      .count();
+    assert(minesweeperHandles === 0, 'Minesweeper has no grip and no frame corner');
+
+    console.log('\nTest 7: a maximised window has no handle');
+    for (const win of [ie, notepad]) {
+      await win.evaluate((el) => WindoesApp.WindowManager.bringToFront(el.dataset.windowId));
+      await win.locator('.ctrl-max').click();
+      await page.waitForFunction(
+        (el) => el.classList.contains('maximized'),
+        await win.elementHandle()
+      );
+    }
+    assert(!(await grip.isVisible()), 'the IE grip is hidden while maximised');
+    assert(
+      !(await notepad.locator('.frame-resize-corner').isVisible()),
+      'the Notepad frame corner is off while maximised'
     );
-    assert(!(await grip.isVisible()), 'the grip is hidden while maximised');
   } finally {
     await browser.close();
     server.close();

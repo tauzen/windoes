@@ -65,7 +65,9 @@ export function setupRegistrationListeners(manager, id, config, cleanups) {
     }
   }
 
-  const grip = config.el.querySelector(':scope > .size-grip');
+  const grip = config.el.querySelector(
+    ':scope > .frame-resize-corner, :scope > .status > .size-grip'
+  );
   if (grip) cleanups.push(makeResizable(grip, config.el, () => manager.bringToFront(id)));
 
   if (config.setup) {

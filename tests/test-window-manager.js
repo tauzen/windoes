@@ -1306,11 +1306,13 @@ async function runTests() {
     await page.waitForTimeout(400);
 
     const resizePolicyState = await page.evaluate(() => {
-      // A resizable window carries the size grip; the others carry none.
+      // A resizable window carries a resize handle; the others carry none.
       function getResizeMode(id) {
         const el = document.getElementById(id);
         if (!el) return 'missing';
-        return el.querySelector(':scope > .size-grip') ? 'grip' : 'none';
+        return el.querySelector(':scope > .frame-resize-corner, :scope > .status > .size-grip')
+          ? 'grip'
+          : 'none';
       }
 
       const notepadWindow = document.getElementById('notepadWindow');
