@@ -97,11 +97,11 @@ async function checkStartMenuCloses(page, outside) {
 }
 
 async function dialogText(page, open) {
-  const dialog = page.locator('#errorDialog');
+  const dialog = page.locator('#messageBox');
   await open();
   await dialog.waitFor({ state: 'visible' });
-  const text = await page.locator('#errorDialogText').textContent();
-  await page.click('#errorOkBtn');
+  const text = await page.locator('#messageBoxText').textContent();
+  await page.click('#messageBoxOkBtn');
   await dialog.waitFor({ state: 'hidden' });
   return text;
 }

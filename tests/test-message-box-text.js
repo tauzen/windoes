@@ -23,9 +23,9 @@ async function showError(page, title, firstWords) {
 }
 
 async function measure(page, text) {
-  await page.waitForSelector('#errorDialog.active');
+  await page.waitForSelector('#messageBox.active');
   return page.evaluate((text) => {
-    const el = document.getElementById('errorDialogText');
+    const el = document.getElementById('messageBoxText');
     const box = el.closest('.message-box').getBoundingClientRect();
     const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
     const node = el.firstChild;
@@ -46,7 +46,7 @@ async function measure(page, text) {
 }
 
 async function closeError(page) {
-  await page.click('#errorOkBtn');
+  await page.click('#messageBoxOkBtn');
   await page.waitForFunction(() => !window.WindoesApp.state.get().messageBox.open);
 }
 
@@ -94,9 +94,9 @@ async function run() {
         text: 'Abcdef ghijk\nBcdefg hijkl',
       })
     );
-    await page.waitForSelector('#errorDialog.active');
+    await page.waitForSelector('#messageBox.active');
     const clip = await page.evaluate(() => {
-      const r = document.getElementById('errorDialogText').getBoundingClientRect();
+      const r = document.getElementById('messageBoxText').getBoundingClientRect();
       return { x: r.left, y: r.top, width: r.width, height: r.height };
     });
     const [top1, top2] = await inkRowStarts(page, clip, '000000');

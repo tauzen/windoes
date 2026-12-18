@@ -2,7 +2,7 @@
 // Blue screen and random message-box timers
 // ══════════════════════════════════════════════
 // The blue screen is the `bsod` store slice, drawn by shell/BootScreens.jsx;
-// message boxes are the `messageBox` slice, drawn by shell/ErrorDialog.jsx.
+// message boxes are the `messageBox` slice, drawn by shell/MessageBox.jsx.
 // The timers themselves live in crash-timers.mjs; this module binds them to
 // the shell store. They start themselves when the store reports boot finished.
 import WindoesApp from './app-state.js';

@@ -94,7 +94,7 @@ Action types in use today, grouped by slice:
   `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **messageBox**: `MESSAGE_BOX_SHOW`, `MESSAGE_BOX_DISMISS`. Any code shows a
-  message box by dispatching `MESSAGE_BOX_SHOW`; `shell/ErrorDialog.jsx` draws
+  message box by dispatching `MESSAGE_BOX_SHOW`; `shell/MessageBox.jsx` draws
   it and beeps. Only the crash timers set `random`, and only closing a random
   box (or a blue screen) restarts them.
 - **windowMenu**: `WINDOW_MENU_OPEN`, `WINDOW_MENU_CLOSE`

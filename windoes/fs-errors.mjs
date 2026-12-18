@@ -1,5 +1,5 @@
 // Maps VirtualFS typed errors onto friendly, Windows-98-styled dialog content
-// so failed filesystem operations surface through the shared error-dialog UI
+// so failed filesystem operations surface through the shell message box
 // instead of being swallowed by a silent `catch`.
 //
 // Keyed on `error.name` (the VFS error classes set a stable `name`, and the
@@ -21,7 +21,7 @@ const FRIENDLY_BY_NAME = {
 };
 
 /**
- * Build error-dialog content (`{ title, text, icon }`) describing a failed
+ * Build message box content (`{ title, text, icon }`) describing a failed
  * filesystem operation. Pass an `action` phrase describing what was attempted
  * (e.g. `"delete 'Hello.txt'"`); the typed-error explanation is appended below.
  *
