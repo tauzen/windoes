@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-18
+landed: 2026-12-18
 ---
 
 # F082 · Menus and dialog labels underline their access keys
