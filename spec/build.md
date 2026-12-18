@@ -33,10 +33,11 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F082-menus-and-dialog-labels-underline-their-access-keys` (🟠 ACTIVE): Menus and dialog labels underline their access keys
+
 ## NEXT
 
-- Coordinator PR: the My Computer opener takes a start folder (follow-up from F081); `utility-windows.jsx` and `StartMenu.jsx`.
-- `F082-menus-and-dialog-labels-underline-their-access-keys` (PLANNED): after the opener PR merges, because it edits the window menus in `utility-windows.jsx`; it runs alone, because it touches every menu.
+- `F082-menus-and-dialog-labels-underline-their-access-keys`: runs alone, because it touches every menu and dialog label.
 
 Later: rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet. After that, a fresh quality pass ranks what is left.
 
