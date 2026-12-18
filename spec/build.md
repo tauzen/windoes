@@ -33,6 +33,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F081-the-start-menu-has-documents-settings-and-find` (🟠 ACTIVE): The Start menu has Documents, Settings and Find
 - `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟠 ACTIVE): The Explorer toolbar has Delete, Properties and Views
 
 ## NEXT
@@ -42,7 +43,9 @@ Third wave from `spec/quality/2026-12-3.md`, file-disjoint:
 - `F079-the-message-box-has-one-name`: the message box component, `shell-app.jsx`, `bsod.js` and reducer comments, the ADR and the three tests that read its ids.
 - `F080-the-explorer-toolbar-has-delete-properties-and-views`: `my-computer-toolbar.jsx`, `fs-explorer.jsx`, toolbar rules in `window.css`, new icon sources and a new test.
 
-Later: the Start menu items Documents, Settings and Find (finding 12), with a ticket that settles what each opens; access-key underlines (finding 14), after the Start menu items, because both edit the menu config; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
+- `F081-the-start-menu-has-documents-settings-and-find`: Start menu files in `windoes/shell/`, `menus.css`, new icon sources and the Start menu and icon tests.
+
+Later: access-key underlines (finding 14), after F081, because both edit the menu config; rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet.
 
 ## PARKED
 
