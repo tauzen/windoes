@@ -33,11 +33,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F083-rules-stop-restating-the-11-px-body-size` (🟠 ACTIVE): Rules stop restating the 11 px body size
+
 ## NEXT
 
-- `F082-menus-and-dialog-labels-underline-their-access-keys`: runs alone, because it touches every menu and dialog label.
+- `F083-rules-stop-restating-the-11-px-body-size`: runs alone, because it edits every stylesheet.
 
-Later: rules stop restating the 11 px body size (finding 8), alone, because it edits every stylesheet. After that, a fresh quality pass ranks what is left.
+After it: one changelog PR, then a fresh quality pass ranks what is left.
 
 ## PARKED
 
