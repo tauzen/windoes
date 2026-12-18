@@ -6,6 +6,21 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- The Start menu has Documents, Settings and Find between Programs and Help, in
+  the Windows 98 order, each with its own icon and a cascading submenu.
+  Documents > My Documents opens Explorer at `C:\My Documents`, and Find > On
+  the Internet... opens Internet Explorer. Control Panel, Printers, Taskbar &
+  Start Menu..., Folder Options... and Find Files or Folders... say they are
+  not available in this version of Windoes.
+- The My Computer and Explorer toolbar has Delete, Properties and Views after
+  Undo. Delete deletes the selected file or folder; Properties and Views are
+  greyed out.
+- A Start submenu opens with its first item level with the item that opens it,
+  as in Windows 98, and still stays above the taskbar.
+- The size grip sits only in the bottom-right corner of a window's status bar,
+  as in Windows 98. Windows without a status bar, such as Notepad, no longer
+  draw a grip over their content; dragging the frame's bottom-right corner
+  still resizes them.
 - Internet Explorer's address field has a drop button that lists the pages
   visited in this window; choosing one opens it. The Go button shows an arrow,
   and the status bar has the four IE5 panels.
