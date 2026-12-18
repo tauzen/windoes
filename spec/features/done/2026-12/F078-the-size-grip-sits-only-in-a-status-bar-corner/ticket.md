@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-15
+landed: 2026-12-18
 ---
 
 # F078 · The size grip sits only in a status bar corner

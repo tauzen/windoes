@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F078-the-size-grip-sits-only-in-a-status-bar-corner` (🟠 ACTIVE): The size grip sits only in a status bar corner
-
 ## NEXT
 
 Follow-ups found in the second wave's captures, file-disjoint:
@@ -53,6 +51,7 @@ Later, from `spec/quality/2026-12-3.md`, each after the files it needs are free:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F078-the-size-grip-sits-only-in-a-status-bar-corner` (🟢 PROVEN): The size grip sits only in a status bar corner; landed 2026-12-18
 - `F077-a-start-submenu-opens-level-with-the-item-that-opens-it` (🟢 PROVEN): A Start submenu opens level with the item that opens it; landed 2026-12-18
 - `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟢 PROVEN): The IE address bar is a Windows 98 combo with status panels; landed 2026-12-15
 - `F075-resizable-windows-show-a-windows-98-size-grip` (🟢 PROVEN): Resizable windows show a Windows 98 size grip; landed 2026-12-15
@@ -62,6 +61,5 @@ Later, from `spec/quality/2026-12-3.md`, each after the files it needs are free:
 - `F071-explorer-items-select-on-click-as-in-windows-98` (🟢 PROVEN): Explorer items select on click as in Windows 98; landed 2026-12-15
 - `F070-text-lines-use-the-windows-98-line-pitch` (🟢 PROVEN): Text lines use the Windows 98 line pitch; landed 2026-12-15
 - `F069-text-mode-colours-come-from-the-palette` (🟢 PROVEN): Text-mode colours come from the palette; landed 2026-12-15
-- `F068-the-busy-cursor-time-has-a-shell-name` (🟢 PROVEN): The busy cursor time has a shell name; landed 2026-12-15
-- 2026-12: 46 landed. spec/features/done/2026-12/
+- 2026-12: 47 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
