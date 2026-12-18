@@ -1,6 +1,7 @@
 // The Windows 98 size grip: a 12x12 square in the bottom-right corner of a
-// resizable window. Each pixel on a diagonal x + y = d has one colour: three
-// lines of highlight with two lines of shadow below each, light from top-left.
+// resizable window's status bar. Each pixel on a diagonal x + y = d has one
+// colour: three lines of highlight with two lines of shadow below each, light
+// from top-left.
 const GRIP_SIZE = 12;
 const HILIGHT_DIAGONALS = [11, 15, 19];
 const SHADOW_DIAGONALS = [12, 13, 16, 17, 20, 21];
@@ -34,7 +35,13 @@ export function SizeGrip() {
   );
 }
 
-// Dragging the grip sets the window's width and height. The pointer is
+// A window without a status bar draws no grip; its frame's bottom-right
+// corner is an invisible handle that resizes it the same way.
+export function FrameResizeCorner() {
+  return <div className="frame-resize-corner" aria-hidden={true} />;
+}
+
+// Dragging a resize handle sets the window's width and height. The pointer is
 // captured, so iframes under the pointer do not take the move events, and
 // the window's CSS min-width and min-height still bound the size.
 export function makeResizable(gripEl, windowEl, onStart) {

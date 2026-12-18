@@ -122,7 +122,7 @@ async function runTests() {
       arrow.width === 8 && arrow.height === 7,
       `Go shows an 8x7 arrow (${JSON.stringify(arrow)})`
     );
-    const panels = await page.$$eval('#ieWindow .status > *', (els) =>
+    const panels = await page.$$eval('#ieWindow .status > :not(.size-grip)', (els) =>
       els.map((el) => Math.round(el.getBoundingClientRect().width))
     );
     assert(

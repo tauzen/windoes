@@ -23,14 +23,12 @@
   overflow: hidden;
 }
 
-/* The 98 size grip in the bottom-right corner of the frame. Dragging it
-   resizes the window; a maximised window has no grip. */
+/* The 98 size grip sits in the bottom-right corner of the status bar, flush
+   with the bar's right and bottom edges. Dragging it resizes the window. */
 .size-grip {
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  z-index: 1;
-  background: var(--button-face);
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-right: -2px;
   cursor: nwse-resize;
   touch-action: none;
 }
@@ -43,7 +41,22 @@
   fill: var(--button-shadow);
 }
 
-.window.maximized .size-grip {
+/* A window without a status bar draws no grip. Its frame's bottom-right
+   corner, the 4 px frame and 4 px in, still resizes it. */
+.frame-resize-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  z-index: 1;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+/* A maximised window cannot be resized. */
+.window.maximized .size-grip,
+.window.maximized .frame-resize-corner {
   display: none;
 }
 
