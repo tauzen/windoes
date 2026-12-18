@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-15
+landed: 2026-12-18
 ---
 
 # F077 · A Start submenu opens level with the item that opens it
