@@ -8,7 +8,12 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const {
+  CHROME_COLOURS,
+  captureColours,
+  createAssertTracker,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 
@@ -19,9 +24,6 @@ const PAGES = [
   { vfs: '/C:/My Documents/combo-first.html', address: 'C:\\My Documents\\combo-first.html' },
   { vfs: '/C:/My Documents/combo-second.html', address: 'C:\\My Documents\\combo-second.html' },
 ];
-
-// Button face, highlight, light, shadow and dark shadow.
-const CHROME_COLOURS = ['c0c0c0', 'ffffff', 'dfdfdf', '808080', '000000'];
 
 async function runTests() {
   const { server, baseUrl } = await startStaticServer(WINDOES_DIR);

@@ -5,25 +5,14 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { waitForBoot } = require('./helpers/test-harness');
+const { capturePixelRows, waitForBoot } = require('./helpers/test-harness');
 
-// RGB of each pixel in a 2x2 square of the rendered screen at (x, y).
+// RGB hex colour of each pixel in a 2x2 square of the rendered screen at (x, y).
 async function screenPixels(page, x, y) {
-  const png = await page.screenshot({ clip: { x, y, width: 2, height: 2 } });
-  return page.evaluate(async (base64) => {
-    const blob = await (await fetch(`data:image/png;base64,${base64}`)).blob();
-    const bitmap = await createImageBitmap(blob);
-    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(bitmap, 0, 0);
-    const { data } = ctx.getImageData(0, 0, 2, 2);
-    const pixels = [];
-    for (let i = 0; i < data.length; i += 4) pixels.push([data[i], data[i + 1], data[i + 2]]);
-    return pixels;
-  }, png.toString('base64'));
+  return (await capturePixelRows(page, { x, y, width: 2, height: 2 })).flat();
 }
 
-const BLACK = [0, 0, 0];
+const BLACK = '000000';
 
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
@@ -50,7 +39,7 @@ async function run() {
     // An empty spot of desktop, and one of the taskbar.
     const desktopBefore = await screenPixels(page, 600, 100);
     const taskbarBefore = await screenPixels(page, 400, 590);
-    assert.notDeepEqual(desktopBefore[0], BLACK, 'The desktop is not black before Shut Down');
+    assert.notEqual(desktopBefore[0], BLACK, 'The desktop is not black before Shut Down');
 
     await openDialog();
     for (const [where, x, y, before] of [

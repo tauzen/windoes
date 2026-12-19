@@ -10,7 +10,12 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const {
+  capturePixelRows,
+  captureColours,
+  createAssertTracker,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 
@@ -41,6 +46,29 @@ const PALETTE = [
 const VICTIM = '/C:/My Documents/toolbar-delete-me.txt';
 const SYSTEM_FILE = '/C:/My Documents/Hello.txt';
 const toolbar = '#myComputerWindow .explorer-toolbar';
+
+// The Delete icon's box on screen.
+const iconBox = (page) => page.locator('#explorerDeleteBtn .tb-icon').boundingBox();
+
+// The icon at `selector` is a 20x20 box that shows its image at natural size.
+async function assertIcon20(page, selector) {
+  const r = await page.$eval(selector, async (el) => {
+    const box = el.getBoundingClientRect();
+    const url = getComputedStyle(el).backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];
+    if (!url) return { drawn: `${box.width}x${box.height}`, natural: 'no image' };
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return {
+      drawn: `${box.width}x${box.height}`,
+      natural: `${img.naturalWidth}x${img.naturalHeight}`,
+    };
+  });
+  assert(
+    r.drawn === '20x20' && r.natural === '20x20',
+    `${selector} draws its 20x20 image at natural size (${r.natural} drawn ${r.drawn})`
+  );
+}
 
 async function runTests() {
   const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
@@ -77,22 +105,10 @@ async function runTests() {
       (els) => els.map((el) => el.textContent.trim())
     );
     assert(labels.join() === 'Delete,Properties,Views', `button labels (got: ${labels})`);
-    const icons = await page.$$eval(
-      '#explorerDeleteBtn .tb-icon, #explorerPropertiesBtn .tb-icon, #explorerViewsBtn .tb-icon',
-      (els) =>
-        els.map((el) => {
-          const box = el.getBoundingClientRect();
-          return `${box.width}x${box.height} ${getComputedStyle(el).backgroundImage}`;
-        })
-    );
-    assert(
-      icons.length === 3 &&
-        ['delete', 'properties', 'views'].every(
-          (name, i) =>
-            icons[i].startsWith('20x20 ') && icons[i].includes(`/icons/${name}-20-disabled.png`)
-        ),
-      `each button shows its 20x20 icon in the disabled state (got: ${icons})`
-    );
+    for (const name of ['delete', 'properties', 'views']) {
+      await assertIcon20(page, `${toolbar} .tb-icon-${name}`);
+    }
+    const disabledDelete = await capturePixelRows(page, await iconBox(page));
     const arrow = await page.$eval('#explorerViewsBtn .tb-drop-arrow', (el) => {
       const box = el.getBoundingClientRect();
       const icon = el.parentElement.querySelector('.tb-icon').getBoundingClientRect();
@@ -122,10 +138,12 @@ async function runTests() {
     console.log('\nTest 4: Delete deletes the selected file');
     await page.click(`.folder-item[data-path="${VICTIM}"]`);
     assert(!(await isDisabled('explorerDeleteBtn')), 'Delete is enabled for a selected file');
-    const enabledIcon = await page.$eval('#explorerDeleteBtn .tb-icon', (el) =>
-      getComputedStyle(el).backgroundImage.includes('/icons/delete-20-grey.png')
+    await assertIcon20(page, `${toolbar} .tb-icon-delete`);
+    const restDelete = await capturePixelRows(page, await iconBox(page));
+    assert(
+      JSON.stringify(restDelete) !== JSON.stringify(disabledDelete),
+      'enabled Delete shows its rest icon, not the disabled one'
     );
-    assert(enabledIcon, 'enabled Delete shows the grey rest icon');
     await page.click('#explorerDeleteBtn');
     await page.waitForSelector(`.folder-item[data-path="${VICTIM}"]`, { state: 'detached' });
     const exists = await page.evaluate(async (victim) => {

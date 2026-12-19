@@ -39,7 +39,6 @@ function createAssertTracker() {
   return {
     assert,
     getCounts,
-    printSummary,
     exitWithSummary,
   };
 }
@@ -56,8 +55,11 @@ async function waitForBoot(page, baseUrl, timeout = DEFAULT_BOOT_TIMEOUT_MS) {
   await page.waitForTimeout(200);
 }
 
-// Pixel count per RGB hex colour ('rrggbb') in a screenshot of `clip`.
-async function captureColours(page, clip) {
+// Button face, highlight, light, shadow and dark shadow: the Windows 98 chrome.
+const CHROME_COLOURS = ['c0c0c0', 'ffffff', 'dfdfdf', '808080', '000000'];
+
+// The pixels of a screenshot of `clip`, as rows of RGB hex colours ('rrggbb').
+async function capturePixelRows(page, clip) {
   const png = await page.screenshot({ clip });
   return page.evaluate(async (b64) => {
     const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
@@ -68,53 +70,48 @@ async function captureColours(page, clip) {
     const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
     ctx.drawImage(bitmap, 0, 0);
     const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
-    const counts = {};
-    for (let i = 0; i < data.length; i += 4) {
-      const hex = [data[i], data[i + 1], data[i + 2]]
-        .map((v) => v.toString(16).padStart(2, '0'))
-        .join('');
-      counts[hex] = (counts[hex] || 0) + 1;
+    const rows = [];
+    for (let y = 0; y < bitmap.height; y++) {
+      const row = [];
+      for (let x = 0; x < bitmap.width; x++) {
+        const i = (y * bitmap.width + x) * 4;
+        row.push(
+          [data[i], data[i + 1], data[i + 2]].map((v) => v.toString(16).padStart(2, '0')).join('')
+        );
+      }
+      rows.push(row);
     }
-    return counts;
+    return rows;
   }, png.toString('base64'));
+}
+
+// Pixel count per RGB hex colour ('rrggbb') in a screenshot of `clip`.
+async function captureColours(page, clip) {
+  const counts = {};
+  for (const row of await capturePixelRows(page, clip)) {
+    for (const hex of row) counts[hex] = (counts[hex] || 0) + 1;
+  }
+  return counts;
 }
 
 // The first row of each run of rows that hold ink ('rrggbb') in a screenshot of
 // `clip`. When every text line starts with a capital, these are line starts.
 async function inkRowStarts(page, clip, ink) {
-  const png = await page.screenshot({ clip });
-  return page.evaluate(
-    async ({ b64, ink }) => {
-      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-      const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }), {
-        colorSpaceConversion: 'none',
-        premultiplyAlpha: 'none',
-      });
-      const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-      ctx.drawImage(bitmap, 0, 0);
-      const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
-      const rgb = [0, 2, 4].map((i) => parseInt(ink.slice(i, i + 2), 16));
-      const starts = [];
-      let above = false;
-      for (let y = 0; y < bitmap.height; y++) {
-        let hit = false;
-        for (let x = 0; x < bitmap.width && !hit; x++) {
-          const i = (y * bitmap.width + x) * 4;
-          hit = data[i] === rgb[0] && data[i + 1] === rgb[1] && data[i + 2] === rgb[2];
-        }
-        if (hit && !above) starts.push(y);
-        above = hit;
-      }
-      return starts;
-    },
-    { b64: png.toString('base64'), ink }
-  );
+  const starts = [];
+  let above = false;
+  for (const [y, row] of (await capturePixelRows(page, clip)).entries()) {
+    const hit = row.includes(ink);
+    if (hit && !above) starts.push(y);
+    above = hit;
+  }
+  return starts;
 }
 
 module.exports = {
+  CHROME_COLOURS,
+  capturePixelRows,
   captureColours,
   inkRowStarts,
   createAssertTracker,
   waitForBoot,
-  DEFAULT_BOOT_TIMEOUT_MS,
 };
