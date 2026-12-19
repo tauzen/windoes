@@ -50,7 +50,7 @@ From `spec/quality/2026-12-4.md`, its wave A, file-disjoint:
 - `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names`: finding 11's test files only.
 - Coordinator PR: changelog entry for access-key underlines (#233).
 
-Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task buttons), C (the 98 combo for Explorer, gap 24), D, E. Gaps 27 and 28 wait. Owner decisions asked 2026-12-19: Start menu Favorites and Log Off; brand box art.
+Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task buttons), C (the 98 combo for Explorer, gap 24), D, E. Gaps 27 and 28 wait. Owner decisions, 2026-12-19: add Start menu Favorites (lists the IE favorites) and Log Off (returns to the boot screen), after F084; IE and Explorer get a brand box with our own Windoes flag, after F085, and the owner sees the art in the PR.
 
 ## PARKED
 
