@@ -48,44 +48,19 @@ test('items are an action XOR a submenu with one icon source, or a bare greyed r
   }
 });
 
-test('each submenu is opened by one arrow item in its parent panel', async () => {
-  const { ROOT_ITEMS, SUBMENUS } = await loadConfig();
-  const panels = [{ key: null, items: ROOT_ITEMS }, ...SUBMENUS];
-  const arrows = panels.flatMap((panel) =>
-    panel.items.filter((i) => i.submenu).map((item) => ({ panel, item }))
-  );
-
-  assert.equal(arrows.length, SUBMENUS.length, 'one arrow item per submenu');
-  assert.equal(new Set(arrows.map(({ item }) => item.submenu)).size, SUBMENUS.length);
-  for (const { panel, item } of arrows) {
-    assert.ok(SUBMENUS.includes(item.submenu), `arrow ${item.id} must open a listed submenu`);
-    assert.equal(
-      item.submenu.parentKey,
-      panel.key,
-      `${item.submenu.key} parentKey must name the panel of arrow ${item.id}`
-    );
-  }
-});
-
-test('each chain ends with its own key and extends its parent chain', async () => {
+test('SUBMENUS lists each submenu of the tree once, parent first, with its derived place', async () => {
   const { SUBMENUS } = await loadConfig();
-  const byKey = new Map(SUBMENUS.map((s) => [s.key, s]));
 
-  for (const submenu of SUBMENUS) {
-    assert.equal(
-      submenu.chain[submenu.chain.length - 1],
-      submenu.key,
-      `chain for ${submenu.key} must end with its own key`
-    );
-    const parentChain = submenu.parentKey ? byKey.get(submenu.parentKey).chain : [];
-    // Dropping the last element yields exactly the parent's chain — this is the
-    // invariant the unified hover/leave logic relies on.
-    assert.deepEqual(
-      submenu.chain.slice(0, -1),
-      parentChain,
-      `chain for ${submenu.key} must extend its parent's chain`
-    );
-  }
+  assert.deepEqual(
+    SUBMENUS.map(({ key, id, label, parentKey }) => ({ key, id, label, parentKey })),
+    [
+      { key: 'programs', id: 'programsSubmenu', label: '&Programs', parentKey: null },
+      { key: 'games', id: 'gamesSubmenu', label: 'Games', parentKey: 'programs' },
+      { key: 'documents', id: 'documentsSubmenu', label: '&Documents', parentKey: null },
+      { key: 'settings', id: 'settingsSubmenu', label: '&Settings', parentKey: null },
+      { key: 'find', id: 'findSubmenu', label: '&Find', parentKey: null },
+    ]
+  );
 });
 
 test('submenuKeyFromControlsId maps an arrow item back to its submenu key', async () => {

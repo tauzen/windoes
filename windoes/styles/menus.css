@@ -124,10 +124,10 @@
   margin: 3px 2px;
 }
 
-/* ── Programs Submenu ── */
-.programs-submenu {
+/* ── Start submenus ── StartMenu.jsx places each panel inline. A child panel
+   follows its parent in the DOM, so it stacks above it at the same z-index. */
+.start-submenu {
   position: fixed;
-  left: 222px;
   width: 200px;
   background: var(--button-face);
   box-shadow: var(--edge-window);
@@ -135,12 +135,8 @@
   z-index: 26;
   padding: 4px 2px;
 }
-.programs-submenu.open {
+.start-submenu.open {
   display: block;
-}
-
-.games-submenu {
-  z-index: 27;
 }
 
 /* 98 cascade arrow: a solid 4x7 triangle drawn 1 px per row at the right edge,
