@@ -28,7 +28,7 @@ function showVolumeMessage() {
   });
 }
 
-export default function Taskbar({ taskbarRef, startButtonRef }) {
+export default function Taskbar({ startButtonRef }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const shutdownScreenVisible = WindoesApp.state.use((s) => s.dialogs.shutdownScreenVisible);
   const startMenuOpen = WindoesApp.state.use((s) => s.menus.startOpen);
@@ -146,7 +146,6 @@ export default function Taskbar({ taskbarRef, startButtonRef }) {
 
   return (
     <div
-      ref={taskbarRef}
       className="taskbar"
       id="theTaskbar"
       style={{ display: bootDone && !shutdownScreenVisible ? '' : 'none' }}

@@ -30,7 +30,7 @@ function samePlacements(a, b) {
  * the `desktop` store slice; this component measures the default layout and
  * draws each icon where its saved position puts it.
  */
-export default function Desktop({ desktopRef, onOpenMenu }) {
+export default function Desktop({ onOpenMenu }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const iconPositions = WindoesApp.state.use((s) => s.desktop.positions);
   const selectedId = WindoesApp.state.use((s) => s.desktop.selectedId);
@@ -213,7 +213,6 @@ export default function Desktop({ desktopRef, onOpenMenu }) {
 
   return (
     <div
-      ref={desktopRef}
       className="desktop"
       id="theDesktop"
       style={{ display: bootDone ? '' : 'none' }}

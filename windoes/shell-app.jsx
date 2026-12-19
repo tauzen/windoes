@@ -16,15 +16,13 @@ import BusyCursor from './shell/BusyCursor.jsx';
 
 export default function ShellApp() {
   const startButtonRef = useRef(null);
-  const desktopRef = useRef(null);
-  const taskbarRef = useRef(null);
   const [desktopMenuAt, setDesktopMenuAt] = useState(null);
 
   return (
     <>
       <BootScreens />
-      <Desktop desktopRef={desktopRef} onOpenMenu={setDesktopMenuAt} />
-      <Taskbar taskbarRef={taskbarRef} startButtonRef={startButtonRef} />
+      <Desktop onOpenMenu={setDesktopMenuAt} />
+      <Taskbar startButtonRef={startButtonRef} />
       <StartMenu startButtonRef={startButtonRef} />
       <ShutDown />
       <DesktopContextMenu position={desktopMenuAt} onClose={() => setDesktopMenuAt(null)} />
