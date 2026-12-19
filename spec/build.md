@@ -35,9 +35,8 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-- `F083-rules-stop-restating-the-11-px-body-size`: runs alone, because it edits every stylesheet.
-
-After it: one changelog PR, then a fresh quality pass ranks what is left.
+- Coordinator PR: changelog entry for access-key underlines (F082).
+- Quality pass `spec/quality/2026-12-4.md`: ranks what is left after F067–F083; its findings become the next tickets.
 
 ## PARKED
 
