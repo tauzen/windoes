@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F083-rules-stop-restating-the-11-px-body-size` (🟠 ACTIVE): Rules stop restating the 11 px body size
-
 ## NEXT
 
 - `F083-rules-stop-restating-the-11-px-body-size`: runs alone, because it edits every stylesheet.
@@ -50,6 +48,7 @@ After it: one changelog PR, then a fresh quality pass ranks what is left.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F083-rules-stop-restating-the-11-px-body-size` (🟢 PROVEN): Rules stop restating the 11 px body size; landed 2026-12-19
 - `F082-menus-and-dialog-labels-underline-their-access-keys` (🟢 PROVEN): Menus and dialog labels underline their access keys; landed 2026-12-18
 - `F081-the-start-menu-has-documents-settings-and-find` (🟢 PROVEN): The Start menu has Documents, Settings and Find; landed 2026-12-18
 - `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟢 PROVEN): The Explorer toolbar has Delete, Properties and Views; landed 2026-12-18
@@ -59,6 +58,5 @@ After it: one changelog PR, then a fresh quality pass ranks what is left.
 - `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟢 PROVEN): The IE address bar is a Windows 98 combo with status panels; landed 2026-12-15
 - `F075-resizable-windows-show-a-windows-98-size-grip` (🟢 PROVEN): Resizable windows show a Windows 98 size grip; landed 2026-12-15
 - `F074-every-cascading-submenu-is-placed-by-one-rule` (🟢 PROVEN): Every cascading submenu is placed by one rule; landed 2026-12-15
-- `F073-taskbar-bands-have-windows-98-grips` (🟢 PROVEN): Taskbar bands have Windows 98 grips; landed 2026-12-15
-- 2026-12: 51 landed. spec/features/done/2026-12/
+- 2026-12: 52 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

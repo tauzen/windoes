@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-18
+landed: 2026-12-19
 ---
 
 # F083 · Rules stop restating the 11 px body size
