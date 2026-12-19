@@ -126,7 +126,6 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 3px;
-  font-size: 11px;
   font-weight: bold;
 }
 .titlebar.inactive,
@@ -219,7 +218,6 @@ body:has(.dialog-overlay.active) .titlebar,
   display: flex;
   align-items: center;
   padding: 0;
-  font-size: 11px;
   background: var(--button-face);
   border-bottom: 1px solid var(--button-shadow);
 }

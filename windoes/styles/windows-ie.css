@@ -5,7 +5,6 @@
   gap: 4px;
   padding: 2px 4px;
   background: var(--button-face);
-  font-size: 11px;
   border-top: 1px solid var(--button-hilight);
   border-bottom: 1px solid var(--button-shadow);
 }
@@ -109,7 +108,6 @@
   overflow-y: auto;
   border: 1px solid var(--window-frame);
   background: var(--window);
-  font-size: 11px;
 }
 .ie-address-item {
   flex-shrink: 0;
@@ -182,7 +180,6 @@ iframe {
   align-items: center;
   padding: 0 2px;
   gap: 2px;
-  font-size: 11px;
   background: var(--button-face);
 }
 
