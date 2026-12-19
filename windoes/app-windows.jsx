@@ -52,7 +52,6 @@ const appConfig = WindoesApp.WindowManager.register('app', {
     minimizeBtnId: 'appMinimizeBtn',
     maximizeBtn: true,
     closeBtnId: 'appCloseBtn',
-    style: 'left: clamp(110px, 15vw, 190px); top: 28px;',
     menubar: [
       { label: '&File', items: [CLOSE_ITEM] },
       { label: '&View', items: [{ label: 'Status &Bar' }, { label: '&Refresh' }] },
@@ -75,7 +74,6 @@ const appConfig = WindoesApp.WindowManager.register('app', {
         <AppStatusText />
       </span>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: {
     id: 'appTaskButton',
@@ -84,8 +82,6 @@ const appConfig = WindoesApp.WindowManager.register('app', {
     labelId: 'appTaskLabel',
   },
   iframeId: 'appFrame',
-  iframeSrc: null, // set dynamically per openApp call
-  hasChrome: true,
   setup: setupAppWindowListeners,
 });
 
@@ -135,8 +131,6 @@ const winampConfig = WindoesApp.WindowManager.register('winamp', {
   template: {
     id: 'winampWindow',
     app: 'winamp',
-    style:
-      'left: 200px; top: 50px; width: 275px; height: 369px; min-width: unset; min-height: unset;',
     view: (
       <>
         <div>
@@ -151,7 +145,6 @@ const winampConfig = WindoesApp.WindowManager.register('winamp', {
         ></iframe>
       </>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'winampTaskBtn', app: 'winamp' },
   iframeId: 'winampFrame',
@@ -184,8 +177,6 @@ const minesweeperConfig = WindoesApp.WindowManager.register('minesweeper', {
     titlebarId: 'minesweeperTitlebar',
     minimizeBtnId: 'minesweeperMinBtn',
     closeBtnId: 'minesweeperCloseBtn',
-    style:
-      'left: 250px; top: 80px; width: 260px; height: 280px; min-width: unset; min-height: unset;',
     view: (
       <iframe
         id="minesweeperFrame"
@@ -194,13 +185,11 @@ const minesweeperConfig = WindoesApp.WindowManager.register('minesweeper', {
         sandbox="allow-scripts"
       ></iframe>
     ),
-    useSharedWindowComponent: true,
     resizable: false,
   },
   taskButton: { id: 'minesweeperTaskBtn', app: 'minesweeper' },
   iframeId: 'minesweeperFrame',
   iframeSrc: './applications/minesweeper/index.html',
-  hasChrome: false,
   setup: retainAppMessageListener,
 });
 
@@ -218,8 +207,6 @@ const solitaireConfig = WindoesApp.WindowManager.register('solitaire', {
     titlebarId: 'solitaireTitlebar',
     minimizeBtnId: 'solitaireMinBtn',
     closeBtnId: 'solitaireCloseBtn',
-    style:
-      'left: 180px; top: 40px; width: 700px; height: 540px; min-width: unset; min-height: unset;',
     view: (
       <iframe
         id="solitaireFrame"
@@ -228,13 +215,11 @@ const solitaireConfig = WindoesApp.WindowManager.register('solitaire', {
         sandbox="allow-scripts"
       ></iframe>
     ),
-    useSharedWindowComponent: true,
     resizable: false,
   },
   taskButton: { id: 'solitaireTaskBtn', app: 'solitaire' },
   iframeId: 'solitaireFrame',
   iframeSrc: './applications/solitaire/index.html',
-  hasChrome: false,
   setup: retainAppMessageListener,
 });
 
@@ -255,8 +240,6 @@ WindoesApp.WindowManager.register('minecraft', {
     minimizeBtnId: 'minecraftMinBtn',
     maximizeBtn: true,
     closeBtnId: 'minecraftCloseBtn',
-    style:
-      'left: 120px; top: 24px; width: 740px; height: 574px; min-width: unset; min-height: unset;',
     view: (
       <iframe
         id="minecraftFrame"
@@ -265,12 +248,10 @@ WindoesApp.WindowManager.register('minecraft', {
         sandbox="allow-scripts allow-pointer-lock"
       ></iframe>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'minecraftTaskBtn', app: 'minecraft' },
   iframeId: 'minecraftFrame',
   iframeSrc: './applications/minecraft/index.html',
-  hasChrome: false,
 });
 
 function openMinecraft() {
@@ -293,8 +274,6 @@ const virtualboksConfig = WindoesApp.WindowManager.register('virtualboks', {
     minimizeBtnId: 'virtualboksMinBtn',
     maximizeBtn: true,
     closeBtnId: 'virtualboksCloseBtn',
-    style:
-      'left: 140px; top: 32px; width: 720px; height: 520px; min-width: unset; min-height: unset;',
     view: (
       <iframe
         id="virtualboksFrame"
@@ -303,12 +282,10 @@ const virtualboksConfig = WindoesApp.WindowManager.register('virtualboks', {
         sandbox="allow-scripts allow-downloads allow-forms"
       ></iframe>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'virtualboksTaskBtn', app: 'virtualboks' },
   iframeId: 'virtualboksFrame',
   iframeSrc: './applications/virtualboks/index.html',
-  hasChrome: false,
   setup: retainAppMessageListener,
 });
 
@@ -329,8 +306,6 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
     titlebarId: 'paintTitlebar',
     minimizeBtnId: 'paintMinBtn',
     closeBtnId: 'paintCloseBtn',
-    style:
-      'left: 160px; top: 40px; width: 620px; height: 480px; min-width: unset; min-height: unset;',
     view: (
       <iframe
         id="paintFrame"
@@ -339,7 +314,6 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
         sandbox="allow-scripts allow-downloads allow-modals"
       ></iframe>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: {
     id: 'paintTaskBtn',
@@ -349,7 +323,6 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
   },
   iframeId: 'paintFrame',
   iframeSrc: './applications/paint/index.html',
-  hasChrome: false,
   setup: retainAppMessageListener,
   onClose: () => paintFileGrants.clear(),
 });

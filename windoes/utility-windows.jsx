@@ -89,8 +89,6 @@ WindoesApp.WindowManager.register('myComputer', {
     minimizeBtnId: 'myComputerMinBtn',
     maximizeBtn: true,
     closeBtnId: 'myComputerCloseBtn',
-    style:
-      'left: clamp(80px, 10vw, 140px); top: 20px; width: min(600px, calc(100vw - 100px)); height: min(420px, calc(100vh - 60px));',
     menubar: [
       {
         label: '&File',
@@ -139,12 +137,8 @@ WindoesApp.WindowManager.register('myComputer', {
         <span className="status-right">{appById('myComputer').label}</span>
       </>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'myComputerTaskBtn', app: 'myComputer' },
-  iframe: null,
-  iframeSrc: null,
-  hasChrome: true,
 });
 
 // Open My Computer at `startPath` (a VirtualFS folder such as
@@ -183,8 +177,6 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
     minimizeBtnId: 'notepadMinBtn',
     maximizeBtn: true,
     closeBtnId: 'notepadCloseBtn',
-    style:
-      'left: clamp(120px, 14vw, 200px); top: 30px; width: min(640px, calc(100vw - 100px)); height: min(440px, calc(100vh - 60px));',
     menubar: [
       {
         label: '&File',
@@ -226,12 +218,8 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
       },
     ],
     view: <textarea className="notepad-textarea" id="notepadText" spellCheck={false}></textarea>,
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'notepadTaskBtn', app: 'notepad' },
-  iframe: null,
-  iframeSrc: null,
-  hasChrome: true,
   onOpen: () => notepadConfig.el.querySelector('#notepadText').focus(),
 });
 
@@ -382,8 +370,6 @@ WindoesApp.WindowManager.register('recycleBin', {
     minimizeBtnId: 'recycleBinMinBtn',
     maximizeBtn: true,
     closeBtnId: 'recycleBinCloseBtn',
-    style:
-      'left: clamp(100px, 12vw, 180px); top: 24px; width: min(550px, calc(100vw - 100px)); height: min(380px, calc(100vh - 60px));',
     menubar: [
       {
         label: '&File',
@@ -408,12 +394,8 @@ WindoesApp.WindowManager.register('recycleBin', {
       </div>
     ),
     statusBar: <span className="status-left">0 object(s)</span>,
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'recycleBinTaskBtn', app: 'recycleBin' },
-  iframe: null,
-  iframeSrc: null,
-  hasChrome: true,
 });
 
 function openRecycleBin() {

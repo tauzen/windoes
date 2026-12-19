@@ -113,10 +113,6 @@ export function buildHeadlessEl(tmpl) {
     'window window-headless hidden' + (tmpl.className ? ' ' + tmpl.className : '');
   section.id = tmpl.id;
   section.setAttribute('aria-label', tmpl.ariaLabel || templateTitle(tmpl));
-  if (tmpl.style) section.style.cssText = tmpl.style;
-  if (tmpl.useSharedWindowComponent) {
-    section.dataset.windowComponent = 'true';
-  }
 
   renderIntoSync(section, <>{tmpl.view || null}</>);
 
@@ -131,10 +127,6 @@ export function buildWindowEl(tmpl, windowId) {
     (isResizable(tmpl) ? ' window-resizable' : '');
   section.id = tmpl.id;
   section.setAttribute('aria-label', tmpl.ariaLabel || templateTitle(tmpl));
-  if (tmpl.style) section.style.cssText = tmpl.style;
-  if (tmpl.useSharedWindowComponent) {
-    section.dataset.windowComponent = 'true';
-  }
 
   renderIntoSync(section, <WindowShell windowId={windowId} template={tmpl} />);
 
