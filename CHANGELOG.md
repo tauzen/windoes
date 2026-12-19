@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Menus and dialogs underline their access letters, as in Windows 98: window
+  menu bars (File, Edit, ...) and their menus, the Start menu, the desktop,
+  Explorer and taskbar menus, Run's Open:, the file chooser's File name: and
+  Files of type:, and the Shut Down choices. In an open menu, pressing an
+  item's letter chooses it; with two items on one letter, it moves between
+  them. In a dialog, Alt and the letter moves to the field or picks the choice.
 - The Start menu has Documents, Settings and Find between Programs and Help, in
   the Windows 98 order, each with its own icon and a cascading submenu.
   Documents > My Documents opens Explorer at `C:\My Documents`, and Find > On
