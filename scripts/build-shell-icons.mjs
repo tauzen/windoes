@@ -32,6 +32,13 @@
  * output is committed; `--check` (run by the unit tests) keeps it in step
  * with the source.
  *
+ * A brand box image (the flag at the right end of the Explorer and Internet
+ * Explorer toolbar bands) has the frame `36`, the still image, then the
+ * animation frames `36-1`, `36-2`, ... in the order they play. 36 is the
+ * band's 38 px content height less the box's 1 px sunken edge. The build
+ * writes them side by side, still frame first, as one strip
+ * `<subject>-36.png`, so the box has every frame before it first animates.
+ *
  * The source format is the one in scripts/pixel-sheet.mjs, shared with the
  * Winamp skin:
  * `color C #RRGGBB` or `color C none` lines, then `frame NAME` blocks of grid
@@ -53,7 +60,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC_DIR = join(ROOT, 'windoes/icon-src');
 export const OUT_DIR = join(ROOT, 'windoes/public/icons');
 
-const SIZES = { 32: 32, 20: 20, 16: 16 };
+const SIZES = { 36: 36, 32: 32, 20: 20, 16: 16 };
 
 // The 16 standard VGA colours.
 const VGA = new Set(
@@ -81,17 +88,37 @@ const VGA = new Set(
 // icon, or a toolbar button image with an optional dialog-button size.
 const FRAME_SETS = ['32 16', '16', '32', '20', '20 16'];
 
+// A brand box: the still frame `36`, then one or more numbered animation frames.
+const isBrandFrames = (names) =>
+  names.length > 1 && names.every((name, i) => name === (i === 0 ? '36' : `36-${i}`));
+
 const isToolbar = (sheet) => sheet.frames[0].name === '20';
+const isBrand = (sheet) => sheet.frames[0].name === '36';
+
+/** The frames of a brand box side by side, in source order. */
+function stripImage(frames) {
+  const { w, h } = frames[0];
+  const strip = { w: w * frames.length, h, pixels: new Uint8Array(w * frames.length * h * 4) };
+  frames.forEach((frame, n) => {
+    for (let y = 0; y < h; y++) {
+      strip.pixels.set(
+        frame.pixels.subarray(y * w * 4, (y + 1) * w * 4),
+        (y * strip.w + n * w) * 4
+      );
+    }
+  });
+  return strip;
+}
 
 function checkIcon(file, sheet) {
-  const names = sheet.frames.map((f) => f.name).join(' ');
-  if (!FRAME_SETS.includes(names)) {
+  const names = sheet.frames.map((f) => f.name);
+  if (!FRAME_SETS.includes(names.join(' ')) && !isBrandFrames(names)) {
     throw new PixelSourceError(
-      `${file}: frames must be "32" then "16", "16" or "32" alone, or "20" with an optional "16", got "${names}"`
+      `${file}: frames must be "32" then "16", "16" or "32" alone, "20" with an optional "16", or "36" then "36-1", "36-2", ..., got "${names.join(' ')}"`
     );
   }
   for (const frame of sheet.frames) {
-    const size = SIZES[frame.name];
+    const size = SIZES[frame.name.split('-')[0]];
     if (frame.w !== size || frame.h !== size) {
       throw new PixelSourceError(
         `${file}:${frame.line}: frame ${frame.name} is ${frame.w}x${frame.h}, must be ${size}x${size}`
@@ -186,6 +213,12 @@ export function buildIcons(srcDir = SRC_DIR) {
   const files = new Map();
   for (const icon of icons) {
     icon.outputs = [];
+    if (isBrand(icon)) {
+      const strip = stripImage(icon.frames);
+      files.set(`${icon.name}-36.png`, strip);
+      icon.outputs.push(strip);
+      continue;
+    }
     for (const frame of icon.frames) {
       const base = `${icon.name}-${frame.name}`;
       const add = (name, image) => {
@@ -203,7 +236,7 @@ export function buildIcons(srcDir = SRC_DIR) {
 
 // The file names the build writes: `<subject>-<frame>.png`, with `-grey` or
 // `-disabled` for a toolbar state. Other files in public/icons/ are not built.
-const BUILT_NAME = /^[a-z0-9-]+-(32|20|16)(-grey|-disabled)?\.png$/;
+const BUILT_NAME = /^[a-z0-9-]+-(36|32|20|16)(-grey|-disabled)?\.png$/;
 
 /**
  * Every built icon that is missing from `outDir` or differs from it, and

@@ -226,3 +226,18 @@ iframe {
   margin-right: 4px;
   flex-shrink: 0;
 }
+
+/* While a page loads, the brand box flag waves: the strip
+   windoes-brand-36.png steps through its frames 36-1 to 36-8, past the still
+   frame, each held for a tenth of a second. */
+.brand-box-loading {
+  animation: brand-wave 0.8s steps(8) infinite;
+}
+@keyframes brand-wave {
+  from {
+    background-position-x: calc(1px - 36px);
+  }
+  to {
+    background-position-x: calc(1px - 9 * 36px);
+  }
+}

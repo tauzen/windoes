@@ -35,6 +35,15 @@ function IeTaskLabel() {
   return <>{WindoesApp.state.use((s) => s.browser.taskLabel)}</>;
 }
 
+// The brand box at the right end of the toolbar band: the still flag, waving
+// while a page loads.
+function IeBrandBox() {
+  const loading = WindoesApp.state.use((s) => s.browser.loading);
+  return (
+    <div className={loading ? 'brand-box brand-box-loading' : 'brand-box'} aria-hidden="true" />
+  );
+}
+
 // The pages this window has visited, newest first, each once. The blank start
 // page is not a visited page.
 function addressHistoryEntries(historyStack) {
@@ -245,33 +254,36 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
     ],
     toolbar: (
       <>
-        <div className="toolbar">
-          <div className="toolbar-grip"></div>
-          <button className="tb-btn" id="backBtn">
-            <span className="tb-icon tb-icon-back"></span>Back
-          </button>
-          <button className="tb-btn" id="forwardBtn">
-            <span className="tb-icon tb-icon-forward"></span>Forward
-          </button>
-          <button className="tb-btn" id="stopBtn">
-            <span className="tb-icon tb-icon-stop"></span>Stop
-          </button>
-          <button className="tb-btn" id="refreshBtn">
-            <span className="tb-icon tb-icon-refresh"></span>Refresh
-          </button>
-          <button className="tb-btn" id="homeBtn">
-            <span className="tb-icon tb-icon-home"></span>Home
-          </button>
-          <div className="tb-sep"></div>
-          <button className="tb-btn" id="searchBtn">
-            <span className="tb-icon tb-icon-search"></span>Search
-          </button>
-          <button className="tb-btn" id="favoritesBtn">
-            <span className="tb-icon tb-icon-favorites"></span>Favorites
-          </button>
-          <button className="tb-btn" id="historyBtn">
-            <span className="tb-icon tb-icon-history"></span>History
-          </button>
+        <div className="toolbar-band">
+          <div className="toolbar">
+            <div className="toolbar-grip"></div>
+            <button className="tb-btn" id="backBtn">
+              <span className="tb-icon tb-icon-back"></span>Back
+            </button>
+            <button className="tb-btn" id="forwardBtn">
+              <span className="tb-icon tb-icon-forward"></span>Forward
+            </button>
+            <button className="tb-btn" id="stopBtn">
+              <span className="tb-icon tb-icon-stop"></span>Stop
+            </button>
+            <button className="tb-btn" id="refreshBtn">
+              <span className="tb-icon tb-icon-refresh"></span>Refresh
+            </button>
+            <button className="tb-btn" id="homeBtn">
+              <span className="tb-icon tb-icon-home"></span>Home
+            </button>
+            <div className="tb-sep"></div>
+            <button className="tb-btn" id="searchBtn">
+              <span className="tb-icon tb-icon-search"></span>Search
+            </button>
+            <button className="tb-btn" id="favoritesBtn">
+              <span className="tb-icon tb-icon-favorites"></span>Favorites
+            </button>
+            <button className="tb-btn" id="historyBtn">
+              <span className="tb-icon tb-icon-history"></span>History
+            </button>
+          </div>
+          <IeBrandBox />
         </div>
         <div className="address-row">
           <div className="toolbar-grip"></div>
@@ -482,7 +494,7 @@ function onStopClick() {
   } catch {
     // Ignore cross-origin stop errors.
   }
-  WindoesApp.state.dispatch({ type: 'BROWSER_SET_STATUS', status: 'Stopped' });
+  WindoesApp.state.dispatch({ type: 'BROWSER_LOAD_END', status: 'Stopped' });
 }
 
 function onSearchClick() {
@@ -538,7 +550,7 @@ function onForwardClick() {
 }
 
 function onFrameLoad() {
-  WindoesApp.state.dispatch({ type: 'BROWSER_SET_STATUS', status: 'Done' });
+  WindoesApp.state.dispatch({ type: 'BROWSER_LOAD_END', status: 'Done' });
   WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
