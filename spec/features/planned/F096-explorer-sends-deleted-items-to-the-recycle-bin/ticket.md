@@ -31,3 +31,5 @@ Deleting a file or folder in My Computer or Explorer sends it to the Recycle Bin
 ## Notes
 
 Starts after the image-icon change (F094) merges, because both edit `fs-explorer.jsx` and `FileChooserDialog.jsx`, and after F095. Before the spawn, list its files against the open jobs again.
+
+- The recycle module (`windoes/recycle-bin.js`, F095) keeps its own `VirtualFS` instance; after `send` and `restore`, refresh the open Explorer view. Storage is `C:\RECYCLED` (a system folder) and appears only after the first send. The F095 job folder's `notes.md` maps the seams.
