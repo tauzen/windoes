@@ -1,9 +1,14 @@
 // ══════════════════════════════════════════════
 // My Computer Window — VirtualFS-backed explorer
 // ══════════════════════════════════════════════
+import { createPortal } from 'react-dom';
+import { useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
-import { basename } from './virtual-fs.js';
+import { basename, parentPath } from './virtual-fs.js';
+import { recycleBin } from './recycle-bin.js';
+import { createListenerSet } from './listener-set.mjs';
+import { isHtmlFilePath } from './browser-url.mjs';
 import {
   getNavigationViewState,
   goBack,
@@ -23,6 +28,8 @@ import { DEFAULT_NOTEPAD_SAVE_PATH } from './constants.js';
 import { describeFsError } from './fs-errors.mjs';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
+import Dialog from './shell/Dialog.jsx';
+import MessageBoxIcon from './shell/MessageBoxIcon.jsx';
 
 // Menus every folder window shares (My Computer, Explorer folders, Recycle Bin).
 const FOLDER_EDIT_MENU = {
@@ -362,6 +369,182 @@ function closeNotepad() {
 // ══════════════════════════════════════════════
 // Recycle Bin
 // ══════════════════════════════════════════════
+
+// The window's view of the bin: its items (oldest first), the selected item's
+// id, and whether the Empty Recycle Bin question is showing.
+function createRecycleBinView() {
+  const listeners = createListenerSet();
+  /** @type {{ items: import('./recycle-bin.js').RecycledItem[], selectedId: string | null, confirmingEmpty: boolean }} */
+  let state = { items: [], selectedId: null, confirmingEmpty: false };
+  return {
+    get: () => state,
+    /** @param {Partial<typeof state>} patch */
+    set(patch) {
+      state = { ...state, ...patch };
+      listeners.emit();
+    },
+    subscribe: listeners.subscribe,
+  };
+}
+
+const recycleBinView = createRecycleBinView();
+
+function useRecycleBinView() {
+  return useSyncExternalStore(recycleBinView.subscribe, recycleBinView.get, recycleBinView.get);
+}
+
+async function refreshRecycleBin() {
+  try {
+    const items = await recycleBin.list();
+    const { selectedId } = recycleBinView.get();
+    recycleBinView.set({
+      items,
+      selectedId: items.some((item) => item.id === selectedId) ? selectedId : null,
+    });
+  } catch (error) {
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
+      ...describeFsError(error, {
+        title: appById('recycleBin').label,
+        action: `open the ${appById('recycleBin').label}`,
+      }),
+    });
+  }
+}
+
+const unsubscribeRecycleBin = recycleBin.subscribe(refreshRecycleBin);
+
+async function restoreSelectedItem() {
+  const item = recycleBinView.get().items.find((i) => i.id === recycleBinView.get().selectedId);
+  if (!item) return;
+  try {
+    await recycleBin.restore(item.id);
+    WindoesApp.sound.playClickSound();
+  } catch (error) {
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
+      ...describeFsError(error, {
+        title: 'Error Restoring File',
+        action: `restore '${item.name}'`,
+      }),
+    });
+  }
+}
+
+function askToEmptyRecycleBin() {
+  if (recycleBinView.get().items.length > 0) recycleBinView.set({ confirmingEmpty: true });
+}
+
+async function answerEmptyRecycleBin(yes) {
+  recycleBinView.set({ confirmingEmpty: false });
+  if (!yes) return;
+  try {
+    await recycleBin.empty();
+    WindoesApp.sound.playClickSound();
+  } catch (error) {
+    WindoesApp.state.dispatch({
+      type: 'MESSAGE_BOX_SHOW',
+      ...describeFsError(error, { title: 'Error Deleting File', action: 'empty the Recycle Bin' }),
+    });
+  }
+}
+
+/** Where an item came from, as 98 writes it: '/C:/My Documents/a.txt' → 'C:\My Documents'. */
+function originalLocation(originalPath) {
+  const folder = (parentPath(originalPath) || '/').replace(/^\//, '').replace(/\//g, '\\');
+  return /^[A-Za-z]:$/.test(folder) ? folder + '\\' : folder;
+}
+
+function recycledItemIcon(item) {
+  if (item.type === 'directory') return 'folder-icon-folder';
+  return isHtmlFilePath(item.originalPath) ? 'folder-icon-html' : 'folder-icon-file';
+}
+
+function EmptyRecycleBinQuestion({ items, open }) {
+  const answerNo = () => answerEmptyRecycleBin(false);
+  return createPortal(
+    <Dialog
+      id="recycleBinEmptyDialog"
+      open={open}
+      boxClassName="message-box"
+      title={items.length === 1 ? 'Confirm File Delete' : 'Confirm Multiple File Delete'}
+      closeId="recycleBinEmptyCloseBtn"
+      onClose={answerNo}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          answerNo();
+        }
+      }}
+      buttons={[
+        {
+          id: 'recycleBinEmptyYesBtn',
+          label: 'Yes',
+          onClick: () => answerEmptyRecycleBin(true),
+          isDefault: true,
+        },
+        { id: 'recycleBinEmptyNoBtn', label: 'No', onClick: answerNo },
+      ]}
+    >
+      <div className="dialog-body">
+        <MessageBoxIcon name="warning" />
+        <div className="dialog-text" id="recycleBinEmptyText">
+          {items.length === 1
+            ? `Are you sure you want to delete '${items[0].name}'?`
+            : `Are you sure you want to delete these ${items.length} items?`}
+        </div>
+      </div>
+    </Dialog>,
+    document.body
+  );
+}
+
+function RecycleBinView() {
+  const { items, selectedId, confirmingEmpty } = useRecycleBinView();
+  const question = <EmptyRecycleBinQuestion items={items} open={confirmingEmpty} />;
+
+  if (!items.length) {
+    return (
+      <div className="folder-view recycle-bin-empty">
+        <div className="explorer-empty">
+          <div className="recycle-bin-empty-text">{appById('recycleBin').label} is empty.</div>
+        </div>
+        {question}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="folder-view recycle-bin-view"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) recycleBinView.set({ selectedId: null });
+      }}
+    >
+      {items.map((item) => (
+        <div
+          key={item.id}
+          className={`folder-item${selectedId === item.id ? ' selected' : ''}`}
+          data-id={item.id}
+          data-original-path={item.originalPath}
+          title={`${item.name}\nDeleted: ${new Date(item.deletedAt).toLocaleString()}`}
+          onClick={() => recycleBinView.set({ selectedId: item.id })}
+        >
+          <div className={`icon-graphic folder-item-icon ${recycledItemIcon(item)}`}></div>
+          <span className="icon-label">{item.name}</span>
+          <span className="recycle-bin-origin">{originalLocation(item.originalPath)}</span>
+        </div>
+      ))}
+      {question}
+    </div>
+  );
+}
+
+function RecycleBinStatusLeft() {
+  const { items } = useRecycleBinView();
+  return <span className="status-left">{items.length} object(s)</span>;
+}
+
 WindoesApp.WindowManager.register('recycleBin', {
   template: {
     id: 'recycleBinWindow',
@@ -374,7 +557,17 @@ WindoesApp.WindowManager.register('recycleBin', {
       {
         label: '&File',
         items: [
-          { label: 'Empty Recycle &Bin' },
+          {
+            label: 'R&estore',
+            onSelect: restoreSelectedItem,
+            enabled: () => recycleBinView.get().selectedId !== null,
+          },
+          MENU_SEPARATOR,
+          {
+            label: 'Empty Recycle &Bin',
+            onSelect: askToEmptyRecycleBin,
+            enabled: () => recycleBinView.get().items.length > 0,
+          },
           MENU_SEPARATOR,
           { label: '&Delete' },
           { label: 'P&roperties' },
@@ -383,23 +576,19 @@ WindoesApp.WindowManager.register('recycleBin', {
         ],
       },
       FOLDER_EDIT_MENU,
-      folderViewMenu(undefined),
+      folderViewMenu(refreshRecycleBin),
       FOLDER_HELP_MENU,
     ],
-    view: (
-      <div className="folder-view recycle-bin-empty">
-        <div className="explorer-empty">
-          <div className="recycle-bin-empty-text">{appById('recycleBin').label} is empty.</div>
-        </div>
-      </div>
-    ),
-    statusBar: <span className="status-left">0 object(s)</span>,
+    view: <RecycleBinView />,
+    statusBar: <RecycleBinStatusLeft />,
   },
   taskButton: { id: 'recycleBinTaskBtn', app: 'recycleBin' },
 });
 
 function openRecycleBin() {
   openWindowBoilerplate('recycleBin');
+  recycleBinView.set({ selectedId: null, confirmingEmpty: false });
+  refreshRecycleBin();
 }
 
 // Register on shared namespace
@@ -410,5 +599,6 @@ WindoesApp.open.recycleBin = openRecycleBin;
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     unsubscribeNotepadInteraction();
+    unsubscribeRecycleBin();
   });
 }

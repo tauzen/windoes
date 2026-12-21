@@ -122,6 +122,12 @@
   margin-bottom: 8px;
 }
 
+/* A Recycle Bin item names the folder it was deleted from under its label. */
+.recycle-bin-origin {
+  color: var(--button-shadow);
+  overflow-wrap: anywhere;
+}
+
 /* Address bar location icons: the 16 px icon of the current folder */
 .address-icon-mycomputer {
   background-image: url('/icons/my-computer-16.png');
