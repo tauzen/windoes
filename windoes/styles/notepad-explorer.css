@@ -98,6 +98,11 @@
   --app-icon: url('/icons/html-document-32.png');
 }
 
+/* Image document (opens in Paint) */
+.folder-icon-image {
+  --app-icon: url('/icons/image-document-32.png');
+}
+
 /* Long-press opens the context menu on touch devices; without this, Safari
    shows text selection handles instead (needs the -webkit- prefix). */
 .explorer-folder-view {

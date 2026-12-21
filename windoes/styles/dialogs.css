@@ -262,6 +262,9 @@
 .file-chooser-item-icon.is-html {
   background-image: url('/icons/html-document-16.png');
 }
+.file-chooser-item-icon.is-image {
+  background-image: url('/icons/image-document-16.png');
+}
 .file-chooser-item-label {
   overflow: hidden;
   white-space: nowrap;

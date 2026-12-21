@@ -16,9 +16,16 @@ import WindoesApp from '../app-state.js';
 import { VirtualFS, basename, normalizePath, parentPath } from '../virtual-fs.js';
 import { once } from '../once.mjs';
 import { describeFsError } from '../fs-errors.mjs';
-import { isHtmlFilePath } from '../browser-url.mjs';
+import { fileIconKind } from '../fs-explorer.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
+
+const ITEM_ICON_CLASS = {
+  folder: 'is-dir',
+  html: 'is-html',
+  image: 'is-image',
+  text: 'is-file',
+};
 
 // Top of the navigable tree. The VirtualFS root ('/') only holds the C: drive,
 // so clamping here keeps the dialog inside the user-visible disk.
@@ -449,11 +456,7 @@ export default function FileChooserDialog() {
                 >
                   <span
                     className={`file-chooser-item-icon ${
-                      item.type === 'directory'
-                        ? 'is-dir'
-                        : isHtmlFilePath(item.name)
-                          ? 'is-html'
-                          : 'is-file'
+                      ITEM_ICON_CLASS[fileIconKind(item.type, item.name)]
                     }`}
                     aria-hidden={true}
                   ></span>
