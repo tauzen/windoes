@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-21
 ---
 
 # F090 · Every shell menu takes keys through one handler
