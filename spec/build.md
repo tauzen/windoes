@@ -37,7 +37,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F087-the-docs-name-only-handles-slices-and-actions-that-exist` (🟠 ACTIVE): The docs name only handles, slices and actions that exist
 - `F086-the-shell-has-one-listener-set-and-no-unread-refs` (🟠 ACTIVE): The shell has one listener set and no unread refs
 - `F085-window-templates-carry-only-what-the-window-manager-reads` (🟠 ACTIVE): Window templates carry only what the window manager reads
-- `F084-the-start-menu-config-states-each-fact-once` (🟠 ACTIVE): The Start menu config states each fact once
 
 ## NEXT
 
@@ -61,6 +60,7 @@ Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task butto
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F084-the-start-menu-config-states-each-fact-once` (🟢 PROVEN): The Start menu config states each fact once; landed 2026-12-21
 - `F083-rules-stop-restating-the-11-px-body-size` (🟢 PROVEN): Rules stop restating the 11 px body size; landed 2026-12-19
 - `F082-menus-and-dialog-labels-underline-their-access-keys` (🟢 PROVEN): Menus and dialog labels underline their access keys; landed 2026-12-18
 - `F081-the-start-menu-has-documents-settings-and-find` (🟢 PROVEN): The Start menu has Documents, Settings and Find; landed 2026-12-18
@@ -70,6 +70,5 @@ Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task butto
 - `F077-a-start-submenu-opens-level-with-the-item-that-opens-it` (🟢 PROVEN): A Start submenu opens level with the item that opens it; landed 2026-12-18
 - `F076-the-ie-address-bar-is-a-windows-98-combo-with-status-panels` (🟢 PROVEN): The IE address bar is a Windows 98 combo with status panels; landed 2026-12-15
 - `F075-resizable-windows-show-a-windows-98-size-grip` (🟢 PROVEN): Resizable windows show a Windows 98 size grip; landed 2026-12-15
-- `F074-every-cascading-submenu-is-placed-by-one-rule` (🟢 PROVEN): Every cascading submenu is placed by one rule; landed 2026-12-15
-- 2026-12: 52 landed. spec/features/done/2026-12/
+- 2026-12: 53 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

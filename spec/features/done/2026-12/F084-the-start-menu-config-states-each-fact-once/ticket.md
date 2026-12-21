@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-19
+landed: 2026-12-21
 ---
 
 # F084 · The Start menu config states each fact once
