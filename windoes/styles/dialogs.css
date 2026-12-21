@@ -14,8 +14,6 @@
 .dialog-box {
   background: var(--button-face);
   box-shadow: var(--edge-window);
-  min-width: 340px;
-  max-width: 480px;
   padding: 4px;
 }
 
@@ -42,6 +40,7 @@
    98 fits the box to its text up to a maximum width. Text no taller than
    the icon is centred on it; taller text and the icon share the top edge. */
 .message-box {
+  /* A flex item; zero lets it shrink below its longest word to the maximum. */
   min-width: 0;
   max-width: 480px;
 }
@@ -52,10 +51,10 @@
   align-self: flex-start;
 }
 
-/* A message keeps the line breaks in its text and wraps long lines. Lines
-   are 13 px apart, as in Windows 98. */
+/* A message keeps the line breaks in its text and wraps long lines, on the
+   98 line pitch. */
 .dialog-text {
-  line-height: 13px;
+  line-height: var(--ui-line-height);
   flex: 1;
   white-space: pre-line;
 }
@@ -103,7 +102,6 @@
    margin, with a 16x16 drop button inside the field edge. */
 .run-dialog .dialog-box {
   width: 347px;
-  min-width: 0;
 }
 .run-dialog .dialog-body {
   flex-direction: column;

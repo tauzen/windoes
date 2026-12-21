@@ -4,10 +4,6 @@
     --taskbar-height: 44px;
   }
 
-  .desktop {
-    padding-bottom: 48px;
-  }
-
   .desktop-icons {
     flex-direction: row;
     flex-wrap: wrap;
@@ -87,10 +83,6 @@
   }
   .ie-address-list {
     max-height: 50vh;
-  }
-
-  .taskbar {
-    height: var(--taskbar-height);
   }
 
   .start-btn {

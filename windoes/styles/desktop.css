@@ -2,8 +2,8 @@
 .desktop {
   position: fixed;
   inset: 0;
-  padding: 4px;
-  padding-bottom: 32px;
+  /* The bottom padding keeps 4 px clear above the taskbar. */
+  padding: 4px 4px calc(var(--taskbar-height) + 4px);
 }
 
 .desktop-icons {
@@ -49,10 +49,10 @@
   mask: var(--app-icon) center / contain no-repeat;
 }
 
-/* Label lines are 13 px apart, as in Windows 98. */
+/* Label lines keep the 98 line pitch. */
 .icon-label {
   padding: 1px 2px;
-  line-height: 13px;
+  line-height: var(--ui-line-height);
   max-width: 72px;
   word-wrap: break-word;
 }

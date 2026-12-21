@@ -8,6 +8,8 @@
    Shadows listed first paint on top, which gives the 98 corner pixels. */
 :root {
   --ui-font: 'Windoes Sans', sans-serif;
+  /* Text lines are 13 px apart, as in Windows 98. */
+  --ui-line-height: 13px;
   --mono-font: 'Windoes Mono', monospace;
   --text-mode-font: 'Windoes Text', monospace;
   --taskbar-height: 28px;

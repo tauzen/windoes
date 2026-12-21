@@ -362,7 +362,6 @@ export default function FileChooserDialog() {
       <Dialog
         id="fileChooserDialog"
         open={isOpen}
-        className="file-chooser-dialog"
         boxClassName="file-chooser-box"
         title={config.title}
         closeId="fileChooserCloseBtn"
