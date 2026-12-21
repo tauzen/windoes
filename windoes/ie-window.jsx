@@ -18,8 +18,7 @@ import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { usePopupMenu } from './shell/popup-menu.js';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
-
-const FAVORITES = ['https://example.com', 'https://archive.org', 'https://wikipedia.org'];
+import { FAVORITES } from './favorites.js';
 
 // Title, status, and task-button label render reactively from the canonical
 // `browser` slice instead of imperative `textContent` writes.
@@ -231,9 +230,9 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           { label: '&Add to Favorites...' },
           { label: '&Organize Favorites...' },
           MENU_SEPARATOR,
-          // A favorite is a shortcut: no access letter, as in 98; `&&` keeps a `&` in its URL.
-          ...FAVORITES.map((url) => ({
-            label: url.replaceAll('&', '&&'),
+          // A favorite is a shortcut: no access letter, as in 98; `&&` keeps a `&` in its name.
+          ...FAVORITES.map(({ name, url }) => ({
+            label: name.replaceAll('&', '&&'),
             onSelect: () => navigate(url),
           })),
         ],
@@ -505,7 +504,7 @@ function onFavoritesClick() {
   WindoesApp.state.dispatch({
     type: 'MESSAGE_BOX_SHOW',
     title: 'Favorites',
-    text: `Favorites\n\n${FAVORITES.map((url) => `• ${url}`).join('\n')}`,
+    text: `Favorites\n\n${FAVORITES.map(({ url }) => `• ${url}`).join('\n')}`,
     icon: 'info',
   });
 }

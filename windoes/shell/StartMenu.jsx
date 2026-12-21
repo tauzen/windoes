@@ -108,6 +108,11 @@ export default function StartMenu({ startButtonRef }) {
         return () => launchApp(action.app);
       case 'explore':
         return () => WindoesApp.open.myComputer(action.path);
+      case 'browse':
+        return () => {
+          WindoesApp.open.internetExplorer();
+          WindoesApp.browser.navigate(action.url);
+        };
       case 'message':
         return () =>
           WindoesApp.state.dispatch({
@@ -118,6 +123,8 @@ export default function StartMenu({ startButtonRef }) {
           });
       case 'run':
         return () => WindoesApp.runDialog.open?.();
+      case 'logOff':
+        return () => WindoesApp.state.dispatch({ type: 'LOG_OFF_DIALOG_OPEN' });
       case 'shutdown':
         return openShutdownDialog;
       default:

@@ -71,8 +71,8 @@
 }
 
 /* An app item gets --app-icon from the app table (apps.js); a shell item
-   (Windoes Update, Programs, Documents, Settings, Find, Help, Run, Shut Down)
-   sets its image with a modifier class. */
+   (Windoes Update, Programs, Favorites, Documents, Settings, Find, Help, Run,
+   Log Off, Shut Down) sets its image with a modifier class. */
 .menu-icon {
   width: 32px;
   height: 32px;
@@ -89,6 +89,10 @@
 
 .menu-icon-programs {
   background-image: url('/icons/programs-32.png');
+}
+
+.menu-icon-favorites-menu {
+  background-image: url('/icons/favorites-menu-32.png');
 }
 
 .menu-icon-documents {
@@ -111,6 +115,12 @@
 .menu-icon-run,
 .run-dialog .run-icon {
   background-image: url('/icons/run-32.png');
+}
+
+/* The Log Off dialog shows the same icon as the Log Off item. */
+.menu-icon-log-off,
+.log-off-dialog .dialog-icon {
+  background-image: url('/icons/log-off-32.png');
 }
 
 .menu-icon-shutdown {
@@ -230,6 +240,10 @@
 
 .submenu-icon-find-files {
   background-image: url('/icons/find-files-16.png');
+}
+
+.submenu-icon-html-document {
+  background-image: url('/icons/html-document-16.png');
 }
 
 /* ── Right-click context menu ── */

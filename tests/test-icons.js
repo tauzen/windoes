@@ -92,11 +92,13 @@ async function runTests() {
     for (const id of [
       'menuWindoesUpdate',
       'menuPrograms',
+      'menuFavorites',
       'menuDocuments',
       'menuSettings',
       'menuFind',
       'menuHelp',
       'menuRun',
+      'menuLogOff',
       'menuShutdown',
     ]) {
       await assertNatural(page, `#${id} .menu-icon`, 32);
@@ -106,14 +108,27 @@ async function runTests() {
     await assertNatural(page, '#subIE .submenu-icon', 16);
     await assertNatural(page, '#subGames .submenu-icon', 16);
     await assertNatural(page, '#subExplorer .submenu-icon', 16);
-    // Documents, Settings and Find: crisp 16 px icons, and a 1x capture of each
-    // panel holds only the 16 icon colours and the button light.
+    // Favorites, Documents, Settings and Find: crisp 16 px icons, and a 1x
+    // capture of each panel, and of the Favorites and Log Off rows, holds only
+    // the 16 icon colours and the button light.
     const MENU_COLOURS = [
       ...['000000', '800000', '008000', '808000', '000080', '800080', '008080', 'c0c0c0'],
       ...['808080', 'ff0000', '00ff00', 'ffff00', '0000ff', 'ff00ff', '00ffff', 'ffffff'],
       'dfdfdf',
     ];
+    for (const id of ['menuFavorites', 'menuLogOff']) {
+      const box = await (await page.$(`#${id}`)).boundingBox();
+      const other = Object.keys(await captureColours(page, box)).filter(
+        (c) => !MENU_COLOURS.includes(c)
+      );
+      assert(other.length === 0, `#${id} uses palette colours only (others: ${other})`);
+    }
     for (const [rootId, panelId, itemIds] of [
+      [
+        'menuFavorites',
+        'favoritesSubmenu',
+        ['subFavoriteExampleDomain', 'subFavoriteInternetArchive', 'subFavoriteWikipedia'],
+      ],
       ['menuDocuments', 'documentsSubmenu', ['subMyDocuments']],
       [
         'menuSettings',
@@ -249,6 +264,29 @@ async function runTests() {
     await page.waitForSelector('#shutdownDialog.active');
     await assertNatural(page, '#shutdownDialog .shutdown-computer-icon', 32);
     await page.click('#shutdownCancelBtn');
+
+    console.log('\nTest 7a: Log Off dialog');
+    await page.click('#startButton');
+    await page.click('#menuLogOff');
+    await page.waitForSelector('#logOffDialog.active');
+    await assertNatural(page, '#logOffDialog .dialog-icon', 32);
+    // Below the caption, whose gradient is not a palette colour, the dialog
+    // holds only the 16 icon colours and the button light.
+    const logOffBox = await (await page.$('#logOffDialog .dialog-box')).boundingBox();
+    const logOffCaption = await (await page.$('#logOffDialog .dialog-titlebar')).boundingBox();
+    const captionBottom = logOffCaption.y + logOffCaption.height;
+    const logOffOther = Object.keys(
+      await captureColours(page, {
+        ...logOffBox,
+        y: captionBottom,
+        height: logOffBox.y + logOffBox.height - captionBottom,
+      })
+    ).filter((c) => !MENU_COLOURS.includes(c));
+    assert(
+      logOffOther.length === 0,
+      `#logOffDialog uses palette colours only (others: ${logOffOther})`
+    );
+    await page.click('#logOffNoBtn');
 
     console.log('\nTest 8: Run dialog');
     await page.click('#startButton');
