@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-19
+landed: 2026-12-21
 ---
 
 # F087 · The docs name only handles, slices and actions that exist
