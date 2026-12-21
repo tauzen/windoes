@@ -15,6 +15,7 @@ function readLayout(page) {
       const rect = icon.getBoundingClientRect();
       return {
         id: icon.id,
+        label: icon.querySelector('.icon-label').textContent,
         x: rect.left - originX,
         y: rect.top - originY,
         width: rect.width,
@@ -32,9 +33,13 @@ async function drag(page, id, dx, dy) {
   await page.mouse.up();
 }
 
-async function menuAction(page, label) {
+// `labels` are the menu items to click, outer first: a submenu item comes after
+// the item that opens its submenu.
+async function menuAction(page, ...labels) {
   await page.mouse.click(900, 100, { button: 'right' });
-  await page.getByRole('menuitem', { name: label }).click();
+  for (const label of labels) {
+    await page.getByRole('menuitem', { name: label, exact: true }).click();
+  }
 }
 
 async function reload(page) {
@@ -88,13 +93,30 @@ async function run() {
     await reload(page);
     assertSameLayout(await readLayout(page), linedUp, 'Line Up survives a reload');
 
-    await menuAction(page, 'Arrange Icons');
-    const arranged = await readLayout(page);
-    assertSameLayout(arranged, defaults, 'Arrange restores the default column order');
+    // by Name gives the default cells, top to bottom then left to right, to
+    // the icons in label order.
+    await menuAction(page, 'Arrange Icons', 'by Name');
+    const names = defaults.map((icon) => icon.label);
+    const sorted = [...names].sort((a, b) =>
+      a.localeCompare(b, undefined, { sensitivity: 'base' })
+    );
+    assert.notDeepEqual(sorted, names, 'the default order is not the name order');
+    const byName = defaults.map((icon) => ({
+      ...defaults[sorted.indexOf(icon.label)],
+      id: icon.id,
+    }));
+    assertSameLayout(await readLayout(page), byName, 'by Name puts the icons in label order');
 
     await reload(page);
-    assertSameLayout(await readLayout(page), defaults, 'Arrange survives a reload');
-    console.log('PASS: line up and arrange icons, with reload');
+    assertSameLayout(await readLayout(page), byName, 'by Name survives a reload');
+
+    // by Type is the default order: system icons, then programs.
+    await menuAction(page, 'Arrange Icons', 'by Type');
+    assertSameLayout(await readLayout(page), defaults, 'by Type restores the default order');
+
+    await reload(page);
+    assertSameLayout(await readLayout(page), defaults, 'by Type survives a reload');
+    console.log('PASS: line up and arrange icons by name and type, with reload');
   } finally {
     await browser?.close();
     await server.close();

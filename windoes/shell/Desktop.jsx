@@ -25,6 +25,47 @@ function samePlacements(a, b) {
   );
 }
 
+// Where each icon is drawn now, in desktop order, relative to the icon area.
+function shownPlaces(iconsEl) {
+  const bounds = iconsEl.getBoundingClientRect();
+  return [...iconsEl.querySelectorAll('.icon')].map((icon) => {
+    const rect = icon.getBoundingClientRect();
+    return { id: icon.id, x: rect.left - bounds.left, y: rect.top - bounds.top };
+  });
+}
+
+// The default places, the cells of the default column flow, given to the
+// icons in label order. Line Up keeps each icon on its exact cell.
+function placesByName(iconsEl, placements) {
+  const defaults = shownPlaces(iconsEl).map((place) => {
+    const shown = placements[place.id];
+    return { x: place.x - (shown?.dx ?? 0), y: place.y - (shown?.dy ?? 0) };
+  });
+  const byName = [...desktopApps].sort((a, b) =>
+    a.label.localeCompare(b.label, undefined, { sensitivity: 'base' })
+  );
+  return byName.map((app, index) => ({ id: app.desktop, ...defaults[index] }));
+}
+
+// Snap the given places to the measured icon grid, through the store.
+function lineUpIcons(iconsEl, places) {
+  const cell = iconsEl.querySelector('.icon')?.getBoundingClientRect();
+  const bounds = iconsEl.getBoundingClientRect();
+  const style = getComputedStyle(iconsEl);
+  WindoesApp.state.dispatch({
+    type: 'DESKTOP_ICONS_LINE_UP',
+    grid: {
+      width: bounds.width,
+      height: bounds.height,
+      originX: parseFloat(style.paddingLeft) || 0,
+      originY: parseFloat(style.paddingTop) || 0,
+      cellWidth: cell?.width ?? 0,
+      cellHeight: cell?.height ?? 0,
+      icons: places,
+    },
+  });
+}
+
 /**
  * The desktop and its icons. Icon positions and the selected icon come from
  * the `desktop` store slice; this component measures the default layout and
@@ -43,6 +84,12 @@ export default function Desktop({ onOpenMenu }) {
   // Where each icon is drawn, by id: `x`/`y` from the icon area's corner and
   // `dx`/`dy`, the translate away from its default place.
   const [placements, setPlacements] = useState({});
+  // The placements the menu commands read; their listener outlives a render.
+  const placementsRef = useRef(placements);
+
+  useLayoutEffect(() => {
+    placementsRef.current = placements;
+  }, [placements]);
 
   useEffect(() => {
     // Render the new placement before the browser paints the resized area,
@@ -106,34 +153,16 @@ export default function Desktop({ onOpenMenu }) {
   }, [iconPositions, areaSize, draggingId, placements]);
 
   useEffect(() => {
-    // Line Up Icons comes from the desktop context menu; it needs the measured grid.
+    // Line Up Icons and Arrange Icons by Name come from the desktop context
+    // menu; both need the measured grid.
     return WindoesApp.events.desktopIconInteraction.subscribe((command) => {
-      if (command?.type === 'lineup') lineUpIcons();
+      const iconsEl = iconsRef.current;
+      if (command?.type === 'lineup') lineUpIcons(iconsEl, shownPlaces(iconsEl));
+      else if (command?.type === 'arrange-name') {
+        lineUpIcons(iconsEl, placesByName(iconsEl, placementsRef.current));
+      }
     });
   }, []);
-
-  function lineUpIcons() {
-    const iconsEl = iconsRef.current;
-    const icons = [...iconsEl.querySelectorAll('.icon')];
-    const cell = icons[0]?.getBoundingClientRect();
-    const bounds = iconsEl.getBoundingClientRect();
-    const style = getComputedStyle(iconsEl);
-    WindoesApp.state.dispatch({
-      type: 'DESKTOP_ICONS_LINE_UP',
-      grid: {
-        width: bounds.width,
-        height: bounds.height,
-        originX: parseFloat(style.paddingLeft) || 0,
-        originY: parseFloat(style.paddingTop) || 0,
-        cellWidth: cell?.width ?? 0,
-        cellHeight: cell?.height ?? 0,
-        icons: icons.map((icon) => {
-          const rect = icon.getBoundingClientRect();
-          return { id: icon.id, x: rect.left - bounds.left, y: rect.top - bounds.top };
-        }),
-      },
-    });
-  }
 
   function onPointerDown(event) {
     const icon = event.target.closest('.icon');

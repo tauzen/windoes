@@ -2,9 +2,9 @@
 // behaviour: opened near the bottom-right corner they stay on screen, the
 // arrow keys, Home and End move a navy highlight, Escape closes them, and a
 // press outside them, or into an embedded app, closes them. The Start menu
-// closes on the same outside press and app click. Desktop New opens a submenu
-// on hover, click or Right. Desktop Properties and an About box show the same
-// product text.
+// closes on the same outside press and app click. Desktop New and Arrange
+// Icons open submenus on hover, click or Right. Desktop Properties and an
+// About box show the same product text.
 
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -122,6 +122,50 @@ async function checkProductText(page) {
   });
   assert.equal(about, product, 'About Notepad shows the same product text');
   console.log('Desktop Properties and About Notepad: same product text passed');
+}
+
+// Desktop Arrange Icons is a submenu, as in 98: by Name and by Type work, by
+// Size, by Date and Auto Arrange are greyed. test-desktop-arrange.js checks
+// what by Name and by Type do to the icons.
+async function checkDesktopArrange(page, outside) {
+  const menu = page.locator('#contextMenu');
+  const submenu = page.locator('#desktopArrangeSubmenu');
+  const arrangeItem = menu.locator('[data-action="arrange"]');
+
+  await page.mouse.click(outside.x, outside.y, { button: 'right' });
+  await menu.waitFor({ state: 'visible' });
+  assert.equal(
+    await arrangeItem.getAttribute('aria-haspopup'),
+    'menu',
+    'Arrange Icons is a submenu'
+  );
+  await arrangeItem.focus();
+  await page.keyboard.press('ArrowRight');
+  await submenu.waitFor({ state: 'visible' });
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.textContent.trim()),
+    'by Name',
+    'Right focuses by Name'
+  );
+  assert.deepEqual(
+    await submenu
+      .locator(':scope > [role]')
+      .evaluateAll((rows) =>
+        rows.map((el) =>
+          el.getAttribute('role') === 'separator'
+            ? '-'
+            : `${el.textContent.trim()}${el.getAttribute('aria-disabled') === 'true' ? ' (greyed)' : ''}`
+        )
+      ),
+    ['by Name', 'by Type', 'by Size (greyed)', 'by Date (greyed)', '-', 'Auto Arrange (greyed)'],
+    'Arrange Icons lists by Name, by Type, greyed by Size and by Date, then greyed Auto Arrange'
+  );
+  await submenu.getByRole('menuitem', { name: 'by Size' }).click({ force: true });
+  await page.waitForTimeout(50);
+  assert.equal(await submenu.isVisible(), true, 'a click on greyed by Size keeps the menu open');
+  await submenu.getByRole('menuitem', { name: 'by Type' }).click();
+  await menu.waitFor({ state: 'hidden' });
+  console.log('Desktop Arrange Icons: submenu rows, greyed rows, Right and by Type passed');
 }
 
 // Desktop New is a submenu: it opens after the 400 ms hover delay or at once on
@@ -256,6 +300,7 @@ async function run() {
       outside,
     });
     await checkDesktopNew(page, outside);
+    await checkDesktopArrange(page, outside);
 
     const winampButton = page.locator('#winampTaskBtn');
     await checkMenu(page, {
