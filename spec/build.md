@@ -49,7 +49,7 @@ Waiting for files:
 
 - `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (PLANNED): issue #246, owner chose report options 1 and 2 without any way out of the shell; after F098, then before or after F097, because all three edit `ie-window.jsx`.
 
-Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
+Then: task labels have one truncation rule (follow-up from F098): app windows drop their 22-character `APP_TASK_LABEL_*` cut, the tooltip moves from the label to the whole task button in `window-renderers.jsx`, and the redundant `browser.taskLabel` goes; after F096, which edits nearby window files. Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
 
 ## PARKED
 
