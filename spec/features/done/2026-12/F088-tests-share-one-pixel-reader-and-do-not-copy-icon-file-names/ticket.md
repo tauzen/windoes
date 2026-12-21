@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-19
+landed: 2026-12-21
 ---
 
 # F088 · Tests share one pixel reader and do not copy icon file names

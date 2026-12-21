@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names` (🟠 ACTIVE): Tests share one pixel reader and do not copy icon file names
-
 ## NEXT
 
 From `spec/quality/2026-12-4.md`, its wave A, file-disjoint:
@@ -57,6 +55,7 @@ Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task butto
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names` (🟢 PROVEN): Tests share one pixel reader and do not copy icon file names; landed 2026-12-21
 - `F087-the-docs-name-only-handles-slices-and-actions-that-exist` (🟢 PROVEN): The docs name only handles, slices and actions that exist; landed 2026-12-21
 - `F086-the-shell-has-one-listener-set-and-no-unread-refs` (🟢 PROVEN): The shell has one listener set and no unread refs; landed 2026-12-21
 - `F085-window-templates-carry-only-what-the-window-manager-reads` (🟢 PROVEN): Window templates carry only what the window manager reads; landed 2026-12-21
@@ -66,6 +65,5 @@ Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task butto
 - `F081-the-start-menu-has-documents-settings-and-find` (🟢 PROVEN): The Start menu has Documents, Settings and Find; landed 2026-12-18
 - `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟢 PROVEN): The Explorer toolbar has Delete, Properties and Views; landed 2026-12-18
 - `F079-the-message-box-has-one-name` (🟢 PROVEN): The message box has one name; landed 2026-12-18
-- `F078-the-size-grip-sits-only-in-a-status-bar-corner` (🟢 PROVEN): The size grip sits only in a status bar corner; landed 2026-12-18
-- 2026-12: 56 landed. spec/features/done/2026-12/
+- 2026-12: 57 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
