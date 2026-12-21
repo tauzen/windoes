@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-21
 ---
 
 # F089 · Internet Explorer and Explorer show the Windoes brand box

@@ -35,7 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F091-dialog-and-desktop-rules-state-each-size-once` (🟠 ACTIVE): Dialog and desktop rules state each size once
 - `F090-every-shell-menu-takes-keys-through-one-handler` (🟠 ACTIVE): Every shell menu takes keys through one handler
-- `F089-internet-explorer-and-explorer-show-the-windoes-brand-box` (🟠 ACTIVE): Internet Explorer and Explorer show the Windoes brand box
 
 ## NEXT
 
@@ -56,6 +55,7 @@ Then: Start menu Favorites and Log Off (owner decision 2026-12-19), after F089 a
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F089-internet-explorer-and-explorer-show-the-windoes-brand-box` (🟢 PROVEN): Internet Explorer and Explorer show the Windoes brand box; landed 2026-12-21
 - `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names` (🟢 PROVEN): Tests share one pixel reader and do not copy icon file names; landed 2026-12-21
 - `F087-the-docs-name-only-handles-slices-and-actions-that-exist` (🟢 PROVEN): The docs name only handles, slices and actions that exist; landed 2026-12-21
 - `F086-the-shell-has-one-listener-set-and-no-unread-refs` (🟢 PROVEN): The shell has one listener set and no unread refs; landed 2026-12-21
@@ -65,6 +65,5 @@ Then: Start menu Favorites and Log Off (owner decision 2026-12-19), after F089 a
 - `F082-menus-and-dialog-labels-underline-their-access-keys` (🟢 PROVEN): Menus and dialog labels underline their access keys; landed 2026-12-18
 - `F081-the-start-menu-has-documents-settings-and-find` (🟢 PROVEN): The Start menu has Documents, Settings and Find; landed 2026-12-18
 - `F080-the-explorer-toolbar-has-delete-properties-and-views` (🟢 PROVEN): The Explorer toolbar has Delete, Properties and Views; landed 2026-12-18
-- `F079-the-message-box-has-one-name` (🟢 PROVEN): The message box has one name; landed 2026-12-18
-- 2026-12: 57 landed. spec/features/done/2026-12/
+- 2026-12: 58 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
