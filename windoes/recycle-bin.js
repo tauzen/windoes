@@ -184,4 +184,9 @@ export function createRecycleBin(fs) {
   };
 }
 
-export const recycleBin = createRecycleBin(new VirtualFS());
+// The VirtualFS instance Explorer shares with the bin. Each instance caches
+// folder listings until another instance's change message arrives, so a folder
+// view must read through the bin's own instance to see a send or restore at once.
+export const shellFs = new VirtualFS();
+
+export const recycleBin = createRecycleBin(shellFs);

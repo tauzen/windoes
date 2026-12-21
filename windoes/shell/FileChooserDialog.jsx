@@ -16,7 +16,7 @@ import WindoesApp from '../app-state.js';
 import { VirtualFS, basename, normalizePath, parentPath } from '../virtual-fs.js';
 import { once } from '../once.mjs';
 import { describeFsError } from '../fs-errors.mjs';
-import { fileIconKind } from '../fs-explorer.jsx';
+import { fileIconKind, isListedPath } from '../fs-explorer.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 
@@ -88,7 +88,10 @@ export default function FileChooserDialog() {
       try {
         await ensureFs();
         const all = await fs.readdir(currentDir);
-        if (!cancelled) setEntries(all);
+        const listed = all.filter((entry) =>
+          isListedPath(normalizePath(`${currentDir}/${entry.name}`))
+        );
+        if (!cancelled) setEntries(listed);
       } catch {
         if (cancelled) return;
         if (currentDir !== FILE_CHOOSER_ROOT) {

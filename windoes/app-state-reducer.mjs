@@ -19,6 +19,8 @@
  * @property {boolean} shutdownOpen
  * @property {boolean} shutdownScreenVisible
  * @property {boolean} logOffOpen - The Log Off confirm dialog is open.
+ * @property {{ path: string, type: string } | null} deleteQuestion - The item Explorer's
+ *   "send to the Recycle Bin" question asks about, or null while it is closed.
  */
 
 /**
@@ -188,6 +190,8 @@
  *   | { type: 'SHUTDOWN_SCREEN_SHOW' }
  *   | { type: 'SHUTDOWN_SCREEN_HIDE' }
  *   | { type: 'LOG_OFF_DIALOG_OPEN' }
+ *   | { type: 'DELETE_QUESTION_SHOW', path: string, itemType: string }
+ *   | { type: 'DELETE_QUESTION_HIDE' }
  *   | { type: 'LOG_OFF_DIALOG_CLOSE' }
  *   | { type: 'BSOD_SHOW', message: string }
  *   | { type: 'BSOD_DISMISS' }
@@ -229,6 +233,7 @@ export const initialState = {
     shutdownOpen: false,
     shutdownScreenVisible: false,
     logOffOpen: false,
+    deleteQuestion: null,
   },
   windows: {
     stack: [],
@@ -780,6 +785,13 @@ export function reduce(current, action) {
     case 'LOG_OFF_DIALOG_CLOSE':
       if (!current.dialogs.logOffOpen) return current;
       return withDialogs(current, { logOffOpen: false });
+    case 'DELETE_QUESTION_SHOW':
+      return withDialogs(current, {
+        deleteQuestion: { path: action.path, type: action.itemType },
+      });
+    case 'DELETE_QUESTION_HIDE':
+      if (!current.dialogs.deleteQuestion) return current;
+      return withDialogs(current, { deleteQuestion: null });
     case 'BSOD_SHOW':
       if (current.bsod.active) return current;
       return { ...current, bsod: { active: true, ...splitBsodMessage(action.message) } };

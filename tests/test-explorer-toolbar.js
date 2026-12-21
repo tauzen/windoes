@@ -2,10 +2,11 @@
  * Playwright tests for the My Computer / Explorer toolbar's Delete, Properties
  * and Views buttons.
  *
- * They follow Undo, after a separator. Delete deletes the selected file or
- * folder, as the right-click Delete does, and is disabled when the selection
- * is not deletable. Properties and Views are always disabled; Views carries a
- * drop arrow. The toolbar is drawn in palette colours only.
+ * They follow Undo, after a separator. Delete sends the selected file or
+ * folder to the Recycle Bin after the 98 question, as the right-click Delete
+ * does, and is disabled when the selection is not deletable. Properties and
+ * Views are always disabled; Views carries a drop arrow. The toolbar is drawn
+ * in palette colours only.
  */
 
 const path = require('path');
@@ -135,7 +136,7 @@ async function runTests() {
     await page.click(`.folder-item[data-path="${SYSTEM_FILE}"]`);
     assert(await isDisabled('explorerDeleteBtn'), 'Delete is disabled for a protected file');
 
-    console.log('\nTest 4: Delete deletes the selected file');
+    console.log('\nTest 4: Delete sends the selected file to the Recycle Bin');
     await page.click(`.folder-item[data-path="${VICTIM}"]`);
     assert(!(await isDisabled('explorerDeleteBtn')), 'Delete is enabled for a selected file');
     await assertIcon20(page, `${toolbar} .tb-icon-delete`);
@@ -145,6 +146,8 @@ async function runTests() {
       'enabled Delete shows its rest icon, not the disabled one'
     );
     await page.click('#explorerDeleteBtn');
+    await page.waitForSelector('#explorerDeleteDialog.active');
+    await page.click('#explorerDeleteYesBtn');
     await page.waitForSelector(`.folder-item[data-path="${VICTIM}"]`, { state: 'detached' });
     const exists = await page.evaluate(async (victim) => {
       const { VirtualFS } = await import('./virtual-fs.js');

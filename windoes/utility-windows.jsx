@@ -2,7 +2,7 @@
 // My Computer Window — VirtualFS-backed explorer
 // ══════════════════════════════════════════════
 import { createPortal } from 'react-dom';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
 import { basename, parentPath } from './virtual-fs.js';
@@ -10,6 +10,8 @@ import { recycleBin } from './recycle-bin.js';
 import { createListenerSet } from './listener-set.mjs';
 import { isHtmlFilePath } from './browser-url.mjs';
 import {
+  answerDeleteQuestion,
+  deleteSelection,
   getNavigationViewState,
   goBack,
   goForward,
@@ -20,6 +22,7 @@ import {
   refreshExplorerView,
   resetNavigationState,
   saveTextFile,
+  selectedDeletablePath,
 } from './fs-explorer.jsx';
 import { MyComputerStatusLeft, MyComputerTitleText, MyComputerView } from './my-computer-view.jsx';
 import MyComputerToolbar from './my-computer-toolbar.jsx';
@@ -103,7 +106,7 @@ WindoesApp.WindowManager.register('myComputer', {
           { label: '&New' },
           MENU_SEPARATOR,
           { label: 'Create &Shortcut' },
-          { label: '&Delete' },
+          { label: '&Delete', onSelect: deleteSelection, enabled: () => !!selectedDeletablePath() },
           { label: 'Rena&me' },
           { label: 'P&roperties' },
           MENU_SEPARATOR,
@@ -137,7 +140,12 @@ WindoesApp.WindowManager.register('myComputer', {
       FOLDER_HELP_MENU,
     ],
     toolbar: <MyComputerToolbar />,
-    view: <MyComputerView />,
+    view: (
+      <>
+        <MyComputerView />
+        <ExplorerDeleteQuestion />
+      </>
+    ),
     statusBar: (
       <>
         <MyComputerStatusLeft />
@@ -147,6 +155,73 @@ WindoesApp.WindowManager.register('myComputer', {
   },
   taskButton: { id: 'myComputerTaskBtn', app: 'myComputer' },
 });
+
+// Delete in a folder view sends the selected item to the Recycle Bin, after
+// the same question as the menus and the toolbar. Typing in a text box, or a
+// question already on show, keeps the key for itself.
+function deleteKeyApplies(event) {
+  if (event.key !== 'Delete' || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) {
+    return false;
+  }
+  if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return false;
+  const state = WindoesApp.state.get();
+  return (
+    WindoesApp.WindowManager.getFocused() === 'myComputer' &&
+    !state.windows.byId.myComputer?.minimized &&
+    !state.messageBox.open &&
+    !state.dialogs.deleteQuestion
+  );
+}
+
+function ExplorerDeleteQuestion() {
+  const question = WindoesApp.state.use((s) => s.dialogs.deleteQuestion);
+
+  useEffect(() => {
+    function onDocumentKeyDown(event) {
+      if (!deleteKeyApplies(event)) return;
+      event.preventDefault();
+      deleteSelection();
+    }
+    document.addEventListener('keydown', onDocumentKeyDown);
+    return () => document.removeEventListener('keydown', onDocumentKeyDown);
+  }, []);
+
+  const answerNo = () => answerDeleteQuestion(false);
+  return createPortal(
+    <Dialog
+      id="explorerDeleteDialog"
+      open={!!question}
+      boxClassName="message-box"
+      title={question?.type === 'directory' ? 'Confirm Folder Delete' : 'Confirm File Delete'}
+      closeId="explorerDeleteCloseBtn"
+      onClose={answerNo}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          answerNo();
+        }
+      }}
+      buttons={[
+        {
+          id: 'explorerDeleteYesBtn',
+          label: 'Yes',
+          onClick: () => answerDeleteQuestion(true),
+          isDefault: true,
+        },
+        { id: 'explorerDeleteNoBtn', label: 'No', onClick: answerNo },
+      ]}
+    >
+      <div className="dialog-body">
+        <MessageBoxIcon name="warning" />
+        <div className="dialog-text" id="explorerDeleteText">
+          {question &&
+            `Are you sure you want to send '${basename(question.path)}' to the ${appById('recycleBin').label}?`}
+        </div>
+      </div>
+    </Dialog>,
+    document.body
+  );
+}
 
 // Open My Computer at `startPath` (a VirtualFS folder such as
 // '/C:/My Documents'), or at its top level, with a fresh history.

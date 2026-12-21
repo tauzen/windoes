@@ -2,14 +2,15 @@
 // Filesystem Explorer state/model (React-owned view)
 // ══════════════════════════════════════════════
 import WindoesApp from './app-state.js';
-import { VirtualFS, basename } from './virtual-fs.js';
+import { basename } from './virtual-fs.js';
 import { createExplorerNavigation } from './explorer-navigation.mjs';
 import { isHtmlFilePath } from './browser-url.mjs';
 import { once } from './once.mjs';
 import { describeFsError } from './fs-errors.mjs';
 import { createListenerSet } from './listener-set.mjs';
+import { RECYCLE_FOLDER, recycleBin, shellFs } from './recycle-bin.js';
 
-const fs = new VirtualFS();
+const fs = shellFs;
 const navigation = createExplorerNavigation();
 
 const DEFAULT_DIRS = ['/C:', '/C:/My Documents'];
@@ -197,6 +198,7 @@ async function refreshExplorerView() {
 
     for (const entry of entries) {
       const childPath = currentPath + '/' + entry.name;
+      if (!isListedPath(childPath)) continue;
       items.push({
         key: childPath,
         label: entry.name,
@@ -303,6 +305,12 @@ function deletablePath(view, selectedKey) {
   if (view.currentPath === null || selectedKey == null) return null;
   const item = view.items.find((candidate) => candidate.key === selectedKey);
   return item && item.path && !item.system ? item.path : null;
+}
+
+// The Recycle Bin's storage folder is never listed: not in Explorer, not in the
+// file dialogs. The Recycle Bin window shows its contents instead.
+function isListedPath(path) {
+  return path !== RECYCLE_FOLDER;
 }
 
 // Windoes opens a .png in Paint; it is the one image type it can open. Takes a
@@ -413,23 +421,43 @@ async function createNewFolder() {
   }
 }
 
-async function deleteSelected(selectedPath) {
+// Every Explorer delete (right-click, toolbar, File menu, Delete key) first
+// asks whether to send the item to the Recycle Bin (`dialogs.deleteQuestion`).
+function deleteSelected(selectedPath) {
   if (!selectedPath) return;
-  const name = basename(selectedPath);
+  const item = explorerViewState.items.find((candidate) => candidate.path === selectedPath);
+  WindoesApp.state.dispatch({
+    type: 'DELETE_QUESTION_SHOW',
+    path: selectedPath,
+    itemType: item?.type || 'file',
+  });
+}
+
+// The File menu Delete and the Delete key act on the selected item.
+function deleteSelection() {
+  deleteSelected(selectedDeletablePath());
+}
+
+function selectedDeletablePath() {
+  return deletablePath(explorerViewState, WindoesApp.state.get().explorer.selectedItemKey);
+}
+
+async function answerDeleteQuestion(yes) {
+  const question = WindoesApp.state.get().dialogs.deleteQuestion;
+  WindoesApp.state.dispatch({ type: 'DELETE_QUESTION_HIDE' });
+  if (!yes || !question) return;
 
   try {
-    const stat = await fs.stat(selectedPath);
-    if (stat.type === 'directory') {
-      await fs.rm(selectedPath, { recursive: true });
-    } else {
-      await fs.rm(selectedPath);
-    }
+    // The open folder view refreshes from the bin's change notice.
+    await recycleBin.send(question.path);
     WindoesApp.sound.playClickSound();
-    await refreshExplorerView();
   } catch (error) {
     WindoesApp.state.dispatch({
       type: 'MESSAGE_BOX_SHOW',
-      ...describeFsError(error, { title: 'Error Deleting File', action: `delete '${name}'` }),
+      ...describeFsError(error, {
+        title: 'Error Deleting File',
+        action: `delete '${basename(question.path)}'`,
+      }),
     });
   }
 }
@@ -471,10 +499,13 @@ function handleExplorerInteraction(command = {}) {
 
 const unsubscribeExplorerActions =
   WindoesApp.events.explorerInteraction.subscribe(handleExplorerInteraction);
+// A send or a restore changes the folder on show.
+const unsubscribeRecycleBin = recycleBin.subscribe(() => refreshExplorerView());
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     unsubscribeExplorerActions();
+    unsubscribeRecycleBin();
   });
 }
 
@@ -485,7 +516,9 @@ async function saveTextFile(path, content) {
 
 export {
   activateExplorerItem,
+  answerDeleteQuestion,
   deletablePath,
+  deleteSelection,
   fileIconKind,
   getExplorerViewState,
   getNavigationViewState,
@@ -493,6 +526,7 @@ export {
   goForward,
   goUp,
   initFS,
+  isListedPath,
   navigateTo,
   openFile,
   openExplorerContextMenu,
@@ -500,6 +534,7 @@ export {
   refreshExplorerView,
   resetNavigationState,
   saveTextFile,
+  selectedDeletablePath,
   subscribeExplorerView,
   subscribeNavigationView,
 };

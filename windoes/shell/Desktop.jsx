@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import WindoesApp from '../app-state.js';
 import { APPS, appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
+import { recycleBin } from '../recycle-bin.js';
 
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
@@ -66,6 +67,30 @@ function lineUpIcons(iconsEl, places) {
   });
 }
 
+// Whether the Recycle Bin holds items, read at start and after each send,
+// restore and empty. A failed read keeps the last answer.
+function useRecycleBinFull() {
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    let current = true;
+    function update() {
+      recycleBin
+        .list()
+        .then((items) => {
+          if (current) setFull(items.length > 0);
+        })
+        .catch(() => {});
+    }
+    update();
+    const unsubscribe = recycleBin.subscribe(update);
+    return () => {
+      current = false;
+      unsubscribe();
+    };
+  }, []);
+  return full;
+}
+
 /**
  * The desktop and its icons. Icon positions and the selected icon come from
  * the `desktop` store slice; this component measures the default layout and
@@ -75,6 +100,7 @@ export default function Desktop({ onOpenMenu }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const iconPositions = WindoesApp.state.use((s) => s.desktop.positions);
   const selectedId = WindoesApp.state.use((s) => s.desktop.selectedId);
+  const recycleBinFull = useRecycleBinFull();
   const iconsRef = useRef(null);
   // Pointer bookkeeping for the drag in progress.
   const dragRef = useRef(null);
@@ -273,7 +299,7 @@ export default function Desktop({ onOpenMenu }) {
             >
               <div
                 className="icon-graphic"
-                style={appIconStyle(app.id, 'large')}
+                style={appIconStyle(app.id, 'large', app.id === 'recycleBin' && recycleBinFull)}
                 aria-hidden={true}
               ></div>
               <span className="icon-label">{app.label}</span>
