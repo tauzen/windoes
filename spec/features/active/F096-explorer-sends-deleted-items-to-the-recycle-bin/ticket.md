@@ -32,3 +32,4 @@ Deleting a file or folder in My Computer or Explorer sends it to the Recycle Bin
 ## Notes
 
 - The recycle module (`windoes/recycle-bin.js`, F095) keeps its own `VirtualFS` instance; after `send` and `restore`, refresh the open Explorer view. Storage is `C:\RECYCLED` (a system folder) and appears only after the first send. The F095 job folder's `notes.md` maps the seams.
+- Outside path: the remote branch `previews/f096-recycle-bin-full` holds the art preview linked from the PR. Delete it when this ticket closes.
