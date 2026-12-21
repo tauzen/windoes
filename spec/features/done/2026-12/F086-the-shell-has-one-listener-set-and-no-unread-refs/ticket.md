@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-19
+landed: 2026-12-21
 ---
 
 # F086 · The shell has one listener set and no unread refs
