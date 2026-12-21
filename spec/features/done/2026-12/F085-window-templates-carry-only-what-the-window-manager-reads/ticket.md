@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-19
+landed: 2026-12-21
 ---
 
 # F085 · Window templates carry only what the window manager reads
