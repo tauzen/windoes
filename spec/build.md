@@ -33,18 +33,19 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F091-dialog-and-desktop-rules-state-each-size-once` (🟠 ACTIVE): Dialog and desktop rules state each size once
+- `F090-every-shell-menu-takes-keys-through-one-handler` (🟠 ACTIVE): Every shell menu takes keys through one handler
+- `F089-internet-explorer-and-explorer-show-the-windoes-brand-box` (🟠 ACTIVE): Internet Explorer and Explorer show the Windoes brand box
+
 ## NEXT
 
-From `spec/quality/2026-12-4.md`, its wave A, file-disjoint:
+File-disjoint wave, from the owner's decisions and `spec/quality/2026-12-4.md`:
 
-- `F084-the-start-menu-config-states-each-fact-once`: finding 1's files.
-- `F085-window-templates-carry-only-what-the-window-manager-reads`: finding 2's files.
-- `F086-the-shell-has-one-listener-set-and-no-unread-refs`: finding 8's files.
-- `F087-the-docs-name-only-handles-slices-and-actions-that-exist`: `docs/` and `README.md` only.
-- `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names`: finding 11's test files only.
-- Coordinator PR: changelog entry for access-key underlines (#233).
+- `F089-internet-explorer-and-explorer-show-the-windoes-brand-box`: IE and Explorer toolbar files, the reducer's `browser` slice, new icons and a new test; the owner approves the flag art in the PR.
+- `F090-every-shell-menu-takes-keys-through-one-handler`: finding 5; `popup-menu.js`, `StartMenu.jsx`, `PopupMenuItems.jsx` and their two tests.
+- `F091-dialog-and-desktop-rules-state-each-size-once`: finding 10; `base.css`, `dialogs.css`, `desktop.css`, `responsive.css`, `FileChooserDialog.jsx`.
 
-Later, by the file's waves: B (findings 5, 10 and gap 21, equal-width task buttons), C (the 98 combo for Explorer, gap 24), D, E. Gaps 27 and 28 wait. Owner decisions, 2026-12-19: add Start menu Favorites (lists the IE favorites) and Log Off (returns to the boot screen), after F084; IE and Explorer get a brand box with our own Windoes flag, after F085, and the owner sees the art in the PR.
+Then: Start menu Favorites and Log Off (owner decision 2026-12-19), after F089 and F090, because the favorites list moves out of `ie-window.jsx` and the Start menu files are busy. Then equal-width task buttons (gap 21), which also edits `ie-window.jsx`. Later waves C to E of the quality file follow their table.
 
 ## PARKED
 
