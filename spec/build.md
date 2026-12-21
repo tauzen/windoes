@@ -33,6 +33,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them` (🟠 ACTIVE): The Recycle Bin keeps deleted items and can restore or empty them
 - `F094-image-files-have-their-own-icon` (🟠 ACTIVE): Image files have their own icon
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟠 ACTIVE): Arrange Icons on the desktop is a Windows 98 submenu
 - `F092-the-start-menu-has-favorites-and-log-off` (🟠 ACTIVE): The Start menu has Favorites and Log Off
