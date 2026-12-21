@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Internet Explorer and My Computer end their toolbar with a Windows 98 brand
+  box showing the Windoes flag. In Internet Explorer the flag waves while a
+  page loads and stops once the page has loaded or you press Stop.
+- In every menu, Up and Down stop on greyed items, as in Windows 98; a greyed
+  item does nothing when chosen. The right-click menus, the taskbar window menu
+  and the window menu bars used to skip them.
 - Menus and dialogs underline their access letters, as in Windows 98: window
   menu bars (File, Edit, ...) and their menus, the Start menu, the desktop,
   Explorer and taskbar menus, Run's Open:, the file chooser's File name: and
