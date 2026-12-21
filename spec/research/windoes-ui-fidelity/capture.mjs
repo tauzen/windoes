@@ -110,12 +110,12 @@ try {
   await settle(60);
   await shot('08-start-menu-programs-60ms', { x: 0, y: 160, width: 640, height: 440 });
   // Submenus open after the 400 ms hover delay.
-  await page.waitForSelector('.programs-submenu.open');
-  await measure('submenu item', '.programs-submenu.open .submenu-item');
-  const games = page.locator('.programs-submenu.open .submenu-item-arrow').first();
+  await page.waitForSelector('#programsSubmenu.open');
+  await measure('submenu item', '#programsSubmenu .submenu-item');
+  const games = page.locator('#programsSubmenu .submenu-item-arrow').first();
   if (await games.count()) {
     await games.hover();
-    await page.waitForSelector('.games-submenu.open');
+    await page.waitForSelector('#gamesSubmenu.open');
   }
   await shot('09-start-menu-cascade', { x: 0, y: 100, width: 800, height: 500 });
   await page.keyboard.press('Escape');

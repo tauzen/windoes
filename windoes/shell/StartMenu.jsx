@@ -99,15 +99,6 @@ export default function StartMenu({ startButtonRef }) {
     WindoesApp.state.dispatch({ type: 'START_MENU_CLOSE' });
   }
 
-  function showHelpDialog() {
-    WindoesApp.state.dispatch({
-      type: 'MESSAGE_BOX_SHOW',
-      title: 'Windoes Help',
-      text: 'Help is not available for this program.\n\nTry searching online at microsoft.com for help topics.',
-      icon: 'info',
-    });
-  }
-
   function openShutdownDialog() {
     closeAllMenus();
     WindoesApp.state.dispatch({ type: 'SHUTDOWN_DIALOG_OPEN' });
@@ -121,7 +112,7 @@ export default function StartMenu({ startButtonRef }) {
         return () => launchApp(action.app);
       case 'explore':
         return () => WindoesApp.open.myComputer(action.path);
-      case 'error':
+      case 'message':
         return () =>
           WindoesApp.state.dispatch({
             type: 'MESSAGE_BOX_SHOW',
@@ -129,14 +120,12 @@ export default function StartMenu({ startButtonRef }) {
             text: action.text,
             icon: action.icon,
           });
-      case 'help':
-        return showHelpDialog;
       case 'run':
         return () => WindoesApp.runDialog.open?.();
       case 'shutdown':
         return openShutdownDialog;
       default:
-        return () => {};
+        throw new Error(`Unknown Start menu action kind: ${action.kind}`);
     }
   }
 

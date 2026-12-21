@@ -2,9 +2,10 @@
 //
 // Each entry is plain data: an `id`/`label`, an icon, and either an `action`
 // descriptor (resolved to a handler in `StartMenu.jsx`), a `submenu` (an arrow
-// item that opens a nested panel), or `{ separator: true }`. A `submenu` has
-// the pop-up menu shape `{ id, items }`, plus the Start menu fields below; its
-// `id` is the panel's element id and the arrow item's `aria-controls`.
+// item that opens a nested panel), or `{ separator: true }`. A submenu is
+// declared as `{ key, items }` under the item that opens it; `key` names it in
+// the `menus` reducer state. Everything else about it is derived from the tree
+// (see `completeItems`).
 // `&` in a label marks its access letter (`AccessLabel.jsx`). Shortcuts, such
 // as the app items, have none, as in 98; their first letter chooses them.
 // A greyed entry that does nothing, such as the empty recent-documents list,
@@ -14,11 +15,6 @@
 //
 // The app items come from the app table: each app's `startMenu.group` places it
 // in the Programs submenu (`accessories`, then `internet`) or in Games.
-//
-// Hover behaviour is derived from each submenu's `chain` — the list of submenu
-// keys that must stay open while the pointer rests inside that panel — so the
-// menu needs no bespoke `onXEnter`/`onXLeave` handler per item. See
-// `StartMenu.jsx` for how the chain drives the delayed hover open.
 
 import { APPS } from '../apps.js';
 
@@ -32,121 +28,20 @@ function appItems(group) {
   }));
 }
 
-/**
- * Cascading submenus. `key` names the submenu in the `menus` reducer state;
- * `chain` lists the open submenu keys for this panel (ancestors included);
- * `parentKey` names the panel it cascades from, for positioning.
- */
-const GAMES_SUBMENU = {
-  key: 'games',
-  id: 'gamesSubmenu',
-  ariaLabel: 'Games',
-  className: 'programs-submenu games-submenu',
-  chain: ['programs', 'games'],
-  parentKey: 'programs',
-  items: appItems('games'),
-};
-
-const PROGRAMS_SUBMENU = {
-  key: 'programs',
-  id: 'programsSubmenu',
-  ariaLabel: 'Programs',
-  className: 'programs-submenu',
-  chain: ['programs'],
-  parentKey: null,
-  items: [
-    { id: 'subGames', icon: 'folder', label: 'Games', submenu: GAMES_SUBMENU },
-    { separator: true },
-    ...appItems('accessories'),
-    { separator: true },
-    ...appItems('internet'),
-  ],
-};
-
 // A Windows 98 item whose target Windoes does not have: the same message box
 // as Control Panel in My Computer.
 const notAvailable = (title) => ({
-  kind: 'error',
+  kind: 'message',
   title,
   text: `${title} is not available in this version of Windoes.`,
   icon: 'info',
 });
 
-/** Documents: My Documents, then the recent-documents list, empty as on a fresh 98. */
-const DOCUMENTS_SUBMENU = {
-  key: 'documents',
-  id: 'documentsSubmenu',
-  ariaLabel: 'Documents',
-  className: 'programs-submenu',
-  chain: ['documents'],
-  parentKey: null,
-  items: [
-    {
-      id: 'subMyDocuments',
-      icon: 'my-documents',
-      label: 'My Documents',
-      action: { kind: 'explore', path: '/C:/My Documents' },
-    },
-    { separator: true },
-    { id: 'subDocumentsEmpty', label: '(Empty)', disabled: true },
-  ],
-};
-
-const SETTINGS_SUBMENU = {
-  key: 'settings',
-  id: 'settingsSubmenu',
-  ariaLabel: 'Settings',
-  className: 'programs-submenu',
-  chain: ['settings'],
-  parentKey: null,
-  items: [
-    {
-      id: 'subControlPanel',
-      icon: 'control-panel',
-      label: '&Control Panel',
-      action: notAvailable('Control Panel'),
-    },
-    { id: 'subPrinters', icon: 'printers', label: '&Printers', action: notAvailable('Printers') },
-    {
-      id: 'subTaskbar',
-      icon: 'taskbar',
-      label: '&Taskbar && Start Menu...',
-      action: notAvailable('Taskbar & Start Menu'),
-    },
-    {
-      id: 'subFolderOptions',
-      icon: 'folder-options',
-      label: '&Folder Options...',
-      action: notAvailable('Folder Options'),
-    },
-  ],
-};
-
-const FIND_SUBMENU = {
-  key: 'find',
-  id: 'findSubmenu',
-  ariaLabel: 'Find',
-  className: 'programs-submenu',
-  chain: ['find'],
-  parentKey: null,
-  items: [
-    {
-      id: 'subFindFiles',
-      icon: 'find-files',
-      label: '&Files or Folders...',
-      action: notAvailable('Find Files or Folders'),
-    },
-    {
-      id: 'subFindInternet',
-      app: 'internetExplorer',
-      label: 'On the &Internet...',
-      action: { kind: 'launch', app: 'internetExplorer' },
-    },
-  ],
-};
-
-/** Top-level Start-menu items (rendered with the `menu-*` class family). */
-export const ROOT_ITEMS = [
+/**
+ * The Start menu tree as declared: each submenu is `{ key, items }` under the
+ * item that opens it.
+ */
+const DECLARED_ROOT_ITEMS = [
   {
     id: 'menuWindoesUpdate',
     icon: 'winupdate',
@@ -154,11 +49,112 @@ export const ROOT_ITEMS = [
     action: { kind: 'launch', app: 'internetExplorer' },
   },
   { separator: true },
-  { id: 'menuPrograms', icon: 'programs', label: '&Programs', submenu: PROGRAMS_SUBMENU },
-  { id: 'menuDocuments', icon: 'documents', label: '&Documents', submenu: DOCUMENTS_SUBMENU },
-  { id: 'menuSettings', icon: 'settings', label: '&Settings', submenu: SETTINGS_SUBMENU },
-  { id: 'menuFind', icon: 'find', label: '&Find', submenu: FIND_SUBMENU },
-  { id: 'menuHelp', icon: 'help', label: '&Help', action: { kind: 'help' } },
+  {
+    id: 'menuPrograms',
+    icon: 'programs',
+    label: '&Programs',
+    submenu: {
+      key: 'programs',
+      items: [
+        {
+          id: 'subGames',
+          icon: 'folder',
+          label: 'Games',
+          submenu: { key: 'games', items: appItems('games') },
+        },
+        { separator: true },
+        ...appItems('accessories'),
+        { separator: true },
+        ...appItems('internet'),
+      ],
+    },
+  },
+  {
+    id: 'menuDocuments',
+    icon: 'documents',
+    label: '&Documents',
+    // My Documents, then the recent-documents list, empty as on a fresh 98.
+    submenu: {
+      key: 'documents',
+      items: [
+        {
+          id: 'subMyDocuments',
+          icon: 'my-documents',
+          label: 'My Documents',
+          action: { kind: 'explore', path: '/C:/My Documents' },
+        },
+        { separator: true },
+        { id: 'subDocumentsEmpty', label: '(Empty)', disabled: true },
+      ],
+    },
+  },
+  {
+    id: 'menuSettings',
+    icon: 'settings',
+    label: '&Settings',
+    submenu: {
+      key: 'settings',
+      items: [
+        {
+          id: 'subControlPanel',
+          icon: 'control-panel',
+          label: '&Control Panel',
+          action: notAvailable('Control Panel'),
+        },
+        {
+          id: 'subPrinters',
+          icon: 'printers',
+          label: '&Printers',
+          action: notAvailable('Printers'),
+        },
+        {
+          id: 'subTaskbar',
+          icon: 'taskbar',
+          label: '&Taskbar && Start Menu...',
+          action: notAvailable('Taskbar & Start Menu'),
+        },
+        {
+          id: 'subFolderOptions',
+          icon: 'folder-options',
+          label: '&Folder Options...',
+          action: notAvailable('Folder Options'),
+        },
+      ],
+    },
+  },
+  {
+    id: 'menuFind',
+    icon: 'find',
+    label: '&Find',
+    submenu: {
+      key: 'find',
+      items: [
+        {
+          id: 'subFindFiles',
+          icon: 'find-files',
+          label: '&Files or Folders...',
+          action: notAvailable('Find Files or Folders'),
+        },
+        {
+          id: 'subFindInternet',
+          app: 'internetExplorer',
+          label: 'On the &Internet...',
+          action: { kind: 'launch', app: 'internetExplorer' },
+        },
+      ],
+    },
+  },
+  {
+    id: 'menuHelp',
+    icon: 'help',
+    label: '&Help',
+    action: {
+      kind: 'message',
+      title: 'Windoes Help',
+      text: 'Help is not available for this program.\n\nTry searching online at microsoft.com for help topics.',
+      icon: 'info',
+    },
+  },
   { id: 'menuRun', icon: 'run', label: '&Run...', action: { kind: 'run' } },
   { separator: true },
   {
@@ -169,14 +165,41 @@ export const ROOT_ITEMS = [
   },
 ];
 
+/**
+ * Completes the submenus under `items`, and appends each to `out`, parent
+ * before child. A submenu gets:
+ * - `id`: its panel's element id and the arrow item's `aria-controls`;
+ * - `label`: the opening item's label; the panel's accessible name is its
+ *   text (`Submenu` in `MenuItems.jsx`);
+ * - `parentKey`: the submenu it cascades from (`null` for the Start menu), for
+ *   positioning;
+ * - `chain`: the submenu keys that stay open while the pointer rests inside
+ *   it, ancestors first. Hover and keyboard open by chain (`StartMenu.jsx`).
+ *
+ * @param {object[]} items
+ * @param {object | null} parent - The completed submenu that holds `items`;
+ *   `null` for the Start menu itself.
+ * @param {object[]} out
+ * @returns {object[]} The items, with each `submenu` completed.
+ */
+function completeItems(items, parent, out) {
+  return items.map((item) => {
+    if (!item.submenu) return item;
+    const { key, items: childItems } = item.submenu;
+    const parentKey = parent ? parent.key : null;
+    const chain = [...(parent ? parent.chain : []), key];
+    const submenu = { key, id: `${key}Submenu`, label: item.label, parentKey, chain, items: [] };
+    out.push(submenu);
+    submenu.items = completeItems(childItems, submenu, out);
+    return { ...item, submenu };
+  });
+}
+
 /** Every cascading submenu, parent before child. */
-export const SUBMENUS = [
-  PROGRAMS_SUBMENU,
-  GAMES_SUBMENU,
-  DOCUMENTS_SUBMENU,
-  SETTINGS_SUBMENU,
-  FIND_SUBMENU,
-];
+export const SUBMENUS = [];
+
+/** Top-level Start-menu items (rendered with the `menu-*` class family). */
+export const ROOT_ITEMS = completeItems(DECLARED_ROOT_ITEMS, null, SUBMENUS);
 
 const SUBMENU_BY_KEY = new Map(SUBMENUS.map((submenu) => [submenu.key, submenu]));
 // An arrow item's `aria-controls` is its submenu's `id`, so this maps the

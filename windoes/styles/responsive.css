@@ -130,11 +130,7 @@
     height: 20px;
   }
 
-  .programs-submenu {
-    left: 0 !important;
-    width: calc(100vw - 4px);
-  }
-  .games-submenu {
+  .start-submenu {
     left: 0 !important;
     width: calc(100vw - 4px);
   }

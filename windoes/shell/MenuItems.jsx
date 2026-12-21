@@ -4,7 +4,7 @@
 // same components serve both the root menu and every nested submenu.
 
 import { appIconStyle } from '../apps.js';
-import AccessLabel, { accessKeyOf } from './AccessLabel.jsx';
+import AccessLabel, { accessKeyOf, accessLabelText } from './AccessLabel.jsx';
 import { SUBMENU_FAMILY } from './start-menu-config.js';
 
 /**
@@ -109,7 +109,7 @@ export function MenuItem({ item, family, keep, onHover, onOpen, onSelect, expand
  * panel only reports `onPointerLeave`, so the open submenus stay as they are.
  *
  * @param {object} props
- * @param {object} props.submenu - Submenu config (`key`, `id`, `chain`, `items`, …).
+ * @param {object} props.submenu - Submenu config (`key`, `id`, `label`, `chain`, `items`, …).
  * @param {boolean} props.open
  * @param {object} props.style - Positioning style for this panel.
  * @param {import('react').Ref<HTMLDivElement>} props.panelRef
@@ -137,10 +137,10 @@ export function Submenu({
   return (
     <div
       ref={panelRef}
-      className={`${submenu.className}${open ? ' open' : ''}`}
+      className={`start-submenu${open ? ' open' : ''}`}
       id={submenu.id}
       role="menu"
-      aria-label={submenu.ariaLabel}
+      aria-label={accessLabelText(submenu.label)}
       style={style}
       onMouseLeave={onPointerLeave}
       onKeyDown={onKeyDown}
