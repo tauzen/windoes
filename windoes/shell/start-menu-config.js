@@ -14,9 +14,11 @@
 // `apps.js`) or, for a shell item that is not an app, with `icon`.
 //
 // The app items come from the app table: each app's `startMenu.group` places it
-// in the Programs submenu (`accessories`, then `internet`) or in Games.
+// in the Programs submenu (`accessories`, then `internet`) or in Games. The
+// Favorites items come from the Internet Explorer favorites (`favorites.js`).
 
 import { APPS } from '../apps.js';
+import { FAVORITES } from '../favorites.js';
 
 /** Start menu items for the apps of one `startMenu.group`, in table order. */
 function appItems(group) {
@@ -67,6 +69,22 @@ const DECLARED_ROOT_ITEMS = [
         { separator: true },
         ...appItems('internet'),
       ],
+    },
+  },
+  {
+    id: 'menuFavorites',
+    icon: 'favorites-menu',
+    label: 'F&avorites',
+    // A favorite is a shortcut: no access letter, as in 98; `&&` keeps a `&`
+    // in its name.
+    submenu: {
+      key: 'favorites',
+      items: FAVORITES.map(({ name, url }) => ({
+        id: `subFavorite${name.replace(/\W/g, '')}`,
+        icon: 'html-document',
+        label: name.replaceAll('&', '&&'),
+        action: { kind: 'browse', url },
+      })),
     },
   },
   {
@@ -157,6 +175,12 @@ const DECLARED_ROOT_ITEMS = [
   },
   { id: 'menuRun', icon: 'run', label: '&Run...', action: { kind: 'run' } },
   { separator: true },
+  {
+    id: 'menuLogOff',
+    icon: 'log-off',
+    label: '&Log Off...',
+    action: { kind: 'logOff' },
+  },
   {
     id: 'menuShutdown',
     icon: 'shutdown',

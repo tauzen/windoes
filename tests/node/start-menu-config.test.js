@@ -56,6 +56,7 @@ test('SUBMENUS lists each submenu of the tree once, parent first, with its deriv
     [
       { key: 'programs', id: 'programsSubmenu', label: '&Programs', parentKey: null },
       { key: 'games', id: 'gamesSubmenu', label: 'Games', parentKey: 'programs' },
+      { key: 'favorites', id: 'favoritesSubmenu', label: 'F&avorites', parentKey: null },
       { key: 'documents', id: 'documentsSubmenu', label: '&Documents', parentKey: null },
       { key: 'settings', id: 'settingsSubmenu', label: '&Settings', parentKey: null },
       { key: 'find', id: 'findSubmenu', label: '&Find', parentKey: null },

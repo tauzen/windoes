@@ -18,6 +18,7 @@
  * @typedef {Object} DialogsState
  * @property {boolean} shutdownOpen
  * @property {boolean} shutdownScreenVisible
+ * @property {boolean} logOffOpen - The Log Off confirm dialog is open.
  */
 
 /**
@@ -186,6 +187,8 @@
  *   | { type: 'SHUTDOWN_DIALOG_CLOSE' }
  *   | { type: 'SHUTDOWN_SCREEN_SHOW' }
  *   | { type: 'SHUTDOWN_SCREEN_HIDE' }
+ *   | { type: 'LOG_OFF_DIALOG_OPEN' }
+ *   | { type: 'LOG_OFF_DIALOG_CLOSE' }
  *   | { type: 'BSOD_SHOW', message: string }
  *   | { type: 'BSOD_DISMISS' }
  *   | { type: 'MESSAGE_BOX_SHOW', title: string, text: string, icon: string, random?: boolean }
@@ -225,6 +228,7 @@ export const initialState = {
   dialogs: {
     shutdownOpen: false,
     shutdownScreenVisible: false,
+    logOffOpen: false,
   },
   windows: {
     stack: [],
@@ -770,6 +774,12 @@ export function reduce(current, action) {
     case 'SHUTDOWN_SCREEN_HIDE':
       if (!current.dialogs.shutdownScreenVisible) return current;
       return withDialogs(current, { shutdownScreenVisible: false });
+    case 'LOG_OFF_DIALOG_OPEN':
+      if (current.dialogs.logOffOpen) return current;
+      return withDialogs(current, { logOffOpen: true });
+    case 'LOG_OFF_DIALOG_CLOSE':
+      if (!current.dialogs.logOffOpen) return current;
+      return withDialogs(current, { logOffOpen: false });
     case 'BSOD_SHOW':
       if (current.bsod.active) return current;
       return { ...current, bsod: { active: true, ...splitBsodMessage(action.message) } };

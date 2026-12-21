@@ -5,6 +5,7 @@ import Desktop from './shell/Desktop.jsx';
 import Taskbar from './shell/Taskbar.jsx';
 import StartMenu from './shell/StartMenu.jsx';
 import ShutDown from './shell/ShutDown.jsx';
+import LogOffDialog from './shell/LogOffDialog.jsx';
 import DesktopContextMenu from './shell/DesktopContextMenu.jsx';
 import RunDialog from './shell/RunDialog.jsx';
 import MessageBox from './shell/MessageBox.jsx';
@@ -25,6 +26,7 @@ export default function ShellApp() {
       <Taskbar startButtonRef={startButtonRef} />
       <StartMenu startButtonRef={startButtonRef} />
       <ShutDown />
+      <LogOffDialog />
       <DesktopContextMenu position={desktopMenuAt} onClose={() => setDesktopMenuAt(null)} />
       <RunDialog />
       <MessageBox />

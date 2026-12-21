@@ -217,6 +217,22 @@ test('SHUTDOWN_SCREEN_HIDE hides shutdown screen', async () => {
   assert.equal(next.dialogs.shutdownScreenVisible, false);
 });
 
+test('LOG_OFF_DIALOG_OPEN and LOG_OFF_DIALOG_CLOSE open and close only the Log Off dialog', async () => {
+  const { reduce } = await loadReducerModule();
+  const fresh = await freshState();
+  assert.equal(fresh.dialogs.logOffOpen, false);
+  const open = reduce(fresh, { type: 'LOG_OFF_DIALOG_OPEN' });
+  assert.deepEqual(open.dialogs, { ...fresh.dialogs, logOffOpen: true });
+  assert.equal(reduce(open, { type: 'LOG_OFF_DIALOG_OPEN' }), open, 'a repeat open is a no-op');
+  const closed = reduce(open, { type: 'LOG_OFF_DIALOG_CLOSE' });
+  assert.deepEqual(closed.dialogs, fresh.dialogs);
+  assert.equal(
+    reduce(closed, { type: 'LOG_OFF_DIALOG_CLOSE' }),
+    closed,
+    'a repeat close is a no-op'
+  );
+});
+
 test('START_MENU_TOGGLE opens then closes the start menu', async () => {
   const { reduce } = await loadReducerModule();
   let next = reduce(await freshState(), { type: 'START_MENU_TOGGLE' });

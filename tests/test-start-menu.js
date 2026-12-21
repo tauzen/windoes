@@ -1,8 +1,9 @@
 // The Start menu opens submenus like Windows 98: only after the pointer rests
 // 400 ms on an item, without closing the open submenu when the pointer merely
 // crosses another item. Click and keyboard still open submenus at once.
-// Each Documents, Settings and Find entry opens its Windoes target or a
-// "not available" message box.
+// Each Favorites, Documents, Settings and Find entry opens its Windoes target
+// or a "not available" message box. Log Off asks first: No keeps the session,
+// Yes restarts through the boot screen.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -96,10 +97,29 @@ async function run() {
 
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
 
-    // At 800x600 My Documents and On the Internet open their windows; every
+    // At 800x600 the Start menu holds every 98 SE root entry in order. My
+    // Documents, On the Internet and a favorite open their windows; every
     // other new entry shows a message box whose OK leaves the shell as it was.
     const small = await browser.newPage({ viewport: { width: 800, height: 600 } });
     await waitForBoot(small, baseUrl);
+    assert.deepEqual(
+      await small.$$eval('#startMenu [role="menuitem"]', (items) =>
+        items.map((item) => item.textContent.trim())
+      ),
+      [
+        'Windoes Update',
+        'Programs',
+        'Favorites',
+        'Documents',
+        'Settings',
+        'Find',
+        'Help',
+        'Run...',
+        'Log Off...',
+        'Shut Down...',
+      ],
+      'The Start menu lists the 98 SE root entries in order'
+    );
 
     const choose = async (rootId, itemId) => {
       await small.click('#startButton');
@@ -143,8 +163,56 @@ async function run() {
 
     await choose('menuFind', 'subFindInternet');
     await small.waitForSelector('#ieWindow', { state: 'visible' });
+
+    await small.click('#startButton');
+    await small.click('#menuFavorites');
+    assert.deepEqual(
+      await small.$$eval('#favoritesSubmenu [role="menuitem"]', (items) =>
+        items.map((item) => item.textContent.trim())
+      ),
+      ['Example Domain', 'Internet Archive', 'Wikipedia'],
+      'Favorites lists the Internet Explorer favorites by site name'
+    );
+    await small.click('#subFavoriteWikipedia');
+    await small.waitForFunction(() =>
+      /^https:\/\/wikipedia\.org\/?$/.test(
+        window.WindoesApp.state.get().browser.historyStack.at(-1)
+      )
+    );
+    assert.equal(await isOpenOn(small, 'startMenu'), false, 'A favorite closes the menu');
+    assert.equal(
+      await small.evaluate(() => window.WindoesApp.state.get().windows.focusedId),
+      'ie',
+      'A favorite opens in Internet Explorer'
+    );
+    console.log('Start menu: 98 order, Favorites, Documents, Settings and Find targets passed');
+
+    // Log Off asks first. No closes the question and leaves every window as
+    // it was; Yes reloads through the boot screen to a fresh desktop.
+    const session = await shell();
+    assert.ok(session.stack.length > 0, 'Windows are open before Log Off');
+    await small.click('#startButton');
+    await small.click('#menuLogOff');
+    await small.waitForSelector('#logOffDialog.active');
+    assert.equal(await isOpenOn(small, 'startMenu'), false, 'Log Off closes the menu');
+    await small.click('#logOffNoBtn');
+    await small.waitForSelector('#logOffDialog:not(.active)', { state: 'attached' });
+    assert.deepEqual(await shell(), session, 'Log Off > No leaves the shell as it was');
+
+    await small.click('#startButton');
+    await small.click('#menuLogOff');
+    await small.waitForSelector('#logOffDialog.active');
+    await Promise.all([small.waitForEvent('load'), small.click('#logOffYesBtn')]);
+    await small.waitForSelector('#bootScreen:not(.hidden)', { state: 'visible' });
+    await small.waitForSelector('#theDesktop', { state: 'visible', timeout: 30000 });
+    await small.waitForFunction(() => window.WindoesApp.state.get().boot.done);
+    assert.deepEqual(
+      (await shell()).stack,
+      [],
+      'Log Off > Yes boots to a fresh desktop with no windows'
+    );
     await small.close();
-    console.log('Start menu: 98 order, Documents, Settings and Find targets passed');
+    console.log('Start menu: Log Off No keeps the session, Yes restarts through the boot screen');
 
     // The Start menu sits on the taskbar, and Programs and Games stay above it,
     // in the desktop and the touch (<700px) layout. At 800x600 Games has room,

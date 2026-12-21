@@ -104,11 +104,13 @@ async function runTests() {
         // A shortcut has no letter, as in 98.
         ['Windoes Update', ''],
         ['Programs', 'P'],
+        ['Favorites', 'a'],
         ['Documents', 'D'],
         ['Settings', 'S'],
         ['Find', 'F'],
         ['Help', 'H'],
         ['Run...', 'R'],
+        ['Log Off...', 'L'],
         ['Shut Down...', 'u'],
       ],
       'Start menu'
