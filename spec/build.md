@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F091-dialog-and-desktop-rules-state-each-size-once` (🟠 ACTIVE): Dialog and desktop rules state each size once
-
 ## NEXT
 
 File-disjoint wave, from the owner's decisions and `spec/quality/2026-12-4.md`:
@@ -54,6 +52,7 @@ Then: Start menu Favorites and Log Off (owner decision 2026-12-19), after F089 a
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F091-dialog-and-desktop-rules-state-each-size-once` (🟢 PROVEN): Dialog and desktop rules state each size once; landed 2026-12-21
 - `F090-every-shell-menu-takes-keys-through-one-handler` (🟢 PROVEN): Every shell menu takes keys through one handler; landed 2026-12-21
 - `F089-internet-explorer-and-explorer-show-the-windoes-brand-box` (🟢 PROVEN): Internet Explorer and Explorer show the Windoes brand box; landed 2026-12-21
 - `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names` (🟢 PROVEN): Tests share one pixel reader and do not copy icon file names; landed 2026-12-21
@@ -63,6 +62,5 @@ Then: Start menu Favorites and Log Off (owner decision 2026-12-19), after F089 a
 - `F084-the-start-menu-config-states-each-fact-once` (🟢 PROVEN): The Start menu config states each fact once; landed 2026-12-21
 - `F083-rules-stop-restating-the-11-px-body-size` (🟢 PROVEN): Rules stop restating the 11 px body size; landed 2026-12-19
 - `F082-menus-and-dialog-labels-underline-their-access-keys` (🟢 PROVEN): Menus and dialog labels underline their access keys; landed 2026-12-18
-- `F081-the-start-menu-has-documents-settings-and-find` (🟢 PROVEN): The Start menu has Documents, Settings and Find; landed 2026-12-18
-- 2026-12: 59 landed. spec/features/done/2026-12/
+- 2026-12: 60 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

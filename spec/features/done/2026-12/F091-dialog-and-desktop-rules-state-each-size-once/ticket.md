@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-21
 ---
 
 # F091 · Dialog and desktop rules state each size once
