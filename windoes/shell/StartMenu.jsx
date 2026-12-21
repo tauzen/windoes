@@ -1,7 +1,14 @@
 import { createRef, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { launchApp } from '../launch-helpers.js';
-import { accessKeyItem, placeSubmenu, useMenuDismiss, useMenuHoverDelay } from './popup-menu.js';
+import {
+  firstMenuItem,
+  menuItems,
+  menuKeyDown,
+  placeSubmenu,
+  useMenuDismiss,
+  useMenuHoverDelay,
+} from './popup-menu.js';
 import { MenuItem, Submenu } from './MenuItems.jsx';
 import {
   ROOT_FAMILY,
@@ -11,22 +18,11 @@ import {
   parentChainForSubmenu,
   submenuKeyFromControlsId,
 } from './start-menu-config.js';
-import { nextRovingIndex } from './menu-keyboard.js';
 
-// Focusable entries within a single menu panel, in DOM order.
-function getMenuItems(panelEl) {
-  if (!panelEl) return [];
-  return Array.from(panelEl.querySelectorAll('[role="menuitem"]'));
-}
-
-// Focus a panel's item by index on the next frame — used after a submenu opens
-// (its panel is `display: none` until the reducer flips it open and React
-// commits the `open` class), so the element is focusable by the time this runs.
-function focusPanelItemSoon(panelEl, index = 0) {
-  requestAnimationFrame(() => {
-    const items = getMenuItems(panelEl);
-    items[Math.max(0, Math.min(index, items.length - 1))]?.focus();
-  });
+// Focus a submenu's first row on the next frame: its panel is `display: none`
+// until the reducer flips it open and React commits the `open` class.
+function focusFirstItemSoon(panelEl) {
+  requestAnimationFrame(() => firstMenuItem(panelEl)?.focus());
 }
 
 // One ref per submenu, keyed by the submenu's config `key`.
@@ -141,103 +137,53 @@ export default function StartMenu({ startButtonRef }) {
     closeAllMenus();
   }
 
-  // Open `key`'s submenu (keeping its ancestors) and move focus into it. Shared
-  // by ArrowRight and Enter/Space on an arrow item.
-  function openSubmenuFromArrow(controlsId) {
-    const childKey = submenuKeyFromControlsId(controlsId);
+  // Open the submenu of the arrow row `item` (keeping its ancestors) and move
+  // focus into it.
+  function openSubmenu(item) {
+    const childKey = submenuKeyFromControlsId(item.getAttribute('aria-controls'));
     if (!childKey) return false;
     keepSubmenus(chainForSubmenu(childKey));
-    focusPanelItemSoon(panelRefs[childKey].current, 0);
+    focusFirstItemSoon(panelRefs[childKey].current);
     return true;
   }
 
-  // A letter key in a Start menu panel whose items are `items`: focus the item
-  // with that letter and, when no other item shares it, choose it. Returns
-  // whether the key was a letter of an item.
-  function chooseByAccessKey(event, items) {
-    const picked = accessKeyItem(event, items);
-    if (!picked) return false;
-    event.preventDefault();
-    picked.item.focus();
-    if (picked.choose && !openSubmenuFromArrow(picked.item.getAttribute('aria-controls'))) {
-      picked.item.click();
-    }
-    return true;
-  }
-
-  // Roving keyboard navigation for the Start menu and its cascading submenus.
-  // `panelKey` is the submenu key for a cascading panel, or null for the root
-  // menu. Attached at the panel level so it sees keys from any focused item.
+  // Keys in a Start menu panel. `panelKey` is the submenu key of a cascading
+  // panel, or null for the Start menu itself, which Left does not close.
   function onMenuKeyDown(event, panelKey) {
-    const panelEl = event.currentTarget;
-    const items = getMenuItems(panelEl);
-    const currentIndex = items.indexOf(document.activeElement);
-    const { key } = event;
-
-    if (key === 'Escape') {
-      event.preventDefault();
-      closeAllMenus();
-      requestAnimationFrame(() => startButtonRef?.current?.focus());
-      return;
-    }
-
-    const rovingIndex = nextRovingIndex(key, currentIndex, items.length);
-    if (rovingIndex !== null) {
-      event.preventDefault();
-      items[rovingIndex]?.focus();
-      return;
-    }
-
-    if (chooseByAccessKey(event, items)) return;
-
-    const controlsId = document.activeElement?.getAttribute?.('aria-controls');
-
-    if (key === 'ArrowRight') {
-      if (openSubmenuFromArrow(controlsId)) event.preventDefault();
-      return;
-    }
-
-    if (key === 'Enter' || key === ' ') {
-      // Arrow items have no click action; open their submenu. Leaf items fall
-      // through to the native button click.
-      if (controlsId && openSubmenuFromArrow(controlsId)) event.preventDefault();
-      return;
-    }
-
-    if (key === 'ArrowLeft' && panelKey) {
-      event.preventDefault();
-      keepSubmenus(parentChainForSubmenu(panelKey));
-      requestAnimationFrame(() => triggerRefs[panelKey]?.current?.focus());
-    }
+    menuKeyDown(event, {
+      items: menuItems(event.currentTarget),
+      close() {
+        closeAllMenus();
+        requestAnimationFrame(() => startButtonRef?.current?.focus());
+      },
+      openSubmenu,
+      closeSubmenu: panelKey
+        ? () => {
+            keepSubmenus(parentChainForSubmenu(panelKey));
+            requestAnimationFrame(() => triggerRefs[panelKey]?.current?.focus());
+            return true;
+          }
+        : undefined,
+    });
   }
 
-  const onStartButtonLetter = useEffectEvent((event) =>
-    chooseByAccessKey(event, getMenuItems(startMenuRef.current))
+  // While the Start menu is open, keys on the Start button (in the taskbar,
+  // outside the panels) move into the menu: Down and Up focus its first and
+  // last row, a letter picks a row, and Escape closes it.
+  const onStartButtonKeyDown = useEffectEvent((event) =>
+    menuKeyDown(event, {
+      items: menuItems(startMenuRef.current),
+      close: closeAllMenus,
+      openSubmenu,
+    })
   );
 
-  // While the Start menu is open, Arrow keys and item letters on the Start
-  // button move focus into the menu (the button lives in the taskbar, outside
-  // the menu's keydown scope), and Escape closes it.
   useEffect(() => {
     const button = startButtonRef?.current;
     if (!button || !startMenuOpen) return undefined;
-
-    function onStartButtonKeyDown(e) {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        const items = getMenuItems(startMenuRef.current);
-        if (items.length === 0) return;
-        e.preventDefault();
-        (e.key === 'ArrowDown' ? items[0] : items[items.length - 1]).focus();
-      } else if (e.key === 'Escape') {
-        e.preventDefault();
-        closeAllMenus();
-      } else {
-        onStartButtonLetter(e);
-      }
-    }
-
-    button.addEventListener('keydown', onStartButtonKeyDown);
-    return () => button.removeEventListener('keydown', onStartButtonKeyDown);
+    const onKeyDown = (event) => onStartButtonKeyDown(event);
+    button.addEventListener('keydown', onKeyDown);
+    return () => button.removeEventListener('keydown', onKeyDown);
   }, [startMenuOpen, startButtonRef]);
 
   // A hover change pending when the Start menu closes or unmounts never runs.

@@ -10,13 +10,15 @@
 // An item with `submenu: { id, items }` draws the cascade mark and opens a nested
 // list: on click or Right at once, on hover after the menu show delay. Left in
 // the nested list closes it. Activating any other enabled item calls `onSelect`.
+// A `disabled` item is a greyed row: it takes focus but does nothing
+// (`popup-menu.js` states the rule every menu shares).
 // As in Windows 98, a nested list that would leave the screen opens to the left
 // of its menu, and moves up as far as needed to stay above the taskbar
 // (`placeSubmenu`, the rule the Start menu submenus share).
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AccessLabel, { accessKeyOf } from './AccessLabel.jsx';
-import { placeSubmenu, useMenuHoverDelay } from './popup-menu.js';
+import { firstMenuItem, menuKeyDown, placeSubmenu, useMenuHoverDelay } from './popup-menu.js';
 
 export const MENU_SEPARATOR = Object.freeze({ separator: true });
 
@@ -60,7 +62,7 @@ function MenuBranch({ item, onSelect }) {
   useEffect(() => {
     if (!expanded || !focusFirstRef.current) return;
     focusFirstRef.current = false;
-    panelRef.current.querySelector('[role="menuitem"]:not(:disabled)')?.focus();
+    firstMenuItem(panelRef.current)?.focus();
   }, [expanded]);
 
   function openNow() {
@@ -68,19 +70,26 @@ function MenuBranch({ item, onSelect }) {
     setExpanded(true);
   }
 
+  // Right on this item opens the nested list and Left in it closes it; the
+  // menu around takes every other key. Stopping the key here keeps an outer
+  // nested list from closing too.
   function onKeyDown(event) {
-    if (event.key === 'ArrowRight' && event.target === buttonRef.current) {
-      focusFirstRef.current = true;
-      openNow();
-    } else if (event.key === 'ArrowLeft' && panelRef.current.contains(event.target)) {
-      hover.cancel();
-      setExpanded(false);
-      buttonRef.current.focus();
-    } else {
-      return;
-    }
-    event.preventDefault();
-    event.stopPropagation();
+    const taken = menuKeyDown(event, {
+      openSubmenu(item) {
+        if (item !== buttonRef.current) return false;
+        focusFirstRef.current = true;
+        openNow();
+        return true;
+      },
+      closeSubmenu() {
+        if (!panelRef.current.contains(document.activeElement)) return false;
+        hover.cancel();
+        setExpanded(false);
+        buttonRef.current.focus();
+        return true;
+      },
+    });
+    if (taken) event.stopPropagation();
   }
 
   return (
@@ -100,8 +109,9 @@ function MenuBranch({ item, onSelect }) {
         className={itemClass(item)}
         data-action={item.action}
         data-access-key={accessKeyOf(item.label)}
-        disabled={item.disabled}
+        aria-disabled={item.disabled ? 'true' : undefined}
         onClick={(event) => {
+          if (item.disabled) return;
           // A click from the keyboard (Enter, or the item's letter) has no
           // pointer press (`detail` 0) and moves focus into the nested list.
           if (event.detail === 0) focusFirstRef.current = true;
@@ -146,8 +156,8 @@ export default function PopupMenuItems({ items, onSelect }) {
         className={itemClass(item)}
         data-action={item.action}
         data-access-key={accessKeyOf(item.label)}
-        disabled={item.disabled}
-        onClick={() => onSelect(item)}
+        aria-disabled={item.disabled ? 'true' : undefined}
+        onClick={item.disabled ? undefined : () => onSelect(item)}
       >
         <AccessLabel label={item.label} />
       </button>

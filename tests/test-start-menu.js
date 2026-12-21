@@ -74,6 +74,26 @@ async function run() {
     assert.equal(await isOpen('startMenu'), false, 'Escape in a submenu closes the Start menu');
     assert.equal(await focusedId(), 'startButton', 'Escape returns focus to the Start button');
 
+    // Down and Up stop on the greyed (Empty) row, as on the greyed Folder in
+    // the desktop New submenu (test-popup-menus.js); Enter on it does nothing.
+    await page.click('#startButton');
+    await desktop();
+    await page.focus('#menuDocuments');
+    await page.keyboard.press('ArrowRight');
+    await page.waitForTimeout(50);
+    assert.equal(await focusedId(), 'subMyDocuments', 'ArrowRight focuses My Documents');
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await focusedId(), 'subDocumentsEmpty', 'ArrowDown stops on the greyed (Empty)');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(50);
+    assert.equal(await isOpen('documentsSubmenu'), true, 'Enter on (Empty) keeps Documents open');
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await focusedId(), 'subMyDocuments', 'ArrowDown wraps to My Documents');
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await focusedId(), 'subDocumentsEmpty', 'ArrowUp stops on the greyed (Empty)');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(50);
+
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
 
     // At 800x600 My Documents and On the Internet open their windows; every
