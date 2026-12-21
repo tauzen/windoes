@@ -28,3 +28,7 @@ In My Computer, Explorer folders and the file open and save dialogs, an image fi
 - `tests/test-file-icons.js` checks both views and natural icon sizes, and fails on the old code.
 - A 1x capture shows the new icon in palette and art colours only; 1x and 4x previews of the art are in the PR for the owner.
 - The icon build check passes.
+
+## Notes
+
+- Outside path: the remote branch `previews/f094-image-icon` holds the art previews linked from the PR. Delete it when this ticket closes.
