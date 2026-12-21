@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-21
 ---
 
 # F093 · Arrange Icons on the desktop is a Windows 98 submenu
