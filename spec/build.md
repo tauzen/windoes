@@ -33,6 +33,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F094-image-files-have-their-own-icon` (🟠 ACTIVE): Image files have their own icon
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟠 ACTIVE): Arrange Icons on the desktop is a Windows 98 submenu
 - `F092-the-start-menu-has-favorites-and-log-off` (🟠 ACTIVE): The Start menu has Favorites and Log Off
 
@@ -43,6 +44,7 @@ File-disjoint wave:
 - `F092-the-start-menu-has-favorites-and-log-off`: owner decision 2026-12-19; Start menu files, `ie-window.jsx`, a favorites module, a Log Off dialog, the reducer's `dialogs` slice, new icons, and the Start menu, access-key and icon tests.
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu`: gap 24; `DesktopContextMenu.jsx`, `Desktop.jsx` and their two tests.
 - Coordinator PR: changelog for the brand box and greyed menu rows (#242).
+- `F094-image-files-have-their-own-icon`: owner request, issue #243; `fs-explorer.jsx`, `FileChooserDialog.jsx`, file icon rules in `notepad-explorer.css` and `dialogs.css`, new icons and a new test.
 
 Then, from `spec/quality/2026-12-4.md`: equal-width task buttons (gap 21) after F092, because both edit `ie-window.jsx`; then the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
 
