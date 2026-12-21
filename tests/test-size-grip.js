@@ -9,10 +9,15 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const {
+  CHROME_COLOURS,
+  capturePixelRows,
+  captureColours,
+  createAssertTracker,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
-const PALETTE = ['c0c0c0', 'ffffff', 'dfdfdf', '808080', '000000'];
 
 // The 98 grip: on diagonal x + y = d, one highlight line then two shadow
 // lines, three times, toward the bottom-right corner; the rest is face.
@@ -29,34 +34,6 @@ function expectedGrip() {
     rows.push(row);
   }
   return rows;
-}
-
-async function capturePixels(page, clip) {
-  const png = await page.screenshot({ clip });
-  return page.evaluate(async (b64) => {
-    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }), {
-      colorSpaceConversion: 'none',
-      premultiplyAlpha: 'none',
-    });
-    const ctx = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
-    ctx.drawImage(bitmap, 0, 0);
-    const data = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
-    const symbol = { ffffff: 'H', 808080: 'S', c0c0c0: '.' };
-    const rows = [];
-    for (let y = 0; y < bitmap.height; y++) {
-      let row = '';
-      for (let x = 0; x < bitmap.width; x++) {
-        const i = (y * bitmap.width + x) * 4;
-        const hex = [data[i], data[i + 1], data[i + 2]]
-          .map((v) => v.toString(16).padStart(2, '0'))
-          .join('');
-        row += symbol[hex] || '?';
-      }
-      rows.push(row);
-    }
-    return rows;
-  }, png.toString('base64'));
 }
 
 const tracker = createAssertTracker();
@@ -153,7 +130,10 @@ async function runTests() {
       lastPanel.x + lastPanel.width <= gripBox.x,
       'the last status panel leaves room for the grip'
     );
-    const pixels = await capturePixels(page, gripBox);
+    const symbol = { ffffff: 'H', 808080: 'S', c0c0c0: '.' };
+    const pixels = (await capturePixelRows(page, gripBox)).map((row) =>
+      row.map((hex) => symbol[hex] || '?').join('')
+    );
     const expected = expectedGrip();
     assert(
       JSON.stringify(pixels) === JSON.stringify(expected),
@@ -167,7 +147,7 @@ async function runTests() {
       height: 40,
     };
     const colours = Object.keys(await captureColours(page, corner));
-    const offPalette = colours.filter((c) => !PALETTE.includes(c));
+    const offPalette = colours.filter((c) => !CHROME_COLOURS.includes(c));
     assert(offPalette.length === 0, `the corner has only palette colours (${offPalette})`);
     assert(
       (await ie.locator('.frame-resize-corner').count()) === 0,

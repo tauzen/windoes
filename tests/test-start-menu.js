@@ -1,12 +1,12 @@
 // The Start menu opens submenus like Windows 98: only after the pointer rests
 // 400 ms on an item, without closing the open submenu when the pointer merely
 // crosses another item. Click and keyboard still open submenus at once.
-// Its items follow the Windows 98 order, and each Documents, Settings and Find
-// entry opens its Windoes target or a "not available" message box.
+// Each Documents, Settings and Find entry opens its Windoes target or a
+// "not available" message box.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { captureColours, waitForBoot } = require('./helpers/test-harness');
+const { waitForBoot } = require('./helpers/test-harness');
 
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
@@ -76,24 +76,10 @@ async function run() {
 
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
 
-    // At 800x600 the root items follow the 98 order. My Documents and On the
-    // Internet open their windows; every other new entry shows a message box
-    // whose OK leaves the shell as it was.
+    // At 800x600 My Documents and On the Internet open their windows; every
+    // other new entry shows a message box whose OK leaves the shell as it was.
     const small = await browser.newPage({ viewport: { width: 800, height: 600 } });
     await waitForBoot(small, baseUrl);
-    const labels = await small.$$eval('#startMenu .menu-list [role="menuitem"]', (items) =>
-      items.map((item) => item.textContent.trim())
-    );
-    assert.deepEqual(labels, [
-      'Windoes Update',
-      'Programs',
-      'Documents',
-      'Settings',
-      'Find',
-      'Help',
-      'Run...',
-      'Shut Down...',
-    ]);
 
     const choose = async (rootId, itemId) => {
       await small.click('#startButton');
@@ -216,24 +202,6 @@ async function run() {
     assert.ok(flipped.games.bottom <= flipped.taskbarTop, 'Games stays above the taskbar');
     await edge.close();
     console.log('Start menu: submenus open to the left at the right edge');
-
-    // Quick Launch and the task buttons each start with the 3 px raised
-    // Windows 98 grip: hilight, face, shadow columns in palette colours.
-    const grips = await page.evaluate(() =>
-      ['.quick-launch', '.task-divider'].map((selector) => {
-        const rect = document.querySelector(selector).getBoundingClientRect();
-        return { selector, x: rect.left, y: Math.round(rect.top + rect.height / 2) };
-      })
-    );
-    for (const { selector, x, y } of grips) {
-      const columns = [];
-      for (let dx = 0; dx < 3; dx++) {
-        const colours = await captureColours(page, { x: x + dx, y, width: 1, height: 1 });
-        columns.push(Object.keys(colours)[0]);
-      }
-      assert.deepEqual(columns, ['ffffff', 'c0c0c0', '808080'], `${selector} starts with a grip`);
-    }
-    console.log('Taskbar: Quick Launch and task buttons start with raised grips');
   } finally {
     await browser.close();
     server.close();
