@@ -29,3 +29,7 @@ Internet Explorer and the My Computer / Explorer window end their toolbar bands 
 - The touch layout below 700 px keeps both toolbars usable.
 - The icon build check passes.
 - The PR shows the new art at 1x and at 4x for the owner's approval.
+
+## Notes
+
+- Outside path: the remote branch `previews/f089-brand-box` holds the art previews linked from the PR. Delete it when this ticket closes.
