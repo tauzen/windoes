@@ -17,9 +17,9 @@ index.html ──> main.js ──> <ShellApp/> mounted into #app (single React r
 
 WindoesApp (window-global)
    ├─ state  ── useSyncExternalStore store over app-state-reducer.mjs
-   ├─ events ── typed one-shot event buses (window/explorer/notepad)
+   ├─ events ── typed one-shot event buses (window/explorer/notepad/desktopIcon)
    ├─ config ── simulator.config.js (overridable for tests)
-   └─ open/bsod/browser/... ── legacy imperative service handles (bridge)
+   └─ open/runDialog/browser/... ── legacy imperative service handles (bridge)
 
 Embedded apps (standalone, in iframes)
    public/applications/{ascii-runner,minecraft,minesweeper,solitaire,paint,winamp-player}
@@ -46,9 +46,8 @@ Embedded apps (standalone, in iframes)
   with immutable updates and helper combinators (`withWindowState`,
   `recomputeWindowMeta`, `withDialogs`, `withNotepad`). Unit-tested in
   `tests/node/reducer.test.js`.
-- Canonical state is organized into reducer slices for boot, menus, dialogs,
-  windows, explorer, notepad, browser, app, paint metadata, the blue screen and the busy cursor. The ADR lists
-  each slice and the shell state that still lives in components, the DOM or
+- Canonical state is organized into reducer slices. The ADR lists each slice
+  and the shell state that still lives in components, the DOM or
   `localStorage`.
 
 ## Windowing

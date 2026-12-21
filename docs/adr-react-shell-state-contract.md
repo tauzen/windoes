@@ -1,6 +1,6 @@
 # ADR: React shell state contract
 
-_Status: Accepted (documents current state) · Last updated: 2026-11-29_
+_Status: Accepted (documents current state) · Last updated: 2026-12-19_
 
 ## Context
 
@@ -15,9 +15,10 @@ right side of the line.
 
 ### 1. There is one canonical store
 
-Shell state lives in a single store defined in `windoes/app-state.ts`, built on
-React's `useSyncExternalStore`. The store is the only sanctioned long-term
-imperative surface, exposed as `WindoesApp.state`:
+Shell state lives in a single store: `createStore` in `windoes/store.mjs`, made
+once in `windoes/app-state.ts` and read through React's `useSyncExternalStore`.
+The store is the only sanctioned long-term imperative surface, exposed as
+`WindoesApp.state`:
 
 | Member                         | Purpose                                           |
 | ------------------------------ | ------------------------------------------------- |
@@ -27,7 +28,7 @@ imperative surface, exposed as `WindoesApp.state`:
 | `WindoesApp.state.use(sel)`    | React hook with a selector for component reads.   |
 
 `dispatch` short-circuits when the reducer returns the same reference
-(`app-state.ts:33-39`), so no-op actions don't re-render.
+(`store.mjs:18-19`), so no-op actions don't re-render.
 
 ### 2. State is reduced, not mutated
 
@@ -48,7 +49,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | Slice        | Owns                                                                |
 | ------------ | ------------------------------------------------------------------- |
 | `boot`       | BIOS/splash boot phases and progress.                               |
-| `menus`      | Start menu, Programs and Games submenu open flags.                  |
+| `menus`      | Start menu open flag and the open submenus (`openSubmenus`).        |
 | `dialogs`    | Shut Down dialog and "safe to turn off" screen visibility.          |
 | `windows`    | `stack`, `focusedId`, and `byId` window records (the window model). |
 | `windowMenu` | Window menu owner, index, position and keyboard-open flag.          |
@@ -98,7 +99,8 @@ Action types in use today, grouped by slice:
   it and beeps. Only the crash timers set `random`, and only closing a random
   box (or a blue screen) restarts them.
 - **windowMenu**: `WINDOW_MENU_OPEN`, `WINDOW_MENU_CLOSE`
-- **explorer**: `EXPLORER_CONTEXT_OPEN`, `EXPLORER_CONTEXT_CLOSE`
+- **explorer**: `EXPLORER_CONTEXT_OPEN`, `EXPLORER_CONTEXT_CLOSE`,
+  `EXPLORER_ITEM_SELECT`
 - **notepad**: `NOTEPAD_SET_FILE_PATH`
 - **browser**: `BROWSER_NAVIGATE`, `BROWSER_BACK`, `BROWSER_FORWARD`,
   `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`
@@ -116,9 +118,9 @@ Action types in use today, grouped by slice:
 ### 5. The `WindoesApp.*` bridge is legacy-only
 
 Beyond `WindoesApp.state`, `WindoesApp.config`, and the typed `WindoesApp.events`
-buses, the namespace carries runtime-filled service handles
-(`open`, `bsod`, `browser`, `WindowManager`, …) populated by feature
-modules at import time. These exist **only as a compatibility bridge** and are
+buses, the namespace carries runtime-filled service handles (`open`,
+`runDialog`, `browser`, `fileChooser`, `sound`, `WindowManager`) populated by
+feature modules at import time. These exist **only as a compatibility bridge** and are
 burned down one subsystem at a time — e.g. the former `WindoesApp.startMenu`
 imperative handle was removed once the Start menu moved to the `menus` slice.
 

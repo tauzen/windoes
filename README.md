@@ -15,7 +15,7 @@ https://tauzen.github.io/windoes/
 ## What is included
 
 - Boot flow + retro dialogs (`boot.js`, `bsod.js`, `utility-windows.jsx`)
-- Desktop shell and taskbar (`desktop.jsx`, `shell/StartMenu.jsx`, `window-manager.jsx`)
+- Desktop shell and taskbar (`shell/Desktop.jsx`, `shell/StartMenu.jsx`, `window-manager.jsx`)
 - Windowed app launching (`app-windows.jsx`, `ie-window.jsx`, `shell/RunDialog.jsx`)
 - Virtual file system and explorer-style navigation (`virtual-fs.ts`, `fs-explorer.jsx`)
 - Built-in applications under `windoes/public/applications/`:
@@ -35,7 +35,7 @@ windoes/
   styles.css             global styles
   react-view.js          React root mounting helper (renderInto)
   window-manager.jsx     shell window rendering + lifecycle
-  desktop.jsx            desktop icon rendering/events
+  shell/Desktop.jsx      desktop icon rendering/events
   shell/StartMenu.jsx    Start menu rendering/events
   simulator.config.js    app/window configuration
   public/
@@ -84,20 +84,7 @@ the filesystem does not.
 
 ## Architecture contract (React shell migration)
 
-Windoes uses a single canonical shell state store during migration, with these slices:
-
-- `boot`
-- `menus`
-- `dialogs`
-- `windows`
-- `explorer`
-- `notepad`
-- `browser`
-- `app`
-- `paint`
-- `bsod`
-
-See `docs/adr-react-shell-state-contract.md` for the complete contract and compatibility-layer boundaries.
+Windoes uses a single canonical shell state store. See [`docs/adr-react-shell-state-contract.md`](docs/adr-react-shell-state-contract.md) for its slices, actions and compatibility-layer boundaries.
 
 `WindoesApp` should be treated as a temporary bridge for legacy integration only. New shell behavior should be implemented as reducer actions + React component handlers instead of new global imperative handles.
 
