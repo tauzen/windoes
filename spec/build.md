@@ -47,7 +47,7 @@ Waiting for files:
 
 - `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (PLANNED): issue #245; after F096 and F098, which edit `FileChooserDialog.jsx` and `ie-window.jsx`.
 
-Owner reading: `spec/research/ie-more-websites/report.md` (issue #246); nothing is built until the owner picks options.
+- `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (PLANNED): issue #246, owner chose report options 1 and 2 without any way out of the shell; after F098, then before or after F097, because all three edit `ie-window.jsx`.
 
 Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
 
