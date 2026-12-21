@@ -88,6 +88,7 @@
  * @property {string} title
  * @property {string} status
  * @property {string} taskLabel
+ * @property {boolean} loading - A page is loading: from BROWSER_SET_PAGE until BROWSER_LOAD_END (loaded or stopped).
  */
 
 /**
@@ -195,6 +196,7 @@
  *   | { type: 'BROWSER_HISTORY_RESET' }
  *   | { type: 'BROWSER_SET_PAGE', title: string, taskLabel: string, status: string }
  *   | { type: 'BROWSER_SET_STATUS', status: string }
+ *   | { type: 'BROWSER_LOAD_END', status: string }
  *   | { type: 'APP_SET_PAGE', appId: string, title: string, taskLabel: string, status: string }
  *   | { type: 'APP_SET_STATUS', status: string }
  *   | { type: 'PAINT_SET_TITLE', title: string, taskLabel: string }
@@ -254,6 +256,7 @@ export const initialState = {
     title: 'about:blank - Windoes Internet Explorer',
     status: 'Done',
     taskLabel: 'about:blank - Microsoft Int...',
+    loading: false,
   },
   app: {
     appId: null,
@@ -813,10 +816,14 @@ export function reduce(current, action) {
         title: action.title,
         taskLabel: action.taskLabel,
         status: action.status,
+        loading: true,
       });
     case 'BROWSER_SET_STATUS':
       if (current.browser.status === action.status) return current;
       return withBrowser(current, { status: action.status });
+    case 'BROWSER_LOAD_END':
+      if (!current.browser.loading && current.browser.status === action.status) return current;
+      return withBrowser(current, { status: action.status, loading: false });
 
     case 'APP_SET_PAGE':
       return withApp(current, {

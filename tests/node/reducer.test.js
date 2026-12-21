@@ -354,9 +354,11 @@ test('BROWSER_HISTORY_RESET clears history and is a no-op when already empty', a
   assert.equal(same, next);
 });
 
-test('BROWSER_SET_PAGE updates IE title, task label, and status together', async () => {
+test('BROWSER_SET_PAGE updates IE title, task label, and status together and starts loading', async () => {
   const { reduce } = await loadReducerModule();
-  const next = reduce(await freshState(), {
+  const fresh = await freshState();
+  assert.equal(fresh.browser.loading, false);
+  const next = reduce(fresh, {
     type: 'BROWSER_SET_PAGE',
     title: 'https://example.com - Windoes Internet Explorer',
     taskLabel: 'https://example.com - M...',
@@ -365,6 +367,25 @@ test('BROWSER_SET_PAGE updates IE title, task label, and status together', async
   assert.equal(next.browser.title, 'https://example.com - Windoes Internet Explorer');
   assert.equal(next.browser.taskLabel, 'https://example.com - M...');
   assert.equal(next.browser.status, 'Opening page...');
+  assert.equal(next.browser.loading, true);
+});
+
+test('BROWSER_LOAD_END stops loading with its status, and a status change alone does not', async () => {
+  const { reduce } = await loadReducerModule();
+  let next = reduce(await freshState(), {
+    type: 'BROWSER_SET_PAGE',
+    title: 'a',
+    taskLabel: 'a',
+    status: 'Opening page...',
+  });
+  next = reduce(next, { type: 'BROWSER_SET_STATUS', status: 'Refreshing...' });
+  assert.equal(next.browser.loading, true);
+  next = reduce(next, { type: 'BROWSER_LOAD_END', status: 'Stopped' });
+  assert.equal(next.browser.loading, false);
+  assert.equal(next.browser.status, 'Stopped');
+  assert.equal(reduce(next, { type: 'BROWSER_LOAD_END', status: 'Stopped' }), next);
+  const done = reduce(next, { type: 'BROWSER_LOAD_END', status: 'Done' });
+  assert.equal(done.browser.status, 'Done');
 });
 
 test('BROWSER_SET_STATUS updates status and is a no-op when unchanged', async () => {
