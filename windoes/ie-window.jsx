@@ -13,7 +13,6 @@ import {
 } from './browser-url.mjs';
 import { VirtualFS } from './virtual-fs.js';
 import { once } from './once.mjs';
-import { IE_TASK_LABEL_MAX_LEN, IE_TASK_LABEL_TRUNCATE_LEN } from './constants.js';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { usePopupMenu } from './shell/popup-menu.js';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
@@ -30,8 +29,11 @@ function IeStatusText() {
   return <>{WindoesApp.state.use((s) => s.browser.status)}</>;
 }
 
+// The task button cuts the title with a CSS ellipsis; the tooltip keeps the
+// full title.
 function IeTaskLabel() {
-  return <>{WindoesApp.state.use((s) => s.browser.taskLabel)}</>;
+  const label = WindoesApp.state.use((s) => s.browser.taskLabel);
+  return <span title={label}>{label}</span>;
 }
 
 // The brand box at the right end of the toolbar band: the still flag, waving
@@ -389,15 +391,11 @@ function formatBrowserTitle(url) {
 function setBrowserPage(finalUrl, pushHistory) {
   addressInput.value = finalUrl;
   const title = formatBrowserTitle(finalUrl);
-  const shortTitle =
-    title.length > IE_TASK_LABEL_MAX_LEN
-      ? title.substring(0, IE_TASK_LABEL_TRUNCATE_LEN) + '...'
-      : title;
 
   WindoesApp.state.dispatch({
     type: 'BROWSER_SET_PAGE',
     title,
-    taskLabel: shortTitle,
+    taskLabel: title,
     status: 'Opening page...',
   });
 

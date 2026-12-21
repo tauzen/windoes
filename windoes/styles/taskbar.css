@@ -103,13 +103,16 @@
   overflow: hidden;
 }
 
+/* Every task button has the Windows 98 width (154 px, the default of the
+   WindowMetrics MinWidth value) while all fit, then all shrink by the same
+   amount to share the task area, down to the icon and an ellipsis. */
 .task-button {
   height: 22px;
   background: var(--button-face);
   border: 0;
   box-shadow: var(--edge-raised);
-  min-width: 140px;
-  max-width: 180px;
+  flex: 0 1 154px;
+  min-width: 40px;
   text-align: left;
   padding: 0 6px;
   font: inherit;
@@ -121,6 +124,12 @@
   gap: 4px;
   overflow: hidden;
   white-space: nowrap;
+}
+
+.task-button > :not(.task-icon) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .task-button.active,
