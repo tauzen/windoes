@@ -7,6 +7,7 @@ import { createExplorerNavigation } from './explorer-navigation.mjs';
 import { isHtmlFilePath } from './browser-url.mjs';
 import { once } from './once.mjs';
 import { describeFsError } from './fs-errors.mjs';
+import { createListenerSet } from './listener-set.mjs';
 
 const fs = new VirtualFS();
 const navigation = createExplorerNavigation();
@@ -68,18 +69,15 @@ let explorerViewState = {
   items: [],
 };
 
-const explorerViewListeners = new Set();
+const explorerViewListenerSet = createListenerSet();
 
 function emitExplorerView(nextState) {
   explorerViewState = nextState;
-  explorerViewListeners.forEach((listener) => listener());
+  explorerViewListenerSet.emit();
 }
 
 function subscribeExplorerView(listener) {
-  explorerViewListeners.add(listener);
-  return () => {
-    explorerViewListeners.delete(listener);
-  };
+  return explorerViewListenerSet.subscribe(listener);
 }
 
 function getExplorerViewState() {

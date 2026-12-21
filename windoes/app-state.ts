@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import defaultConfig from './simulator.config.js';
 import { createStore } from './store.mjs';
-import { createEventBus } from './event-bus.js';
+import { createListenerSet } from './listener-set.mjs';
 
 type State = ReturnType<typeof store.get>;
 
@@ -42,12 +42,12 @@ const WindoesApp = {
     use: useWindoesState,
   },
 
-  // Typed event buses for imperative one-shot interactions.
+  // Typed listener sets for imperative one-shot interactions.
   events: {
-    windowInteraction: createEventBus(),
-    explorerInteraction: createEventBus(),
-    notepadInteraction: createEventBus(),
-    desktopIconInteraction: createEventBus(),
+    windowInteraction: createListenerSet(),
+    explorerInteraction: createListenerSet(),
+    notepadInteraction: createListenerSet(),
+    desktopIconInteraction: createListenerSet(),
   },
 
   // ── sound API (filled by sound.js) ────────
