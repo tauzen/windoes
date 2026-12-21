@@ -3,9 +3,17 @@
 // dropdowns. While open, the menu stays inside the viewport, closes on a press
 // outside it (or a click into an embedded app's iframe), and takes Down, Up,
 // Home, End, Escape and the item letters wherever focus is in the page. The
-// Start menu shares the close rules through `useMenuDismiss` and the letters
-// through `accessKeyItem`, and every cascading submenu shares the hover delay
-// through `useMenuHoverDelay` and its place through `placeSubmenu`.
+// Start menu shares the close rules through `useMenuDismiss`. Every menu, the
+// Start menu and the nested lists included, takes its keys through
+// `menuKeyDown` over the rows `menuItems` collects, and every cascading
+// submenu shares the hover delay through `useMenuHoverDelay` and its place
+// through `placeSubmenu`.
+//
+// A greyed row is `aria-disabled`, not `disabled`, so it still takes focus:
+// Up, Down, Home, End and its letter stop on it, as in Windows 98, whose menu
+// loop skips only separators (Wine `move_selection` in `dlls/win32u/menu.c`;
+// `WM_MENUSELECT` reports `MF_GRAYED` for the highlighted row). A greyed row
+// never chooses and never opens its submenu.
 
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { accessKeyTarget, nextRovingIndex } from './menu-keyboard.js';
@@ -71,32 +79,97 @@ export function placeSubmenu({ parent, panel, top, overlap = 0, leftward = false
   };
 }
 
-/**
- * The item a letter keypress picks among `items`, by their `data-access-key`
- * (see `accessKeyTarget`): `choose` is false when several items share the
- * letter and the item only takes focus. Null for any other key.
- *
- * @param {KeyboardEvent | import('react').KeyboardEvent} event
- * @param {HTMLElement[]} items - The menu's items, in order.
- * @returns {{ item: HTMLElement, choose: boolean } | null}
- */
-export function accessKeyItem(event, items) {
-  if (event.altKey || event.ctrlKey || event.metaKey) return null;
-  const target = accessKeyTarget(
-    event.key,
-    items.map((item) => item.dataset.accessKey ?? ''),
-    items.indexOf(/** @type {HTMLElement} */ (document.activeElement))
-  );
-  return target && { item: items[target.index], choose: target.choose };
+const ITEM_SELECTOR = '[role="menuitem"]';
+
+/** Whether `item` is a greyed row. */
+export function isGreyed(item) {
+  return item.getAttribute('aria-disabled') === 'true';
 }
 
-const ITEM_SELECTOR = '[role="menuitem"]:not(:disabled)';
-
-/** Enabled items of `menu` itself, not of a nested submenu. */
-function menuItems(menu) {
+/**
+ * The rows of `menu` itself, greyed ones included, not those of a nested
+ * submenu, in order.
+ *
+ * @param {Element | null} menu - An element with `role="menu"`.
+ * @returns {HTMLElement[]}
+ */
+export function menuItems(menu) {
+  if (!menu) return [];
   return [...menu.querySelectorAll(ITEM_SELECTOR)].filter(
     (item) => item.closest('[role="menu"]') === menu
   );
+}
+
+/**
+ * The row a menu focuses when it opens with focus inside it: the first enabled
+ * row, or the first row when every row is greyed.
+ *
+ * @param {Element | null} menu
+ * @returns {HTMLElement | undefined}
+ */
+export function firstMenuItem(menu) {
+  const items = menuItems(menu);
+  return items.find((item) => !isGreyed(item)) ?? items[0];
+}
+
+/**
+ * The one key handler of every menu. `items` are the rows of the menu that
+ * holds focus (`menuItems`), or of the menu a key on its opener moves into.
+ * Escape calls `close`; Down, Up, Home and End move focus among `items`; a
+ * letter focuses its row and, when no other row shares the letter, chooses it;
+ * Right, Enter and Space on a row with a submenu call `openSubmenu`; Left calls
+ * `closeSubmenu`. A key whose handler is not given is left alone, so a nested
+ * list can take only Right and Left and let the menu take the rest.
+ *
+ * @param {KeyboardEvent | import('react').KeyboardEvent} event
+ * @param {object} menu
+ * @param {HTMLElement[]} [menu.items] - Rows that roving and letters reach.
+ * @param {() => void} [menu.close] - Escape: close the whole menu.
+ * @param {(item: HTMLElement) => boolean} [menu.openSubmenu] - Open `item`'s
+ *   submenu with its first row focused; false when `item` is not this menu's.
+ *   Without it, a letter that chooses a submenu row clicks the row.
+ * @param {() => boolean} [menu.closeSubmenu] - Left: close the submenu that
+ *   holds focus and focus its row; false when focus is in no submenu of it.
+ * @returns {boolean} Whether the key was taken; its default is then prevented.
+ */
+export function menuKeyDown(event, { items = [], close, openSubmenu, closeSubmenu }) {
+  const taken = takeMenuKey(event, items, { close, openSubmenu, closeSubmenu });
+  if (taken) event.preventDefault();
+  return taken;
+}
+
+function takeMenuKey(event, items, { close, openSubmenu, closeSubmenu }) {
+  const { key } = event;
+  const focused = /** @type {HTMLElement | null} */ (document.activeElement);
+  const opens = (item) =>
+    Boolean(
+      openSubmenu && item?.hasAttribute('aria-controls') && !isGreyed(item) && openSubmenu(item)
+    );
+
+  if (key === 'Escape') {
+    if (!close) return false;
+    close();
+    return true;
+  }
+  const next = nextRovingIndex(key, items.indexOf(focused), items.length);
+  if (next !== null) {
+    items[next].focus();
+    return true;
+  }
+  if (key === 'ArrowRight' || key === 'Enter' || key === ' ') return opens(focused);
+  if (key === 'ArrowLeft') return Boolean(closeSubmenu?.());
+
+  if (event.altKey || event.ctrlKey || event.metaKey) return false;
+  const target = accessKeyTarget(
+    key,
+    items.map((item) => item.dataset.accessKey ?? ''),
+    items.indexOf(focused)
+  );
+  if (!target) return false;
+  const item = items[target.index];
+  item.focus();
+  if (target.choose && !isGreyed(item) && !opens(item)) item.click();
+  return true;
 }
 
 /**
@@ -170,33 +243,20 @@ export function usePopupMenu({ open, x, y, onClose, getAnchors, focusFirst = fal
     const menu = menuRef.current;
     if (!open || !menu) return undefined;
     const returnFocus = document.activeElement;
-    if (focusFirst) menuItems(menu)[0]?.focus();
+    if (focusFirst) firstMenuItem(menu)?.focus();
 
     function onKeyDown(event) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        latest.current.onClose();
-        if (returnFocus instanceof HTMLElement && returnFocus !== document.body) {
-          returnFocus.focus();
-        }
-        return;
-      }
-      // Rove within the menu that holds focus: an open submenu, or the menu.
+      // The rows of the menu that holds focus: an open nested list, or the menu.
       const focusedMenu = document.activeElement?.closest?.('[role="menu"]');
-      const items = menuItems(menu.contains(focusedMenu) ? focusedMenu : menu);
-      const next = nextRovingIndex(event.key, items.indexOf(document.activeElement), items.length);
-      if (next !== null) {
-        event.preventDefault();
-        items[next].focus();
-        return;
-      }
-      // A letter: focus its item, and choose it when no other item shares the
-      // letter. A submenu item opens its submenu with the first item focused.
-      const picked = accessKeyItem(event, items);
-      if (!picked) return;
-      event.preventDefault();
-      picked.item.focus();
-      if (picked.choose) picked.item.click();
+      menuKeyDown(event, {
+        items: menuItems(menu.contains(focusedMenu) ? focusedMenu : menu),
+        close() {
+          latest.current.onClose();
+          if (returnFocus instanceof HTMLElement && returnFocus !== document.body) {
+            returnFocus.focus();
+          }
+        },
+      });
     }
     // The pointer and the keyboard share one highlight: moving over an item
     // focuses it. A menu that opens under a still pointer highlights nothing.

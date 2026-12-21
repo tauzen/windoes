@@ -79,7 +79,8 @@ async function run() {
     await page.locator('#myComputerWindowGoMenuDropdown').waitFor({ state: 'visible' });
     assert.equal(await focusedText(), 'Up One Level', 'Down highlights the first enabled item');
     await page.keyboard.press('ArrowDown');
-    assert.equal(await focusedText(), 'My Computer', 'Down skips the separator');
+    // As in 98, Down skips the separator but stops on the greyed Home Page.
+    assert.equal(await focusedText(), 'Home Page', 'Down skips the separator, not greyed rows');
     await page.keyboard.press('Escape');
     await file.focus();
     await page.keyboard.press('ArrowLeft');

@@ -125,7 +125,9 @@ async function checkProductText(page) {
 }
 
 // Desktop New is a submenu: it opens after the 400 ms hover delay or at once on
-// Right, Left closes it, Folder is disabled and Text Document opens Notepad.
+// Right, Left closes it, Folder is greyed and Text Document opens Notepad.
+// Down and Up stop on the greyed Folder, as on the Start menu's greyed (Empty)
+// row (test-start-menu.js), but Enter on it does nothing.
 async function checkDesktopNew(page, outside) {
   const menu = page.locator('#contextMenu');
   const submenu = page.locator('#desktopNewSubmenu');
@@ -143,11 +145,12 @@ async function checkDesktopNew(page, outside) {
   await page.waitForTimeout(300);
   assert.equal(await isOpen(), true, 'New submenu is open at 500 ms of hover');
   assert.deepEqual(
-    await submenu
-      .getByRole('menuitem')
-      .evaluateAll((items) =>
-        items.map((el) => ({ text: el.textContent.trim(), disabled: el.disabled }))
-      ),
+    await submenu.getByRole('menuitem').evaluateAll((items) =>
+      items.map((el) => ({
+        text: el.textContent.trim(),
+        disabled: el.getAttribute('aria-disabled') === 'true',
+      }))
+    ),
     [
       { text: 'Folder', disabled: true },
       { text: 'Text Document', disabled: false },
@@ -169,6 +172,15 @@ async function checkDesktopNew(page, outside) {
   await page.waitForTimeout(50);
   assert.equal(await isOpen(), true, 'Right opens New at once');
   assert.equal(await focusedAction(), 'new-text-document', 'Right focuses Text Document');
+  await page.keyboard.press('ArrowDown');
+  assert.equal(await focusedAction(), 'new-folder', 'Down wraps to the greyed Folder');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(50);
+  assert.equal(await isOpen(), true, 'Enter on the greyed Folder keeps New open');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await focusedAction(), 'new-text-document', 'Up leaves Folder');
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await focusedAction(), 'new-folder', 'Up stops on the greyed Folder');
   await page.keyboard.press('ArrowLeft');
   await page.waitForTimeout(50);
   assert.equal(await isOpen(), false, 'Left closes New');
@@ -210,7 +222,9 @@ async function checkDesktopNew(page, outside) {
   assert.ok(placed.sub.left < placed.parentLeft, 'New submenu opens to the left at the right edge');
   await page.keyboard.press('Escape');
   await menu.waitFor({ state: 'hidden' });
-  console.log('Desktop New: hover delay, Right/Left, Folder disabled, Text Document passed');
+  console.log(
+    'Desktop New: hover delay, Right/Left, Down/Up stop on greyed Folder, Text Document passed'
+  );
 }
 
 async function run() {
@@ -248,7 +262,8 @@ async function run() {
       name: 'Taskbar menu',
       menu: page.getByRole('menu', { name: 'Window menu' }),
       open: () => winampButton.click({ button: 'right', position: { x: 10, y: 10 } }),
-      items: ['Minimize', 'Close'],
+      // Restore is greyed for a normal window; Down still stops on it.
+      items: ['Restore', 'Minimize', 'Close'],
       outside,
     });
 

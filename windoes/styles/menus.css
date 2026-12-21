@@ -179,14 +179,17 @@
   color: var(--highlight-text);
   outline: none;
 }
-/* A greyed row (Documents' empty list): embossed grey at rest, plain grey on
-   the highlight, as 98 draws a disabled menu item. */
-.submenu-item[aria-disabled='true'] {
+/* A greyed row (Documents' empty list, a pop-up menu's disabled item):
+   embossed grey at rest, plain grey on the highlight, as 98 draws a disabled
+   menu item. */
+.submenu-item[aria-disabled='true'],
+.context-menu-item[aria-disabled='true'] {
   color: var(--button-shadow);
   text-shadow: 1px 1px 0 var(--button-hilight);
 }
 .submenu-item[aria-disabled='true']:hover,
-.submenu-item[aria-disabled='true']:focus {
+.submenu-item[aria-disabled='true']:focus,
+.context-menu-item[aria-disabled='true']:focus {
   color: var(--button-shadow);
   text-shadow: none;
 }
@@ -262,10 +265,6 @@
   background: var(--highlight);
   color: var(--highlight-text);
   outline: none;
-}
-.context-menu-item:disabled {
-  color: var(--button-shadow);
-  text-shadow: 1px 1px 0 var(--button-hilight);
 }
 .context-menu-item.default-action {
   font-weight: bold;
