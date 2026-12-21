@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-21
 ---
 
 # F095 · The Recycle Bin keeps deleted items and can restore or empty them

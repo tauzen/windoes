@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them` (🟠 ACTIVE): The Recycle Bin keeps deleted items and can restore or empty them
-
 ## NEXT
 
 File-disjoint wave:
@@ -60,6 +58,7 @@ Then, from `spec/quality/2026-12-4.md`: equal-width task buttons (gap 21) after 
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them` (🟢 PROVEN): The Recycle Bin keeps deleted items and can restore or empty them; landed 2026-12-21
 - `F094-image-files-have-their-own-icon` (🟢 PROVEN): Image files have their own icon; landed 2026-12-21
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟢 PROVEN): Arrange Icons on the desktop is a Windows 98 submenu; landed 2026-12-21
 - `F092-the-start-menu-has-favorites-and-log-off` (🟢 PROVEN): The Start menu has Favorites and Log Off; landed 2026-12-21
@@ -69,6 +68,5 @@ Then, from `spec/quality/2026-12-4.md`: equal-width task buttons (gap 21) after 
 - `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names` (🟢 PROVEN): Tests share one pixel reader and do not copy icon file names; landed 2026-12-21
 - `F087-the-docs-name-only-handles-slices-and-actions-that-exist` (🟢 PROVEN): The docs name only handles, slices and actions that exist; landed 2026-12-21
 - `F086-the-shell-has-one-listener-set-and-no-unread-refs` (🟢 PROVEN): The shell has one listener set and no unread refs; landed 2026-12-21
-- `F085-window-templates-carry-only-what-the-window-manager-reads` (🟢 PROVEN): Window templates carry only what the window manager reads; landed 2026-12-21
-- 2026-12: 63 landed. spec/features/done/2026-12/
+- 2026-12: 64 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
