@@ -33,15 +33,18 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟠 ACTIVE): Arrange Icons on the desktop is a Windows 98 submenu
+- `F092-the-start-menu-has-favorites-and-log-off` (🟠 ACTIVE): The Start menu has Favorites and Log Off
+
 ## NEXT
 
-File-disjoint wave, from the owner's decisions and `spec/quality/2026-12-4.md`:
+File-disjoint wave:
 
-- `F089-internet-explorer-and-explorer-show-the-windoes-brand-box`: IE and Explorer toolbar files, the reducer's `browser` slice, new icons and a new test; the owner approves the flag art in the PR.
-- `F090-every-shell-menu-takes-keys-through-one-handler`: finding 5; `popup-menu.js`, `StartMenu.jsx`, `PopupMenuItems.jsx` and their two tests.
-- `F091-dialog-and-desktop-rules-state-each-size-once`: finding 10; `base.css`, `dialogs.css`, `desktop.css`, `responsive.css`, `FileChooserDialog.jsx`.
+- `F092-the-start-menu-has-favorites-and-log-off`: owner decision 2026-12-19; Start menu files, `ie-window.jsx`, a favorites module, a Log Off dialog, the reducer's `dialogs` slice, new icons, and the Start menu, access-key and icon tests.
+- `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu`: gap 24; `DesktopContextMenu.jsx`, `Desktop.jsx` and their two tests.
+- Coordinator PR: changelog for the brand box and greyed menu rows (#242).
 
-Then: Start menu Favorites and Log Off (owner decision 2026-12-19), after F089 and F090, because the favorites list moves out of `ie-window.jsx` and the Start menu files are busy. Then equal-width task buttons (gap 21), which also edits `ie-window.jsx`. Later waves C to E of the quality file follow their table.
+Then, from `spec/quality/2026-12-4.md`: equal-width task buttons (gap 21) after F092, because both edit `ie-window.jsx`; then the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
 
 ## PARKED
 
