@@ -83,7 +83,6 @@ export function MyComputerView() {
     return (
       <div
         className="folder-view explorer-folder-view"
-        data-my-computer-view-component="true"
         onContextMenu={openExplorerContextMenu}
         {...longPressHandlers}
       >
@@ -102,7 +101,6 @@ export function MyComputerView() {
   return (
     <div
       className="folder-view explorer-folder-view"
-      data-my-computer-view-component="true"
       onClick={onViewClick}
       onContextMenu={openExplorerContextMenu}
       {...longPressHandlers}

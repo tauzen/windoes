@@ -32,7 +32,7 @@ export default function MyComputerToolbar() {
 
   return (
     <>
-      <div className="toolbar explorer-toolbar" data-my-computer-component="true">
+      <div className="toolbar explorer-toolbar">
         <div className="toolbar-grip"></div>
         <button
           className="tb-btn"

@@ -391,8 +391,8 @@ async function runTests() {
       await page.waitForTimeout(200);
     }
 
-    // ── Test 12: Phase 4 window-component migration (slice 1) ──────────────
-    console.log('\nTest 12: App + Recycle Bin use shared Window component shell');
+    // ── Test 12: App + Recycle Bin window chrome ───────────────────────────
+    console.log('\nTest 12: App + Recycle Bin keep titlebar, menubar and view');
 
     await page.evaluate(() => {
       WindoesApp.open.app('asciiRunner');
@@ -400,7 +400,7 @@ async function runTests() {
     });
     await page.waitForTimeout(300);
 
-    const windowComponentShellState = await page.evaluate(() => {
+    const appRecycleBinShellState = await page.evaluate(() => {
       const appWindow = document.getElementById('appWindow');
       const recycleBinWindow = document.getElementById('recycleBinWindow');
 
@@ -409,7 +409,6 @@ async function runTests() {
         const menubar = windowEl.querySelector('.menubar');
         return {
           exists: true,
-          usesSharedWindowComponent: windowEl.dataset.windowComponent === 'true',
           hasTitlebar: !!windowEl.querySelector('.titlebar'),
           hasMenubar: !!menubar,
           menubarRole: menubar?.getAttribute('role') || '',
@@ -427,25 +426,17 @@ async function runTests() {
       };
     });
 
-    assert(windowComponentShellState.app.exists, 'App window exists');
-    assert(windowComponentShellState.recycleBin.exists, 'Recycle Bin window exists');
-    assert(
-      windowComponentShellState.app.usesSharedWindowComponent,
-      'App window tagged as shared Window component'
-    );
-    assert(
-      windowComponentShellState.recycleBin.usesSharedWindowComponent,
-      'Recycle Bin window tagged as shared Window component'
-    );
-    assert(windowComponentShellState.app.hasTitlebar, 'App window keeps titlebar chrome');
-    assert(windowComponentShellState.app.hasMenubar, 'App window keeps menubar chrome');
-    assert(windowComponentShellState.app.hasView, 'App window keeps view area');
-    assert(windowComponentShellState.recycleBin.hasTitlebar, 'Recycle Bin keeps titlebar chrome');
-    assert(windowComponentShellState.recycleBin.hasMenubar, 'Recycle Bin keeps menubar chrome');
-    assert(windowComponentShellState.recycleBin.hasView, 'Recycle Bin keeps view area');
+    assert(appRecycleBinShellState.app.exists, 'App window exists');
+    assert(appRecycleBinShellState.recycleBin.exists, 'Recycle Bin window exists');
+    assert(appRecycleBinShellState.app.hasTitlebar, 'App window keeps titlebar chrome');
+    assert(appRecycleBinShellState.app.hasMenubar, 'App window keeps menubar chrome');
+    assert(appRecycleBinShellState.app.hasView, 'App window keeps view area');
+    assert(appRecycleBinShellState.recycleBin.hasTitlebar, 'Recycle Bin keeps titlebar chrome');
+    assert(appRecycleBinShellState.recycleBin.hasMenubar, 'Recycle Bin keeps menubar chrome');
+    assert(appRecycleBinShellState.recycleBin.hasView, 'Recycle Bin keeps view area');
 
-    // ── Test 13: Phase 4 window-component migration (slice 2) ──────────────
-    console.log('\nTest 13: IE + Notepad use shared Window component shell');
+    // ── Test 13: IE + Notepad window chrome ─────────────────────────────────
+    console.log('\nTest 13: IE + Notepad keep titlebar, an accessible menubar and view');
 
     await page.evaluate(() => {
       WindoesApp.open.internetExplorer();
@@ -453,7 +444,7 @@ async function runTests() {
     });
     await page.waitForTimeout(300);
 
-    const ieNotepadWindowComponentShellState = await page.evaluate(() => {
+    const ieNotepadShellState = await page.evaluate(() => {
       const ieWindow = document.getElementById('ieWindow');
       const notepadWindow = document.getElementById('notepadWindow');
 
@@ -462,7 +453,6 @@ async function runTests() {
         const menubar = windowEl.querySelector('.menubar');
         return {
           exists: true,
-          usesSharedWindowComponent: windowEl.dataset.windowComponent === 'true',
           hasTitlebar: !!windowEl.querySelector('.titlebar'),
           hasMenubar: !!menubar,
           menubarRole: menubar?.getAttribute('role') || '',
@@ -480,55 +470,35 @@ async function runTests() {
       };
     });
 
-    assert(ieNotepadWindowComponentShellState.ie.exists, 'IE window exists');
-    assert(ieNotepadWindowComponentShellState.notepad.exists, 'Notepad window exists');
+    assert(ieNotepadShellState.ie.exists, 'IE window exists');
+    assert(ieNotepadShellState.notepad.exists, 'Notepad window exists');
+    assert(ieNotepadShellState.ie.hasTitlebar, 'IE window keeps titlebar chrome');
+    assert(ieNotepadShellState.ie.hasMenubar, 'IE window keeps menubar chrome');
+    assert(ieNotepadShellState.ie.menubarRole === 'menubar', 'IE menubar exposes role="menubar"');
+    assert(ieNotepadShellState.ie.menubarHasLabel, 'IE menubar exposes an accessible label');
     assert(
-      ieNotepadWindowComponentShellState.ie.usesSharedWindowComponent,
-      'IE window tagged as shared Window component'
-    );
-    assert(
-      ieNotepadWindowComponentShellState.notepad.usesSharedWindowComponent,
-      'Notepad window tagged as shared Window component'
-    );
-    assert(ieNotepadWindowComponentShellState.ie.hasTitlebar, 'IE window keeps titlebar chrome');
-    assert(ieNotepadWindowComponentShellState.ie.hasMenubar, 'IE window keeps menubar chrome');
-    assert(
-      ieNotepadWindowComponentShellState.ie.menubarRole === 'menubar',
-      'IE menubar exposes role="menubar"'
-    );
-    assert(
-      ieNotepadWindowComponentShellState.ie.menubarHasLabel,
-      'IE menubar exposes an accessible label'
-    );
-    assert(
-      ieNotepadWindowComponentShellState.ie.menubarItemsAreMenuitems,
+      ieNotepadShellState.ie.menubarItemsAreMenuitems,
       'IE menubar items expose role="menuitem"'
     );
-    assert(ieNotepadWindowComponentShellState.ie.hasView, 'IE window keeps view area');
+    assert(ieNotepadShellState.ie.hasView, 'IE window keeps view area');
+    assert(ieNotepadShellState.notepad.hasTitlebar, 'Notepad window keeps titlebar chrome');
+    assert(ieNotepadShellState.notepad.hasMenubar, 'Notepad window keeps menubar chrome');
     assert(
-      ieNotepadWindowComponentShellState.notepad.hasTitlebar,
-      'Notepad window keeps titlebar chrome'
-    );
-    assert(
-      ieNotepadWindowComponentShellState.notepad.hasMenubar,
-      'Notepad window keeps menubar chrome'
-    );
-    assert(
-      ieNotepadWindowComponentShellState.notepad.menubarRole === 'menubar',
+      ieNotepadShellState.notepad.menubarRole === 'menubar',
       'Notepad menubar exposes role="menubar"'
     );
     assert(
-      ieNotepadWindowComponentShellState.notepad.menubarHasLabel,
+      ieNotepadShellState.notepad.menubarHasLabel,
       'Notepad menubar exposes an accessible label'
     );
     assert(
-      ieNotepadWindowComponentShellState.notepad.menubarItemsAreMenuitems,
+      ieNotepadShellState.notepad.menubarItemsAreMenuitems,
       'Notepad menubar items expose role="menuitem"'
     );
-    assert(ieNotepadWindowComponentShellState.notepad.hasView, 'Notepad window keeps view area');
+    assert(ieNotepadShellState.notepad.hasView, 'Notepad window keeps view area');
 
-    // ── Test 14: Phase 4 window-component migration (slice 3) ──────────────
-    console.log('\nTest 14: My Computer + Minesweeper use shared Window component shell');
+    // ── Test 14: My Computer + Minesweeper window chrome ────────────────────
+    console.log('\nTest 14: My Computer + Minesweeper keep their window chrome');
 
     await page.evaluate(() => {
       WindoesApp.open.myComputer();
@@ -536,7 +506,7 @@ async function runTests() {
     });
     await page.waitForTimeout(300);
 
-    const myComputerMinesweeperWindowComponentShellState = await page.evaluate(() => {
+    const myComputerMinesweeperShellState = await page.evaluate(() => {
       const myComputerWindow = document.getElementById('myComputerWindow');
       const minesweeperWindow = document.getElementById('minesweeperWindow');
 
@@ -545,7 +515,6 @@ async function runTests() {
         const menubar = windowEl.querySelector('.menubar');
         return {
           exists: true,
-          usesSharedWindowComponent: windowEl.dataset.windowComponent === 'true',
           hasTitlebar: !!windowEl.querySelector('.titlebar'),
           hasMenubar: !!menubar,
           menubarRole: menubar?.getAttribute('role') || '',
@@ -563,56 +532,42 @@ async function runTests() {
       };
     });
 
+    assert(myComputerMinesweeperShellState.myComputer.exists, 'My Computer window exists');
+    assert(myComputerMinesweeperShellState.minesweeper.exists, 'Minesweeper window exists');
     assert(
-      myComputerMinesweeperWindowComponentShellState.myComputer.exists,
-      'My Computer window exists'
-    );
-    assert(
-      myComputerMinesweeperWindowComponentShellState.minesweeper.exists,
-      'Minesweeper window exists'
-    );
-    assert(
-      myComputerMinesweeperWindowComponentShellState.myComputer.usesSharedWindowComponent,
-      'My Computer window tagged as shared Window component'
-    );
-    assert(
-      myComputerMinesweeperWindowComponentShellState.minesweeper.usesSharedWindowComponent,
-      'Minesweeper window tagged as shared Window component'
-    );
-    assert(
-      myComputerMinesweeperWindowComponentShellState.myComputer.hasTitlebar,
+      myComputerMinesweeperShellState.myComputer.hasTitlebar,
       'My Computer window keeps titlebar chrome'
     );
     assert(
-      myComputerMinesweeperWindowComponentShellState.myComputer.hasMenubar,
+      myComputerMinesweeperShellState.myComputer.hasMenubar,
       'My Computer window keeps menubar chrome'
     );
     assert(
-      myComputerMinesweeperWindowComponentShellState.myComputer.hasView,
+      myComputerMinesweeperShellState.myComputer.hasView,
       'My Computer window keeps view area'
     );
     assert(
-      myComputerMinesweeperWindowComponentShellState.minesweeper.hasTitlebar,
+      myComputerMinesweeperShellState.minesweeper.hasTitlebar,
       'Minesweeper window keeps titlebar chrome'
     );
     assert(
-      !myComputerMinesweeperWindowComponentShellState.minesweeper.hasMenubar,
+      !myComputerMinesweeperShellState.minesweeper.hasMenubar,
       'Minesweeper window remains no-menubar (expected for this window type)'
     );
     assert(
-      myComputerMinesweeperWindowComponentShellState.minesweeper.hasView,
+      myComputerMinesweeperShellState.minesweeper.hasView,
       'Minesweeper window keeps view area'
     );
 
-    // ── Test 15: Phase 4 window-component migration (slice 4) ──────────────
-    console.log('\nTest 15: Solitaire uses shared Window component shell');
+    // ── Test 15: Solitaire window chrome ────────────────────────────────────
+    console.log('\nTest 15: Solitaire keeps its window chrome');
 
     await page.evaluate(() => {
       WindoesApp.open.solitaire();
     });
     await page.waitForTimeout(300);
 
-    const solitaireWindowComponentShellState = await page.evaluate(() => {
+    const solitaireShellState = await page.evaluate(() => {
       const solitaireWindow = document.getElementById('solitaireWindow');
 
       function readShellState(windowEl) {
@@ -620,7 +575,6 @@ async function runTests() {
         const menubar = windowEl.querySelector('.menubar');
         return {
           exists: true,
-          usesSharedWindowComponent: windowEl.dataset.windowComponent === 'true',
           hasTitlebar: !!windowEl.querySelector('.titlebar'),
           hasMenubar: !!menubar,
           menubarRole: menubar?.getAttribute('role') || '',
@@ -635,36 +589,28 @@ async function runTests() {
       return readShellState(solitaireWindow);
     });
 
-    assert(solitaireWindowComponentShellState.exists, 'Solitaire window exists');
+    assert(solitaireShellState.exists, 'Solitaire window exists');
+    assert(solitaireShellState.hasTitlebar, 'Solitaire window keeps titlebar chrome');
     assert(
-      solitaireWindowComponentShellState.usesSharedWindowComponent,
-      'Solitaire window tagged as shared Window component'
-    );
-    assert(
-      solitaireWindowComponentShellState.hasTitlebar,
-      'Solitaire window keeps titlebar chrome'
-    );
-    assert(
-      !solitaireWindowComponentShellState.hasMenubar,
+      !solitaireShellState.hasMenubar,
       'Solitaire window remains no-menubar (expected for this window type)'
     );
-    assert(solitaireWindowComponentShellState.hasView, 'Solitaire window keeps view area');
+    assert(solitaireShellState.hasView, 'Solitaire window keeps view area');
 
-    // ── Test 16: Phase 4 window-component migration (slice 5: headless) ────
-    console.log('\nTest 16: Winamp headless window is marked as shared component migration');
+    // ── Test 16: Winamp headless window ─────────────────────────────────────
+    console.log('\nTest 16: Winamp stays a headless window with its iframe view');
 
     await page.evaluate(() => {
       WindoesApp.open.winamp();
     });
     await page.waitForTimeout(300);
 
-    const winampWindowComponentShellState = await page.evaluate(() => {
+    const winampShellState = await page.evaluate(() => {
       const winampWindow = document.getElementById('winampWindow');
       if (!winampWindow) return { exists: false };
 
       return {
         exists: true,
-        usesSharedWindowComponent: winampWindow.dataset.windowComponent === 'true',
         hasTitlebar: !!winampWindow.querySelector('.titlebar'),
         hasMenubar: !!winampWindow.querySelector('.menubar'),
         hasView: !!winampWindow.querySelector('#winampFrame'),
@@ -672,21 +618,11 @@ async function runTests() {
       };
     });
 
-    assert(winampWindowComponentShellState.exists, 'Winamp window exists');
-    assert(
-      winampWindowComponentShellState.usesSharedWindowComponent,
-      'Winamp window tagged as shared Window migration component'
-    );
-    assert(winampWindowComponentShellState.isHeadless, 'Winamp remains headless');
-    assert(
-      !winampWindowComponentShellState.hasTitlebar,
-      'Winamp has no titlebar (headless expected)'
-    );
-    assert(
-      !winampWindowComponentShellState.hasMenubar,
-      'Winamp has no menubar (headless expected)'
-    );
-    assert(winampWindowComponentShellState.hasView, 'Winamp keeps iframe view');
+    assert(winampShellState.exists, 'Winamp window exists');
+    assert(winampShellState.isHeadless, 'Winamp remains headless');
+    assert(!winampShellState.hasTitlebar, 'Winamp has no titlebar (headless expected)');
+    assert(!winampShellState.hasMenubar, 'Winamp has no menubar (headless expected)');
+    assert(winampShellState.hasView, 'Winamp keeps iframe view');
 
     // ── Test 17: Explorer navigation still works after DOM refactor safety ───
     console.log('\nTest 17: My Computer navigation + address/back/up remain functional');
@@ -806,24 +742,8 @@ async function runTests() {
     );
     assert(explorerReopenState.backDisabled, 'Reopened explorer Back is disabled at root');
 
-    // ── Test 20: My Computer toolbar is componentized and keeps nav behavior ─
-    console.log(
-      '\nTest 20: My Computer toolbar component renders and navigation controls still work'
-    );
-
-    const myComputerToolbarComponentState = await page.evaluate(() => {
-      const marker = document.querySelector(
-        '#myComputerWindow [data-my-computer-component="true"]'
-      );
-      return {
-        markerExists: !!marker,
-      };
-    });
-
-    assert(
-      myComputerToolbarComponentState.markerExists,
-      'My Computer toolbar has componentized marker'
-    );
+    // ── Test 20: My Computer toolbar keeps nav behavior ─────────────────────
+    console.log('\nTest 20: My Computer toolbar navigation controls still work');
 
     await page.dblclick('#myComputerWindow .folder-item:has-text("Local Disk (C:)")');
     await page.waitForTimeout(250);
@@ -871,20 +791,16 @@ async function runTests() {
     assert(!startMenuAfterClose.startMenuOpen, 'Start button closes Start menu');
     assert(!startMenuAfterClose.startPressed, 'Start button pressed state clears when menu closes');
 
-    // ── Test 22: My Computer folder view is React-componentized ───────────────
-    console.log('\nTest 22: My Computer folder view component marker and nav still work');
+    // ── Test 22: My Computer folder view renders the root items ─────────────
+    console.log('\nTest 22: My Computer folder view renders the root items');
 
     await page.dblclick('#iconMyComputer');
     await page.waitForTimeout(250);
 
     const myComputerViewComponentState = await page.evaluate(() => ({
-      hasViewMarker: !!document.querySelector(
-        '#myComputerWindow [data-my-computer-view-component="true"]'
-      ),
       rootItemCount: document.querySelectorAll('#myComputerWindow .folder-item').length,
     }));
 
-    assert(myComputerViewComponentState.hasViewMarker, 'My Computer view has component marker');
     assert(
       myComputerViewComponentState.rootItemCount >= 4,
       `My Computer root view renders expected items (got ${myComputerViewComponentState.rootItemCount})`

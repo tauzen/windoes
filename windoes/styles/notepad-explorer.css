@@ -3,6 +3,12 @@
   min-width: 380px;
   min-height: 280px;
 }
+#notepadWindow {
+  left: clamp(120px, 14vw, 200px);
+  top: 30px;
+  width: min(640px, calc(100vw - 100px));
+  height: min(440px, calc(100vh - 60px));
+}
 .notepad-textarea {
   width: 100%;
   height: 100%;
@@ -21,6 +27,20 @@
 }
 
 /* ── My Computer / Folder View ── */
+#myComputerWindow {
+  left: clamp(80px, 10vw, 140px);
+  top: 20px;
+  width: min(600px, calc(100vw - 100px));
+  height: min(420px, calc(100vh - 60px));
+}
+
+#recycleBinWindow {
+  left: clamp(100px, 12vw, 180px);
+  top: 24px;
+  width: min(550px, calc(100vw - 100px));
+  height: min(380px, calc(100vh - 60px));
+}
+
 .folder-view {
   display: flex;
   flex-wrap: wrap;

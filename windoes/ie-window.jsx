@@ -303,12 +303,8 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
         </span>
       </>
     ),
-    useSharedWindowComponent: true,
   },
   taskButton: { id: 'taskButton', app: 'internetExplorer', label: <IeTaskLabel /> },
-  iframe: null, // IE manages its own iframe/navigation
-  iframeSrc: null,
-  hasChrome: true,
   setup: setupIEWindowListeners,
 });
 

@@ -101,6 +101,67 @@
   );
 }
 
+/* Each window's default box is keyed on its template id, so it outranks the
+   shared .window rules. Drag, the size grip, maximise and iframe fit write
+   inline styles over it at run time. The explorer and Notepad boxes are in
+   notepad-explorer.css. */
+#appWindow {
+  left: clamp(110px, 15vw, 190px);
+  top: 28px;
+}
+
+#winampWindow {
+  left: 200px;
+  top: 50px;
+  width: 275px;
+  height: 369px;
+}
+
+#minesweeperWindow {
+  left: 250px;
+  top: 80px;
+  width: 260px;
+  height: 280px;
+  min-width: 0;
+  min-height: 0;
+}
+
+#solitaireWindow {
+  left: 180px;
+  top: 40px;
+  width: 700px;
+  height: 540px;
+  min-width: 0;
+  min-height: 0;
+}
+
+#minecraftWindow {
+  left: 120px;
+  top: 24px;
+  width: 740px;
+  height: 574px;
+  min-width: 0;
+  min-height: 0;
+}
+
+#virtualboksWindow {
+  left: 140px;
+  top: 32px;
+  width: 720px;
+  height: 520px;
+  min-width: 0;
+  min-height: 0;
+}
+
+#paintWindow {
+  left: 160px;
+  top: 40px;
+  width: 620px;
+  height: 480px;
+  min-width: 0;
+  min-height: 0;
+}
+
 .window.maximized {
   position: fixed !important;
   left: 0 !important;
