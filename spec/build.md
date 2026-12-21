@@ -33,21 +33,23 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F098-task-buttons-share-the-taskbar-at-one-width` (🟠 ACTIVE): Task buttons share the taskbar at one width
+- `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟠 ACTIVE): Explorer sends deleted items to the Recycle Bin
+
 ## NEXT
 
 File-disjoint wave:
 
-- `F092-the-start-menu-has-favorites-and-log-off`: owner decision 2026-12-19; Start menu files, `ie-window.jsx`, a favorites module, a Log Off dialog, the reducer's `dialogs` slice, new icons, and the Start menu, access-key and icon tests.
-- `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu`: gap 24; `DesktopContextMenu.jsx`, `Desktop.jsx` and their two tests.
-- `F094-image-files-have-their-own-icon`: owner request, issue #243; `fs-explorer.jsx`, `FileChooserDialog.jsx`, file icon rules in `notepad-explorer.css` and `dialogs.css`, new icons and a new test.
-- `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them`: owner request, issue #244, first half; `utility-windows.jsx`, a new recycle module, Recycle Bin rules in `notepad-explorer.css` and new tests.
+- `F096-explorer-sends-deleted-items-to-the-recycle-bin`: issue #244, second half; Explorer delete, the file dialog listing, the recycle module, the Recycle Bin icon, and Recycle Bin tests.
+- `F098-task-buttons-share-the-taskbar-at-one-width`: gap 21; `taskbar.css`, `Taskbar.jsx`, the IE task label, `constants.js` and taskbar tests.
 
 Waiting for files:
 
-- `F096-explorer-sends-deleted-items-to-the-recycle-bin` (PLANNED): issue #244, second half; after F094 and F095, because it edits `fs-explorer.jsx` and needs the recycle module.
-- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (PLANNED): issue #245; after F092 and F094, which edit `ie-window.jsx` and `FileChooserDialog.jsx`.
+- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (PLANNED): issue #245; after F096 and F098, which edit `FileChooserDialog.jsx` and `ie-window.jsx`.
 
-Then, from `spec/quality/2026-12-4.md`: equal-width task buttons (gap 21) after F092, because both edit `ie-window.jsx`; then the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
+Owner reading: `spec/research/ie-more-websites/report.md` (issue #246); nothing is built until the owner picks options.
+
+Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
 
 ## PARKED
 

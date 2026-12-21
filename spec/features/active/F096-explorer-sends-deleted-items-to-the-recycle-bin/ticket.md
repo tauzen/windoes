@@ -15,6 +15,7 @@ Deleting a file or folder in My Computer or Explorer sends it to the Recycle Bin
 - The Recycle Bin's storage folder never shows in the `C:\` listing or the file dialogs.
 - The desktop and Explorer Recycle Bin icon shows full or empty from the bin's state; the full form is new 32 px and 16 px art in our own style.
 - Start at `deleteSelected` in `windoes/fs-explorer.jsx`.
+- Stay inside `fs-explorer.jsx`, `FileChooserDialog.jsx`, `recycle-bin.js`, `utility-windows.jsx`, `Desktop.jsx`, `apps.js` (the Recycle Bin icon only), the Recycle Bin rules in `notepad-explorer.css` and `desktop.css`, the new icon sources and outputs, `tests/test-recycle-bin.js`, `tests/test-explorer-toolbar.js` and new tests. Do not edit `taskbar.css`, `Taskbar.jsx`, `ie-window.jsx`, `constants.js`, `responsive.css`, `tests/test-icons.js` or the taskbar tests; another job owns them.
 
 ## Out of scope
 
@@ -29,7 +30,5 @@ Deleting a file or folder in My Computer or Explorer sends it to the Recycle Bin
 - A browser test covers these and fails on the old code; the Explorer toolbar test still passes.
 
 ## Notes
-
-Starts after the image-icon change (F094) merges, because both edit `fs-explorer.jsx` and `FileChooserDialog.jsx`, and after F095. Before the spawn, list its files against the open jobs again.
 
 - The recycle module (`windoes/recycle-bin.js`, F095) keeps its own `VirtualFS` instance; after `send` and `restore`, refresh the open Explorer view. Storage is `C:\RECYCLED` (a system folder) and appears only after the first send. The F095 job folder's `notes.md` maps the seams.
