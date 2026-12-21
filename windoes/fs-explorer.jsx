@@ -203,12 +203,7 @@ async function refreshExplorerView() {
         path: childPath,
         type: entry.type,
         system: !!entry.system,
-        icon:
-          entry.type === 'directory'
-            ? 'folder-icon-folder'
-            : isHtmlFilePath(childPath)
-              ? 'folder-icon-html'
-              : 'folder-icon-file',
+        icon: FOLDER_ICON_CLASS[fileIconKind(entry.type, childPath)],
       });
     }
 
@@ -310,13 +305,31 @@ function deletablePath(view, selectedKey) {
   return item && item.path && !item.system ? item.path : null;
 }
 
-function isPaintFile(path) {
-  const name = basename(path || '').toLowerCase();
-  return name.endsWith('.png');
+// Windoes opens a .png in Paint; it is the one image type it can open. Takes a
+// path or a bare file name.
+function isPngFile(path) {
+  return (path || '').toLowerCase().endsWith('.png');
 }
 
+// The icon a file system entry shows: 'folder', 'html' (opens in Internet
+// Explorer), 'image' (opens in Paint) or 'text'. Explorer folders and the
+// file dialogs both draw their file icons from it.
+function fileIconKind(type, path) {
+  if (type === 'directory') return 'folder';
+  if (isHtmlFilePath(path)) return 'html';
+  if (isPngFile(path)) return 'image';
+  return 'text';
+}
+
+const FOLDER_ICON_CLASS = {
+  folder: 'folder-icon-folder',
+  html: 'folder-icon-html',
+  image: 'folder-icon-image',
+  text: 'folder-icon-file',
+};
+
 async function openFile(path) {
-  if (isPaintFile(path)) {
+  if (isPngFile(path)) {
     WindoesApp.open.paint({ filePath: path });
     return;
   }
@@ -473,6 +486,7 @@ async function saveTextFile(path, content) {
 export {
   activateExplorerItem,
   deletablePath,
+  fileIconKind,
   getExplorerViewState,
   getNavigationViewState,
   goBack,
