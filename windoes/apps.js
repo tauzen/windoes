@@ -11,6 +11,7 @@
 //   the page, as Vite serves the shell under its `base`. An entry without
 //   `icon` shows the generic program icon (`APPLICATION_ICON`).
 // - smallIcon: the 16 px image (Start submenus, caption, task button); `icon` when absent.
+// - fullIcon, fullSmallIcon: the Recycle Bin's 32 px and 16 px images while it holds items.
 // - launch: name of the `WindoesApp.open` handler that opens the app, or
 // - page: an embedded page that opens in the shared application window.
 // - run: Run dialog commands, lower case.
@@ -49,6 +50,8 @@ export const APPS = [
     label: 'Recycle Bin',
     icon: 'icons/recycle-bin-32.png',
     smallIcon: 'icons/recycle-bin-16.png',
+    fullIcon: 'icons/recycle-bin-full-32.png',
+    fullSmallIcon: 'icons/recycle-bin-full-16.png',
     launch: 'recycleBin',
     run: [],
     desktop: 'iconRecycleBin',
@@ -172,11 +175,14 @@ export function appForRunCommand(command) {
  * production build moves the stylesheets into `assets/`.
  * @param {string | null | undefined} id
  * @param {'large' | 'small'} size
+ * @param {boolean} [full] - The Recycle Bin holds items: use its full art.
  */
-export function appIconStyle(id, size) {
+export function appIconStyle(id, size, full = false) {
   const app = id ? appById(id) : undefined;
   if (!app) return undefined;
   const art = app.icon ? app : APPLICATION_ICON;
-  const src = size === 'small' ? art.smallIcon || art.icon : art.icon;
+  const large = full && art.fullIcon ? art.fullIcon : art.icon;
+  const small = full && art.fullSmallIcon ? art.fullSmallIcon : art.smallIcon;
+  const src = size === 'small' ? small || large : large;
   return { '--app-icon': `url("${new URL(src, document.baseURI).href}")` };
 }

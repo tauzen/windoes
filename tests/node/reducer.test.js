@@ -233,6 +233,28 @@ test('LOG_OFF_DIALOG_OPEN and LOG_OFF_DIALOG_CLOSE open and close only the Log O
   );
 });
 
+test('DELETE_QUESTION_SHOW and DELETE_QUESTION_HIDE hold the item the Recycle Bin question asks about', async () => {
+  const { reduce } = await loadReducerModule();
+  const fresh = await freshState();
+  assert.equal(fresh.dialogs.deleteQuestion, null);
+  const asked = reduce(fresh, {
+    type: 'DELETE_QUESTION_SHOW',
+    path: '/C:/My Documents/Letter.txt',
+    itemType: 'file',
+  });
+  assert.deepEqual(asked.dialogs.deleteQuestion, {
+    path: '/C:/My Documents/Letter.txt',
+    type: 'file',
+  });
+  const hidden = reduce(asked, { type: 'DELETE_QUESTION_HIDE' });
+  assert.deepEqual(hidden.dialogs, fresh.dialogs);
+  assert.equal(
+    reduce(hidden, { type: 'DELETE_QUESTION_HIDE' }),
+    hidden,
+    'a repeat hide is a no-op'
+  );
+});
+
 test('START_MENU_TOGGLE opens then closes the start menu', async () => {
   const { reduce } = await loadReducerModule();
   let next = reduce(await freshState(), { type: 'START_MENU_TOGGLE' });
