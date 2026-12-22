@@ -15,6 +15,7 @@ Internet Explorer's own buttons lead to pages that load, and a site that refuses
 - A refusal is detected before or after loading: a list of hosts measured to refuse (the report's table), plus enforced `frame-ancestors` reports from a `ReportingObserver` where the browser sends them.
 - The error page reuses the look of the existing "cannot display" page in `ie-window.jsx`, in our own words in the IE5 manner: the page cannot be displayed, and what to try (check the address, Refresh, Back). It offers no link or button that opens a real browser tab or window, and no archived copy.
 - Start at `onSearchClick` and `cannotDisplayPage` in `windoes/ie-window.jsx`.
+- Stay inside `ie-window.jsx`, `favorites.js`, the IE rules in `windows-ie.css`, `tests/test-start-menu.js` (it opens a favorite) and a new `tests/test-ie-pages.js`. Do not edit `fs-explorer.jsx`, `my-computer-*.jsx`, `ExplorerContextMenu.jsx`, the reducer, `notepad-explorer.css` or the Explorer tests; another job owns them.
 
 ## Out of scope
 
@@ -29,7 +30,3 @@ Internet Explorer's own buttons lead to pages that load, and a site that refuses
 - A locally served page with `frame-ancestors 'none'`, on a host not in the list, shows our error page in Chromium.
 - The error page has no link or control that opens a new browser tab or window.
 - A 1x capture of the error page shows palette colours only.
-
-## Notes
-
-Starts after F098 merges, which edits the IE task label in `ie-window.jsx`. F097 (autofill) also edits `ie-window.jsx`; run them one after the other.

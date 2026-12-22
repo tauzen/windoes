@@ -33,20 +33,22 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟠 ACTIVE): Explorer has one selection, and right-click selects as in Windows 98
+- `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (🟠 ACTIVE): Internet Explorer opens pages that load, and shows a Windows 98 error page for sites that refuse
+
 ## NEXT
 
 File-disjoint wave:
 
-- `F096-explorer-sends-deleted-items-to-the-recycle-bin`: issue #244, second half; Explorer delete, the file dialog listing, the recycle module, the Recycle Bin icon, and Recycle Bin tests.
-- `F098-task-buttons-share-the-taskbar-at-one-width`: gap 21; `taskbar.css`, `Taskbar.jsx`, the IE task label, `constants.js` and taskbar tests.
+- `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse`: issue #246, owner chose report options 1 and 2 with no way out of the shell; `ie-window.jsx`, `favorites.js`, IE styles and the Start menu test.
+- `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98`: finding 7; the reducer's Explorer menu state, `fs-explorer.jsx`, the Explorer menu, view and toolbar, and Explorer tests.
+- Coordinator PR: changelog (#253).
 
 Waiting for files:
 
-- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (PLANNED): issue #245; after F096 and F098, which edit `FileChooserDialog.jsx` and `ie-window.jsx`.
+- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (PLANNED): issue #245; after F099 and F100, which edit `ie-window.jsx` and the Explorer files.
 
-- `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (PLANNED): issue #246, owner chose report options 1 and 2 without any way out of the shell; after F098, then before or after F097, because all three edit `ie-window.jsx`.
-
-Then: task labels have one truncation rule (follow-up from F098): app windows drop their 22-character `APP_TASK_LABEL_*` cut, the tooltip moves from the label to the whole task button in `window-renderers.jsx`, the redundant `browser.taskLabel` goes, and the Recycle Bin window's title bar and task button use its 16 px full art while it holds items (built in F096, `appIconStyle(id, 'small', full)`); after F096, which edits nearby window files. Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), one Explorer selection (finding 7), and wave E. Display Properties (gap 28) comes last.
+Then: task labels have one truncation rule (follow-up from F098): app windows drop their 22-character `APP_TASK_LABEL_*` cut, the tooltip moves from the label to the whole task button in `window-renderers.jsx`, the redundant `browser.taskLabel` goes, and the Recycle Bin window's title bar and task button use its 16 px full art while it holds items; after F097. Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), and wave E. Display Properties (gap 28) comes last.
 
 ## PARKED
 
