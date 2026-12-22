@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "check:ie-sites": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-ie-sites.mjs",
     "preview": "vite preview",
     "prepare": "husky",
     "postinstall": "node scripts/fetch-vm-assets.mjs",

@@ -17,7 +17,7 @@ import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { usePopupMenu } from './shell/popup-menu.js';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
-import { FAVORITES } from './favorites.js';
+import { FAVORITES, HOME_PAGE, SEARCH_PAGE } from './favorites.js';
 
 // Title, status, and task-button label render reactively from the canonical
 // `browser` slice instead of imperative `textContent` writes.
@@ -325,8 +325,6 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
 const frame = ieConfig.el.querySelector('#browserFrame');
 const addressInput = ieConfig.el.querySelector('#addressInput');
 
-const homePage = 'https://example.com';
-
 // Local VFS documents render via `srcdoc`, which would otherwise inherit the
 // shell's origin, so they get an opaque origin (no allow-same-origin) to keep
 // their scripts boxed in. Remote pages on another origin keep
@@ -353,28 +351,148 @@ function escapeHtml(text) {
   return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function cannotDisplayPage(displayUrl) {
-  const uiFont = escapeHtml(getComputedStyle(document.body).fontFamily).replace(/"/g, '&quot;');
+// A value from the shell's stylesheet for a `srcdoc` page, a separate document
+// that cannot read the shell's variables. The page puts it in a `<style>`
+// element, so it may not hold a `<`.
+function shellStyleValue(value) {
+  return value.trim().replace(/</g, '');
+}
+
+function rootStyleValue(name) {
+  return shellStyleValue(getComputedStyle(document.documentElement).getPropertyValue(name));
+}
+
+// Hosts measured to refuse to be shown in another site's frame: they send
+// `X-Frame-Options` or a CSP `frame-ancestors` rule (issue #246; measured
+// 2026-12-22). The browser would show its own error page in the frame, so
+// Internet Explorer shows its own page instead and does not load them.
+const REFUSING_HOSTS = new Set([
+  'google.com',
+  'www.google.com',
+  'bing.com',
+  'www.bing.com',
+  'duckduckgo.com',
+  'html.duckduckgo.com',
+  'youtube.com',
+  'www.youtube.com',
+  'github.com',
+  'www.github.com',
+  'bbc.co.uk',
+  'www.bbc.co.uk',
+  'bbc.com',
+  'www.bbc.com',
+  'cnn.com',
+  'www.cnn.com',
+  'edition.cnn.com',
+  'news.ycombinator.com',
+  'reddit.com',
+  'www.reddit.com',
+  'old.reddit.com',
+  'openstreetmap.org',
+  'www.openstreetmap.org',
+  'neocities.org',
+  'www.neocities.org',
+  'spacejam.com',
+  'www.spacejam.com',
+]);
+
+// YouTube's embedded player is the one page on a refusing host that frames.
+function isKnownRefusal(url) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  if (!REFUSING_HOSTS.has(parsed.hostname)) return false;
+  return !(parsed.hostname.endsWith('youtube.com') && parsed.pathname.startsWith('/embed/'));
+}
+
+// Two addresses are the same site when their hosts match, `www.` aside: a
+// refusal report names the host the frame ended on after redirects.
+function sameSite(a, b) {
+  const host = (url) => {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return null;
+    }
+  };
+  const hostA = host(a);
+  return hostA !== null && hostA === host(b);
+}
+
+// The Windows 98 "cannot be displayed" page. It holds text only: no link or
+// control, so nothing on it can open a browser tab or window. Its lines are
+// HTML; callers escape what they put in.
+function errorPage({ explanation, tips, detail }) {
+  const css = [
+    'body {',
+    `  font-family: ${shellStyleValue(getComputedStyle(document.body).fontFamily)};`,
+    '  font-size: 11px;',
+    '  margin: 24px;',
+    `  color: ${rootStyleValue('--window-text')};`,
+    `  background: ${rootStyleValue('--window')};`,
+    '}',
+    'h2 { font-size: 22px; }',
+    `hr { border: 0; border-top: 1px solid ${rootStyleValue('--button-face')}; }`,
+    'ul { list-style: square; }',
+    `.detail { color: ${rootStyleValue('--button-shadow')}; }`,
+  ].join('\n');
   return [
     '<!doctype html><html><head><title>The page cannot be displayed</title>',
-    `<link rel="stylesheet" href="${fontStylesUrl}"></head>`,
-    `<body style="font-family: ${uiFont}; font-size: 11px; margin: 24px;">`,
-    '<h2 style="font-size: 22px;">The page cannot be displayed</h2>',
-    '<p>The page you are looking for is currently unavailable.</p>',
-    '<hr style="border: 0; border-top: 1px solid #c0c0c0;">',
-    `<p style="color: #808080;">Cannot find file: ${escapeHtml(displayUrl)}</p>`,
+    `<link rel="stylesheet" href="${fontStylesUrl}"><style>${css}</style></head><body>`,
+    '<h2>The page cannot be displayed</h2>',
+    `<p>${explanation}</p>`,
+    '<hr>',
+    ...(tips.length
+      ? [
+          '<p>Please try the following:</p>',
+          '<ul>',
+          ...tips.map((tip) => `<li>${tip}</li>`),
+          '</ul>',
+        ]
+      : []),
+    `<p class="detail">${detail}</p>`,
     '</body></html>',
   ].join('');
 }
 
+function cannotDisplayPage(displayUrl) {
+  return errorPage({
+    explanation: 'The page you are looking for is currently unavailable.',
+    tips: [],
+    detail: `Cannot find file: ${escapeHtml(displayUrl)}`,
+  });
+}
+
+function refusedPage(url) {
+  return errorPage({
+    explanation:
+      'The Web site you are trying to reach does not allow its pages to be shown ' +
+      'inside another program, so Internet Explorer cannot display it.',
+    tips: [
+      'Check that the address in the Address bar is spelled correctly.',
+      'Click the Refresh button to try the page again.',
+      'Click the Back button to return to the previous page.',
+    ],
+    detail: `The site refused to be displayed: ${escapeHtml(url)}`,
+  });
+}
+
+// Show a built-in page in the frame. It is `srcdoc` under the opaque sandbox,
+// like a local file, and the address bar keeps the address the user asked for.
+function showBuiltInPage(html) {
+  frame.setAttribute('sandbox', LOCAL_SANDBOX);
+  frame.removeAttribute('src');
+  frame.srcdoc = html;
+}
+
 function plainTextPage(text) {
-  const monoFont = escapeHtml(
-    getComputedStyle(document.documentElement).getPropertyValue('--mono-font').trim()
-  ).replace(/"/g, '&quot;');
   return [
-    `<!doctype html><html><head><link rel="stylesheet" href="${fontStylesUrl}"></head><body>`,
-    `<pre style="font-family: ${monoFont}; font-size: 11px; white-space: pre-wrap; margin: 8px;">`,
-    `${escapeHtml(text)}</pre></body></html>`,
+    `<!doctype html><html><head><link rel="stylesheet" href="${fontStylesUrl}"><style>`,
+    `pre { font-family: ${rootStyleValue('--mono-font')}; font-size: 11px; white-space: pre-wrap; margin: 8px; }`,
+    `</style></head><body><pre>${escapeHtml(text)}</pre></body></html>`,
   ].join('');
 }
 
@@ -411,19 +529,47 @@ function navigate(url, pushHistory = true) {
     return;
   }
 
-  const finalUrl = normalizeBrowserUrl(url, homePage);
+  const finalUrl = normalizeBrowserUrl(url, HOME_PAGE);
   WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
 
-  frame.setAttribute('sandbox', sandboxForUrl(finalUrl));
-  frame.removeAttribute('srcdoc');
-  if (finalUrl === 'about:blank') {
-    frame.src = '';
-    frame.removeAttribute('src');
+  if (isKnownRefusal(finalUrl)) {
+    showBuiltInPage(refusedPage(finalUrl));
   } else {
-    frame.src = finalUrl;
+    frame.setAttribute('sandbox', sandboxForUrl(finalUrl));
+    frame.removeAttribute('srcdoc');
+    if (finalUrl === 'about:blank') {
+      frame.src = '';
+      frame.removeAttribute('src');
+    } else {
+      frame.src = finalUrl;
+    }
   }
 
   setBrowserPage(finalUrl, pushHistory);
+}
+
+// A site not in the refusal list can still refuse. Chromium reports an
+// enforced `frame-ancestors` refusal of a child frame to this page's
+// ReportingObserver; on such a report for the page in the frame, show our page
+// in place of the browser's. Refusals by `X-Frame-Options` send no report.
+function watchFramingRefusals() {
+  if (typeof ReportingObserver === 'undefined') return null;
+  const observer = new ReportingObserver(
+    (reports) => {
+      const shownUrl = frame.getAttribute('src');
+      if (!shownUrl) return;
+      const refused = reports.some(
+        ({ body }) =>
+          body?.effectiveDirective === 'frame-ancestors' &&
+          body.disposition === 'enforce' &&
+          sameSite(body.blockedURL, shownUrl)
+      );
+      if (refused) showBuiltInPage(refusedPage(shownUrl));
+    },
+    { types: ['csp-violation'] }
+  );
+  observer.observe();
+  return observer;
 }
 
 // Local VFS documents: HTML renders as a page, anything else readable renders
@@ -448,9 +594,7 @@ async function navigateToLocalFile(vfsPath, pushHistory = true) {
     html = cannotDisplayPage(displayUrl);
   }
 
-  frame.setAttribute('sandbox', LOCAL_SANDBOX);
-  frame.removeAttribute('src');
-  frame.srcdoc = html;
+  showBuiltInPage(html);
 }
 
 function openInternetExplorer() {
@@ -472,7 +616,7 @@ function onAddressKeyDown(e) {
 }
 
 function onHomeClick() {
-  navigate(homePage);
+  navigate(HOME_PAGE);
 }
 
 // Refresh reloads through `navigate`, so the typed URL gets the same
@@ -494,8 +638,9 @@ function onStopClick() {
   WindoesApp.state.dispatch({ type: 'BROWSER_LOAD_END', status: 'Stopped' });
 }
 
+// IE5 opened a search page; Wiby searches the classic web and allows framing.
 function onSearchClick() {
-  navigate('https://www.google.com');
+  navigate(SEARCH_PAGE);
 }
 
 function onFavoritesClick() {
@@ -573,8 +718,12 @@ function setupIEWindowListeners() {
   backBtn.addEventListener('click', onBackClick);
   forwardBtn.addEventListener('click', onForwardClick);
   frame.addEventListener('load', onFrameLoad);
+  const refusals = watchFramingRefusals();
 
-  return cleanupIEWindowListeners;
+  return () => {
+    refusals?.disconnect();
+    cleanupIEWindowListeners();
+  };
 }
 
 function cleanupIEWindowListeners() {
