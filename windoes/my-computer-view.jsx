@@ -35,13 +35,13 @@ function useLongPressContextMenu() {
     touchStateRef.current = {
       x: touch.clientX,
       y: touch.clientY,
-      path: itemEl ? itemEl.dataset.path || null : null,
+      itemKey: itemEl ? itemEl.dataset.key : null,
       longPressFired: false,
       timer: setTimeout(() => {
         const state = touchStateRef.current;
         if (!state) return;
         state.longPressFired = true;
-        openExplorerContextMenuAt(state.x, state.y, state.path);
+        openExplorerContextMenuAt(state.x, state.y, state.itemKey);
         if (navigator.vibrate) navigator.vibrate(50);
       }, LONG_PRESS_MS),
     };
@@ -109,6 +109,7 @@ export function MyComputerView() {
         <div
           key={item.key}
           className={`folder-item${selectedItemKey === item.key ? ' selected' : ''}`}
+          data-key={item.key}
           data-path={item.path || ''}
           data-type={item.type}
           onClick={() => WindoesApp.state.dispatch({ type: 'EXPLORER_ITEM_SELECT', key: item.key })}
