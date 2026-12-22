@@ -27,10 +27,8 @@ export const BUSY_CURSOR_MS = 2000;
 // initial save-dialog state). Lives in the sandboxed VirtualFS.
 export const DEFAULT_NOTEPAD_SAVE_PATH = '/C:/My Documents/Untitled.txt';
 
-// Taskbar button labels are truncated so they fit the button chrome. When a
+// App-window task-button labels are cut so they fit the button chrome. When a
 // title exceeds the MAX length it is cut to the TRUNCATE length and suffixed
-// with an ellipsis. App windows and IE use slightly different budgets.
+// with an ellipsis.
 export const APP_TASK_LABEL_MAX_LEN = 22;
 export const APP_TASK_LABEL_TRUNCATE_LEN = 20;
-export const IE_TASK_LABEL_MAX_LEN = 30;
-export const IE_TASK_LABEL_TRUNCATE_LEN = 28;
