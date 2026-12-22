@@ -34,7 +34,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F098-task-buttons-share-the-taskbar-at-one-width` (🟠 ACTIVE): Task buttons share the taskbar at one width
-- `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟠 ACTIVE): Explorer sends deleted items to the Recycle Bin
 
 ## NEXT
 
@@ -60,6 +59,7 @@ Then: task labels have one truncation rule (follow-up from F098): app windows dr
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟢 PROVEN): Explorer sends deleted items to the Recycle Bin; landed 2026-12-22
 - `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them` (🟢 PROVEN): The Recycle Bin keeps deleted items and can restore or empty them; landed 2026-12-21
 - `F094-image-files-have-their-own-icon` (🟢 PROVEN): Image files have their own icon; landed 2026-12-21
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟢 PROVEN): Arrange Icons on the desktop is a Windows 98 submenu; landed 2026-12-21
@@ -69,6 +69,5 @@ Then: task labels have one truncation rule (follow-up from F098): app windows dr
 - `F089-internet-explorer-and-explorer-show-the-windoes-brand-box` (🟢 PROVEN): Internet Explorer and Explorer show the Windoes brand box; landed 2026-12-21
 - `F088-tests-share-one-pixel-reader-and-do-not-copy-icon-file-names` (🟢 PROVEN): Tests share one pixel reader and do not copy icon file names; landed 2026-12-21
 - `F087-the-docs-name-only-handles-slices-and-actions-that-exist` (🟢 PROVEN): The docs name only handles, slices and actions that exist; landed 2026-12-21
-- `F086-the-shell-has-one-listener-set-and-no-unread-refs` (🟢 PROVEN): The shell has one listener set and no unread refs; landed 2026-12-21
-- 2026-12: 64 landed. spec/features/done/2026-12/
+- 2026-12: 65 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

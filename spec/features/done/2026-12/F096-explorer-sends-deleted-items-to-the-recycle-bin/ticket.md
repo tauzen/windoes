@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-22
 ---
 
 # F096 · Explorer sends deleted items to the Recycle Bin
