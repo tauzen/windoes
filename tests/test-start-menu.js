@@ -170,7 +170,7 @@ async function run() {
       await small.$$eval('#favoritesSubmenu [role="menuitem"]', (items) =>
         items.map((item) => item.textContent.trim())
       ),
-      ['Example Domain', 'Internet Archive', 'Wikipedia'],
+      ['Example Domain', 'FrogFind', 'Internet Archive', 'Wiby', 'Wikipedia'],
       'Favorites lists the Internet Explorer favorites by site name'
     );
     await small.click('#subFavoriteWikipedia');
