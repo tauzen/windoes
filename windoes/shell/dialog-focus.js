@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 const FOCUSABLE_SELECTOR = [
   'button:not([disabled])',
@@ -23,7 +23,10 @@ function getFocusable(container) {
 export function useDialogFocus({ isOpen, dialogRef, initialFocusRef, onInitialFocus }) {
   const openerRef = useRef(null);
 
-  useEffect(() => {
+  // A layout effect runs after the dialog is drawn into the page and before the
+  // browser paints, so focus is inside the dialog before any key can arrive, as
+  // in a Windows 98 modal dialog. Escape and Tab work from the first key.
+  useLayoutEffect(() => {
     if (!isOpen) return undefined;
 
     const dialog = dialogRef.current;
@@ -46,7 +49,7 @@ export function useDialogFocus({ isOpen, dialogRef, initialFocusRef, onInitialFo
       }
     };
 
-    const rafId = requestAnimationFrame(focusFirst);
+    focusFirst();
 
     function onKeyDown(e) {
       if (e.key !== 'Tab') return;
@@ -79,7 +82,7 @@ export function useDialogFocus({ isOpen, dialogRef, initialFocusRef, onInitialFo
     dialog.addEventListener('keydown', onKeyDown);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      // Return focus to the opener once the dialog is gone.
       dialog.removeEventListener('keydown', onKeyDown);
 
       const opener = openerRef.current;
