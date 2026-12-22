@@ -6,6 +6,26 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Deleting a file or folder in My Computer or Explorer sends it to the Recycle
+  Bin instead of removing it for good. Every delete (right-click Delete, the
+  toolbar Delete, File > Delete and the Delete key) first asks "Are you sure
+  you want to send 'name' to the Recycle Bin?". The Recycle Bin keeps its
+  items across reloads and lists each with the folder it came from; File >
+  Restore puts an item back, recreating a missing folder, and File > Empty
+  Recycle Bin asks before it deletes everything. The desktop icon shows a full
+  bin while items are inside. The bin's storage folder never shows in `C:\` or
+  the Open and Save As dialogs (#244).
+- Taskbar buttons all have the same width, as in Windows 98: 154 px while they
+  fit, then an equal share of the taskbar when many windows are open, so no
+  button runs under the clock. Long labels end in an ellipsis; Internet
+  Explorer's button shows its full page title as a tooltip.
+- The Start menu has every Windows 98 SE root entry. Favorites, between
+  Programs and Documents, lists the Internet Explorer favorites by site name
+  and opens the chosen one in Internet Explorer, whose Favorites menu shows the
+  same names. Log Off..., above Shut Down..., asks "Are you sure you want to log
+  off?"; Yes restarts Windoes through the boot screen to a fresh desktop.
+- Image files (`.png`) show their own picture document icon in My Computer,
+  Explorer folders and the file open and save dialogs (#243).
 - Internet Explorer and My Computer end their toolbar with a Windows 98 brand
   box showing the Windoes flag. In Internet Explorer the flag waves while a
   page loads and stops once the page has loaded or you press Stop.
@@ -180,9 +200,10 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
-- Arrange Icons returns the desktop icons to their default column order, and
-  Line Up Icons snaps each one to the nearest free grid cell. Both survive a
-  reload.
+- Arrange Icons on the desktop menu is a Windows 98 submenu: by Name sorts the
+  icons by label, by Type puts system icons first and then programs, and by
+  Size, by Date and Auto Arrange are greyed. Line Up Icons snaps each icon to
+  the nearest free grid cell. All of them survive a reload.
 - Every window menu bar opens a Windows 98 dropdown: My Computer and folders,
   Recycle Bin, Notepad, Internet Explorer and app windows. Close, Back,
   Forward, Up One Level, Refresh, Stop, Home Page, the IE favorites, Notepad's
