@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
+import { TextField } from './shell/TextField.jsx';
 import {
   deletablePath,
   deleteSelection,
@@ -103,7 +104,7 @@ export default function MyComputerToolbar() {
             className={`address-icon ${navigationViewState.addressIcon}`}
             aria-hidden="true"
           ></span>
-          <input
+          <TextField
             id="explorerAddress"
             value={navigationViewState.address}
             aria-label="Address bar"

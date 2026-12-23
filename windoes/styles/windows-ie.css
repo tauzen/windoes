@@ -97,7 +97,8 @@
   transform: translate(1px, 1px);
 }
 
-/* The drop list: a plain window-frame box under the combo, one line per page. */
+/* The drop list and the AutoComplete list: a plain window-frame box under the
+   combo, one line per page. */
 .ie-address-list {
   position: fixed;
   z-index: 30;
@@ -125,7 +126,8 @@
   cursor: default;
 }
 .ie-address-item:focus,
-.ie-address-item:hover {
+.ie-address-item:hover,
+.ie-address-item[aria-selected='true'] {
   background: var(--highlight);
   color: var(--highlight-text);
 }

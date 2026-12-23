@@ -15,6 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { VirtualFS, basename, normalizePath, parentPath } from '../virtual-fs.js';
 import { once } from '../once.mjs';
+import { TextField } from './TextField.jsx';
 import { describeFsError } from '../fs-errors.mjs';
 import { fileIconKind, isListedPath } from '../fs-explorer.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
@@ -420,9 +421,8 @@ export default function FileChooserDialog() {
             {creatingFolder && (
               <div className="file-chooser-item file-chooser-new-folder">
                 <span className="file-chooser-item-icon is-dir" aria-hidden={true}></span>
-                <input
+                <TextField
                   ref={newFolderInputRef}
-                  type="text"
                   id="fileChooserNewFolderInput"
                   aria-label="New folder name"
                   className="file-chooser-new-folder-input"
@@ -473,9 +473,8 @@ export default function FileChooserDialog() {
         <div className="file-chooser-fields">
           <div className="file-chooser-row">
             <DialogLabel htmlFor="fileChooserNameInput" label="File &name:" />
-            <input
+            <TextField
               ref={nameInputRef}
-              type="text"
               id="fileChooserNameInput"
               aria-label="File name"
               value={fileName}
