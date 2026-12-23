@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { appForRunCommand } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
+import { TextField } from './TextField.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
 
 export default function RunDialog() {
@@ -83,9 +84,8 @@ export default function RunDialog() {
         <div className="run-row">
           <DialogLabel htmlFor="runInput" label="&Open:" />
           <div className="run-combo">
-            <input
+            <TextField
               ref={runInputRef}
-              type="text"
               id="runInput"
               value={runValue}
               onChange={(e) => setRunValue(e.target.value)}
