@@ -6,6 +6,18 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Internet Explorer's Search button opens Wiby, a search engine for the classic
+  web, and the Favorites are Example Domain, FrogFind, Internet Archive, Wiby
+  and Wikipedia; each loads in the window. A site that refuses to be shown
+  inside another page, such as google.com or github.com, shows a Windows 98
+  "The page cannot be displayed" page instead of the browser's own error
+  (#246).
+- In My Computer and Explorer, a right-click selects the item first, as in
+  Windows 98, so it shows the selected look while its menu is open. The menu,
+  the toolbar Delete, File > Delete and the Delete key all act on that one
+  item.
+- A dialog takes keyboard focus as soon as it shows, so a key pressed at once,
+  such as Escape, reaches the dialog instead of the window behind it.
 - Deleting a file or folder in My Computer or Explorer sends it to the Recycle
   Bin instead of removing it for good. Every delete (right-click Delete, the
   toolbar Delete, File > Delete and the Delete key) first asks "Are you sure
