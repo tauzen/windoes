@@ -1,3 +1,4 @@
+import { useLayoutEffect, useSyncExternalStore } from 'react';
 import WindoesApp from '../app-state.js';
 import { appById, appIconStyle } from '../apps.js';
 import { renderIntoSync } from '../react-view.js';
@@ -8,6 +9,16 @@ import { FrameResizeCorner, SizeGrip } from './size-grip.jsx';
 // from `apps.js`, or a selector `(state) => appId` for a window that shows
 // different apps. The app gives the caption and task-button icon, and the
 // title and label when the template sets none.
+//
+// A task button's `label` is a string or a selector `(state) => string`. The
+// button shows it whole, the stylesheet cuts it with an ellipsis, and the
+// whole button carries it as its tooltip.
+//
+// `iconFull`, on a template and its task button, is a store
+// `{ subscribe, get }` whose `get()` says whether the icon shows the app's
+// full art (the Recycle Bin while it holds items).
+
+const NEVER_FULL = { subscribe: () => () => {}, get: () => false };
 
 function appLabel(app) {
   return typeof app === 'string' ? appById(app)?.label : undefined;
@@ -21,9 +32,12 @@ function templateTitle(template) {
   return template.title ?? appLabel(template.app);
 }
 
-function AppIcon({ app, className }) {
+function AppIcon({ app, full = NEVER_FULL, className }) {
   const appId = WindoesApp.state.use((s) => (typeof app === 'function' ? app(s) : app));
-  return <span className={className} style={appIconStyle(appId, 'small')} aria-hidden={true} />;
+  const isFull = useSyncExternalStore(full.subscribe, full.get, full.get);
+  return (
+    <span className={className} style={appIconStyle(appId, 'small', isFull)} aria-hidden={true} />
+  );
 }
 
 function WindowTitlebar({ windowId, template }) {
@@ -41,7 +55,9 @@ function WindowTitlebar({ windowId, template }) {
       {...(template.titlebarId ? { id: template.titlebarId } : {})}
     >
       <div className="title-left">
-        {template.app && <AppIcon app={template.app} className="app-title-logo" />}
+        {template.app && (
+          <AppIcon app={template.app} full={template.iconFull} className="app-title-logo" />
+        )}
         <span {...(template.titleSpanId ? { id: template.titleSpanId } : {})}>
           {templateTitle(template)}
         </span>
@@ -133,19 +149,31 @@ export function buildWindowEl(tmpl, windowId) {
   return section;
 }
 
+function TaskButtonContent({ button, cfg }) {
+  const label = WindoesApp.state.use((s) =>
+    typeof cfg.label === 'function' ? cfg.label(s) : (cfg.label ?? appLabel(cfg.app))
+  );
+  // The button element belongs to the window manager, not to this tree, so the
+  // tooltip is set on it here rather than rendered.
+  useLayoutEffect(() => {
+    button.title = label ?? '';
+  }, [button, label]);
+
+  return (
+    <>
+      <AppIcon app={cfg.app} full={cfg.iconFull} className="task-icon" />
+      <span {...(cfg.labelId ? { id: cfg.labelId } : {})}>{label}</span>
+    </>
+  );
+}
+
 export function buildTaskBtn(cfg) {
   const btn = document.createElement('button');
   btn.className = 'task-button';
   btn.style.display = 'none';
   if (cfg.id) btn.id = cfg.id;
 
-  renderIntoSync(
-    btn,
-    <>
-      <AppIcon app={cfg.app} className="task-icon" />
-      <span {...(cfg.labelId ? { id: cfg.labelId } : {})}>{cfg.label ?? appLabel(cfg.app)}</span>
-    </>
-  );
+  renderIntoSync(btn, <TaskButtonContent button={btn} cfg={cfg} />);
 
   return btn;
 }

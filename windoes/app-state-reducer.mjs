@@ -87,7 +87,6 @@
  * @property {number} historyIndex
  * @property {string} title
  * @property {string} status
- * @property {string} taskLabel
  * @property {boolean} loading - A page is loading: from BROWSER_SET_PAGE until BROWSER_LOAD_END (loaded or stopped).
  */
 
@@ -96,13 +95,11 @@
  * @property {string | null} appId - The `apps.js` entry shown in the application window.
  * @property {string} title
  * @property {string} status
- * @property {string} taskLabel
  */
 
 /**
  * @typedef {Object} PaintState
  * @property {string} title
- * @property {string} taskLabel
  */
 
 /**
@@ -198,12 +195,12 @@
  *   | { type: 'BROWSER_BACK' }
  *   | { type: 'BROWSER_FORWARD' }
  *   | { type: 'BROWSER_HISTORY_RESET' }
- *   | { type: 'BROWSER_SET_PAGE', title: string, taskLabel: string, status: string }
+ *   | { type: 'BROWSER_SET_PAGE', title: string, status: string }
  *   | { type: 'BROWSER_SET_STATUS', status: string }
  *   | { type: 'BROWSER_LOAD_END', status: string }
- *   | { type: 'APP_SET_PAGE', appId: string, title: string, taskLabel: string, status: string }
+ *   | { type: 'APP_SET_PAGE', appId: string, title: string, status: string }
  *   | { type: 'APP_SET_STATUS', status: string }
- *   | { type: 'PAINT_SET_TITLE', title: string, taskLabel: string }
+ *   | { type: 'PAINT_SET_TITLE', title: string }
  *   | { type: 'DESKTOP_ICONS_RESTORE', positions: unknown }
  *   | { type: 'DESKTOP_ICON_MOVE', id: string, x: number, y: number }
  *   | { type: 'DESKTOP_ICONS_LINE_UP', grid: DesktopIconGrid }
@@ -258,18 +255,15 @@ export const initialState = {
     historyIndex: -1,
     title: 'about:blank - Windoes Internet Explorer',
     status: 'Done',
-    taskLabel: 'about:blank - Microsoft Int...',
     loading: false,
   },
   app: {
     appId: null,
     title: 'Application',
     status: 'Done',
-    taskLabel: 'Application',
   },
   paint: {
     title: 'untitled - Paint',
-    taskLabel: 'untitled - Paint',
   },
   bsod: {
     active: false,
@@ -824,7 +818,6 @@ export function reduce(current, action) {
     case 'BROWSER_SET_PAGE':
       return withBrowser(current, {
         title: action.title,
-        taskLabel: action.taskLabel,
         status: action.status,
         loading: true,
       });
@@ -839,7 +832,6 @@ export function reduce(current, action) {
       return withApp(current, {
         appId: action.appId,
         title: action.title,
-        taskLabel: action.taskLabel,
         status: action.status,
       });
     case 'APP_SET_STATUS':
@@ -847,10 +839,8 @@ export function reduce(current, action) {
       return withApp(current, { status: action.status });
 
     case 'PAINT_SET_TITLE':
-      if (current.paint.title === action.title && current.paint.taskLabel === action.taskLabel) {
-        return current;
-      }
-      return withPaint(current, { title: action.title, taskLabel: action.taskLabel });
+      if (current.paint.title === action.title) return current;
+      return withPaint(current, { title: action.title });
 
     case 'DESKTOP_ICONS_RESTORE':
       return withDesktop(current, { positions: savedDesktopPositions(action.positions) });

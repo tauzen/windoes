@@ -9,14 +9,13 @@ import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
 import { makeDraggable } from './dragging.js';
 import { closeStartMenuBoilerplate, openWindowBoilerplate } from './launch-helpers.js';
-import { APP_TASK_LABEL_MAX_LEN, APP_TASK_LABEL_TRUNCATE_LEN } from './constants.js';
 import { VirtualFS, normalizePath } from './virtual-fs.js';
 import { once } from './once.mjs';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 
-// App-window title, status, and task-button label render reactively from the
-// canonical `app` slice instead of imperative `textContent` writes.
+// App-window title and status render reactively from the canonical `app`
+// slice instead of imperative `textContent` writes.
 function AppTitleText() {
   return <>{WindoesApp.state.use((s) => s.app.title)}</>;
 }
@@ -25,19 +24,11 @@ function AppStatusText() {
   return <>{WindoesApp.state.use((s) => s.app.status)}</>;
 }
 
-function AppTaskLabel() {
-  return <>{WindoesApp.state.use((s) => s.app.taskLabel)}</>;
-}
-
 // Paint's window title and task-button label track the opened file name. The
 // titlebar re-renders on focus/blur, so the title must come from state rather
 // than imperative DOM writes (which a re-render would discard).
 function PaintTitleText() {
   return <>{WindoesApp.state.use((s) => s.paint.title)}</>;
-}
-
-function PaintTaskLabel() {
-  return <>{WindoesApp.state.use((s) => s.paint.taskLabel)}</>;
 }
 
 const appConfig = WindoesApp.WindowManager.register('app', {
@@ -78,7 +69,7 @@ const appConfig = WindoesApp.WindowManager.register('app', {
   taskButton: {
     id: 'appTaskButton',
     app: (s) => s.app.appId,
-    label: <AppTaskLabel />,
+    label: (s) => s.app.title,
     labelId: 'appTaskLabel',
   },
   iframeId: 'appFrame',
@@ -101,17 +92,7 @@ function setupAppWindowListeners() {
 // application window.
 function openApp(appId) {
   const { label: title, page: url } = appById(appId);
-  const shortTitle =
-    title.length > APP_TASK_LABEL_MAX_LEN
-      ? title.substring(0, APP_TASK_LABEL_TRUNCATE_LEN) + '...'
-      : title;
-  WindoesApp.state.dispatch({
-    type: 'APP_SET_PAGE',
-    appId,
-    title,
-    taskLabel: shortTitle,
-    status: 'Opening...',
-  });
+  WindoesApp.state.dispatch({ type: 'APP_SET_PAGE', appId, title, status: 'Opening...' });
   // Set dynamic iframe src before opening
   WindoesApp.WindowManager.get('app').iframeSrc = url;
   appFrame.src = url;
@@ -318,7 +299,7 @@ const paintConfig = WindoesApp.WindowManager.register('paint', {
   taskButton: {
     id: 'paintTaskBtn',
     app: 'paint',
-    label: <PaintTaskLabel />,
+    label: (s) => s.paint.title,
     labelId: 'paintTaskLabel',
   },
   iframeId: 'paintFrame',
@@ -603,11 +584,7 @@ function onAppMessage(e) {
   if (e.data.type === 'paint-title') {
     const title =
       typeof e.data.title === 'string' && e.data.title ? e.data.title : 'untitled - Paint';
-    const taskLabel =
-      title.length > APP_TASK_LABEL_MAX_LEN
-        ? title.substring(0, APP_TASK_LABEL_TRUNCATE_LEN) + '...'
-        : title;
-    WindoesApp.state.dispatch({ type: 'PAINT_SET_TITLE', title, taskLabel });
+    WindoesApp.state.dispatch({ type: 'PAINT_SET_TITLE', title });
   }
   if (e.data.type === 'paint-vfs-save' && isPaintFrameSource(e.source)) {
     const requestId = e.data.requestId;
