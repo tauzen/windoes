@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-23
 ---
 
 # F099 · Internet Explorer opens pages that load, and shows a Windows 98 error page for sites that refuse
