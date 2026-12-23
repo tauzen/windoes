@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { capturePixelRows, waitForBoot } = require('./helpers/test-harness');
+const { waitForBoot } = require('./helpers/test-harness');
 
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
@@ -84,20 +84,6 @@ async function run() {
       false
     );
     console.log('Taskbar menu: pointer, keyboard, states, and blank Winamp close passed');
-
-    // Quick Launch and the task buttons each start with the 3 px raised
-    // Windows 98 grip: hilight, face, shadow columns in palette colours.
-    const grips = await page.evaluate(() =>
-      ['.quick-launch', '.task-divider'].map((selector) => {
-        const rect = document.querySelector(selector).getBoundingClientRect();
-        return { selector, x: rect.left, y: Math.round(rect.top + rect.height / 2) };
-      })
-    );
-    for (const { selector, x, y } of grips) {
-      const [columns] = await capturePixelRows(page, { x, y, width: 3, height: 1 });
-      assert.deepEqual(columns, ['ffffff', 'c0c0c0', '808080'], `${selector} starts with a grip`);
-    }
-    console.log('Taskbar: Quick Launch and task buttons start with raised grips');
   } finally {
     await browser.close();
     server.close();

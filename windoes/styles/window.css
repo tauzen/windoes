@@ -273,14 +273,19 @@ body:has(.dialog-overlay.active) .titlebar,
   translate: 1px 1px;
 }
 
-/* Menu bar */
+/* Menu bar. In a window with toolbar bands (IE and Explorer) it is a band
+   too, with a grip and the band edge; elsewhere a shadow line sits below it. */
 .menubar {
   height: 19px;
   display: flex;
   align-items: center;
-  padding: 0;
+  padding: 0 0 1px;
   background: var(--button-face);
-  border-bottom: 1px solid var(--button-shadow);
+  box-shadow: inset 0 -1px var(--button-shadow);
+}
+.menubar.menu-band {
+  padding: 1px 0 1px 2px;
+  box-shadow: var(--edge-band);
 }
 .menubar .menubar-item {
   padding: 2px 6px;
@@ -302,9 +307,9 @@ body:has(.dialog-overlay.active) .titlebar,
 .toolbar-band {
   display: flex;
   align-items: center;
+  padding: 1px 0;
   background: var(--button-face);
-  border-top: 1px solid var(--button-hilight);
-  border-bottom: 1px solid var(--button-shadow);
+  box-shadow: var(--edge-band);
 }
 
 /* Toolbar - IE 5.5 style with icons above text */
@@ -329,19 +334,115 @@ body:has(.dialog-overlay.active) .titlebar,
   background: url('/icons/windoes-brand-36.png') 1px 1px no-repeat;
 }
 
-.toolbar-grip {
-  width: 4px;
-  height: 28px;
+/* Band grip: the Windows 98 3 px raised handle at the left of every band,
+   in the taskbar and in the IE and Explorer windows. */
+.toolbar-grip,
+.menu-band::before,
+.quick-launch::before,
+.task-divider {
+  content: '';
+  flex-shrink: 0;
+  width: 3px;
+  box-shadow: var(--edge-thin-raised);
+}
+/* A window band's grip runs the height of the band's content. */
+.toolbar-grip,
+.menu-band::before {
+  align-self: stretch;
   margin-right: 2px;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 1px,
-    var(--button-shadow) 1px,
-    var(--button-shadow) 2px,
-    var(--button-hilight) 2px,
-    var(--button-hilight) 3px
-  );
+}
+
+/* Address bar */
+.address-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* The grip sits 2 px in, as on the menu and toolbar bands. */
+  padding: 3px 4px 3px 2px;
+  background: var(--button-face);
+  box-shadow: var(--edge-band);
+}
+
+.address-row label {
+  white-space: nowrap;
+}
+
+.address-row input {
+  flex: 1;
+  height: 20px;
+  border: 0;
+  box-shadow: var(--edge-field);
+  padding: 2px 6px 2px 21px;
+  font: inherit;
+  background: var(--window);
+  outline: none;
+}
+
+.address-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* The page icon of the current location; Explorer windows set their own. */
+.address-icon {
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  z-index: 1;
+  background: url('/icons/html-document-16.png') no-repeat center;
+}
+
+/* Client area: field edge, contents (and their scrollbars) inside it. */
+.view {
+  flex: 1;
+  padding: 2px;
+  box-shadow: var(--edge-field);
+  background: var(--window);
+  overflow: hidden;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--window);
+}
+
+/* Status bar */
+.status {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  gap: 2px;
+  background: var(--button-face);
+}
+
+.status-left {
+  flex: 1;
+  box-shadow: var(--edge-thin-sunken);
+  padding: 1px 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.status-right {
+  width: 80px;
+  box-shadow: var(--edge-thin-sunken);
+  padding: 1px 5px;
+  text-align: center;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .tb-btn {
