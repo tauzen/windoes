@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-22
+landed: 2026-12-23
 ---
 
 # F100 · Explorer has one selection, and right-click selects as in Windows 98

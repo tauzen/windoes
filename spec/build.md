@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟠 ACTIVE): Explorer has one selection, and right-click selects as in Windows 98
-
 ## NEXT
 
 File-disjoint wave:
@@ -58,6 +56,7 @@ Then: task labels have one truncation rule (follow-up from F098): app windows dr
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟢 PROVEN): Explorer has one selection, and right-click selects as in Windows 98; landed 2026-12-23
 - `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (🟢 PROVEN): Internet Explorer opens pages that load, and shows a Windows 98 error page for sites that refuse; landed 2026-12-23
 - `F098-task-buttons-share-the-taskbar-at-one-width` (🟢 PROVEN): Task buttons share the taskbar at one width; landed 2026-12-22
 - `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟢 PROVEN): Explorer sends deleted items to the Recycle Bin; landed 2026-12-22
@@ -67,6 +66,5 @@ Then: task labels have one truncation rule (follow-up from F098): app windows dr
 - `F092-the-start-menu-has-favorites-and-log-off` (🟢 PROVEN): The Start menu has Favorites and Log Off; landed 2026-12-21
 - `F091-dialog-and-desktop-rules-state-each-size-once` (🟢 PROVEN): Dialog and desktop rules state each size once; landed 2026-12-21
 - `F090-every-shell-menu-takes-keys-through-one-handler` (🟢 PROVEN): Every shell menu takes keys through one handler; landed 2026-12-21
-- `F089-internet-explorer-and-explorer-show-the-windoes-brand-box` (🟢 PROVEN): Internet Explorer and Explorer show the Windoes brand box; landed 2026-12-21
-- 2026-12: 67 landed. spec/features/done/2026-12/
+- 2026-12: 68 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
