@@ -1,5 +1,12 @@
+import { useSyncExternalStore } from 'react';
 import WindoesApp from '../app-state.js';
 import { isHtmlFilePath } from '../browser-url.mjs';
+import {
+  deletablePath,
+  getExplorerViewState,
+  selectedExplorerItem,
+  subscribeExplorerView,
+} from '../fs-explorer.jsx';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
 
@@ -17,15 +24,20 @@ const HTML_FILE_ITEMS = [
   MENU_SEPARATOR,
 ];
 
+// The menu acts on the folder view's one selection, which the right-click set.
 export default function ExplorerContextMenu() {
   const explorerState = WindoesApp.state.use((s) => s.explorer || {});
+  const explorerView = useSyncExternalStore(
+    subscribeExplorerView,
+    getExplorerViewState,
+    getExplorerViewState
+  );
   const isOpen = !!explorerState.contextMenuOpen;
-  const selectedPath = explorerState.selectedPath || null;
-  const hasSelection = !!selectedPath;
-  // System (protected) entries cannot be renamed or deleted.
-  const isSystem = !!explorerState.selectedIsSystem;
-  const canModify = hasSelection && !isSystem;
-  const isHtmlFile = explorerState.selectedType === 'file' && isHtmlFilePath(selectedPath);
+  const selectedItem = selectedExplorerItem(explorerView, explorerState.selectedItemKey);
+  // Nothing selected, a My Computer entry or a protected system entry cannot
+  // be renamed or deleted.
+  const canModify = !!deletablePath(explorerView, explorerState.selectedItemKey);
+  const isHtmlFile = selectedItem?.type === 'file' && isHtmlFilePath(selectedItem.path);
   const items = [
     ...(isHtmlFile ? HTML_FILE_ITEMS : []),
     { label: '&New Folder', action: 'new-folder' },
@@ -39,10 +51,7 @@ export default function ExplorerContextMenu() {
   }
 
   function runAction({ action: actionType }) {
-    WindoesApp.events.explorerInteraction.emit({
-      type: actionType,
-      selectedPath,
-    });
+    WindoesApp.events.explorerInteraction.emit({ type: actionType });
     closeMenu();
   }
 
@@ -56,7 +65,7 @@ export default function ExplorerContextMenu() {
   return (
     <div
       ref={menuRef}
-      className={`context-menu explorer-ctx${isOpen ? ' open' : ''}`}
+      className={`context-menu${isOpen ? ' open' : ''}`}
       id="explorerContextMenu"
       role="menu"
     >

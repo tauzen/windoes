@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
 import {
   deletablePath,
+  deleteSelection,
   getExplorerViewState,
   goBack,
   goForward,
@@ -24,11 +25,6 @@ export default function MyComputerToolbar() {
   );
   const selectedItemKey = WindoesApp.state.use((s) => s.explorer.selectedItemKey);
   const deletePath = deletablePath(explorerView, selectedItemKey);
-
-  // The same command as the folder view's right-click Delete.
-  function deleteSelected() {
-    WindoesApp.events.explorerInteraction.emit({ type: 'delete', selectedPath: deletePath });
-  }
 
   return (
     <>
@@ -79,7 +75,7 @@ export default function MyComputerToolbar() {
             className="tb-btn"
             id="explorerDeleteBtn"
             disabled={!deletePath}
-            onClick={deleteSelected}
+            onClick={deleteSelection}
           >
             <span className="tb-icon tb-icon-delete"></span>
             Delete

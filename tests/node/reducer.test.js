@@ -128,43 +128,25 @@ test('WINDOW_CLOSE closes window and hides taskbar button', async () => {
   assert.equal(next.windows.byId.a.taskbarVisible, false);
 });
 
-test('EXPLORER_CONTEXT_OPEN opens context menu and sets selection', async () => {
+test('EXPLORER_CONTEXT_OPEN opens the menu and keeps the selection', async () => {
   const { reduce } = await loadReducerModule();
-  const next = reduce(await freshState(), {
-    type: 'EXPLORER_CONTEXT_OPEN',
-    x: 12,
-    y: 34,
-    selectedPath: '/C:/x',
-  });
+  const selected = reduce(await freshState(), { type: 'EXPLORER_ITEM_SELECT', key: 'a' });
+  const next = reduce(selected, { type: 'EXPLORER_CONTEXT_OPEN', x: 12, y: 34 });
   assert.equal(next.explorer.contextMenuOpen, true);
   assert.equal(next.explorer.contextMenuX, 12);
   assert.equal(next.explorer.contextMenuY, 34);
-  assert.equal(next.explorer.selectedPath, '/C:/x');
-  assert.equal(next.explorer.selectedType, null);
+  assert.equal(next.explorer.selectedItemKey, 'a');
+  assert.equal('selectedPath' in next.explorer, false);
 });
 
-test('EXPLORER_CONTEXT_OPEN records the selected entry type', async () => {
-  const { reduce } = await loadReducerModule();
-  const next = reduce(await freshState(), {
-    type: 'EXPLORER_CONTEXT_OPEN',
-    x: 12,
-    y: 34,
-    selectedPath: '/C:/page.html',
-    selectedType: 'file',
-  });
-  assert.equal(next.explorer.selectedType, 'file');
-});
-
-test('EXPLORER_CONTEXT_CLOSE closes menu when open', async () => {
+test('EXPLORER_CONTEXT_CLOSE closes the menu and keeps the selection', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
   current.explorer.contextMenuOpen = true;
-  current.explorer.selectedPath = '/C:/x';
-  current.explorer.selectedType = 'file';
+  current.explorer.selectedItemKey = 'a';
   const next = reduce(current, { type: 'EXPLORER_CONTEXT_CLOSE' });
   assert.equal(next.explorer.contextMenuOpen, false);
-  assert.equal(next.explorer.selectedPath, null);
-  assert.equal(next.explorer.selectedType, null);
+  assert.equal(next.explorer.selectedItemKey, 'a');
 });
 
 test('a window menu closes when its window closes or minimizes, not when another does', async () => {

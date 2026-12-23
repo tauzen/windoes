@@ -149,8 +149,3 @@
 .address-icon-folder {
   background-image: url('/icons/folder-16.png');
 }
-
-/* Explorer-specific context menu layering */
-.explorer-ctx {
-  z-index: 10000;
-}

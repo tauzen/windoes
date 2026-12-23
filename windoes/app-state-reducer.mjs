@@ -63,10 +63,7 @@
  * @property {boolean} contextMenuOpen
  * @property {number} contextMenuX
  * @property {number} contextMenuY
- * @property {string | null} selectedPath
- * @property {boolean} selectedIsSystem
- * @property {'file' | 'directory' | null} selectedType
- * @property {string | null} selectedItemKey - Key of the folder view item a click selected.
+ * @property {string | null} selectedItemKey - Key of the selected folder view item; a click or right-click selects it.
  */
 
 /**
@@ -179,7 +176,7 @@
  *   | { type: 'WINDOW_RESTORE', id: string }
  *   | { type: 'WINDOW_FOCUS', id: string }
  *   | { type: 'WINDOW_MAXIMIZE_TOGGLE', id: string }
- *   | { type: 'EXPLORER_CONTEXT_OPEN', x?: number, y?: number, selectedPath?: string | null, selectedIsSystem?: boolean, selectedType?: 'file' | 'directory' | null }
+ *   | { type: 'EXPLORER_CONTEXT_OPEN', x?: number, y?: number }
  *   | { type: 'EXPLORER_CONTEXT_CLOSE' }
  *   | { type: 'EXPLORER_ITEM_SELECT', key: string | null }
  *   | { type: 'WINDOW_MENU_OPEN', windowId: string, index: number, left: number, top: number, viaKeyboard?: boolean }
@@ -251,9 +248,6 @@ export const initialState = {
     contextMenuOpen: false,
     contextMenuX: 0,
     contextMenuY: 0,
-    selectedPath: null,
-    selectedIsSystem: false,
-    selectedType: null,
     selectedItemKey: null,
   },
   notepad: {
@@ -726,9 +720,6 @@ export function reduce(current, action) {
           contextMenuOpen: true,
           contextMenuX: action.x || 0,
           contextMenuY: action.y || 0,
-          selectedPath: action.selectedPath || null,
-          selectedIsSystem: !!action.selectedIsSystem,
-          selectedType: action.selectedType || null,
         },
       };
     case 'EXPLORER_CONTEXT_CLOSE':
@@ -738,9 +729,6 @@ export function reduce(current, action) {
         explorer: {
           ...current.explorer,
           contextMenuOpen: false,
-          selectedPath: null,
-          selectedIsSystem: false,
-          selectedType: null,
         },
       };
     case 'EXPLORER_ITEM_SELECT':

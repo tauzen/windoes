@@ -260,50 +260,39 @@ function resetNavigationState() {
   showNewLocation();
 }
 
-// Shared by right-click and touch long-press: open the context menu at the
-// given viewport coordinates, targeting the explorer item at `selectedPath`
-// (or the folder background when null).
-function openExplorerContextMenuAt(x, y, selectedPath = null) {
-  const { path: currentPath } = navigation.getState();
-  if (currentPath === null) {
+// Shared by right-click and touch long-press. As in Windows 98, the click
+// selects the item under it first (or clears the selection on empty space), so
+// the menu acts on the one selection that the toolbar, File menu and Delete key
+// use. In My Computer itself there is no menu.
+function openExplorerContextMenuAt(x, y, itemKey = null) {
+  WindoesApp.state.dispatch({ type: 'EXPLORER_ITEM_SELECT', key: itemKey });
+  if (navigation.getState().path === null) {
     WindoesApp.state.dispatch({ type: 'EXPLORER_CONTEXT_CLOSE' });
     return;
   }
-
-  const selectedItem = selectedPath
-    ? explorerViewState.items.find((item) => item.path === selectedPath)
-    : null;
-
-  WindoesApp.state.dispatch({
-    type: 'EXPLORER_CONTEXT_OPEN',
-    x,
-    y,
-    selectedPath: selectedItem ? selectedPath : null,
-    selectedIsSystem: !!(selectedItem && selectedItem.system),
-    selectedType: selectedItem ? selectedItem.type : null,
-  });
+  WindoesApp.state.dispatch({ type: 'EXPLORER_CONTEXT_OPEN', x, y });
 }
 
 function openExplorerContextMenu(event) {
-  const { path: currentPath } = navigation.getState();
-  if (currentPath === null) {
-    WindoesApp.state.dispatch({ type: 'EXPLORER_CONTEXT_CLOSE' });
-    return;
-  }
-
   event.preventDefault();
   event.stopPropagation();
 
   const itemEl = event.target.closest('.folder-item');
-  openExplorerContextMenuAt(event.clientX, event.clientY, itemEl ? itemEl.dataset.path : null);
+  openExplorerContextMenuAt(event.clientX, event.clientY, itemEl ? itemEl.dataset.key : null);
+}
+
+// The selected folder view item, or null.
+function selectedExplorerItem(view, selectedKey) {
+  if (selectedKey == null) return null;
+  return view.items.find((candidate) => candidate.key === selectedKey) || null;
 }
 
 // The path the selected item would be deleted at, or null when the folder view
 // has no selection the context menu would let you delete: nothing selected, a
 // My Computer entry, or a protected system entry.
 function deletablePath(view, selectedKey) {
-  if (view.currentPath === null || selectedKey == null) return null;
-  const item = view.items.find((candidate) => candidate.key === selectedKey);
+  if (view.currentPath === null) return null;
+  const item = selectedExplorerItem(view, selectedKey);
   return item && item.path && !item.system ? item.path : null;
 }
 
@@ -473,15 +462,20 @@ function renameSelected(selectedPath) {
   });
 }
 
+// Commands from the right-click menu act on the selected item.
 function handleExplorerInteraction(command = {}) {
-  const selectedPath = command.selectedPath || null;
+  const item = selectedExplorerItem(
+    explorerViewState,
+    WindoesApp.state.get().explorer.selectedItemKey
+  );
+  const itemPath = item?.path || null;
 
   if (command.type === 'open') {
-    if (selectedPath) openFile(selectedPath);
+    if (itemPath) openFile(itemPath);
     return;
   }
   if (command.type === 'open-with-notepad') {
-    if (selectedPath) openFileInNotepad(selectedPath);
+    if (itemPath) openFileInNotepad(itemPath);
     return;
   }
   if (command.type === 'new-folder') {
@@ -489,11 +483,11 @@ function handleExplorerInteraction(command = {}) {
     return;
   }
   if (command.type === 'rename') {
-    renameSelected(selectedPath);
+    renameSelected(selectedDeletablePath());
     return;
   }
   if (command.type === 'delete') {
-    deleteSelected(selectedPath);
+    deleteSelection();
   }
 }
 
@@ -535,6 +529,7 @@ export {
   resetNavigationState,
   saveTextFile,
   selectedDeletablePath,
+  selectedExplorerItem,
   subscribeExplorerView,
   subscribeNavigationView,
 };
