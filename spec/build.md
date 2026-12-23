@@ -33,12 +33,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet` (🟠 ACTIVE): Every Internet Explorer and Explorer band has the Windows 98 grip, and shared chrome lives in one sheet
+- `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon` (🟠 ACTIVE): Task labels have one truncation rule, and the Recycle Bin window shows its full icon
+
 ## NEXT
 
-- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list`: issue #245; runs alone, because it edits every shell text field.
-- Coordinator PR: changelog (#257).
+File-disjoint wave:
 
-Then: task labels have one truncation rule (follow-up from F098): app windows drop their 22-character `APP_TASK_LABEL_*` cut, the tooltip moves from the label to the whole task button in `window-renderers.jsx`, the redundant `browser.taskLabel` goes, and the Recycle Bin window's title bar and task button use its 16 px full art while it holds items. Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), and wave E. Display Properties (gap 28) comes last.
+- `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon`: follow-up from F096 and F098; window renderer, app and IE windows, `constants.js`, the reducer and their tests; no stylesheets.
+- `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet`: finding 4 (gap 23); stylesheets, `WindowMenuBar.jsx` and the grip and status tests.
+
+Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), then wave E (findings 6 and 12, gaps 25 and 26). Display Properties (gap 28) comes last. After those, a fresh quality pass.
 
 ## PARKED
 
