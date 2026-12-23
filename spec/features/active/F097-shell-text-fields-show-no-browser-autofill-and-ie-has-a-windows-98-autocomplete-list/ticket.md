@@ -13,7 +13,7 @@ Typing in a shell text field no longer opens the host browser's own autofill lis
 - Every shell text field turns off the host browser's autofill and suggestions: the IE and Explorer address fields, Run's Open field, and the file chooser's file name field. One shared way, not a copy per field.
 - IE address field: while the user types, a 98-style list under the field shows this window's visited addresses that start with the typed text (with or without the scheme). Up and Down move through it, Enter opens the chosen one, Escape and an outside click close it, and it closes when nothing matches. Reuse the list look of the address drop-down added earlier (F076).
 - Start at the address input in `windoes/ie-window.jsx`.
-- Before the spawn, the coordinator lists the files against open jobs; `ie-window.jsx` and `FileChooserDialog.jsx` must be free.
+- This job runs alone: it may edit the shell files these fields live in (`ie-window.jsx`, `my-computer-toolbar.jsx`, `RunDialog.jsx`, `FileChooserDialog.jsx`) and their styles; put the new test in a new file. Do not edit `windoes/public/applications/`.
 
 ## Out of scope
 

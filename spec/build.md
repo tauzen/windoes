@@ -33,19 +33,14 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (🟠 ACTIVE): Shell text fields show no browser autofill, and IE has a Windows 98 AutoComplete list
+
 ## NEXT
 
-File-disjoint wave:
+- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list`: issue #245; runs alone, because it edits every shell text field.
+- Coordinator PR: changelog (#257).
 
-- `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse`: issue #246, owner chose report options 1 and 2 with no way out of the shell; `ie-window.jsx`, `favorites.js`, IE styles and the Start menu test.
-- `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98`: finding 7; the reducer's Explorer menu state, `fs-explorer.jsx`, the Explorer menu, view and toolbar, and Explorer tests.
-- Coordinator PR: changelog (#253).
-
-Waiting for files:
-
-- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (PLANNED): issue #245; after F099 and F100, which edit `ie-window.jsx` and the Explorer files.
-
-Then: task labels have one truncation rule (follow-up from F098): app windows drop their 22-character `APP_TASK_LABEL_*` cut, the tooltip moves from the label to the whole task button in `window-renderers.jsx`, the redundant `browser.taskLabel` goes, and the Recycle Bin window's title bar and task button use its 16 px full art while it holds items; after F097. Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), and wave E. Display Properties (gap 28) comes last.
+Then: task labels have one truncation rule (follow-up from F098): app windows drop their 22-character `APP_TASK_LABEL_*` cut, the tooltip moves from the label to the whole task button in `window-renderers.jsx`, the redundant `browser.taskLabel` goes, and the Recycle Bin window's title bar and task button use its 16 px full art while it holds items. Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), band grips and one chrome sheet (finding 4), and wave E. Display Properties (gap 28) comes last.
 
 ## PARKED
 
