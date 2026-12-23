@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-21
+landed: 2026-12-23
 ---
 
 # F097 · Shell text fields show no browser autofill, and IE has a Windows 98 AutoComplete list

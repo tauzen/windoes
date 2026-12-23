@@ -33,8 +33,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (🟠 ACTIVE): Shell text fields show no browser autofill, and IE has a Windows 98 AutoComplete list
-
 ## NEXT
 
 - `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list`: issue #245; runs alone, because it edits every shell text field.
@@ -53,6 +51,7 @@ Then: task labels have one truncation rule (follow-up from F098): app windows dr
 
 - `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟢 PROVEN): Explorer has one selection, and right-click selects as in Windows 98; landed 2026-12-23
 - `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (🟢 PROVEN): Internet Explorer opens pages that load, and shows a Windows 98 error page for sites that refuse; landed 2026-12-23
+- `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (🟢 PROVEN): Shell text fields show no browser autofill, and IE has a Windows 98 AutoComplete list; landed 2026-12-23
 - `F098-task-buttons-share-the-taskbar-at-one-width` (🟢 PROVEN): Task buttons share the taskbar at one width; landed 2026-12-22
 - `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟢 PROVEN): Explorer sends deleted items to the Recycle Bin; landed 2026-12-22
 - `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them` (🟢 PROVEN): The Recycle Bin keeps deleted items and can restore or empty them; landed 2026-12-21
@@ -60,6 +59,5 @@ Then: task labels have one truncation rule (follow-up from F098): app windows dr
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟢 PROVEN): Arrange Icons on the desktop is a Windows 98 submenu; landed 2026-12-21
 - `F092-the-start-menu-has-favorites-and-log-off` (🟢 PROVEN): The Start menu has Favorites and Log Off; landed 2026-12-21
 - `F091-dialog-and-desktop-rules-state-each-size-once` (🟢 PROVEN): Dialog and desktop rules state each size once; landed 2026-12-21
-- `F090-every-shell-menu-takes-keys-through-one-handler` (🟢 PROVEN): Every shell menu takes keys through one handler; landed 2026-12-21
-- 2026-12: 68 landed. spec/features/done/2026-12/
+- 2026-12: 69 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
