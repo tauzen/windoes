@@ -61,6 +61,7 @@ let navigationViewStateCache = {
   addressIcon: 'address-icon-mycomputer',
   canGoBack: false,
   canGoForward: false,
+  visited: [],
 };
 
 let explorerViewState = {
@@ -100,7 +101,7 @@ function addressIconFor(path) {
 }
 
 function getNavigationViewState() {
-  const { path, canGoBack, canGoForward } = navigation.getState();
+  const { path, canGoBack, canGoForward, visited } = navigation.getState();
   const nextAddress = displayPath(path);
   const nextAddressIcon = addressIconFor(path);
 
@@ -108,7 +109,8 @@ function getNavigationViewState() {
     navigationViewStateCache.address === nextAddress &&
     navigationViewStateCache.addressIcon === nextAddressIcon &&
     navigationViewStateCache.canGoBack === canGoBack &&
-    navigationViewStateCache.canGoForward === canGoForward
+    navigationViewStateCache.canGoForward === canGoForward &&
+    navigationViewStateCache.visited === visited
   ) {
     return navigationViewStateCache;
   }
@@ -118,6 +120,7 @@ function getNavigationViewState() {
     addressIcon: nextAddressIcon,
     canGoBack,
     canGoForward,
+    visited,
   };
   return navigationViewStateCache;
 }
@@ -513,6 +516,7 @@ export {
   answerDeleteQuestion,
   deletablePath,
   deleteSelection,
+  displayPath,
   fileIconKind,
   getExplorerViewState,
   getNavigationViewState,

@@ -57,31 +57,28 @@
   .address-row .toolbar-grip {
     display: none;
   }
-  .address-row input {
-    height: 34px;
-    font-size: 22px;
-    padding: 0 4px 0 22px;
-  }
   .address-row .go-btn {
     height: 34px;
     min-width: 48px;
     padding: 0 8px;
   }
-  .ie-address-combo {
+  .address-row .combo {
     height: 34px;
   }
-  .address-row .ie-address-combo input {
+  .address-row .combo input {
     height: 30px;
+    font-size: 22px;
     padding: 0 4px 0 22px;
   }
-  .ie-address-drop {
+  .address-row .combo-drop {
     width: 30px;
+    height: 30px;
   }
-  .ie-address-item {
+  .address-item {
     height: 34px;
     font-size: 22px;
   }
-  .ie-address-list {
+  .address-list {
     max-height: 50vh;
   }
 

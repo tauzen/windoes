@@ -4,9 +4,15 @@ function createExplorerNavigation() {
   let currentPath = null;
   let historyStack = [];
   let historyIndex = -1;
+  // Every folder this window has shown, newest first, each once. Back and
+  // Forward do not trim it, so it keeps folders the history stack has dropped.
+  let visited = [];
   const listenerSet = createListenerSet();
 
   function emitChange() {
+    if (visited[0] !== currentPath) {
+      visited = [currentPath, ...visited.filter((path) => path !== currentPath)];
+    }
     listenerSet.emit();
   }
 
@@ -58,6 +64,7 @@ function createExplorerNavigation() {
     currentPath = null;
     historyStack = [];
     historyIndex = -1;
+    visited = [];
     emitChange();
   }
 
@@ -66,6 +73,7 @@ function createExplorerNavigation() {
       path: currentPath,
       canGoBack: historyIndex > 0,
       canGoForward: historyIndex < historyStack.length - 1,
+      visited,
     };
   }
 

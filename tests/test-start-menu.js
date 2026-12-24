@@ -155,9 +155,7 @@ async function run() {
     assert.equal(await isOpenOn(small, 'documentsSubmenu'), true, '(Empty) does nothing');
     await small.click('#subMyDocuments');
     await small.waitForFunction(
-      () =>
-        document.querySelector('#myComputerWindow .address-input-wrap input')?.value ===
-        'C:\\My Documents'
+      () => document.querySelector('#myComputerWindow .combo input')?.value === 'C:\\My Documents'
     );
     assert.equal(await isOpenOn(small, 'startMenu'), false, 'My Documents closes the menu');
 

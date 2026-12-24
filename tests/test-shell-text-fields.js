@@ -92,7 +92,7 @@ async function runTests() {
     }
 
     const suggestions = () =>
-      page.$$eval('#addressSuggestList .ie-address-item', (els) => els.map((el) => el.textContent));
+      page.$$eval('#addressSuggestList .address-item', (els) => els.map((el) => el.textContent));
     const listOpen = () => page.evaluate(() => !!document.getElementById('addressSuggestList'));
     const typeAddress = async (text) => {
       await page.click('#addressInput');
@@ -108,7 +108,7 @@ async function runTests() {
       items.length === 2 && items[0] === SITES[1] && items[1] === SITES[0],
       `"exam" lists both visited sites, newest first (got: ${JSON.stringify(items)})`
     );
-    const combo = await page.$eval('.ie-address-combo', (el) => {
+    const combo = await page.$eval('#ieWindow .combo', (el) => {
       const r = el.getBoundingClientRect();
       return { left: r.left, bottom: r.bottom, width: r.width };
     });
@@ -208,7 +208,7 @@ async function runTests() {
     console.log('\nTest 6: a click on a match opens it');
     await typeAddress('example.o');
     await page.waitForSelector('#addressSuggestList');
-    await page.click('#addressSuggestList .ie-address-item');
+    await page.click('#addressSuggestList .address-item');
     assert(await pageLoads(SITES[1]), 'clicking a match opens it');
     assert(!(await listOpen()), 'choosing a match closes the list');
   } finally {
