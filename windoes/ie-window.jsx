@@ -20,21 +20,14 @@ import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 import { FAVORITES, HOME_PAGE, SEARCH_PAGE } from './favorites.js';
 
-// Title, status, and task-button label render reactively from the canonical
-// `browser` slice instead of imperative `textContent` writes.
+// Title and status render reactively from the canonical `browser` slice
+// instead of imperative `textContent` writes.
 function IeTitleText() {
   return <>{WindoesApp.state.use((s) => s.browser.title)}</>;
 }
 
 function IeStatusText() {
   return <>{WindoesApp.state.use((s) => s.browser.status)}</>;
-}
-
-// The task button cuts the title with a CSS ellipsis; the tooltip keeps the
-// full title.
-function IeTaskLabel() {
-  const label = WindoesApp.state.use((s) => s.browser.taskLabel);
-  return <span title={label}>{label}</span>;
 }
 
 // The brand box at the right end of the toolbar band: the still flag, waving
@@ -429,7 +422,7 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
       </>
     ),
   },
-  taskButton: { id: 'taskButton', app: 'internetExplorer', label: <IeTaskLabel /> },
+  taskButton: { id: 'taskButton', app: 'internetExplorer', label: (s) => s.browser.title },
   setup: setupIEWindowListeners,
 });
 
@@ -622,12 +615,7 @@ function setBrowserPage(finalUrl, pushHistory) {
   addressInput.value = finalUrl;
   const title = formatBrowserTitle(finalUrl);
 
-  WindoesApp.state.dispatch({
-    type: 'BROWSER_SET_PAGE',
-    title,
-    taskLabel: title,
-    status: 'Opening page...',
-  });
+  WindoesApp.state.dispatch({ type: 'BROWSER_SET_PAGE', title, status: 'Opening page...' });
 
   if (pushHistory) {
     WindoesApp.state.dispatch({ type: 'BROWSER_NAVIGATE', url: finalUrl });

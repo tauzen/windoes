@@ -1,8 +1,9 @@
 /**
  * Task buttons share the taskbar at one width, as in Windows 98: 154 px each
  * while they fit, then an equal share of the task area. No button reaches
- * under the tray, and a long label ends in a CSS ellipsis with the full title
- * in its tooltip. Checked at 800x600 and in the touch layout at 600x800.
+ * under the tray, and a long label ends in a CSS ellipsis. Checked at 800x600
+ * and in the touch layout at 600x800. The tooltip is checked in
+ * test-task-labels.js.
  */
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -71,13 +72,11 @@ async function checkViewport(browser, baseUrl, viewport) {
       clipped: el.scrollWidth > el.clientWidth,
       overflow: getComputedStyle(el).textOverflow,
       text: el.textContent,
-      tooltip: el.querySelector('[title]')?.title,
     }));
     const title = await page.evaluate(() => window.WindoesApp.state.get().browser.title);
     assert.ok(label.clipped, `${where}: the Internet Explorer label is not clipped`);
     assert.equal(label.overflow, 'ellipsis');
     assert.equal(label.text, title);
-    assert.equal(label.tooltip, title);
     if (process.env.TASK_WIDTH_EVIDENCE) {
       await page.locator('.taskbar').screenshot({
         path: process.env.TASK_WIDTH_EVIDENCE.replace('.png', `-${where}.png`),

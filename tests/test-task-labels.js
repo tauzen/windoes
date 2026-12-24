@@ -1,0 +1,181 @@
+/**
+ * Playwright test for task-button labels and icons.
+ *
+ * Every task button shows its window's whole title and lets the stylesheet
+ * cut it with an ellipsis; pointing anywhere on the button shows the whole
+ * title as a tooltip. The Recycle Bin window's caption and task button show
+ * the full bin while the bin holds items, and the empty bin after Empty
+ * Recycle Bin.
+ */
+
+const path = require('path');
+const { launchBrowser, startStaticServer } = require('./launch-browser');
+const { createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+
+const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
+
+const tracker = createAssertTracker();
+const { assert } = tracker;
+
+const LONG_APP_LABEL = 'ASCII Runner Deluxe Edition for Windoes';
+const LONG_PAINT_TITLE = 'a picture with a very long file name.png - Paint';
+const DOCS = '/C:/My Documents';
+
+/** The label, the button's tooltip, and whether the label is cut. */
+function taskButton(page, id) {
+  return page.locator(`#${id}`).evaluate((button) => {
+    const label = button.querySelector(':scope > :not(.task-icon)');
+    return {
+      text: label.textContent,
+      tooltip: button.title,
+      clipped: label.scrollWidth > label.clientWidth,
+      overflow: getComputedStyle(label).textOverflow,
+    };
+  });
+}
+
+async function assertWholeTitle(page, id, title, name) {
+  const button = await taskButton(page, id);
+  assert(button.text === title, `${name}: the label is the whole title (got "${button.text}")`);
+  assert(button.tooltip === title, `${name}: the button tooltip is the whole title`);
+  assert(
+    button.clipped && button.overflow === 'ellipsis',
+    `${name}: the long label ends in the CSS ellipsis`
+  );
+}
+
+/** The file name of the image an element draws. */
+function iconFile(page, selector) {
+  return page
+    .locator(selector)
+    .evaluate((el) => getComputedStyle(el).backgroundImage.match(/([^/"]*)"?\)$/)?.[1] ?? '');
+}
+
+async function waitForBinIcons(page, file) {
+  await page.waitForFunction(
+    (name) =>
+      ['#recycleBinWindow .app-title-logo', '#recycleBinTaskBtn .task-icon'].every((selector) =>
+        getComputedStyle(document.querySelector(selector)).backgroundImage.includes(name)
+      ),
+    file,
+    { timeout: 3000 }
+  );
+}
+
+async function binCall(page, method, ...args) {
+  return page.evaluate(
+    async ([name, callArgs]) => {
+      const { recycleBin } = await import('./recycle-bin.js');
+      return recycleBin[name](...callArgs);
+    },
+    [method, args]
+  );
+}
+
+async function runTests() {
+  const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
+  const browser = await launchBrowser();
+  const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
+
+  // Give an embedded app a title longer than the old 22-character cut.
+  await page.route(/\/apps\.js(\?.*)?$/, async (route) => {
+    const response = await route.fetch();
+    const source = await response.text();
+    const marker = /label: (['"])ASCII Runner\1/;
+    assert(marker.test(source), 'served apps.js names ASCII Runner');
+    await route.fulfill({
+      response,
+      body: source.replace(marker, `label: ${JSON.stringify(LONG_APP_LABEL)}`),
+    });
+  });
+
+  try {
+    await waitForBoot(page, baseUrl);
+
+    console.log('\nTest 1: long titles are whole on the button and in its tooltip');
+    await page.evaluate(() => WindoesApp.open.app('asciiRunner'));
+    await page.evaluate(() => WindoesApp.open.paint());
+    await page.evaluate(() => WindoesApp.open.internetExplorer());
+    await page.waitForSelector('#taskButton', { state: 'visible' });
+
+    const paintFrame = await (await page.waitForSelector('#paintFrame')).contentFrame();
+    await paintFrame.waitForLoadState('load');
+    await paintFrame.evaluate(
+      (title) => window.parent.postMessage({ type: 'paint-title', title }, '*'),
+      LONG_PAINT_TITLE
+    );
+    await page.waitForFunction(
+      (title) => WindoesApp.state.get().paint.title === title,
+      LONG_PAINT_TITLE
+    );
+
+    await assertWholeTitle(page, 'appTaskButton', LONG_APP_LABEL, 'App window');
+    await assertWholeTitle(page, 'paintTaskBtn', LONG_PAINT_TITLE, 'Paint');
+    const ieTitle = await page.evaluate(() => WindoesApp.state.get().browser.title);
+    await assertWholeTitle(page, 'taskButton', ieTitle, 'Internet Explorer');
+
+    await page.evaluate(() => WindoesApp.open.notepad());
+    await page.waitForSelector('#notepadTaskBtn', { state: 'visible' });
+    const notepad = await taskButton(page, 'notepadTaskBtn');
+    assert(
+      notepad.tooltip === 'Notepad',
+      'a window without a set title has its app name as tooltip'
+    );
+
+    console.log('\nTest 2: the tooltip covers the whole button, icon included');
+    const tooltipAtIcon = await page.locator('#paintTaskBtn .task-icon').evaluate((icon) => {
+      const box = icon.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return hit?.closest('[title]')?.title;
+    });
+    assert(tooltipAtIcon === LONG_PAINT_TITLE, 'pointing at the icon shows the whole title');
+
+    console.log('\nTest 3: the Recycle Bin window shows the full bin while it holds items');
+    // Opening My Computer creates the standard folders on first boot.
+    await page.evaluate(() => WindoesApp.open.myComputer());
+    await page.waitForSelector('#myComputerWindow .folder-item');
+    await page.evaluate(() => WindoesApp.open.recycleBin());
+    await page.waitForSelector('#recycleBinWindow .recycle-bin-empty-text');
+    assert(
+      (await iconFile(page, '#recycleBinTaskBtn .task-icon')) === 'recycle-bin-16.png',
+      'the empty bin shows the empty art'
+    );
+
+    await page.evaluate(async (file) => {
+      const { VirtualFS } = await import('./virtual-fs.js');
+      const fs = new VirtualFS();
+      await fs.init();
+      await fs.writeFile(file, 'Dear Sir');
+    }, `${DOCS}/Letter.txt`);
+    await binCall(page, 'send', `${DOCS}/Letter.txt`);
+    await page.waitForSelector('#recycleBinWindow .folder-item');
+    await waitForBinIcons(page, 'recycle-bin-full-16.png');
+    assert(
+      (await iconFile(page, '#recycleBinTaskBtn .task-icon')) === 'recycle-bin-full-16.png' &&
+        (await iconFile(page, '#recycleBinWindow .app-title-logo')) === 'recycle-bin-full-16.png',
+      'after a delete the caption and task button show the full bin'
+    );
+
+    await page.click('#recycleBinWindowFileMenu');
+    const menu = page.locator('#recycleBinWindowFileMenuDropdown');
+    await menu.getByRole('menuitem', { name: 'Empty Recycle Bin' }).click();
+    await page.click('#recycleBinEmptyYesBtn');
+    await page.waitForSelector('#recycleBinWindow .recycle-bin-empty-text');
+    await waitForBinIcons(page, 'recycle-bin-16.png');
+    assert(
+      (await iconFile(page, '#recycleBinTaskBtn .task-icon')) === 'recycle-bin-16.png' &&
+        (await iconFile(page, '#recycleBinWindow .app-title-logo')) === 'recycle-bin-16.png',
+      'after Empty Recycle Bin the caption and task button show the empty bin'
+    );
+  } finally {
+    await browser.close();
+    server.close();
+  }
+
+  tracker.exitWithSummary();
+}
+
+runTests().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

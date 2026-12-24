@@ -468,6 +468,14 @@ function useRecycleBinView() {
   return useSyncExternalStore(recycleBinView.subscribe, recycleBinView.get, recycleBinView.get);
 }
 
+// The bin holds items: the window's title bar and task button show the full
+// bin. `refreshRecycleBin` keeps the items current after each send, restore
+// and empty.
+const recycleBinFull = {
+  subscribe: recycleBinView.subscribe,
+  get: () => recycleBinView.get().items.length > 0,
+};
+
 async function refreshRecycleBin() {
   try {
     const items = await recycleBin.list();
@@ -624,6 +632,7 @@ WindoesApp.WindowManager.register('recycleBin', {
   template: {
     id: 'recycleBinWindow',
     app: 'recycleBin',
+    iconFull: recycleBinFull,
     titlebarId: 'recycleBinTitlebar',
     minimizeBtnId: 'recycleBinMinBtn',
     maximizeBtn: true,
@@ -657,7 +666,7 @@ WindoesApp.WindowManager.register('recycleBin', {
     view: <RecycleBinView />,
     statusBar: <RecycleBinStatusLeft />,
   },
-  taskButton: { id: 'recycleBinTaskBtn', app: 'recycleBin' },
+  taskButton: { id: 'recycleBinTaskBtn', app: 'recycleBin', iconFull: recycleBinFull },
 });
 
 function openRecycleBin() {

@@ -374,18 +374,16 @@ test('BROWSER_HISTORY_RESET clears history and is a no-op when already empty', a
   assert.equal(same, next);
 });
 
-test('BROWSER_SET_PAGE updates IE title, task label, and status together and starts loading', async () => {
+test('BROWSER_SET_PAGE updates IE title and status together and starts loading', async () => {
   const { reduce } = await loadReducerModule();
   const fresh = await freshState();
   assert.equal(fresh.browser.loading, false);
   const next = reduce(fresh, {
     type: 'BROWSER_SET_PAGE',
     title: 'https://example.com - Windoes Internet Explorer',
-    taskLabel: 'https://example.com - M...',
     status: 'Opening page...',
   });
   assert.equal(next.browser.title, 'https://example.com - Windoes Internet Explorer');
-  assert.equal(next.browser.taskLabel, 'https://example.com - M...');
   assert.equal(next.browser.status, 'Opening page...');
   assert.equal(next.browser.loading, true);
 });
@@ -395,7 +393,6 @@ test('BROWSER_LOAD_END stops loading with its status, and a status change alone 
   let next = reduce(await freshState(), {
     type: 'BROWSER_SET_PAGE',
     title: 'a',
-    taskLabel: 'a',
     status: 'Opening page...',
   });
   next = reduce(next, { type: 'BROWSER_SET_STATUS', status: 'Refreshing...' });
@@ -416,18 +413,16 @@ test('BROWSER_SET_STATUS updates status and is a no-op when unchanged', async ()
   assert.equal(same, next);
 });
 
-test('APP_SET_PAGE updates app-window app, title, task label, and status together', async () => {
+test('APP_SET_PAGE updates app-window app, title, and status together', async () => {
   const { reduce } = await loadReducerModule();
   const next = reduce(await freshState(), {
     type: 'APP_SET_PAGE',
     appId: 'asciiRunner',
     title: 'ASCII Runner',
-    taskLabel: 'ASCII Runner',
     status: 'Opening...',
   });
   assert.equal(next.app.appId, 'asciiRunner');
   assert.equal(next.app.title, 'ASCII Runner');
-  assert.equal(next.app.taskLabel, 'ASCII Runner');
   assert.equal(next.app.status, 'Opening...');
 });
 
@@ -442,21 +437,12 @@ test('APP_SET_STATUS updates status and is a no-op when unchanged', async () => 
   assert.equal(same, changed);
 });
 
-test('PAINT_SET_TITLE updates paint title and task label, no-op when unchanged', async () => {
+test('PAINT_SET_TITLE updates paint title, no-op when unchanged', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();
-  const next = reduce(current, {
-    type: 'PAINT_SET_TITLE',
-    title: 'sketch.png - Paint',
-    taskLabel: 'sketch.png - Paint',
-  });
+  const next = reduce(current, { type: 'PAINT_SET_TITLE', title: 'sketch.png - Paint' });
   assert.equal(next.paint.title, 'sketch.png - Paint');
-  assert.equal(next.paint.taskLabel, 'sketch.png - Paint');
-  const same = reduce(next, {
-    type: 'PAINT_SET_TITLE',
-    title: 'sketch.png - Paint',
-    taskLabel: 'sketch.png - Paint',
-  });
+  const same = reduce(next, { type: 'PAINT_SET_TITLE', title: 'sketch.png - Paint' });
   assert.equal(same, next);
 });
 

@@ -11,7 +11,8 @@
 //   the page, as Vite serves the shell under its `base`. An entry without
 //   `icon` shows the generic program icon (`APPLICATION_ICON`).
 // - smallIcon: the 16 px image (Start submenus, caption, task button); `icon` when absent.
-// - fullIcon, fullSmallIcon: the Recycle Bin's 32 px and 16 px images while it holds items.
+// - fullIcon, fullSmallIcon: the Recycle Bin's 32 px and 16 px images while it holds items
+//   (desktop icon; window caption and task button).
 // - launch: name of the `WindoesApp.open` handler that opens the app, or
 // - page: an embedded page that opens in the shared application window.
 // - run: Run dialog commands, lower case.
