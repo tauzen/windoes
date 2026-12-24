@@ -34,14 +34,14 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟠 ACTIVE): Run, Internet Explorer and Explorer share one Windows 98 combo
+
 ## NEXT
 
-File-disjoint wave:
+- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo`: finding 3 (gap 22); runs alone, because it edits Run, IE, Explorer, their styles and their tests.
+- Coordinator PR: changelog (#261).
 
-- `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon`: follow-up from F096 and F098; window renderer, app and IE windows, `constants.js`, the reducer and their tests; no stylesheets.
-- `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet`: finding 4 (gap 23); stylesheets, `WindowMenuBar.jsx` and the grip and status tests.
-
-Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), then wave E (findings 6 and 12, gaps 25 and 26). Display Properties (gap 28) comes last. After those, a fresh quality pass.
+Then, from `spec/quality/2026-12-4.md` wave E: findings 6 (Run dialog through the store) and 12 (IE toolbar from one `ToolbarButton`), gaps 25 (98 tooltips) and 26 (Explorer status icon). Display Properties (gap 28) comes last. After those, a fresh quality pass.
 
 ## PARKED
 
