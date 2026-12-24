@@ -152,8 +152,15 @@ export default function WindowMenuBar({ windowId, template, label }) {
     }
   }
 
+  // In a window with toolbar bands (IE, Explorer) the menu bar is a band too,
+  // with the band's grip, as in Windows 98.
   return (
-    <div className="menubar" role="menubar" aria-label={`${label} menu`} onKeyDown={onKeyDown}>
+    <div
+      className={template.toolbar ? 'menubar menu-band' : 'menubar'}
+      role="menubar"
+      aria-label={`${label} menu`}
+      onKeyDown={onKeyDown}
+    >
       {menus.map((menu, index) => {
         const ids = menuIds(template, menu);
         const expanded = !!open && open.index === index;

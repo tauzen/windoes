@@ -129,8 +129,8 @@
 
 /* One separator for the Start menu, its submenus and every pop-up menu. */
 .menu-separator {
-  border-top: 1px solid var(--button-shadow);
-  border-bottom: 1px solid var(--button-hilight);
+  height: 2px;
+  box-shadow: var(--edge-etched-line);
   margin: 3px 2px;
 }
 
