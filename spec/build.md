@@ -34,14 +34,16 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip` (🟠 ACTIVE): Quick Launch, task, caption and dialog buttons show the Windows 98 tooltip
 - `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟠 ACTIVE): Run, Internet Explorer and Explorer share one Windows 98 combo
 
 ## NEXT
 
-- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo`: finding 3 (gap 22); runs alone, because it edits Run, IE, Explorer, their styles and their tests.
+- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo`: in review (#262); Run, IE, Explorer and their styles.
+- `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip`: gap 25; `Taskbar.jsx`, `FileChooserDialog.jsx`, `window-renderers.jsx`, `taskbar.css`, a new `Tooltip.jsx` and its tests.
 - Coordinator PR: changelog (#261).
 
-Then, from `spec/quality/2026-12-4.md` wave E: findings 6 (Run dialog through the store) and 12 (IE toolbar from one `ToolbarButton`), gaps 25 (98 tooltips) and 26 (Explorer status icon). Display Properties (gap 28) comes last. After those, a fresh quality pass.
+Then, after #262 merges: findings 6 (Run dialog through the store) and 12 (IE toolbar from one `ToolbarButton`), and gap 26 (Explorer status icon). Display Properties (gap 28) comes last. After those, a fresh quality pass.
 
 ## PARKED
 
