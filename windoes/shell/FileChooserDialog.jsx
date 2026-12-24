@@ -20,6 +20,7 @@ import { describeFsError } from '../fs-errors.mjs';
 import { fileIconKind, isListedPath } from '../fs-explorer.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
+import Tooltip from './Tooltip.jsx';
 
 const ITEM_ICON_CLASS = {
   folder: 'is-dir',
@@ -64,6 +65,8 @@ export default function FileChooserDialog() {
   const nameInputRef = useRef(null);
   const newFolderInputRef = useRef(null);
   const resolverRef = useRef(null);
+  const upButtonRef = useRef(null);
+  const newFolderButtonRef = useRef(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const [config, setConfig] = useState(DEFAULT_CONFIG);
@@ -388,22 +391,23 @@ export default function FileChooserDialog() {
             {displayDir(currentDir)}
           </span>
           <button
+            ref={upButtonRef}
             type="button"
             id="fileChooserUpBtn"
             className="file-chooser-tool-btn"
-            title="Up One Level"
             aria-label="Up One Level"
             onClick={goUp}
             disabled={currentDir === FILE_CHOOSER_ROOT}
           >
             <span className="file-chooser-tool-icon fc-icon-up" aria-hidden={true}></span>
           </button>
+          <Tooltip anchor={upButtonRef} text="Up One Level" />
           {config.allowCreateFolder && (
             <button
+              ref={newFolderButtonRef}
               type="button"
               id="fileChooserNewFolderBtn"
               className="file-chooser-tool-btn"
-              title="Create New Folder"
               aria-label="Create New Folder"
               onClick={() => {
                 setErrorText('');
@@ -413,6 +417,9 @@ export default function FileChooserDialog() {
             >
               <span className="file-chooser-tool-icon fc-icon-newfolder" aria-hidden={true}></span>
             </button>
+          )}
+          {config.allowCreateFolder && (
+            <Tooltip anchor={newFolderButtonRef} text="Create New Folder" />
           )}
         </div>
 

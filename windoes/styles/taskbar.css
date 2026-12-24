@@ -173,17 +173,14 @@
   cursor: default;
 }
 
-/* ── Clock tooltip ── */
-.clock-tooltip {
+/* ── Tooltip (shell/Tooltip.jsx): the clock, Quick Launch, task, caption and dialog buttons ── */
+.tooltip {
   position: fixed;
   background: var(--info-window);
   border: 1px solid var(--button-dk-shadow);
   padding: 2px 6px;
-  z-index: 50;
-  display: none;
+  /* Above windows and dialogs (the file chooser stacks at 100 and 110), below the boot and crash screens. */
+  z-index: 1000;
   white-space: nowrap;
-}
-
-.clock-tooltip.open {
-  display: block;
+  pointer-events: none;
 }

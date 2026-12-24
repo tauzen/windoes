@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import WindoesApp from '../app-state.js';
 import { appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems from './PopupMenuItems.jsx';
+import Tooltip from './Tooltip.jsx';
 
 function formatClock(now) {
   return now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -33,7 +33,6 @@ export default function Taskbar({ startButtonRef }) {
   const shutdownScreenVisible = WindoesApp.state.use((s) => s.dialogs.shutdownScreenVisible);
   const startMenuOpen = WindoesApp.state.use((s) => s.menus.startOpen);
   const [clockText, setClockText] = useState(() => formatClock(new Date()));
-  const [clockTip, setClockTip] = useState({ open: false, text: '', x: 0, y: 0 });
   const [menu, setMenu] = useState(null);
   const menuRef = usePopupMenu({
     open: menu,
@@ -44,6 +43,9 @@ export default function Taskbar({ startButtonRef }) {
   });
   const windowState = WindoesApp.state.use((s) => (menu ? s.windows.byId[menu.id] : null));
   const taskAreaRef = useRef(null);
+  const ieButtonRef = useRef(null);
+  const desktopButtonRef = useRef(null);
+  const clockRef = useRef(null);
 
   useEffect(() => {
     const area = taskAreaRef.current;
@@ -167,21 +169,23 @@ export default function Taskbar({ startButtonRef }) {
       </button>
       <div className="quick-launch" role="group" aria-label="Quick launch">
         <button
+          ref={ieButtonRef}
           type="button"
           className="ql-btn ql-ie"
           id="qlIE"
           style={appIconStyle('internetExplorer', 'small')}
-          title="Launch Internet Explorer"
           aria-label="Launch Internet Explorer"
           onClick={() => launchApp('internetExplorer')}
         ></button>
+        <Tooltip anchor={ieButtonRef} text="Launch Internet Explorer" />
         <button
+          ref={desktopButtonRef}
           type="button"
           className="ql-btn ql-desktop"
-          title="Show Desktop"
           aria-label="Show Desktop"
           onClick={() => WindoesApp.WindowManager.minimizeAll()}
         ></button>
+        <Tooltip anchor={desktopButtonRef} text="Show Desktop" />
       </div>
       <div className="task-divider"></div>
       <div className="task-area" id="taskArea" ref={taskAreaRef}></div>
@@ -198,32 +202,12 @@ export default function Taskbar({ startButtonRef }) {
           id="trayVolume"
           onClick={showVolumeMessage}
         ></button>
-        <span
-          id="clock"
-          onMouseEnter={(e) =>
-            setClockTip({
-              open: true,
-              text: formatDate(new Date()),
-              x: e.clientX - 80,
-              y: e.clientY - 24,
-            })
-          }
-          onMouseLeave={() => setClockTip((tip) => ({ ...tip, open: false }))}
-        >
+        <span id="clock" ref={clockRef}>
           {clockText}
         </span>
+        {/* The date is read on each render; the clock re-renders every minute. */}
+        <Tooltip anchor={clockRef} text={formatDate(new Date())} id="clockTooltip" />
       </div>
-      {/* On body, not in the taskbar: the taskbar's stacking context would put it under windows. */}
-      {createPortal(
-        <div
-          className={`clock-tooltip${clockTip.open ? ' open' : ''}`}
-          id="clockTooltip"
-          style={{ left: clockTip.x, top: clockTip.y }}
-        >
-          {clockTip.text}
-        </div>,
-        document.body
-      )}
     </div>
   );
 }
