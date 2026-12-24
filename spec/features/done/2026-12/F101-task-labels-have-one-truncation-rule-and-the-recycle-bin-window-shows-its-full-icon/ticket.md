@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-23
+landed: 2026-12-24
 ---
 
 # F101 · Task labels have one truncation rule, and the Recycle Bin window shows its full icon

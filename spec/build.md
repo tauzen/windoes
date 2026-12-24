@@ -35,7 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet` (🟠 ACTIVE): Every Internet Explorer and Explorer band has the Windows 98 grip, and shared chrome lives in one sheet
-- `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon` (🟠 ACTIVE): Task labels have one truncation rule, and the Recycle Bin window shows its full icon
 
 ## NEXT
 
@@ -55,6 +54,7 @@ Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), t
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon` (🟢 PROVEN): Task labels have one truncation rule, and the Recycle Bin window shows its full icon; landed 2026-12-24
 - `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟢 PROVEN): Explorer has one selection, and right-click selects as in Windows 98; landed 2026-12-23
 - `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (🟢 PROVEN): Internet Explorer opens pages that load, and shows a Windows 98 error page for sites that refuse; landed 2026-12-23
 - `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (🟢 PROVEN): Shell text fields show no browser autofill, and IE has a Windows 98 AutoComplete list; landed 2026-12-23
@@ -64,6 +64,5 @@ Then, from `spec/quality/2026-12-4.md`: the 98 combo for Explorer (finding 3), t
 - `F094-image-files-have-their-own-icon` (🟢 PROVEN): Image files have their own icon; landed 2026-12-21
 - `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟢 PROVEN): Arrange Icons on the desktop is a Windows 98 submenu; landed 2026-12-21
 - `F092-the-start-menu-has-favorites-and-log-off` (🟢 PROVEN): The Start menu has Favorites and Log Off; landed 2026-12-21
-- `F091-dialog-and-desktop-rules-state-each-size-once` (🟢 PROVEN): Dialog and desktop rules state each size once; landed 2026-12-21
-- 2026-12: 69 landed. spec/features/done/2026-12/
+- 2026-12: 70 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
