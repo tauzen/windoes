@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-23
+landed: 2026-12-24
 ---
 
 # F102 · Every Internet Explorer and Explorer band has the Windows 98 grip, and shared chrome lives in one sheet
