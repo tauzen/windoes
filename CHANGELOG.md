@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Shell text fields (the Internet Explorer and Explorer address bars, Run's
+  Open box, and the file dialog's File name box) no longer show the browser's
+  own autofill list. Typing in the Internet Explorer address bar drops a
+  Windows 98 AutoComplete list of the pages this window has visited; Up and
+  Down pick one, Enter opens it, Escape closes the list (#245).
+- In Internet Explorer and Explorer every band, the menu bar included, starts
+  with the same raised Windows 98 grip as the taskbar bands, lined up in one
+  column.
 - Internet Explorer's Search button opens Wiby, a search engine for the classic
   web, and the Favorites are Example Domain, FrogFind, Internet Archive, Wiby
   and Wikipedia; each loads in the window. A site that refuses to be shown
@@ -29,8 +37,10 @@ All notable changes to this project are documented in this file.
   the Open and Save As dialogs (#244).
 - Taskbar buttons all have the same width, as in Windows 98: 154 px while they
   fit, then an equal share of the taskbar when many windows are open, so no
-  button runs under the clock. Long labels end in an ellipsis; Internet
-  Explorer's button shows its full page title as a tooltip.
+  button runs under the clock. Every button shows the whole window title, cut
+  only by an ellipsis at its edge, and pointing anywhere on it shows the full
+  title. The Recycle Bin window's title bar and taskbar button show a full bin
+  while it holds items.
 - The Start menu has every Windows 98 SE root entry. Favorites, between
   Programs and Documents, lists the Internet Explorer favorites by site name
   and opens the chosen one in Internet Explorer, whose Favorites menu shows the
