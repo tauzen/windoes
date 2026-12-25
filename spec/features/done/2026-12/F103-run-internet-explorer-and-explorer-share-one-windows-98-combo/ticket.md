@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-24
+landed: 2026-12-25
 ---
 
 # F103 · Run, Internet Explorer and Explorer share one Windows 98 combo

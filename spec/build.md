@@ -35,7 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip` (🟠 ACTIVE): Quick Launch, task, caption and dialog buttons show the Windows 98 tooltip
-- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟠 ACTIVE): Run, Internet Explorer and Explorer share one Windows 98 combo
 
 ## NEXT
 
@@ -54,6 +53,7 @@ Then, after #262 merges: findings 6 (Run dialog through the store) and 12 (IE to
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟢 PROVEN): Run, Internet Explorer and Explorer share one Windows 98 combo; landed 2026-12-25
 - `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet` (🟢 PROVEN): Every Internet Explorer and Explorer band has the Windows 98 grip, and shared chrome lives in one sheet; landed 2026-12-24
 - `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon` (🟢 PROVEN): Task labels have one truncation rule, and the Recycle Bin window shows its full icon; landed 2026-12-24
 - `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟢 PROVEN): Explorer has one selection, and right-click selects as in Windows 98; landed 2026-12-23
@@ -63,6 +63,5 @@ Then, after #262 merges: findings 6 (Run dialog through the store) and 12 (IE to
 - `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟢 PROVEN): Explorer sends deleted items to the Recycle Bin; landed 2026-12-22
 - `F095-the-recycle-bin-keeps-deleted-items-and-can-restore-or-empty-them` (🟢 PROVEN): The Recycle Bin keeps deleted items and can restore or empty them; landed 2026-12-21
 - `F094-image-files-have-their-own-icon` (🟢 PROVEN): Image files have their own icon; landed 2026-12-21
-- `F093-arrange-icons-on-the-desktop-is-a-windows-98-submenu` (🟢 PROVEN): Arrange Icons on the desktop is a Windows 98 submenu; landed 2026-12-21
-- 2026-12: 71 landed. spec/features/done/2026-12/
+- 2026-12: 72 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
