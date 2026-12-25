@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-24
+landed: 2026-12-25
 ---
 
 # F104 · Quick Launch, task, caption and dialog buttons show the Windows 98 tooltip
