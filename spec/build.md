@@ -40,13 +40,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Three jobs run together on disjoint files:
+In review: `F105-the-run-dialog-opens-through-the-shell-store` (#264), `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (#266), `F107-the-explorer-status-bar-shows-the-location-icon` (#265).
 
-- `F105-the-run-dialog-opens-through-the-shell-store`: finding 6; the store, `RunDialog.jsx`, `StartMenu.jsx`, the ADR and the tests that open Run.
-- `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton`: finding 12; `ie-window.jsx`, `my-computer-toolbar.jsx`, a new `ToolbarButton.jsx`.
-- `F107-the-explorer-status-bar-shows-the-location-icon`: gap 26; `utility-windows.jsx`, the stylesheets, a new test.
+Display Properties, as the owner chose (2026-12-25): the sheet, a working Background tab and working Appearance schemes. In order, each after the one before merges:
 
-Then Display Properties (gap 28). After that, a fresh quality pass.
+- `F108-desktop-properties-opens-the-windows-98-display-properties-sheet`: tab control, sheet, monitor art; starts after #264 merges, because both add store state.
+- `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern`: our own wallpapers and patterns; art needs owner approval.
+- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes`: schemes through the palette variables.
+
+After those, a fresh quality pass.
 
 ## PARKED
 
