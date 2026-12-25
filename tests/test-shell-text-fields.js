@@ -64,7 +64,7 @@ async function runTests() {
     await page.waitForSelector('#explorerAddress');
     await checkField('#explorerAddress');
 
-    await page.evaluate(() => WindoesApp.runDialog.open());
+    await page.evaluate(() => WindoesApp.state.dispatch({ type: 'RUN_DIALOG_OPEN' }));
     await page.waitForSelector('#runInput', { state: 'visible' });
     await checkField('#runInput');
     await page.press('#runInput', 'Escape');

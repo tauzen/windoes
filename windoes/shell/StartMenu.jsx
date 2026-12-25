@@ -122,7 +122,7 @@ export default function StartMenu({ startButtonRef }) {
             icon: action.icon,
           });
       case 'run':
-        return () => WindoesApp.runDialog.open?.();
+        return () => WindoesApp.state.dispatch({ type: 'RUN_DIALOG_OPEN' });
       case 'logOff':
         return () => WindoesApp.state.dispatch({ type: 'LOG_OFF_DIALOG_OPEN' });
       case 'shutdown':

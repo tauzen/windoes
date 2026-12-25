@@ -5,21 +5,21 @@ import { launchApp } from '../launch-helpers.js';
 import { TextField } from './TextField.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
 
+function closeDialog() {
+  WindoesApp.state.dispatch({ type: 'RUN_DIALOG_CLOSE' });
+}
+
 export default function RunDialog() {
   const runInputRef = useRef(null);
-  const [isOpen, setIsOpen] = useState(false);
+  const isOpen = WindoesApp.state.use((s) => s.dialogs.runOpen);
   const [runValue, setRunValue] = useState('');
 
-  function openDialog() {
-    WindoesApp.state.dispatch({ type: 'START_MENU_CLOSE' });
-    setRunValue('');
-    setIsOpen(true);
-    WindoesApp.sound.playClickSound();
-  }
-
-  function closeDialog() {
-    setIsOpen(false);
-  }
+  // Opening clicks. Closing empties the Open field while it is hidden, so the
+  // next opening never paints the last command.
+  useEffect(() => {
+    if (isOpen) WindoesApp.sound.playClickSound();
+    else setRunValue('');
+  }, [isOpen]);
 
   function runCommand() {
     const rawCommand = runValue.trim();
@@ -50,13 +50,6 @@ export default function RunDialog() {
       });
     }
   }
-
-  useEffect(() => {
-    WindoesApp.runDialog.open = openDialog;
-    return () => {
-      delete WindoesApp.runDialog.open;
-    };
-  }, []);
 
   return (
     <Dialog

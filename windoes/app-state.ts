@@ -55,7 +55,6 @@ const WindoesApp = {
 
   // ── runtime service APIs (filled by feature modules) ────────
   open: {},
-  runDialog: {},
   browser: {},
   fileChooser: {},
 };

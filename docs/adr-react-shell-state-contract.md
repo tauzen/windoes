@@ -50,7 +50,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | ------------ | ------------------------------------------------------------------- |
 | `boot`       | BIOS/splash boot phases and progress.                               |
 | `menus`      | Start menu open flag and the open submenus (`openSubmenus`).        |
-| `dialogs`    | Shut Down dialog and "safe to turn off" screen visibility.          |
+| `dialogs`    | Shut Down, Log Off and Run dialogs; "safe to turn off" screen.      |
 | `windows`    | `stack`, `focusedId`, and `byId` window records (the window model). |
 | `windowMenu` | Window menu owner, index, position and keyboard-open flag.          |
 | `explorer`   | Explorer context-menu open flag, position and selected item.        |
@@ -74,7 +74,6 @@ where it is until a change moves it into a slice:
 | Desktop context menu              | `useState` (`desktopMenuAt`) in `shell-app.jsx`, passed to `shell/Desktop.jsx` and `shell/DesktopContextMenu.jsx`. |
 | Clock tip                         | `useState` (`clockTip`) in `shell/Taskbar.jsx`.                                                                    |
 | Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                        |
-| Run dialog                        | `useState` (`isOpen`, `runValue`) in `shell/RunDialog.jsx`.                                                        |
 | File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                       |
 
 ### 4. Action shape
@@ -92,7 +91,8 @@ Action types in use today, grouped by slice:
 - **windows**: `WINDOW_REGISTER`, `WINDOW_OPEN`, `WINDOW_CLOSE`,
   `WINDOW_FOCUS`, `WINDOW_MINIMIZE`, `WINDOW_RESTORE`, `WINDOW_MAXIMIZE_TOGGLE`
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
-  `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`
+  `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`, `RUN_DIALOG_OPEN` (also
+  closes the Start menu), `RUN_DIALOG_CLOSE`
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **messageBox**: `MESSAGE_BOX_SHOW`, `MESSAGE_BOX_DISMISS`. Any code shows a
   message box by dispatching `MESSAGE_BOX_SHOW`; `shell/MessageBox.jsx` draws
@@ -119,7 +119,7 @@ Action types in use today, grouped by slice:
 
 Beyond `WindoesApp.state`, `WindoesApp.config`, and the typed `WindoesApp.events`
 buses, the namespace carries runtime-filled service handles (`open`,
-`runDialog`, `browser`, `fileChooser`, `sound`, `WindowManager`) populated by
+`browser`, `fileChooser`, `sound`, `WindowManager`) populated by
 feature modules at import time. These exist **only as a compatibility bridge** and are
 burned down one subsystem at a time — e.g. the former `WindoesApp.startMenu`
 imperative handle was removed once the Start menu moved to the `menus` slice.
