@@ -1,14 +1,16 @@
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
-import { TextField } from './shell/TextField.jsx';
+import AddressBar from './shell/AddressBar.jsx';
 import {
   deletablePath,
   deleteSelection,
+  displayPath,
   getExplorerViewState,
   goBack,
   goForward,
   goUp,
   getNavigationViewState,
+  navigateTo,
   subscribeExplorerView,
   subscribeNavigationView,
 } from './fs-explorer.jsx';
@@ -26,6 +28,11 @@ export default function MyComputerToolbar() {
   );
   const selectedItemKey = WindoesApp.state.use((s) => s.explorer.selectedItemKey);
   const deletePath = deletablePath(explorerView, selectedItemKey);
+  // The drop list of the address combo: the folders this window has shown.
+  const visitedEntries = useMemo(
+    () => navigationViewState.visited.map((path) => ({ value: path, label: displayPath(path) })),
+    [navigationViewState.visited]
+  );
 
   return (
     <>
@@ -96,22 +103,15 @@ export default function MyComputerToolbar() {
         {/* Explorer's brand box shows the still flag; only Internet Explorer animates it. */}
         <div className="brand-box" aria-hidden="true" />
       </div>
-      <div className="address-row">
-        <div className="toolbar-grip"></div>
-        <label htmlFor="explorerAddress">Address</label>
-        <div className="address-input-wrap">
-          <span
-            className={`address-icon ${navigationViewState.addressIcon}`}
-            aria-hidden="true"
-          ></span>
-          <TextField
-            id="explorerAddress"
-            value={navigationViewState.address}
-            aria-label="Address bar"
-            readOnly
-          />
-        </div>
-      </div>
+      <AddressBar
+        inputId="explorerAddress"
+        dropId="explorerAddressDropBtn"
+        listId="explorerAddressHistoryList"
+        icon={navigationViewState.addressIcon}
+        entries={visitedEntries}
+        onChoose={navigateTo}
+        fieldProps={{ value: navigationViewState.address, readOnly: true }}
+      />
     </>
   );
 }

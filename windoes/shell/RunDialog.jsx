@@ -83,7 +83,7 @@ export default function RunDialog() {
         </div>
         <div className="run-row">
           <DialogLabel htmlFor="runInput" label="&Open:" />
-          <div className="run-combo">
+          <div className="combo">
             <TextField
               ref={runInputRef}
               id="runInput"
@@ -95,7 +95,7 @@ export default function RunDialog() {
               }}
             />
             {/* 98 drops a command history list here; Windoes keeps none yet. */}
-            <span className="run-drop-btn" aria-hidden={true} />
+            <span className="combo-drop" aria-hidden={true} />
           </div>
         </div>
       </div>

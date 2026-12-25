@@ -975,8 +975,8 @@ async function runTests() {
     const runLayout = await page.evaluate(() => {
       const rect = (sel) => document.querySelector(sel).getBoundingClientRect();
       const box = rect('#runDialog .dialog-box');
-      const combo = rect('#runDialog .run-combo');
-      const drop = rect('#runDialog .run-drop-btn');
+      const combo = rect('#runDialog .combo');
+      const drop = rect('#runDialog .combo-drop');
       const lastButton = rect('#runDialog .dialog-btn:last-child');
       return { box, combo, drop, lastButton };
     });

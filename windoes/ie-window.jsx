@@ -14,8 +14,8 @@ import {
 import { VirtualFS } from './virtual-fs.js';
 import { once } from './once.mjs';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
-import { useMenuDismiss, usePopupMenu } from './shell/popup-menu.js';
-import { TextField } from './shell/TextField.jsx';
+import { useMenuDismiss } from './shell/popup-menu.js';
+import AddressBar from './shell/AddressBar.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 import { FAVORITES, HOME_PAGE, SEARCH_PAGE } from './favorites.js';
@@ -65,39 +65,6 @@ function addressMatches(entries, typed) {
   });
 }
 
-function AddressHistoryList({ open, entries, onClose, onChoose, getAnchors }) {
-  const listRef = usePopupMenu({
-    open,
-    x: open.left,
-    y: open.top,
-    onClose,
-    getAnchors,
-    focusFirst: open.viaKeyboard,
-  });
-  return (
-    <div
-      ref={listRef}
-      className="ie-address-list"
-      id="addressHistoryList"
-      role="menu"
-      aria-label="Address history"
-      style={{ width: open.width }}
-    >
-      {entries.map((url) => (
-        <button
-          key={url}
-          type="button"
-          role="menuitem"
-          className="ie-address-item"
-          onClick={() => onChoose(url)}
-        >
-          {url}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 // The AutoComplete list of Internet Explorer 5: it drops under the combo while
 // the user types and lists the visited pages that start with the typed text.
 // Focus stays in the field; the field's keys move the highlight.
@@ -108,7 +75,7 @@ function AddressSuggestList({ open, onChoose, listRef }) {
   return (
     <div
       ref={listRef}
-      className="ie-address-list"
+      className="address-list"
       id="addressSuggestList"
       role="listbox"
       aria-label="AutoComplete"
@@ -121,7 +88,7 @@ function AddressSuggestList({ open, onChoose, listRef }) {
           role="option"
           tabIndex={-1}
           id={`addressSuggest${i}`}
-          className="ie-address-item"
+          className="address-item"
           aria-selected={i === open.index}
           onMouseDown={(event) => event.preventDefault()}
           onClick={() => onChoose(url)}
@@ -133,15 +100,14 @@ function AddressSuggestList({ open, onChoose, listRef }) {
   );
 }
 
-// The Windows 98 address combo: page icon, the typed address, and a drop
-// button that lists the pages this window has visited. Typing drops the
+// Internet Explorer's address bar: the shared address combo, whose drop list
+// holds the pages this window has visited, and Go. Typing drops the
 // AutoComplete list of the visited pages that start with the typed text.
-function IeAddressCombo() {
+function IeAddressBar() {
   const historyStack = WindoesApp.state.use((s) => s.browser.historyStack);
   const entries = useMemo(() => addressHistoryEntries(historyStack), [historyStack]);
-  const [list, setList] = useState(null);
+  const listEntries = useMemo(() => entries.map((url) => ({ value: url, label: url })), [entries]);
   const comboRef = useRef(null);
-  const dropRef = useRef(null);
   const inputRef = useRef(null);
   const suggestRef = useRef(null);
   // The AutoComplete list: the typed text, its matches, the highlighted row
@@ -158,7 +124,7 @@ function IeAddressCombo() {
     onClose: closeSuggest,
   });
 
-  function onInput(event) {
+  function onInput(event, closeList) {
     const typed = event.target.value;
     const matches = addressMatches(entries, typed);
     if (matches.length === 0) {
@@ -179,30 +145,8 @@ function IeAddressCombo() {
     setSuggest({ ...suggest, index });
   }
 
-  function openList(viaKeyboard) {
-    closeSuggest();
-    const rect = comboRef.current.getBoundingClientRect();
-    setList({ left: rect.left, top: rect.bottom, width: rect.width, viaKeyboard });
-  }
-
-  function closeList() {
-    setList(null);
-  }
-
-  function onDropClick() {
-    if (list) closeList();
-    else openList(false);
-  }
-
-  // F4 and Alt+Down open the list from the field, as in every 98 combo.
   // Enter opens the address in the field (the window's own key handler).
-  function onInputKeyDown(event) {
-    if (event.key === 'F4' || (event.altKey && event.key === 'ArrowDown')) {
-      event.preventDefault();
-      if (list) closeList();
-      else openList(true);
-      return;
-    }
+  function onKeyDown(event) {
     if (!suggest) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -214,56 +158,38 @@ function IeAddressCombo() {
   }
 
   function choose(url) {
-    closeList();
     closeSuggest();
     navigate(url);
   }
 
   return (
-    <div className="address-input-wrap ie-address-combo" ref={comboRef}>
-      <span className="address-icon" aria-hidden="true"></span>
-      <TextField
-        ref={inputRef}
-        id="addressInput"
-        defaultValue="about:blank"
-        aria-label="Address bar"
-        aria-haspopup="menu"
-        aria-expanded={list || suggest ? 'true' : 'false'}
-        aria-autocomplete="list"
-        aria-controls={suggest ? 'addressSuggestList' : undefined}
-        aria-activedescendant={
-          suggest && suggest.index >= 0 ? `addressSuggest${suggest.index}` : undefined
-        }
-        onInput={onInput}
-        onKeyDown={onInputKeyDown}
-      />
-      <button
-        ref={dropRef}
-        type="button"
-        className="ie-address-drop"
-        id="addressDropBtn"
-        tabIndex={-1}
-        aria-label="Show address history"
-        aria-expanded={list ? 'true' : 'false'}
-        onClick={onDropClick}
-      ></button>
-      {list &&
-        createPortal(
-          <AddressHistoryList
-            open={list}
-            entries={entries}
-            onClose={closeList}
-            onChoose={choose}
-            getAnchors={() => [dropRef.current]}
-          />,
-          document.body
-        )}
+    <AddressBar
+      inputId="addressInput"
+      dropId="addressDropBtn"
+      listId="addressHistoryList"
+      goId="goBtn"
+      entries={listEntries}
+      onChoose={choose}
+      comboRef={comboRef}
+      expanded={!!suggest}
+      onInput={onInput}
+      onKeyDown={onKeyDown}
+      onListOpen={closeSuggest}
+      fieldProps={{
+        ref: inputRef,
+        defaultValue: 'about:blank',
+        'aria-autocomplete': 'list',
+        'aria-controls': suggest ? 'addressSuggestList' : undefined,
+        'aria-activedescendant':
+          suggest && suggest.index >= 0 ? `addressSuggest${suggest.index}` : undefined,
+      }}
+    >
       {suggest &&
         createPortal(
           <AddressSuggestList open={suggest} onChoose={choose} listRef={suggestRef} />,
           document.body
         )}
-    </div>
+    </AddressBar>
   );
 }
 
@@ -391,14 +317,7 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           </div>
           <IeBrandBox />
         </div>
-        <div className="address-row">
-          <div className="toolbar-grip"></div>
-          <label htmlFor="addressInput">Address</label>
-          <IeAddressCombo />
-          <button className="go-btn" id="goBtn">
-            <span className="ie-go-arrow" aria-hidden="true"></span>Go
-          </button>
-        </div>
+        <IeAddressBar />
       </>
     ),
     view: (

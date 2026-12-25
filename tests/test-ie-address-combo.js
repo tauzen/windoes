@@ -56,7 +56,7 @@ async function runTests() {
         .catch(() => false);
 
     const listItems = () =>
-      page.$$eval('#addressHistoryList .ie-address-item', (els) => els.map((el) => el.textContent));
+      page.$$eval('#addressHistoryList .address-item', (els) => els.map((el) => el.textContent));
     const listOpen = () => page.evaluate(() => !!document.getElementById('addressHistoryList'));
 
     console.log('\nTest 1: the drop button lists the pages this window visited');
@@ -74,7 +74,7 @@ async function runTests() {
       `the list holds both pages, newest first (got: ${JSON.stringify(items)})`
     );
 
-    const combo = await page.$eval('.ie-address-combo', (el) => {
+    const combo = await page.$eval('#ieWindow .combo', (el) => {
       const r = el.getBoundingClientRect();
       return { left: r.left, bottom: r.bottom, width: r.width };
     });
@@ -110,7 +110,7 @@ async function runTests() {
     await page.click('#addressDropBtn');
     await page.waitForSelector('#addressHistoryList');
     await page.click(
-      `#addressHistoryList .ie-address-item:text-is("${PAGES[0].address.replace(/\\/g, '\\\\')}")`
+      `#addressHistoryList .address-item:text-is("${PAGES[0].address.replace(/\\/g, '\\\\')}")`
     );
     assert(await pageLoads(1), 'choosing the first page loads it');
     assert(!(await listOpen()), 'choosing a page closes the list');
