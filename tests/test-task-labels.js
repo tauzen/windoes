@@ -21,23 +21,35 @@ const LONG_APP_LABEL = 'ASCII Runner Deluxe Edition for Windoes';
 const LONG_PAINT_TITLE = 'a picture with a very long file name.png - Paint';
 const DOCS = '/C:/My Documents';
 
-/** The label, the button's tooltip, and whether the label is cut. */
+/** The label and whether it is cut. */
 function taskButton(page, id) {
   return page.locator(`#${id}`).evaluate((button) => {
     const label = button.querySelector(':scope > :not(.task-icon)');
     return {
       text: label.textContent,
-      tooltip: button.title,
       clipped: label.scrollWidth > label.clientWidth,
       overflow: getComputedStyle(label).textOverflow,
     };
   });
 }
 
+/** The text of the shell tooltip that pointing at the middle of `selector` shows. */
+async function tooltipAt(page, selector) {
+  await page.mouse.move(400, 200);
+  await page.waitForFunction(() => !document.querySelector('[role="tooltip"]'));
+  const box = await page.locator(selector).boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const tip = await page.waitForSelector('[role="tooltip"]');
+  return tip.textContent();
+}
+
 async function assertWholeTitle(page, id, title, name) {
   const button = await taskButton(page, id);
   assert(button.text === title, `${name}: the label is the whole title (got "${button.text}")`);
-  assert(button.tooltip === title, `${name}: the button tooltip is the whole title`);
+  assert(
+    (await tooltipAt(page, `#${id}`)) === title,
+    `${name}: the button tooltip is the whole title`
+  );
   assert(
     button.clipped && button.overflow === 'ellipsis',
     `${name}: the long label ends in the CSS ellipsis`
@@ -116,19 +128,16 @@ async function runTests() {
 
     await page.evaluate(() => WindoesApp.open.notepad());
     await page.waitForSelector('#notepadTaskBtn', { state: 'visible' });
-    const notepad = await taskButton(page, 'notepadTaskBtn');
     assert(
-      notepad.tooltip === 'Notepad',
+      (await tooltipAt(page, '#notepadTaskBtn')) === 'Notepad',
       'a window without a set title has its app name as tooltip'
     );
 
     console.log('\nTest 2: the tooltip covers the whole button, icon included');
-    const tooltipAtIcon = await page.locator('#paintTaskBtn .task-icon').evaluate((icon) => {
-      const box = icon.getBoundingClientRect();
-      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-      return hit?.closest('[title]')?.title;
-    });
-    assert(tooltipAtIcon === LONG_PAINT_TITLE, 'pointing at the icon shows the whole title');
+    assert(
+      (await tooltipAt(page, '#paintTaskBtn .task-icon')) === LONG_PAINT_TITLE,
+      'pointing at the icon shows the whole title'
+    );
 
     console.log('\nTest 3: the Recycle Bin window shows the full bin while it holds items');
     // Opening My Computer creates the standard folders on first boot.

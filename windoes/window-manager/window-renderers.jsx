@@ -1,7 +1,8 @@
-import { useLayoutEffect, useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import WindoesApp from '../app-state.js';
 import { appById, appIconStyle } from '../apps.js';
 import { renderIntoSync } from '../react-view.js';
+import Tooltip from '../shell/Tooltip.jsx';
 import WindowMenuBar from '../shell/WindowMenuBar.jsx';
 import { FrameResizeCorner, SizeGrip } from './size-grip.jsx';
 
@@ -12,7 +13,7 @@ import { FrameResizeCorner, SizeGrip } from './size-grip.jsx';
 //
 // A task button's `label` is a string or a selector `(state) => string`. The
 // button shows it whole, the stylesheet cuts it with an ellipsis, and the
-// whole button carries it as its tooltip.
+// whole button shows it as its tooltip.
 //
 // `iconFull`, on a template and its task button, is a store
 // `{ subscribe, get }` whose `get()` says whether the icon shows the app's
@@ -48,6 +49,9 @@ function WindowTitlebar({ windowId, template }) {
   const maximized = WindoesApp.state.use((s) => !!s.windows?.byId?.[windowId]?.maximized);
 
   const hasMaxBtn = template.maximizeBtn || template.maximizeBtnId;
+  const minimizeRef = useRef(null);
+  const maximizeRef = useRef(null);
+  const closeRef = useRef(null);
 
   return (
     <div
@@ -65,6 +69,7 @@ function WindowTitlebar({ windowId, template }) {
       <div className="window-controls">
         {template.minimizeBtnId && (
           <button
+            ref={minimizeRef}
             className="ctrl-btn"
             id={template.minimizeBtnId}
             aria-label="Minimize"
@@ -73,8 +78,10 @@ function WindowTitlebar({ windowId, template }) {
             _
           </button>
         )}
+        {template.minimizeBtnId && <Tooltip anchor={minimizeRef} text="Minimize" />}
         {hasMaxBtn && (
           <button
+            ref={maximizeRef}
             className="ctrl-btn ctrl-max"
             type="button"
             aria-label={maximized ? 'Restore' : 'Maximize'}
@@ -83,11 +90,19 @@ function WindowTitlebar({ windowId, template }) {
             {maximized ? '⧉' : '□'}
           </button>
         )}
+        {hasMaxBtn && <Tooltip anchor={maximizeRef} text={maximized ? 'Restore' : 'Maximize'} />}
         {template.closeBtnId && (
-          <button className="ctrl-btn" id={template.closeBtnId} aria-label="Close" type="button">
+          <button
+            ref={closeRef}
+            className="ctrl-btn"
+            id={template.closeBtnId}
+            aria-label="Close"
+            type="button"
+          >
             ×
           </button>
         )}
+        {template.closeBtnId && <Tooltip anchor={closeRef} text="Close" />}
       </div>
     </div>
   );
@@ -153,16 +168,15 @@ function TaskButtonContent({ button, cfg }) {
   const label = WindoesApp.state.use((s) =>
     typeof cfg.label === 'function' ? cfg.label(s) : (cfg.label ?? appLabel(cfg.app))
   );
-  // The button element belongs to the window manager, not to this tree, so the
-  // tooltip is set on it here rather than rendered.
-  useLayoutEffect(() => {
-    button.title = label ?? '';
-  }, [button, label]);
+  // The button element belongs to the window manager, not to this tree; the
+  // tooltip anchors to it.
+  const buttonRef = useRef(button);
 
   return (
     <>
       <AppIcon app={cfg.app} full={cfg.iconFull} className="task-icon" />
       <span {...(cfg.labelId ? { id: cfg.labelId } : {})}>{label}</span>
+      <Tooltip anchor={buttonRef} text={label} />
     </>
   );
 }
