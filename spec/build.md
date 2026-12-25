@@ -34,13 +34,19 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F107-the-explorer-status-bar-shows-the-location-icon` (🟠 ACTIVE): The Explorer status bar shows the location icon
+- `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (🟠 ACTIVE): Internet Explorer and Explorer toolbars draw one ToolbarButton
+- `F105-the-run-dialog-opens-through-the-shell-store` (🟠 ACTIVE): The Run dialog opens through the shell store
+
 ## NEXT
 
-- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo`: in review (#262); Run, IE, Explorer and their styles.
-- `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip`: in review (#263); gap 25; `Taskbar.jsx`, `FileChooserDialog.jsx`, `window-renderers.jsx`, `taskbar.css`, a new `Tooltip.jsx` and its tests.
-- Coordinator PR: changelog (#261).
+Three jobs run together on disjoint files:
 
-Then, after #262 merges: findings 6 (Run dialog through the store) and 12 (IE toolbar from one `ToolbarButton`), and gap 26 (Explorer status icon). Display Properties (gap 28) comes last. After those, a fresh quality pass.
+- `F105-the-run-dialog-opens-through-the-shell-store`: finding 6; the store, `RunDialog.jsx`, `StartMenu.jsx`, the ADR and the tests that open Run.
+- `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton`: finding 12; `ie-window.jsx`, `my-computer-toolbar.jsx`, a new `ToolbarButton.jsx`.
+- `F107-the-explorer-status-bar-shows-the-location-icon`: gap 26; `utility-windows.jsx`, the stylesheets, a new test.
+
+Then Display Properties (gap 28). After that, a fresh quality pass.
 
 ## PARKED
 
