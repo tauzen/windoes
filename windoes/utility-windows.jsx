@@ -149,7 +149,10 @@ WindoesApp.WindowManager.register('myComputer', {
     statusBar: (
       <>
         <MyComputerStatusLeft />
-        <span className="status-right">{appById('myComputer').label}</span>
+        <span className="status-right explorer-status-location">
+          <span className="status-icon"></span>
+          {appById('myComputer').label}
+        </span>
       </>
     ),
   },

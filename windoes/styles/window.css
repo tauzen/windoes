@@ -524,6 +524,23 @@ iframe {
   justify-content: center;
 }
 
+/* A status panel led by an icon: IE's zone, Explorer's location. */
+.ie-status-zone,
+.explorer-status-location {
+  flex-shrink: 0;
+  width: 154px;
+  justify-content: flex-start;
+}
+
+/* A status panel's 16 px icon, before its text: IE's zone, Explorer's location. */
+.status-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+}
+
 .tb-btn {
   display: flex;
   flex-direction: column;

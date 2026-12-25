@@ -32,19 +32,9 @@
   height: 18px;
   box-shadow: var(--edge-thin-sunken);
 }
-.ie-status-zone {
-  flex-shrink: 0;
-  width: 154px;
-  justify-content: flex-start;
-}
-
 /* Internet zone globe: our own 16 px glyph (icon-src/internet-zone.txt). */
 .ie-status-zone .status-icon {
-  width: 16px;
-  height: 16px;
-  background: url('/icons/internet-zone-16.png') no-repeat;
-  margin-right: 4px;
-  flex-shrink: 0;
+  background-image: url('/icons/internet-zone-16.png');
 }
 
 /* While a page loads, the brand box flag waves: the strip

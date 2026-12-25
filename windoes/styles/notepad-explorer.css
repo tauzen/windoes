@@ -133,6 +133,11 @@
   overflow-wrap: anywhere;
 }
 
+/* Explorer's location panel: the folder's 16 px icon. */
+.explorer-status-location .status-icon {
+  background-image: url('/icons/my-computer-16.png');
+}
+
 /* Address bar location icons: the 16 px icon of the current folder */
 .address-icon-mycomputer {
   background-image: url('/icons/my-computer-16.png');
