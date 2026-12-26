@@ -62,18 +62,11 @@
 
 .window.window-headless {
   background: transparent;
-  border: none;
   box-shadow: none;
   padding: 0;
   min-width: unset;
   min-height: unset;
   overflow: hidden;
-}
-
-.window.window-headless iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
 }
 
 .window.window-headless > div:first-child {
@@ -233,7 +226,6 @@ body:has(.dialog-overlay.active) .titlebar,
   border: 0;
   padding: 0;
   box-shadow: var(--edge-raised);
-  color: var(--button-dk-shadow);
   font-size: 0;
   cursor: default;
   display: flex;
@@ -531,23 +523,15 @@ iframe {
   align-items: center;
 }
 
+/* The right status panel, led by an icon: IE's zone, Explorer's location. */
 .status-right {
-  width: 80px;
+  flex-shrink: 0;
+  width: 154px;
   box-shadow: var(--edge-thin-sunken);
   padding: 1px 5px;
-  text-align: center;
   height: 18px;
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-/* A status panel led by an icon: IE's zone, Explorer's location. */
-.ie-status-zone,
-.explorer-status-location {
-  flex-shrink: 0;
-  width: 154px;
-  justify-content: flex-start;
 }
 
 /* A status panel's 16 px icon, before its text: IE's zone, Explorer's location. */
