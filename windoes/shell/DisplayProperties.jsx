@@ -124,9 +124,14 @@ function CheckBox({ id, label, checked = false }) {
   );
 }
 
+// Each wallpaper line shows the image document icon, as in 98; (None) has none.
 const WALLPAPER_ITEMS = [
   { id: null, label: '(None)' },
-  ...WALLPAPERS.map((wallpaper) => ({ id: wallpaper.id, label: wallpaper.name })),
+  ...WALLPAPERS.map((wallpaper) => ({
+    id: wallpaper.id,
+    label: wallpaper.name,
+    icon: 'icons/image-document-16.png',
+  })),
 ];
 
 function chooseBackground(change) {

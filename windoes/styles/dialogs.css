@@ -616,6 +616,17 @@
   background: var(--highlight);
   color: var(--highlight-text);
 }
+/* A list with icons (the wallpaper list) gives every line the icon's height
+   and sets the icon before the text with the file dialog's spacing. */
+.list-box.has-icons > li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+}
+.list-box-icon {
+  flex-shrink: 0;
+}
 /* A working list (ListBox.jsx) scrolls, and shows focus as 98 does: a dotted
    rectangle round the chosen line. */
 .list-box[role='listbox'] {
