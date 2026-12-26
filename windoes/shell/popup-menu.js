@@ -82,7 +82,7 @@ export function placeSubmenu({ parent, panel, top, overlap = 0, leftward = false
 const ITEM_SELECTOR = '[role="menuitem"]';
 
 /** Whether `item` is a greyed row. */
-export function isGreyed(item) {
+function isGreyed(item) {
   return item.getAttribute('aria-disabled') === 'true';
 }
 

@@ -23,7 +23,6 @@ export function DesktopWallpaper({ wallpaper, display, style }) {
   return (
     <div
       className={`desktop-wallpaper wallpaper-${display}`}
-      data-wallpaper={wallpaper}
       style={{ ...style, backgroundImage: `url("${wallpaperUrl(wallpaper)}")` }}
     />
   );

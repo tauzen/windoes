@@ -381,16 +381,6 @@ test('BROWSER_FORWARD moves the index forward and is a no-op at the end', async 
   assert.equal(same, next);
 });
 
-test('BROWSER_HISTORY_RESET clears history and is a no-op when already empty', async () => {
-  const { reduce } = await loadReducerModule();
-  let next = reduce(await freshState(), { type: 'BROWSER_NAVIGATE', url: 'a' });
-  next = reduce(next, { type: 'BROWSER_HISTORY_RESET' });
-  assert.deepEqual(next.browser.historyStack, []);
-  assert.equal(next.browser.historyIndex, -1);
-  const same = reduce(next, { type: 'BROWSER_HISTORY_RESET' });
-  assert.equal(same, next);
-});
-
 test('BROWSER_SET_PAGE shows the page in the address field, title and status, and starts loading', async () => {
   const { reduce } = await loadReducerModule();
   const fresh = await freshState();

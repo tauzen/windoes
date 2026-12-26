@@ -94,7 +94,7 @@ export default function Taskbar({ startButtonRef }) {
   }
 
   const template = menu && WindoesApp.WindowManager.get(menu.id)?.template;
-  const canMaximize = !!(template?.maximizeBtn || template?.maximizeBtnId);
+  const canMaximize = !!template?.maximizeBtn;
   const items = [
     {
       label: '&Restore',

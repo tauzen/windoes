@@ -48,7 +48,7 @@ function WindowTitlebar({ windowId, template }) {
   });
   const maximized = WindoesApp.state.use((s) => !!s.windows?.byId?.[windowId]?.maximized);
 
-  const hasMaxBtn = template.maximizeBtn || template.maximizeBtnId;
+  const hasMaxBtn = template.maximizeBtn;
   const minimizeRef = useRef(null);
   const maximizeRef = useRef(null);
   const closeRef = useRef(null);
@@ -85,7 +85,6 @@ function WindowTitlebar({ windowId, template }) {
             className="ctrl-btn ctrl-max"
             type="button"
             aria-label={maximized ? 'Restore' : 'Maximize'}
-            {...(template.maximizeBtnId ? { id: template.maximizeBtnId } : {})}
           >
             {maximized ? '⧉' : '□'}
           </button>

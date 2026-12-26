@@ -5,7 +5,7 @@ export function createListenerSet() {
   const listeners = new Set();
 
   return {
-    /** @param {unknown} payload */
+    /** @param {unknown} [payload] */
     emit(payload) {
       listeners.forEach((listener) => listener(payload));
     },
