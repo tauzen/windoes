@@ -36,15 +36,19 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F121-the-inert-display-properties-combos-are-disabled-drop-down-lists` (🟠 ACTIVE): The inert Display Properties combos are disabled drop-down lists
+- `F120-dead-and-restated-css-goes` (🟠 ACTIVE): Dead and restated CSS goes
+- `F119-dead-javascript-goes` (🟠 ACTIVE): Dead JavaScript goes
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Wave A is merged (#273 to #277). Wave B, running together on disjoint files:
+From `spec/quality/2026-12-5.md`. Waves A and B are merged (#273 to #280). Now, on disjoint files:
 
-- `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home`: finding 3; stylesheets and `DisplayProperties.jsx`.
-- `F117-the-internet-explorer-address-field-shows-store-state`: finding 8; `ie-window.jsx`, the reducer, its tests, the ADR.
-- `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers`: finding 13; the harness and four tests.
+- `F119-dead-javascript-goes`: finding 10; the files it lists.
+- `F120-dead-and-restated-css-goes`: finding 11; `window.css`, `taskbar.css`, `responsive.css`, `windows-ie.css`.
+- `F121-the-inert-display-properties-combos-are-disabled-drop-down-lists`: finding 5a; `DisplayProperties.jsx`, `dialogs.css`.
 
-Then finding 10 (dead JS; after F117, both edit `ie-window.jsx` and the reducer), and waves C to E. Gap 31 (scrollbar colours per scheme): the worker picks each scheme's Scrollbar colour unless the owner chooses.
+Then finding 9 (Recycle Bin; after F119, both edit `utility-windows.jsx` and the reducer), and waves D and E. Gap 31 (scrollbar colours per scheme): the worker picks each scheme's Scrollbar colour unless the owner chooses.
 
 ## PARKED
 
