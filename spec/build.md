@@ -37,11 +37,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Display Properties, as the owner chose (2026-12-25): the sheet, a working Background tab and working Appearance schemes. In order, each after the one before merges:
-
-- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes`: schemes through the palette variables; running.
-
-After those, a fresh quality pass.
+Display Properties is complete (sheet, Background, Appearance). Now: a changelog PR for the December changes, then a fresh quality pass (`spec/quality/2026-12-5.md`), whose findings become the next tickets.
 
 ## PARKED
 
