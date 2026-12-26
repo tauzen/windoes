@@ -36,7 +36,7 @@ function ancestorsOf(path) {
 }
 
 /** @param {VirtualFS} fs */
-export function createRecycleBin(fs) {
+function createRecycleBin(fs) {
   const changes = createListenerSet();
   // Every operation reads and rewrites the index; run them one at a time.
   let queue = Promise.resolve();

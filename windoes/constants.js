@@ -23,6 +23,6 @@ export const BOOT_SPLASH_MIN_MS = 2000;
 // Internet Explorer navigation before it clears automatically, in ms.
 export const BUSY_CURSOR_MS = 2000;
 
-// Default path proposed in the Notepad "Save As" flow (and the reducer's
-// initial save-dialog state). Lives in the sandboxed VirtualFS.
+// Default path proposed in the Notepad "Save As" flow. Lives in the sandboxed
+// VirtualFS.
 export const DEFAULT_NOTEPAD_SAVE_PATH = '/C:/My Documents/Untitled.txt';

@@ -109,9 +109,9 @@ Action types in use today, grouped by slice:
   `EXPLORER_ITEM_SELECT`
 - **notepad**: `NOTEPAD_SET_FILE_PATH`
 - **browser**: `BROWSER_NAVIGATE`, `BROWSER_BACK`, `BROWSER_FORWARD`,
-  `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE` (also puts the page in the
-  address field), `BROWSER_SET_ADDRESS` (the text typed or highlighted in the
-  address field), `BROWSER_SET_STATUS`,
+  `BROWSER_SET_PAGE` (also puts the page in the address field),
+  `BROWSER_SET_ADDRESS` (the text typed or highlighted in the address field),
+  `BROWSER_SET_STATUS`,
   `BROWSER_LOAD_END` (clears the loading flag that `BROWSER_SET_PAGE` sets)
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
 - **paint**: `PAINT_SET_TITLE`

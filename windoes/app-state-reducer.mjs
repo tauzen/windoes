@@ -220,7 +220,6 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   | { type: 'BROWSER_NAVIGATE', url: string }
  *   | { type: 'BROWSER_BACK' }
  *   | { type: 'BROWSER_FORWARD' }
- *   | { type: 'BROWSER_HISTORY_RESET' }
  *   | { type: 'BROWSER_SET_PAGE', url: string, title: string, status: string }
  *   | { type: 'BROWSER_SET_ADDRESS', address: string }
  *   | { type: 'BROWSER_SET_STATUS', status: string }
@@ -907,11 +906,6 @@ export function reduce(current, action) {
     case 'BROWSER_FORWARD':
       if (current.browser.historyIndex >= current.browser.historyStack.length - 1) return current;
       return withBrowser(current, { historyIndex: current.browser.historyIndex + 1 });
-    case 'BROWSER_HISTORY_RESET':
-      if (current.browser.historyStack.length === 0 && current.browser.historyIndex === -1) {
-        return current;
-      }
-      return withBrowser(current, { historyStack: [], historyIndex: -1 });
     case 'BROWSER_SET_PAGE':
       return withBrowser(current, {
         address: action.url,

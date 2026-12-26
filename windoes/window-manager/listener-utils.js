@@ -33,7 +33,7 @@ export function setupRegistrationListeners(manager, id, config, cleanups) {
     manager._trackListener(cleanups, minBtn, 'click', onMinClick);
   }
 
-  if (config.template && (config.template.maximizeBtnId || config.template.maximizeBtn)) {
+  if (config.template && config.template.maximizeBtn) {
     const maxBtn = config.el.querySelector('.ctrl-max');
     const onMaxClick = () => {
       WindoesApp.events.windowInteraction.emit({ type: 'TOGGLE_MAXIMIZE', id });
@@ -55,7 +55,7 @@ export function setupRegistrationListeners(manager, id, config, cleanups) {
       const disposeDrag = makeDraggable(titlebar, config.el);
       if (typeof disposeDrag === 'function') cleanups.push(disposeDrag);
 
-      if (config.template && (config.template.maximizeBtnId || config.template.maximizeBtn)) {
+      if (config.template && config.template.maximizeBtn) {
         const onTitlebarDoubleClick = (e) => {
           if (e.target.classList.contains('ctrl-btn')) return;
           WindoesApp.events.windowInteraction.emit({ type: 'TOGGLE_MAXIMIZE', id });

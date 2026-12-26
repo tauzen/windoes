@@ -1,4 +1,5 @@
 import { initialState, reduce } from './app-state-reducer.mjs';
+import { createListenerSet } from './listener-set.mjs';
 
 /** @typedef {typeof initialState} State */
 /** @typedef {import('./app-state-reducer.mjs').WindoesAction} Action */
@@ -8,8 +9,7 @@ import { initialState, reduce } from './app-state-reducer.mjs';
 export function createStore() {
   /** @type {State} */
   let state = initialState;
-  /** @type {Set<() => void>} */
-  const listeners = new Set();
+  const listeners = createListenerSet();
 
   return {
     get: () => state,
@@ -18,12 +18,8 @@ export function createStore() {
       const next = reduce(state, action);
       if (next === state) return;
       state = next;
-      for (const listener of listeners) listener();
+      listeners.emit();
     },
-    /** @param {() => void} listener */
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
-    },
+    subscribe: listeners.subscribe,
   };
 }

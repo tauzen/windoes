@@ -210,7 +210,7 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
     titleSpanId: 'windowTitle',
     titlebarId: 'titlebar',
     minimizeBtnId: 'minimizeBtn',
-    maximizeBtnId: 'maximizeIeBtn',
+    maximizeBtn: true,
     closeBtnId: 'closeWindowBtn',
     menubar: [
       {

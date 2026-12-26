@@ -600,7 +600,6 @@ function RecycleBinView() {
           key={item.id}
           className={`folder-item${selectedId === item.id ? ' selected' : ''}`}
           data-id={item.id}
-          data-original-path={item.originalPath}
           title={`${item.name}\nDeleted: ${new Date(item.deletedAt).toLocaleString()}`}
           onClick={() => recycleBinView.set({ selectedId: item.id })}
         >

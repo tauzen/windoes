@@ -111,7 +111,7 @@ export const PATTERNS = [
  *
  * @param {string} id
  */
-export function wallpaperById(id) {
+function wallpaperById(id) {
   return WALLPAPERS.find((wallpaper) => wallpaper.id === id);
 }
 
