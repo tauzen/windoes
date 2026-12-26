@@ -80,10 +80,10 @@ function MonitorPreview({ background }) {
   );
 }
 
-function GroupBox({ label, className = '', children }) {
+function GroupBox({ label, labelId, className = '', children }) {
   return (
     <fieldset className={['group-box', className].filter(Boolean).join(' ')} disabled>
-      <legend>
+      <legend id={labelId}>
         <AccessLabel label={label} />
       </legend>
       {children}
@@ -105,14 +105,15 @@ function PushButton({ label, className = '', id, disabled = true, onClick }) {
   );
 }
 
-function Combo({ id, value, className = '' }) {
-  return (
-    <div className={['combo', className].filter(Boolean).join(' ')}>
-      <input id={id} value={value} readOnly disabled />
-      <button type="button" className="combo-drop" tabIndex={-1} disabled aria-hidden={true} />
-    </div>
-  );
+// The disabled drop-down lists of the pages that do not work yet show one
+// option and never change.
+const SHOWN = 'shown';
+
+function shownOption(name) {
+  return [{ id: SHOWN, name }];
 }
+
+function ignoreChange() {}
 
 function CheckBox({ id, label, checked = false }) {
   return (
@@ -188,9 +189,17 @@ function ScreenSaverPage() {
   return (
     <div className="display-page screen-saver-page">
       <MonitorPreview />
-      <GroupBox label="&Screen Saver">
+      <GroupBox label="&Screen Saver" labelId="displayScreenSaverLabel">
         <div className="screen-saver-row">
-          <Combo id="displayScreenSaver" value="(None)" className="screen-saver-combo" />
+          <DropDownList
+            id="displayScreenSaver"
+            options={shownOption('(None)')}
+            value={SHOWN}
+            labelledBy="displayScreenSaverLabel"
+            onChange={ignoreChange}
+            disabled
+            className="screen-saver-combo"
+          />
           <PushButton label="Se&ttings..." />
           <PushButton label="Pre&view" />
         </div>
@@ -268,12 +277,36 @@ function AppearancePage() {
       </div>
       <div className="appearance-row">
         <div className="appearance-field appearance-item">
-          <DialogLabel htmlFor="displayItem" label="&Item:" className="disabled" />
-          <Combo id="displayItem" value="Desktop" />
+          <DialogLabel
+            id="displayItemLabel"
+            htmlFor="displayItem"
+            label="&Item:"
+            className="disabled"
+          />
+          <DropDownList
+            id="displayItem"
+            options={shownOption('Desktop')}
+            value={SHOWN}
+            labelledBy="displayItemLabel"
+            onChange={ignoreChange}
+            disabled
+          />
         </div>
         <div className="appearance-field appearance-size">
-          <DialogLabel htmlFor="displayItemSize" label="Si&ze:" className="disabled" />
-          <Combo id="displayItemSize" value="" />
+          <DialogLabel
+            id="displayItemSizeLabel"
+            htmlFor="displayItemSize"
+            label="Si&ze:"
+            className="disabled"
+          />
+          <DropDownList
+            id="displayItemSize"
+            options={shownOption('')}
+            value={SHOWN}
+            labelledBy="displayItemSizeLabel"
+            onChange={ignoreChange}
+            disabled
+          />
         </div>
         <div className="appearance-field appearance-color">
           <DialogLabel htmlFor="displayItemColor" label="Co&lor:" className="disabled" />
@@ -285,12 +318,36 @@ function AppearancePage() {
       </div>
       <div className="appearance-row">
         <div className="appearance-field appearance-item">
-          <DialogLabel htmlFor="displayFont" label="&Font:" className="disabled" />
-          <Combo id="displayFont" value="" />
+          <DialogLabel
+            id="displayFontLabel"
+            htmlFor="displayFont"
+            label="&Font:"
+            className="disabled"
+          />
+          <DropDownList
+            id="displayFont"
+            options={shownOption('')}
+            value={SHOWN}
+            labelledBy="displayFontLabel"
+            onChange={ignoreChange}
+            disabled
+          />
         </div>
         <div className="appearance-field appearance-size">
-          <DialogLabel htmlFor="displayFontSize" label="Si&ze:" className="disabled" />
-          <Combo id="displayFontSize" value="" />
+          <DialogLabel
+            id="displayFontSizeLabel"
+            htmlFor="displayFontSize"
+            label="Si&ze:"
+            className="disabled"
+          />
+          <DropDownList
+            id="displayFontSize"
+            options={shownOption('')}
+            value={SHOWN}
+            labelledBy="displayFontSizeLabel"
+            onChange={ignoreChange}
+            disabled
+          />
         </div>
         <div className="appearance-field appearance-color">
           <DialogLabel htmlFor="displayFontColor" label="Colo&r:" className="disabled" />
@@ -391,8 +448,15 @@ function SettingsPage() {
         <span className="disabled-text">Default Monitor on Windoes Display Adapter</span>
       </div>
       <div className="settings-groups">
-        <GroupBox label="&Colors" className="settings-colors">
-          <Combo id="displayColors" value="High Color (16 bit)" />
+        <GroupBox label="&Colors" labelId="displayColorsLabel" className="settings-colors">
+          <DropDownList
+            id="displayColors"
+            options={shownOption('High Color (16 bit)')}
+            value={SHOWN}
+            labelledBy="displayColorsLabel"
+            onChange={ignoreChange}
+            disabled
+          />
           <div className="color-bar" aria-hidden={true} />
         </GroupBox>
         <GroupBox label="&Screen area" className="settings-area">
