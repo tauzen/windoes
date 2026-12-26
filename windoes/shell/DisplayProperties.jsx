@@ -357,7 +357,7 @@ function AppearancePage() {
         <div className="appearance-field appearance-color">
           <DialogLabel htmlFor="displayFontColor" label="Colo&r:" className="disabled" />
           <button type="button" id="displayFontColor" className="color-button" disabled>
-            <span className="color-swatch" />
+            <span className="color-swatch color-swatch-text" data-scheme={draft} />
             <span className="combo-drop" aria-hidden={true} />
           </button>
         </div>
