@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F123 · The pressed task button and the scrollbar track follow the Windows 98 rule for each scheme
