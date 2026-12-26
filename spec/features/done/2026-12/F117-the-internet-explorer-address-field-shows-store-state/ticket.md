@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F117 · The Internet Explorer address field shows store state

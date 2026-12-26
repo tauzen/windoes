@@ -37,7 +37,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers` (🟠 ACTIVE): Tests read scheme and tab lists from the page and share Display Properties helpers
-- `F117-the-internet-explorer-address-field-shows-store-state` (🟠 ACTIVE): The Internet Explorer address field shows store state
 
 ## NEXT
 
@@ -58,6 +57,7 @@ Then finding 10 (dead JS; after F117, both edit `ie-window.jsx` and the reducer)
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F117-the-internet-explorer-address-field-shows-store-state` (🟢 PROVEN): The Internet Explorer address field shows store state; landed 2026-12-26
 - `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home` (🟢 PROVEN): Embossed text, the vertical etched line and the sheet button row each have one home; landed 2026-12-26
 - `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now` (🟢 PROVEN): Docs and the fidelity capture cover what the shell has now; landed 2026-12-26
 - `F114-menu-items-share-one-style-rule` (🟢 PROVEN): Menu items share one style rule; landed 2026-12-26
@@ -67,6 +67,5 @@ Then finding 10 (dead JS; after F117, both edit `ie-window.jsx` and the reducer)
 - `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes` (🟢 PROVEN): The Appearance tab recolours the shell with Windows 98 schemes; landed 2026-12-26
 - `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern` (🟢 PROVEN): The Background tab sets the desktop wallpaper and pattern; landed 2026-12-26
 - `F108-desktop-properties-opens-the-windows-98-display-properties-sheet` (🟢 PROVEN): Desktop Properties opens the Windows 98 Display Properties sheet; landed 2026-12-26
-- `F107-the-explorer-status-bar-shows-the-location-icon` (🟢 PROVEN): The Explorer status bar shows the location icon; landed 2026-12-26
-- 2026-12: 85 landed. spec/features/done/2026-12/
+- 2026-12: 86 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
