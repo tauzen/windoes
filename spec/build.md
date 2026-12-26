@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F127-the-shell-s-windows-98-controls-are-styled-in-one-controls-sheet` (🟠 ACTIVE): The shell's Windows 98 controls are styled in one controls sheet
-
 ## NEXT
 
 From `spec/quality/2026-12-5.md`. Everything through #290 is merged. Now:
@@ -55,6 +53,7 @@ Then finding 5b (one drop list) and gap 32 (disabled, tooltip and menu text colo
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F127-the-shell-s-windows-98-controls-are-styled-in-one-controls-sheet` (🟢 PROVEN): The shell's Windows 98 controls are styled in one controls sheet; landed 2026-12-26
 - `F126-the-appearance-sample-reuses-the-title-bar-rule-and-one-sunken-well` (🟢 PROVEN): The Appearance sample reuses the title bar rule and one sunken well; landed 2026-12-26
 - `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme` (🟢 PROVEN): The Appearance tab's font colour swatch follows the chosen scheme; landed 2026-12-26
 - `F124-the-wallpaper-list-shows-an-icon-on-each-line` (🟢 PROVEN): The wallpaper list shows an icon on each line; landed 2026-12-26
@@ -64,6 +63,5 @@ Then finding 5b (one drop list) and gap 32 (disabled, tooltip and menu text colo
 - `F120-dead-and-restated-css-goes` (🟢 PROVEN): Dead and restated CSS goes; landed 2026-12-26
 - `F119-dead-javascript-goes` (🟢 PROVEN): Dead JavaScript goes; landed 2026-12-26
 - `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers` (🟢 PROVEN): Tests read scheme and tab lists from the page and share Display Properties helpers; landed 2026-12-26
-- `F117-the-internet-explorer-address-field-shows-store-state` (🟢 PROVEN): The Internet Explorer address field shows store state; landed 2026-12-26
-- 2026-12: 95 landed. spec/features/done/2026-12/
+- 2026-12: 96 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

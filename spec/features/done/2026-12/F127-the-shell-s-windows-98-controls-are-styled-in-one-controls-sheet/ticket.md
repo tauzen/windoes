@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F127 · The shell's Windows 98 controls are styled in one controls sheet
