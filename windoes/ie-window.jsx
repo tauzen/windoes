@@ -16,6 +16,7 @@ import { once } from './once.mjs';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { useMenuDismiss } from './shell/popup-menu.js';
 import AddressBar from './shell/AddressBar.jsx';
+import ToolbarButton from './shell/ToolbarButton.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 import { FAVORITES, HOME_PAGE, SEARCH_PAGE } from './favorites.js';
@@ -145,14 +146,19 @@ function IeAddressBar() {
     setSuggest({ ...suggest, index });
   }
 
-  // Enter opens the address in the field (the window's own key handler).
+  // Enter opens the address in the field and closes the AutoComplete list.
   function onKeyDown(event) {
+    if (event.key === 'Enter') {
+      closeSuggest();
+      navigate(event.currentTarget.value);
+      return;
+    }
     if (!suggest) return;
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
       moveSuggest(event.key === 'ArrowDown' ? 1 : -1);
-    } else if (event.key === 'Enter' || event.key === 'Escape') {
-      if (event.key === 'Escape') event.preventDefault();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
       closeSuggest();
     }
   }
@@ -168,6 +174,7 @@ function IeAddressBar() {
       dropId="addressDropBtn"
       listId="addressHistoryList"
       goId="goBtn"
+      onGo={() => navigate(inputRef.current.value)}
       entries={listEntries}
       onChoose={choose}
       comboRef={comboRef}
@@ -289,31 +296,35 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
         <div className="toolbar-band">
           <div className="toolbar">
             <div className="toolbar-grip"></div>
-            <button className="tb-btn" id="backBtn">
-              <span className="tb-icon tb-icon-back"></span>Back
-            </button>
-            <button className="tb-btn" id="forwardBtn">
-              <span className="tb-icon tb-icon-forward"></span>Forward
-            </button>
-            <button className="tb-btn" id="stopBtn">
-              <span className="tb-icon tb-icon-stop"></span>Stop
-            </button>
-            <button className="tb-btn" id="refreshBtn">
-              <span className="tb-icon tb-icon-refresh"></span>Refresh
-            </button>
-            <button className="tb-btn" id="homeBtn">
-              <span className="tb-icon tb-icon-home"></span>Home
-            </button>
+            <ToolbarButton id="backBtn" icon="back" label="Back" onClick={onBackClick} />
+            <ToolbarButton
+              id="forwardBtn"
+              icon="forward"
+              label="Forward"
+              onClick={onForwardClick}
+            />
+            <ToolbarButton id="stopBtn" icon="stop" label="Stop" onClick={onStopClick} />
+            <ToolbarButton
+              id="refreshBtn"
+              icon="refresh"
+              label="Refresh"
+              onClick={onRefreshClick}
+            />
+            <ToolbarButton id="homeBtn" icon="home" label="Home" onClick={onHomeClick} />
             <div className="tb-sep"></div>
-            <button className="tb-btn" id="searchBtn">
-              <span className="tb-icon tb-icon-search"></span>Search
-            </button>
-            <button className="tb-btn" id="favoritesBtn">
-              <span className="tb-icon tb-icon-favorites"></span>Favorites
-            </button>
-            <button className="tb-btn" id="historyBtn">
-              <span className="tb-icon tb-icon-history"></span>History
-            </button>
+            <ToolbarButton id="searchBtn" icon="search" label="Search" onClick={onSearchClick} />
+            <ToolbarButton
+              id="favoritesBtn"
+              icon="favorites"
+              label="Favorites"
+              onClick={onFavoritesClick}
+            />
+            <ToolbarButton
+              id="historyBtn"
+              icon="history"
+              label="History"
+              onClick={onHistoryClick}
+            />
           </div>
           <IeBrandBox />
         </div>
@@ -626,14 +637,6 @@ function openInternetExplorer() {
   }
 }
 
-function onGoClick() {
-  navigate(addressInput.value);
-}
-
-function onAddressKeyDown(e) {
-  if (e.key === 'Enter') navigate(addressInput.value);
-}
-
 function onHomeClick() {
   navigate(HOME_PAGE);
 }
@@ -715,27 +718,7 @@ function onFrameLoad() {
   WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
-const goBtn = ieConfig.el.querySelector('#goBtn');
-const homeBtn = ieConfig.el.querySelector('#homeBtn');
-const refreshBtn = ieConfig.el.querySelector('#refreshBtn');
-const stopBtn = ieConfig.el.querySelector('#stopBtn');
-const searchBtn = ieConfig.el.querySelector('#searchBtn');
-const favoritesBtn = ieConfig.el.querySelector('#favoritesBtn');
-const historyBtn = ieConfig.el.querySelector('#historyBtn');
-const backBtn = ieConfig.el.querySelector('#backBtn');
-const forwardBtn = ieConfig.el.querySelector('#forwardBtn');
-
 function setupIEWindowListeners() {
-  goBtn.addEventListener('click', onGoClick);
-  addressInput.addEventListener('keydown', onAddressKeyDown);
-  homeBtn.addEventListener('click', onHomeClick);
-  refreshBtn.addEventListener('click', onRefreshClick);
-  stopBtn.addEventListener('click', onStopClick);
-  searchBtn.addEventListener('click', onSearchClick);
-  favoritesBtn.addEventListener('click', onFavoritesClick);
-  historyBtn.addEventListener('click', onHistoryClick);
-  backBtn.addEventListener('click', onBackClick);
-  forwardBtn.addEventListener('click', onForwardClick);
   frame.addEventListener('load', onFrameLoad);
   const refusals = watchFramingRefusals();
 
@@ -746,16 +729,6 @@ function setupIEWindowListeners() {
 }
 
 function cleanupIEWindowListeners() {
-  goBtn.removeEventListener('click', onGoClick);
-  addressInput.removeEventListener('keydown', onAddressKeyDown);
-  homeBtn.removeEventListener('click', onHomeClick);
-  refreshBtn.removeEventListener('click', onRefreshClick);
-  stopBtn.removeEventListener('click', onStopClick);
-  searchBtn.removeEventListener('click', onSearchClick);
-  favoritesBtn.removeEventListener('click', onFavoritesClick);
-  historyBtn.removeEventListener('click', onHistoryClick);
-  backBtn.removeEventListener('click', onBackClick);
-  forwardBtn.removeEventListener('click', onForwardClick);
   frame.removeEventListener('load', onFrameLoad);
   WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }

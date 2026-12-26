@@ -53,6 +53,7 @@ function AddressHistoryList({ id, open, entries, onClose, onChoose, getAnchors }
  * @param {(value: unknown) => void} props.onChoose - Opens a chosen place.
  * @param {object} props.fieldProps - Props of the address field.
  * @param {string} [props.goId] - Id of a Go button after the combo; none without it.
+ * @param {() => void} [props.onGo] - Called when Go is clicked.
  * @param {boolean} [props.expanded] - Another list of the field is open.
  * @param {(event: Event, closeList: () => void) => void} [props.onInput]
  * @param {(event: KeyboardEvent) => void} [props.onKeyDown] - Keys other than the list keys.
@@ -69,6 +70,7 @@ export default function AddressBar({
   onChoose,
   fieldProps,
   goId,
+  onGo,
   expanded = false,
   onInput,
   onKeyDown,
@@ -146,7 +148,7 @@ export default function AddressBar({
         {children}
       </div>
       {goId && (
-        <button className="go-btn" id={goId}>
+        <button className="go-btn" id={goId} onClick={onGo}>
           <span className="ie-go-arrow" aria-hidden="true"></span>Go
         </button>
       )}

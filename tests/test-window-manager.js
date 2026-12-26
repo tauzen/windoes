@@ -1306,36 +1306,32 @@ async function runTests() {
     await page.evaluate(() => WindoesApp.WindowManager.close('ie'));
     await page.waitForTimeout(100);
 
-    const closedListenerState = await page.evaluate(() => ({
-      goClick: window.__activeListenerCount('goBtn', 'click'),
-      addressKeydown: window.__activeListenerCount('addressInput', 'keydown'),
-    }));
+    // The frame keeps other load listeners of its own; the window's lifecycle
+    // adds exactly one on open and removes it on close.
+    const loadListeners = () =>
+      page.evaluate(() => window.__activeListenerCount('browserFrame', 'load'));
+    const closedLoadListeners = await loadListeners();
+
+    await page.evaluate(() => WindoesApp.open.internetExplorer());
+    await page.waitForTimeout(100);
+    const reopenedLoadListeners = await loadListeners();
 
     assert(
-      closedListenerState.goClick === 0,
-      `IE Go button click listener is removed after close (got ${closedListenerState.goClick})`
+      reopenedLoadListeners === closedLoadListeners + 1,
+      `IE frame load listener is restored once after reopen (got ${closedLoadListeners} -> ${reopenedLoadListeners})`
     );
+
+    await page.evaluate(() => WindoesApp.WindowManager.close('ie'));
+    await page.waitForTimeout(100);
+    const reclosedLoadListeners = await loadListeners();
+
     assert(
-      closedListenerState.addressKeydown === 0,
-      `IE address keydown listener is removed after close (got ${closedListenerState.addressKeydown})`
+      reclosedLoadListeners === closedLoadListeners,
+      `IE frame load listener is removed after close (got ${reclosedLoadListeners}, want ${closedLoadListeners})`
     );
 
     await page.evaluate(() => WindoesApp.open.internetExplorer());
     await page.waitForTimeout(100);
-
-    const reopenedListenerState = await page.evaluate(() => ({
-      goClick: window.__activeListenerCount('goBtn', 'click'),
-      addressKeydown: window.__activeListenerCount('addressInput', 'keydown'),
-    }));
-
-    assert(
-      reopenedListenerState.goClick === 1,
-      `IE Go button click listener is restored once after reopen (got ${reopenedListenerState.goClick})`
-    );
-    assert(
-      reopenedListenerState.addressKeydown === 1,
-      `IE address keydown listener is restored once after reopen (got ${reopenedListenerState.addressKeydown})`
-    );
 
     // ── Test 31: Sizes read from CSS on the touch layout ────────────────────
     console.log('\nTest 31: Touch layout keeps dragged title bars clear; apps open at size');
