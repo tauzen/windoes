@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-25
+landed: 2026-12-26
 ---
 
 # F108 · Desktop Properties opens the Windows 98 Display Properties sheet
