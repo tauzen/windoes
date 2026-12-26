@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F118 · Tests read scheme and tab lists from the page and share Display Properties helpers
