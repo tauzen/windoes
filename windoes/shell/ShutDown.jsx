@@ -3,6 +3,7 @@ import WindoesApp from '../app-state.js';
 import { appById } from '../apps.js';
 import AccessLabel from './AccessLabel.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
+import RadioButton from './RadioButton.jsx';
 
 // The Shut Down dialog's radio options, in 98 order.
 const SHUTDOWN_OPTIONS = [
@@ -79,8 +80,7 @@ export default function ShutDown() {
           <div className="shutdown-options">
             {SHUTDOWN_OPTIONS.map(({ value, label }) => (
               <DialogLabel key={value} label={label}>
-                <input
-                  type="radio"
+                <RadioButton
                   name="shutdownOption"
                   value={value}
                   checked={shutdownOption === value}

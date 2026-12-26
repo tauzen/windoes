@@ -499,21 +499,37 @@ test('DESKTOP_BACKGROUND_RESTORE keeps known wallpapers, displays and patterns o
   assert.deepEqual(restore('junk'), { wallpaper: null, display: 'center', pattern: null });
 });
 
-test('The Background tab draft reaches the desktop only on apply; a reopened sheet drops it', async () => {
+test('DESKTOP_SCHEME_RESTORE keeps known colour schemes only', async () => {
+  const { reduce } = await loadReducerModule();
+  const restore = async (scheme) =>
+    reduce(await freshState(), { type: 'DESKTOP_SCHEME_RESTORE', scheme }).desktop.scheme;
+  assert.equal(await restore('rainy-day'), 'rainy-day');
+  assert.equal(await restore('teal'), 'standard');
+  assert.equal(await restore(null), 'standard');
+});
+
+test('Display Properties drafts reach the shell only on apply; a reopened sheet drops them', async () => {
   const { reduce } = await loadReducerModule();
   let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
   state = reduce(state, { type: 'DISPLAY_BACKGROUND_CHOOSE', change: { wallpaper: 'lattice' } });
+  state = reduce(state, { type: 'DISPLAY_SCHEME_CHOOSE', scheme: 'spruce' });
   assert.equal(state.dialogs.backgroundDraft.wallpaper, 'lattice');
+  assert.equal(state.dialogs.schemeDraft, 'spruce');
   assert.equal(state.desktop.background.wallpaper, null, 'Choosing leaves the desktop');
+  assert.equal(state.desktop.scheme, 'standard', 'Choosing leaves the scheme');
 
-  state = reduce(state, { type: 'DISPLAY_BACKGROUND_APPLY' });
+  state = reduce(state, { type: 'DISPLAY_PROPERTIES_APPLY' });
   assert.equal(state.desktop.background.wallpaper, 'lattice');
+  assert.equal(state.desktop.scheme, 'spruce');
 
   state = reduce(state, { type: 'DISPLAY_BACKGROUND_CHOOSE', change: { display: 'stretch' } });
+  state = reduce(state, { type: 'DISPLAY_SCHEME_CHOOSE', scheme: 'lilac' });
   state = reduce(state, { type: 'DISPLAY_PROPERTIES_CLOSE' });
   state = reduce(state, { type: 'DISPLAY_PROPERTIES_OPEN' });
   assert.equal(state.desktop.background.display, 'center', 'Cancel leaves the desktop');
+  assert.equal(state.desktop.scheme, 'spruce', 'Cancel leaves the scheme');
   assert.deepEqual(state.dialogs.backgroundDraft, state.desktop.background);
+  assert.equal(state.dialogs.schemeDraft, 'spruce');
 });
 
 test('The Pattern dialog changes the draft pattern on OK only', async () => {

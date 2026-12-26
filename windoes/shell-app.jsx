@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { RenderRegistryPortals } from './react-view.js';
 import BootScreens from './shell/BootScreens.jsx';
+import ColourScheme from './shell/ColourScheme.jsx';
 import Desktop from './shell/Desktop.jsx';
 import Taskbar from './shell/Taskbar.jsx';
 import StartMenu from './shell/StartMenu.jsx';
@@ -22,6 +23,7 @@ export default function ShellApp() {
 
   return (
     <>
+      <ColourScheme />
       <BootScreens />
       <Desktop onOpenMenu={setDesktopMenuAt} />
       <Taskbar startButtonRef={startButtonRef} />

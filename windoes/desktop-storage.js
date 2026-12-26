@@ -1,7 +1,8 @@
-// Desktop icon positions and the desktop background survive a reload. This
-// module loads each saved value into the `desktop` store slice once at start
-// and saves it whenever it changes, so every action that moves icons or
-// applies a background is saved without its own wiring.
+// Desktop icon positions, the desktop background and the colour scheme
+// survive a reload. This module loads each saved value into the `desktop`
+// store slice once at start and saves it whenever it changes, so every action
+// that moves icons or applies a background or scheme is saved without its own
+// wiring.
 import WindoesApp from './app-state.js';
 
 /**
@@ -32,7 +33,7 @@ function keep(storageKey, restoreAction, select) {
   });
 }
 
-/** Restore the saved desktop, then save each later change. Call once. */
+/** Restore the saved desktop and colour scheme, then save each later change. Call once. */
 export function keepDesktop() {
   keep(
     'windoes.desktopIconPositions',
@@ -43,5 +44,10 @@ export function keepDesktop() {
     'windoes.desktopBackground',
     (background) => ({ type: 'DESKTOP_BACKGROUND_RESTORE', background }),
     (state) => state.desktop.background
+  );
+  keep(
+    'windoes.colourScheme',
+    (scheme) => ({ type: 'DESKTOP_SCHEME_RESTORE', scheme }),
+    (state) => state.desktop.scheme
   );
 }

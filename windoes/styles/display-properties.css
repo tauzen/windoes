@@ -25,8 +25,9 @@
   padding: 8px 10px;
 }
 /* The label of a disabled control draws greyed and embossed, as in 98. Only
-   the Background page has working controls so far. */
-.display-page:not(.background-page) label,
+   the Background and Appearance pages have working controls so far; their
+   disabled labels carry `disabled`. */
+.display-page:not(.background-page, .appearance-page) label,
 .display-page label.disabled {
   color: var(--button-shadow);
   text-shadow: 1px 1px 0 var(--button-hilight);
