@@ -125,6 +125,22 @@ async function fills(page) {
   return { taskButton, track };
 }
 
+// The flat thumb and track colours the Firefox scrollbar rule draws, resolved
+// on the page in the applied scheme.
+async function firefoxScrollbar(page) {
+  return page.evaluate(() => {
+    const probe = document.createElement('div');
+    document.body.append(probe);
+    const read = (name) => {
+      probe.style.color = `var(${name})`;
+      return getComputedStyle(probe).color;
+    };
+    const colours = { thumb: read('--scrollbar-thumb'), track: read('--scrollbar-track') };
+    probe.remove();
+    return colours;
+  });
+}
+
 function expectFills(name) {
   const kind = SOLID_FILL.has(name) ? 'solid' : 'checkerboard';
   return { taskButton: kind, track: kind };
@@ -211,6 +227,12 @@ async function run() {
         await fills(page),
         expectFills(name),
         `${name}: the pressed task button and the scrollbar track follow the 98 rule`
+      );
+      const firefox = await firefoxScrollbar(page);
+      assert.notEqual(
+        firefox.thumb,
+        firefox.track,
+        `${name}: Firefox's flat scrollbar thumb stands out from its track`
       );
       assert.equal(
         await notepadSelection(page),
