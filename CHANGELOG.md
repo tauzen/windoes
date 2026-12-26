@@ -10,17 +10,30 @@ All notable changes to this project are documented in this file.
   sheet instead of a message box, with the Background, Screen Saver,
   Appearance, Effects, Web and Settings tabs; a click, Left and Right on the
   tab strip, or Ctrl+Tab switches tabs. The Background tab sets a wallpaper
-  drawn for Windoes (Confetti, Green Hills, Lattice, Night Sky or Pebbles),
-  centred, tiled or stretched, or a pattern (Chevrons, Diagonals, Dots, Grid or
-  Hearts) over the desktop colour. The Appearance tab sets a colour scheme
-  (Windows Standard, Desert, High Contrast Black, Lilac, Rainy Day or Spruce)
-  for the desktop, windows, captions, menus, dialogs and the taskbar. The
-  monitor preview and the scheme sample follow the selection, Apply and OK put
-  it on the shell, Cancel drops it, and the choice stays after a reload.
-  Desktop icon labels keep a box of the desktop colour, so they stay readable
-  over a wallpaper.
+  drawn for Windoes (Confetti, Green Hills, Lattice, Night Sky or Pebbles,
+  each listed with a picture icon), centred, tiled or stretched, or a pattern
+  (Chevrons, Diagonals, Dots, Grid or Hearts) over the desktop colour. The
+  Appearance tab sets a colour scheme (Windows Standard, Desert, High Contrast
+  Black, Lilac, Rainy Day or Spruce) for the desktop, windows, captions, menus,
+  dialogs and the taskbar. The monitor preview, the scheme sample and its
+  colour swatches follow the selection, Apply and OK put it on the shell,
+  Cancel drops it, and the choice stays after a reload. Desktop icon labels
+  keep a box of the desktop colour, so they stay readable over a wallpaper;
+  item labels in folder windows do not (#272).
+- Every colour scheme reaches the shell's text fields, the Go button and
+  selected text, so they stay readable in High Contrast Black, and a disabled
+  drop-down shows a greyed arrow. In High Contrast Black, Rainy Day and Spruce
+  the pressed taskbar button and scroll bar tracks are a solid colour, as in
+  Windows 98, so the pressed button's label is easy to read.
 - Every dialog fits a screen smaller than itself: its title bar and buttons
-  stay in view and the content between them scrolls.
+  stay in view and the content between them scrolls. Escape closes every
+  dialog, as Cancel does, including the message box, Shut Down and Log Off.
+- Double-clicking a window's title bar maximises it, and a second double-click
+  restores it; before, a real double-click did nothing.
+- Internet Explorer's Refresh button reloads the page shown, as Internet
+  Explorer 5 does, and ignores an address typed but not yet opened.
+- The Recycle Bin shows a deleted image with the picture icon, as Explorer
+  does.
 - My Computer and Explorer have the Windows 98 drop-down address field of
   Internet Explorer: its drop button, F4 or Alt+Down lists the folders the
   window has visited, newest first, and choosing one opens it. Run, Internet
