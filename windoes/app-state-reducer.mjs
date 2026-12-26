@@ -99,6 +99,7 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  * @property {string[]} historyStack
  * @property {number} historyIndex
  * @property {string} title
+ * @property {string} address - The text in the address field: the page shown, or what the user typed since.
  * @property {string} status
  * @property {boolean} loading - A page is loading: from BROWSER_SET_PAGE until BROWSER_LOAD_END (loaded or stopped).
  */
@@ -220,7 +221,8 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   | { type: 'BROWSER_BACK' }
  *   | { type: 'BROWSER_FORWARD' }
  *   | { type: 'BROWSER_HISTORY_RESET' }
- *   | { type: 'BROWSER_SET_PAGE', title: string, status: string }
+ *   | { type: 'BROWSER_SET_PAGE', url: string, title: string, status: string }
+ *   | { type: 'BROWSER_SET_ADDRESS', address: string }
  *   | { type: 'BROWSER_SET_STATUS', status: string }
  *   | { type: 'BROWSER_LOAD_END', status: string }
  *   | { type: 'APP_SET_PAGE', appId: string, title: string, status: string }
@@ -285,6 +287,7 @@ export const initialState = {
   browser: {
     historyStack: [],
     historyIndex: -1,
+    address: 'about:blank',
     title: 'about:blank - Windoes Internet Explorer',
     status: 'Done',
     loading: false,
@@ -911,10 +914,14 @@ export function reduce(current, action) {
       return withBrowser(current, { historyStack: [], historyIndex: -1 });
     case 'BROWSER_SET_PAGE':
       return withBrowser(current, {
+        address: action.url,
         title: action.title,
         status: action.status,
         loading: true,
       });
+    case 'BROWSER_SET_ADDRESS':
+      if (current.browser.address === action.address) return current;
+      return withBrowser(current, { address: action.address });
     case 'BROWSER_SET_STATUS':
       if (current.browser.status === action.status) return current;
       return withBrowser(current, { status: action.status });

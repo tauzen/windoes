@@ -106,10 +106,10 @@ function AddressSuggestList({ open, onChoose, listRef }) {
 // AutoComplete list of the visited pages that start with the typed text.
 function IeAddressBar() {
   const historyStack = WindoesApp.state.use((s) => s.browser.historyStack);
+  const address = WindoesApp.state.use((s) => s.browser.address);
   const entries = useMemo(() => addressHistoryEntries(historyStack), [historyStack]);
   const listEntries = useMemo(() => entries.map((url) => ({ value: url, label: url })), [entries]);
   const comboRef = useRef(null);
-  const inputRef = useRef(null);
   const suggestRef = useRef(null);
   // The AutoComplete list: the typed text, its matches, the highlighted row
   // (-1 for none) and the place under the combo.
@@ -142,7 +142,7 @@ function IeAddressBar() {
   function moveSuggest(step) {
     const count = suggest.matches.length;
     const index = ((suggest.index + 1 + step + count + 1) % (count + 1)) - 1;
-    inputRef.current.value = index < 0 ? suggest.typed : suggest.matches[index];
+    setAddress(index < 0 ? suggest.typed : suggest.matches[index]);
     setSuggest({ ...suggest, index });
   }
 
@@ -150,7 +150,7 @@ function IeAddressBar() {
   function onKeyDown(event) {
     if (event.key === 'Enter') {
       closeSuggest();
-      navigate(event.currentTarget.value);
+      navigate(address);
       return;
     }
     if (!suggest) return;
@@ -174,7 +174,7 @@ function IeAddressBar() {
       dropId="addressDropBtn"
       listId="addressHistoryList"
       goId="goBtn"
-      onGo={() => navigate(inputRef.current.value)}
+      onGo={() => navigate(address)}
       entries={listEntries}
       onChoose={choose}
       comboRef={comboRef}
@@ -183,8 +183,8 @@ function IeAddressBar() {
       onKeyDown={onKeyDown}
       onListOpen={closeSuggest}
       fieldProps={{
-        ref: inputRef,
-        defaultValue: 'about:blank',
+        value: address,
+        onChange: (event) => setAddress(event.target.value),
         'aria-autocomplete': 'list',
         'aria-controls': suggest ? 'addressSuggestList' : undefined,
         'aria-activedescendant':
@@ -358,7 +358,6 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
 
 // Get references to elements within the generated window
 const frame = ieConfig.el.querySelector('#browserFrame');
-const addressInput = ieConfig.el.querySelector('#addressInput');
 
 // Local VFS documents render via `srcdoc`, which would otherwise inherit the
 // shell's origin, so they get an opaque origin (no allow-same-origin) to keep
@@ -541,11 +540,19 @@ function formatBrowserTitle(url) {
   return url + ' - Windoes Internet Explorer';
 }
 
+function setAddress(address) {
+  WindoesApp.state.dispatch({ type: 'BROWSER_SET_ADDRESS', address });
+}
+
 function setBrowserPage(finalUrl, pushHistory) {
-  addressInput.value = finalUrl;
   const title = formatBrowserTitle(finalUrl);
 
-  WindoesApp.state.dispatch({ type: 'BROWSER_SET_PAGE', title, status: 'Opening page...' });
+  WindoesApp.state.dispatch({
+    type: 'BROWSER_SET_PAGE',
+    url: finalUrl,
+    title,
+    status: 'Opening page...',
+  });
 
   if (pushHistory) {
     WindoesApp.state.dispatch({ type: 'BROWSER_NAVIGATE', url: finalUrl });
@@ -641,11 +648,12 @@ function onHomeClick() {
   navigate(HOME_PAGE);
 }
 
-// Refresh reloads through `navigate`, so the typed URL gets the same
-// normalization and sandbox rule as Go; setting `frame.src` directly would keep
-// the previous page's sandbox flags.
+// Refresh reloads the page shown, the current history entry, through
+// `navigate`, so it gets the same sandbox rule as Go; setting `frame.src`
+// directly would keep the previous page's sandbox flags.
 function onRefreshClick() {
-  const url = addressInput.value;
+  const { historyStack, historyIndex } = getHistory();
+  const url = historyStack[historyIndex];
   if (!url || url === 'about:blank') return;
   navigate(url, false);
   WindoesApp.state.dispatch({ type: 'BROWSER_SET_STATUS', status: 'Refreshing...' });

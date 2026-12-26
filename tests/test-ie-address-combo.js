@@ -145,6 +145,41 @@ async function runTests() {
       dropBox.width === 16 && dropBox.height === 16,
       `the drop button is 16x16 (${dropBox.width}x${dropBox.height})`
     );
+
+    console.log(
+      '\nTest 8: the field shows the page after Enter, AutoComplete, Back, Forward and Refresh'
+    );
+    const fieldValue = () => page.$eval('#addressInput', (el) => el.value);
+    await page.fill('#addressInput', PAGES[1].address);
+    await page.press('#addressInput', 'Enter');
+    assert(await pageLoads(2), 'Enter loads the typed address');
+    assert((await fieldValue()) === PAGES[1].address, 'after Enter the field shows the page');
+
+    await page.fill('#addressInput', '');
+    await page.type('#addressInput', 'C:\\My Documents\\combo-f');
+    await page.waitForSelector('#addressSuggestList');
+    await page.click('#addressSuggestList .address-item');
+    assert(await pageLoads(1), 'choosing the AutoComplete entry loads it');
+    assert(
+      (await fieldValue()) === PAGES[0].address,
+      'after an AutoComplete choice the field shows the page'
+    );
+
+    await page.click('#backBtn');
+    assert(await pageLoads(2), 'Back loads the page before');
+    assert((await fieldValue()) === PAGES[1].address, 'after Back the field shows the page');
+
+    await page.click('#forwardBtn');
+    assert(await pageLoads(1), 'Forward loads the page after');
+    assert((await fieldValue()) === PAGES[0].address, 'after Forward the field shows the page');
+
+    await page.fill('#addressInput', 'typed but not opened');
+    await page.click('#refreshBtn');
+    assert(await pageLoads(1), 'Refresh reloads the page shown');
+    assert(
+      (await fieldValue()) === PAGES[0].address,
+      `Refresh reloads the page shown, not the typed text (field: ${await fieldValue()})`
+    );
   } finally {
     await browser.close();
     server.close();
