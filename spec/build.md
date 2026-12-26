@@ -35,8 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes` (🟠 ACTIVE): The Appearance tab recolours the shell with Windows 98 schemes
-
 ## NEXT
 
 Display Properties, as the owner chose (2026-12-25): the sheet, a working Background tab and working Appearance schemes. In order, each after the one before merges:
@@ -55,6 +53,7 @@ After those, a fresh quality pass.
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios` (🟢 PROVEN): CI survives a busy GitHub file server when it fetches the VirtualBoks BIOS; landed 2026-12-26
+- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes` (🟢 PROVEN): The Appearance tab recolours the shell with Windows 98 schemes; landed 2026-12-26
 - `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern` (🟢 PROVEN): The Background tab sets the desktop wallpaper and pattern; landed 2026-12-26
 - `F108-desktop-properties-opens-the-windows-98-display-properties-sheet` (🟢 PROVEN): Desktop Properties opens the Windows 98 Display Properties sheet; landed 2026-12-26
 - `F107-the-explorer-status-bar-shows-the-location-icon` (🟢 PROVEN): The Explorer status bar shows the location icon; landed 2026-12-26
@@ -63,6 +62,5 @@ After those, a fresh quality pass.
 - `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip` (🟢 PROVEN): Quick Launch, task, caption and dialog buttons show the Windows 98 tooltip; landed 2026-12-25
 - `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟢 PROVEN): Run, Internet Explorer and Explorer share one Windows 98 combo; landed 2026-12-25
 - `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet` (🟢 PROVEN): Every Internet Explorer and Explorer band has the Windows 98 grip, and shared chrome lives in one sheet; landed 2026-12-24
-- `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon` (🟢 PROVEN): Task labels have one truncation rule, and the Recycle Bin window shows its full icon; landed 2026-12-24
-- 2026-12: 79 landed. spec/features/done/2026-12/
+- 2026-12: 80 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

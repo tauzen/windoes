@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-25
+landed: 2026-12-26
 ---
 
 # F110 · The Appearance tab recolours the shell with Windows 98 schemes
