@@ -235,6 +235,12 @@ body {
   font-size: 11px;
 }
 
+/* Selected text draws in Selected Items, as 98 does in every scheme. */
+::selection {
+  background: var(--highlight);
+  color: var(--highlight-text);
+}
+
 /* Native shell scrollbars; embedded applications have their own documents. */
 @supports (-moz-appearance: none) {
   * {

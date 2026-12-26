@@ -371,6 +371,7 @@ body:has(.dialog-overlay.active) .titlebar,
   border: 0;
   padding: 0 2px;
   font: inherit;
+  color: var(--window-text);
   background: transparent;
   outline: none;
 }
@@ -384,16 +385,32 @@ body:has(.dialog-overlay.active) .titlebar,
   background: var(--button-face);
   box-shadow: var(--edge-raised);
 }
+.combo-drop::before,
 .combo-drop::after {
-  content: '';
   position: absolute;
   left: calc(50% - 4px);
   top: calc(50% - 2px);
   width: 7px;
   height: 4px;
-  background: var(--button-text);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E")
     no-repeat;
+}
+.combo-drop::after {
+  content: '';
+  background: var(--button-text);
+}
+/* Disabled, the triangle embosses as the disabled toolbar arrow does: shadow
+   over a highlight one pixel down and right. A disabled colour button's drop
+   arrow greys the same way. */
+.combo-drop:disabled::before,
+:disabled > .combo-drop::before {
+  content: '';
+  transform: translate(1px, 1px);
+  background: var(--button-hilight);
+}
+.combo-drop:disabled::after,
+:disabled > .combo-drop::after {
+  background: var(--button-shadow);
 }
 .combo-drop:active,
 .combo-drop[aria-expanded='true'] {

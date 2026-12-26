@@ -8,6 +8,7 @@
   height: 20px;
   min-width: 36px;
   font: inherit;
+  color: var(--button-text);
   cursor: default;
   padding: 1px 7px;
 }
