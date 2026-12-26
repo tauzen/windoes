@@ -36,15 +36,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme` (🟠 ACTIVE): The Appearance tab's font colour swatch follows the chosen scheme
 - `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme` (🟠 ACTIVE): The pressed task button and the scrollbar track follow the Windows 98 rule for each scheme
 
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Waves A and B and findings 5a, 10 and 11 are merged (#273 to #284), plus the title-bar double-click fix (#283). Now, on disjoint files:
+From `spec/quality/2026-12-5.md`. Everything through #286 is merged. Now:
 
 - `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme`: gap 31; in review (#287) after a Firefox track fix.
+- `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme`: gap 33; `DisplayProperties.jsx`, `display-properties.css`, a new test.
 
-Then finding 6 (after F123, both edit `test-colour-schemes.js`), finding 4 (controls sheet), finding 5b, gaps 32, 33 and 36, and a changelog PR.
+After #287 merges: finding 4 (one controls sheet; moves the tooltip out of `taskbar.css`). After F125 and #287: finding 6 (Appearance sample reuses the title bar rule; edits `display-properties.css` and `test-colour-schemes.js`). Then finding 5b and gap 32, which need the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last. Then a changelog PR.
 
 ## PARKED
 
