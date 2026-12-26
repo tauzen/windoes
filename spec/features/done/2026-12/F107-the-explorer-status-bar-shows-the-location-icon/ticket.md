@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-24
+landed: 2026-12-26
 ---
 
 # F107 · The Explorer status bar shows the location icon
