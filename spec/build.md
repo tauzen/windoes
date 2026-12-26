@@ -35,6 +35,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios` (🟠 ACTIVE): CI survives a busy GitHub file server when it fetches the VirtualBoks BIOS
 - `F108-desktop-properties-opens-the-windows-98-display-properties-sheet` (🟠 ACTIVE): Desktop Properties opens the Windows 98 Display Properties sheet
 
 ## NEXT
@@ -44,6 +45,8 @@ Display Properties, as the owner chose (2026-12-25): the sheet, a working Backgr
 - `F108-desktop-properties-opens-the-windows-98-display-properties-sheet`: tab control, sheet, monitor art; running.
 - `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern`: our own wallpapers and patterns; art needs owner approval.
 - `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes`: schemes through the palette variables.
+
+Beside them: `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios`, retry and cache for the CI firmware download; `scripts/fetch-vm-assets.mjs` and `.github/workflows/test.yml` only.
 
 After those, a fresh quality pass.
 
