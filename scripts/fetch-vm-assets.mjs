@@ -17,7 +17,7 @@
  */
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -89,9 +89,63 @@ async function copyEmulatorCore() {
   }
 }
 
-async function downloadFirmware() {
-  for (const file of BIOS_FILES) {
-    const target = path.join(VENDOR_DIR, file.name);
+// A busy file server answers 5xx or drops the connection; both pass in seconds.
+// Wait 1 s, 2 s, then 4 s between tries. A 4xx answer will not change on retry.
+const RETRY_DELAYS_MS = [1000, 2000, 4000];
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Fetches `url`, retrying a network error or a 5xx answer after each delay in
+ * `delays`. Any other failed answer, or the last retryable one, throws.
+ *
+ * @param {string} url
+ * @param {{ fetch: typeof fetch, sleep: (ms: number) => Promise<void>, delays: number[] }} options
+ * @returns {Promise<Response>}
+ */
+async function fetchWithRetry(url, { fetch: fetchImpl, sleep, delays }) {
+  for (let attempt = 0; ; attempt += 1) {
+    let failure;
+    try {
+      const response = await fetchImpl(url);
+      if (response.ok) return response;
+      const error = new Error(`${url} responded ${response.status} ${response.statusText}`);
+      if (response.status < 500) throw Object.assign(error, { final: true });
+      failure = error;
+    } catch (error) {
+      if (error instanceof Error && 'final' in error) throw error;
+      failure = error;
+    }
+    if (attempt >= delays.length) throw failure;
+    const reason = failure instanceof Error ? failure.message : String(failure);
+    console.warn(`  firmware ${url} failed (${reason}); retrying in ${delays[attempt] / 1000} s`);
+    await sleep(delays[attempt]);
+  }
+}
+
+/**
+ * Stages each pinned firmware file into `vendorDir`, skipping files already
+ * staged with the pinned checksum. The options exist so tests can stub the network.
+ *
+ * @param {{
+ *   vendorDir?: string,
+ *   files?: { name: string, sha256: string }[],
+ *   fetch?: typeof fetch,
+ *   sleep?: (ms: number) => Promise<void>,
+ *   delays?: number[],
+ * }} [options]
+ */
+export async function downloadFirmware({
+  vendorDir = VENDOR_DIR,
+  files = BIOS_FILES,
+  fetch: fetchImpl = fetch,
+  sleep = wait,
+  delays = RETRY_DELAYS_MS,
+} = {}) {
+  for (const file of files) {
+    const target = path.join(vendorDir, file.name);
 
     // Already staged and intact: skip the network entirely so repeat installs
     // and offline rebuilds stay fast.
@@ -106,10 +160,7 @@ async function downloadFirmware() {
     }
 
     const url = `${BIOS_BASE_URL}/${file.name}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`${url} responded ${response.status} ${response.statusText}`);
-    }
+    const response = await fetchWithRetry(url, { fetch: fetchImpl, sleep, delays });
 
     const contents = Buffer.from(await response.arrayBuffer());
     const digest = sha256(contents);
@@ -135,15 +186,18 @@ async function main() {
   console.log('VirtualBoks assets ready.');
 }
 
-main().catch((error) => {
-  const message = error?.message || String(error);
-  if (strict) {
-    console.error(`\nFailed to stage VirtualBoks assets: ${message}`);
-    process.exit(1);
-  }
-  console.warn(
-    `\nSkipping VirtualBoks emulator assets: ${message}\n` +
-      'The desktop still builds and runs; VirtualBoks will explain how to retry\n' +
-      '(`npm run assets:vm`) instead of booting.\n'
-  );
-});
+// Run only as a script, so tests can import `downloadFirmware`.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    const message = error?.message || String(error);
+    if (strict) {
+      console.error(`\nFailed to stage VirtualBoks assets: ${message}`);
+      process.exit(1);
+    }
+    console.warn(
+      `\nSkipping VirtualBoks emulator assets: ${message}\n` +
+        'The desktop still builds and runs; VirtualBoks will explain how to retry\n' +
+        '(`npm run assets:vm`) instead of booting.\n'
+    );
+  });
+}

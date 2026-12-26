@@ -17,6 +17,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # The BIOS comes from raw.githubusercontent.com, which is sometimes busy.
+      # Keep the staged files between runs, keyed on the checksums pinned in
+      # the fetch script, so most runs make no download at all.
+      - id: firmware-key
+        run: |
+          key=$(grep -oE "sha256: '[0-9a-f]{64}'" scripts/fetch-vm-assets.mjs | sha256sum | cut -c1-16)
+          echo "key=virtualboks-firmware-$key" >> "$GITHUB_OUTPUT"
+      - id: firmware-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            windoes/public/applications/virtualboks/vendor/seabios.bin
+            windoes/public/applications/virtualboks/vendor/vgabios.bin
+          key: ${{ steps.firmware-key.outputs.key }}
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -24,5 +38,12 @@ jobs:
       # `npm ci` stages these from postinstall and only warns on failure; the
       # VirtualBoks suite boots a guest, so here they have to be present.
       - run: npm run assets:vm
+      - if: steps.firmware-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            windoes/public/applications/virtualboks/vendor/seabios.bin
+            windoes/public/applications/virtualboks/vendor/vgabios.bin
+          key: ${{ steps.firmware-key.outputs.key }}
       - run: npx playwright install --with-deps chromium
       - run: npm run test:all
