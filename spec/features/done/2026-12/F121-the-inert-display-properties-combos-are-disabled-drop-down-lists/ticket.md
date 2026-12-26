@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F121 · The inert Display Properties combos are disabled drop-down lists

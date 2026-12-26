@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F121-the-inert-display-properties-combos-are-disabled-drop-down-lists` (🟠 ACTIVE): The inert Display Properties combos are disabled drop-down lists
-
 ## NEXT
 
 From `spec/quality/2026-12-5.md`. Waves A and B are merged (#273 to #280). Now, on disjoint files:
@@ -57,6 +55,7 @@ Then finding 9 (Recycle Bin; after F119, both edit `utility-windows.jsx` and the
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F121-the-inert-display-properties-combos-are-disabled-drop-down-lists` (🟢 PROVEN): The inert Display Properties combos are disabled drop-down lists; landed 2026-12-26
 - `F120-dead-and-restated-css-goes` (🟢 PROVEN): Dead and restated CSS goes; landed 2026-12-26
 - `F119-dead-javascript-goes` (🟢 PROVEN): Dead JavaScript goes; landed 2026-12-26
 - `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers` (🟢 PROVEN): Tests read scheme and tab lists from the page and share Display Properties helpers; landed 2026-12-26
@@ -66,6 +65,5 @@ Then finding 9 (Recycle Bin; after F119, both edit `utility-windows.jsx` and the
 - `F114-menu-items-share-one-style-rule` (🟢 PROVEN): Menu items share one style rule; landed 2026-12-26
 - `F113-escape-cancels-every-dialog-through-the-shared-frame` (🟢 PROVEN): Escape cancels every dialog through the shared frame; landed 2026-12-26
 - `F112-text-fields-and-selected-text-follow-the-colour-scheme` (🟢 PROVEN): Text fields and selected text follow the colour scheme; landed 2026-12-26
-- `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios` (🟢 PROVEN): CI survives a busy GitHub file server when it fetches the VirtualBoks BIOS; landed 2026-12-26
-- 2026-12: 89 landed. spec/features/done/2026-12/
+- 2026-12: 90 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
