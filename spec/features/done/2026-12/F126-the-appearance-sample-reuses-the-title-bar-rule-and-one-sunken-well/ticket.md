@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F126 · The Appearance sample reuses the title bar rule and one sunken well
