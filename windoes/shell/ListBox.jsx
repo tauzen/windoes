@@ -3,14 +3,16 @@ import { useEffect, useRef } from 'react';
 // The Windows 98 single-selection list box: a white field with one line per
 // item and the chosen line in the highlight colour. A click chooses a line;
 // Up, Down, Home and End move the choice while the list has focus, which 98
-// shows with a dotted rectangle round the chosen line.
+// shows with a dotted rectangle round the chosen line. A line may carry a
+// 16 px icon before its text; a list with any icon gives every line room for it.
 
 const STEP_KEYS = { ArrowUp: -1, ArrowDown: 1 };
 
 /**
  * @param {object} props
  * @param {string} props.id - Id of the list; each line's id is `<id>-<item id>`.
- * @param {{ id: string | null, label: string }[]} props.items - Lines in order.
+ * @param {{ id: string | null, label: string, icon?: string }[]} props.items - Lines in
+ *   order; `icon` is the URL of a 16 px icon drawn before the label.
  * @param {string | null} props.selectedId - The id of the chosen line.
  * @param {(id: string | null) => void} props.onSelect - Choose a line.
  * @param {string} props.labelledBy - Id of the list's label.
@@ -40,7 +42,9 @@ export default function ListBox({ id, items, selectedId, onSelect, labelledBy, c
     <ul
       ref={listRef}
       id={id}
-      className={['list-box', className].filter(Boolean).join(' ')}
+      className={['list-box', items.some((item) => item.icon) && 'has-icons', className]
+        .filter(Boolean)
+        .join(' ')}
       role="listbox"
       tabIndex={0}
       aria-labelledby={labelledBy}
@@ -61,6 +65,9 @@ export default function ListBox({ id, items, selectedId, onSelect, labelledBy, c
             onMouseDown={() => onSelect(item.id)}
             onClick={() => onSelect(item.id)}
           >
+            {item.icon && (
+              <img className="list-box-icon" src={item.icon} width={16} height={16} alt="" />
+            )}
             {item.label}
           </li>
         );
