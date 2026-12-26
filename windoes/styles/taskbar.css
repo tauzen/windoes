@@ -132,8 +132,7 @@
 }
 .task-button.active {
   font-weight: bold;
-  background: repeating-conic-gradient(var(--button-hilight) 0% 25%, var(--button-face) 0% 50%) 0
-    0 / 2px 2px;
+  background: var(--scrollbar-fill);
 }
 .task-button:active > * {
   transform: translate(1px, 1px);

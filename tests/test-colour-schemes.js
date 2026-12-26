@@ -4,10 +4,16 @@
 // text fields and selected text (read here as computed colours). Cancel drops
 // a choice, the applied scheme survives a reload, and Windows Standard brings
 // back the shell pixel for pixel. Disabled combos emboss their drop arrows.
+// The pressed task button and the scrollbar track follow 98's fill rule.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { openDisplayProperties, waitForBoot } = require('./helpers/test-harness');
+const { capturePixelRows, openDisplayProperties, waitForBoot } = require('./helpers/test-harness');
+
+// 98 fills the pressed task button and the scrollbar track with a 2x2
+// checkerboard of 3D highlight and face when the 3D highlight equals the
+// window colour. In these schemes it does not, so they draw a solid colour.
+const SOLID_FILL = new Set(['High Contrast Black', 'Rainy Day', 'Spruce']);
 
 async function openAppearance(page) {
   await openDisplayProperties(page, 760, 300);
@@ -92,6 +98,54 @@ function dropArrow(page, field) {
   });
 }
 
+// What fills the 4x4 px patch at (x, y) on screen: 'solid', 'checkerboard'
+// or 'other'.
+async function fillKind(page, x, y) {
+  const rows = await capturePixelRows(page, { x, y, width: 4, height: 4 });
+  const colours = new Set(rows.flat());
+  if (colours.size === 1) return 'solid';
+  const alternates = rows.every((row, ry) =>
+    row.every((colour, rx) => colour === rows[0][(rx + ry) % 2])
+  );
+  return colours.size === 2 && alternates ? 'checkerboard' : 'other';
+}
+
+// The fills of the pressed task button (the active My Computer), read from
+// its pixels, and of the scrollbar track, read from its computed style: the
+// test browser hides scrollbars, so the track draws no pixels.
+async function fills(page) {
+  const button = await page.locator('.task-button.active').boundingBox();
+  const taskButton = await fillKind(page, button.x + button.width - 8, button.y + 4);
+  const track = await page.evaluate(() => {
+    const style = getComputedStyle(document.body, '::-webkit-scrollbar-track');
+    if (style.backgroundImage.includes('conic-gradient')) return 'checkerboard';
+    const opaque = style.backgroundColor !== 'rgba(0, 0, 0, 0)';
+    return style.backgroundImage === 'none' && opaque ? 'solid' : 'other';
+  });
+  return { taskButton, track };
+}
+
+// The flat thumb and track colours the Firefox scrollbar rule draws, resolved
+// on the page in the applied scheme.
+async function firefoxScrollbar(page) {
+  return page.evaluate(() => {
+    const probe = document.createElement('div');
+    document.body.append(probe);
+    const read = (name) => {
+      probe.style.color = `var(${name})`;
+      return getComputedStyle(probe).color;
+    };
+    const colours = { thumb: read('--scrollbar-thumb'), track: read('--scrollbar-track') };
+    probe.remove();
+    return colours;
+  });
+}
+
+function expectFills(name) {
+  const kind = SOLID_FILL.has(name) ? 'solid' : 'checkerboard';
+  return { taskButton: kind, track: kind };
+}
+
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
@@ -104,6 +158,11 @@ async function run() {
     await page.dblclick('#iconMyComputer');
     await page.waitForSelector('#myComputerWindow:not(.hidden)');
     const standard = await shellColours(page);
+    assert.deepEqual(
+      await fills(page),
+      expectFills('Windows Standard'),
+      'Windows Standard: the pressed task button and the scrollbar track are a checkerboard'
+    );
     await page.mouse.move(790, 300);
     const standardCapture = await capture(page);
 
@@ -164,6 +223,17 @@ async function run() {
           `${name}: the ${surface} leaves Windows Standard`
         );
       }
+      assert.deepEqual(
+        await fills(page),
+        expectFills(name),
+        `${name}: the pressed task button and the scrollbar track follow the 98 rule`
+      );
+      const firefox = await firefoxScrollbar(page);
+      assert.notEqual(
+        firefox.thumb,
+        firefox.track,
+        `${name}: Firefox's flat scrollbar thumb stands out from its track`
+      );
       assert.equal(
         await notepadSelection(page),
         sample.selected,

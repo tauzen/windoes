@@ -32,7 +32,16 @@
    element (shell/ColourScheme.jsx); its sample sets it on the sample alone.
    The ids are those of colour-schemes.mjs. Windows Standard is the default
    (Wine sysparams.c, 98.css); the other schemes are drawn for Windoes after
-   the 98 schemes of the same name. */
+   the 98 schemes of the same name.
+   --scrollbar-fill paints the scrollbar track and the pressed task button.
+   98 draws a 2 px checkerboard of 3D highlight and face when the 3D
+   highlight equals the window colour, else the solid Scrollbar colour
+   (Wine dlls/user32/scroll.c, dlls/comctl32/tab.c). Firefox draws a flat
+   thumb and track with no bevels: --scrollbar-track is the 3D light that
+   stands for the checkerboard, or the solid Scrollbar colour, and
+   --scrollbar-thumb is the face, or in High Contrast Black, where the face
+   equals the track, the white of the thumb's 98 edge. A custom property
+   resolves its colours where it is declared, so each scheme declares them. */
 :root,
 [data-scheme='standard'] {
   --desktop: #008080;
@@ -59,6 +68,11 @@
   --inactive-caption: #808080;
   --gradient-inactive-caption: #c0c0c0;
   --inactive-caption-text: #c0c0c0;
+  --scrollbar: #c0c0c0;
+  --scrollbar-fill: repeating-conic-gradient(var(--button-hilight) 0 25%, var(--button-face) 0 50%)
+    0 0 / 2px 2px;
+  --scrollbar-track: var(--button-light);
+  --scrollbar-thumb: var(--button-face);
 }
 [data-scheme='desert'] {
   --desktop: #a28d68;
@@ -80,6 +94,11 @@
   --inactive-caption: #a28d68;
   --gradient-inactive-caption: #d5ccbb;
   --inactive-caption-text: #eae6dd;
+  --scrollbar: #d5ccbb;
+  --scrollbar-fill: repeating-conic-gradient(var(--button-hilight) 0 25%, var(--button-face) 0 50%)
+    0 0 / 2px 2px;
+  --scrollbar-track: var(--button-light);
+  --scrollbar-thumb: var(--button-face);
 }
 [data-scheme='lilac'] {
   --desktop: #6a5aa8;
@@ -101,6 +120,11 @@
   --inactive-caption: #8d86c0;
   --gradient-inactive-caption: #d7d4ec;
   --inactive-caption-text: #000;
+  --scrollbar: #aea8d9;
+  --scrollbar-fill: repeating-conic-gradient(var(--button-hilight) 0 25%, var(--button-face) 0 50%)
+    0 0 / 2px 2px;
+  --scrollbar-track: var(--button-light);
+  --scrollbar-thumb: var(--button-face);
 }
 [data-scheme='rainy-day'] {
   --desktop: #4f657d;
@@ -122,6 +146,10 @@
   --inactive-caption: #64788f;
   --gradient-inactive-caption: #8399b1;
   --inactive-caption-text: #c1ccd9;
+  --scrollbar: #9aaec4;
+  --scrollbar-fill: var(--scrollbar);
+  --scrollbar-track: var(--scrollbar);
+  --scrollbar-thumb: var(--button-face);
 }
 [data-scheme='spruce'] {
   --desktop: #2e5a3a;
@@ -143,6 +171,10 @@
   --inactive-caption: #7fa888;
   --gradient-inactive-caption: #c3dbc8;
   --inactive-caption-text: #2e5a3a;
+  --scrollbar: #b4d4ba;
+  --scrollbar-fill: var(--scrollbar);
+  --scrollbar-track: var(--scrollbar);
+  --scrollbar-thumb: var(--button-face);
 }
 [data-scheme='high-contrast-black'] {
   --desktop: #000;
@@ -164,6 +196,10 @@
   --inactive-caption: #008000;
   --gradient-inactive-caption: #008000;
   --inactive-caption-text: #fff;
+  --scrollbar: #000;
+  --scrollbar-fill: var(--scrollbar);
+  --scrollbar-track: var(--scrollbar);
+  --scrollbar-thumb: var(--button-hilight);
 }
 
 /* ── 3D edges ──
@@ -247,7 +283,7 @@ body {
 /* Native shell scrollbars; embedded applications have their own documents. */
 @supports (-moz-appearance: none) {
   * {
-    scrollbar-color: var(--button-face) var(--button-light);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 }
 
@@ -256,13 +292,7 @@ body {
   height: 16px;
 }
 ::-webkit-scrollbar-track {
-  background: conic-gradient(
-      var(--button-hilight) 25%,
-      var(--button-face) 0 50%,
-      var(--button-hilight) 0 75%,
-      var(--button-face) 0
-    )
-    0 0 / 2px 2px;
+  background: var(--scrollbar-fill);
 }
 ::-webkit-scrollbar-thumb,
 ::-webkit-scrollbar-button {
