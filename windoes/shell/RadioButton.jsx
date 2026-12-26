@@ -1,6 +1,6 @@
 // The Windows 98 radio button: a round field edge around a well, with a dot
 // when chosen. Pixel art drawn for Windoes; each part is filled from the
-// palette (dialogs.css), so the radio follows the colour scheme. The real
+// palette (controls.css), so the radio follows the colour scheme. The real
 // input sits under the drawing and keeps focus, keys and clicks.
 
 /**

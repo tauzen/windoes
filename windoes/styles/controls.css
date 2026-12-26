@@ -1,0 +1,429 @@
+/* ── Windows 98 controls ──
+   The controls the shell's windows and dialogs share: combo, radio button,
+   greyed text, tab control, group box, check box, list box, drop-down list,
+   spin field, slider and tooltip. Each dialog sheet holds only its dialog. */
+
+/* The Windows 98 combo of Run, Internet Explorer and Explorer: one field edge
+   holds the text and a raised 16x16 drop button with a solid 7x4 down
+   triangle; pressed, the button goes flat and the triangle moves one pixel
+   down and right. */
+.combo {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  padding: 2px;
+  box-shadow: var(--edge-field);
+  background: var(--window);
+}
+.combo input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0 2px;
+  font: inherit;
+  color: var(--window-text);
+  background: transparent;
+  outline: none;
+}
+.combo-drop {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: var(--button-face);
+  box-shadow: var(--edge-raised);
+}
+.combo-drop::before,
+.combo-drop::after {
+  position: absolute;
+  left: calc(50% - 4px);
+  top: calc(50% - 2px);
+  width: 7px;
+  height: 4px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E")
+    no-repeat;
+}
+.combo-drop::after {
+  content: '';
+  background: var(--button-text);
+}
+/* Disabled, the triangle embosses as the disabled toolbar arrow does: shadow
+   over a highlight one pixel down and right. A disabled colour button's drop
+   arrow greys the same way. */
+.combo-drop:disabled::before,
+:disabled > .combo-drop::before {
+  content: '';
+  transform: translate(1px, 1px);
+  background: var(--button-hilight);
+}
+.combo-drop:disabled::after,
+:disabled > .combo-drop::after {
+  background: var(--button-shadow);
+}
+.combo-drop:active,
+.combo-drop[aria-expanded='true'] {
+  box-shadow: inset 0 0 0 1px var(--button-shadow);
+}
+.combo-drop:active::after,
+.combo-drop[aria-expanded='true']::after {
+  transform: translate(1px, 1px);
+}
+
+/* 98 radio (shell/RadioButton.jsx): the input, without its own look, under
+   a 12 px drawing filled from the palette. */
+.radio {
+  position: relative;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+.radio input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  cursor: default;
+}
+/* 98 marks the focused option with a dotted box around its label, not a
+   ring around the radio. */
+.radio input:focus {
+  outline: none;
+}
+.radio-mark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  shape-rendering: crispEdges;
+}
+.radio-shadow {
+  fill: var(--button-shadow);
+}
+.radio-dk-shadow {
+  fill: var(--button-dk-shadow);
+}
+.radio-hilight {
+  fill: var(--button-hilight);
+}
+.radio-light {
+  fill: var(--button-light);
+}
+.radio-well {
+  fill: var(--window);
+}
+.radio-dot {
+  fill: var(--window-text);
+  visibility: hidden;
+}
+.radio input:checked + .radio-mark .radio-dot {
+  visibility: visible;
+}
+
+/* ── Greyed controls ──
+   98 draws greyed text embossed: grey, over a hilight copy one pixel down
+   and right. The one rule for a disabled push button or toolbar button, a
+   greyed static label, a disabled menu row (Documents' empty list, a pop-up
+   menu's disabled item) and the Display Properties labels that are greyed:
+   every label of a page without working controls (only Background and
+   Appearance have them so far) and a label marked `disabled`. */
+.dialog-btn:disabled,
+.tb-btn:disabled,
+.submenu-item[aria-disabled='true'],
+.context-menu-item[aria-disabled='true'],
+.display-page:not(.background-page, .appearance-page) label,
+.display-page label.disabled,
+.disabled-text {
+  color: var(--button-shadow);
+  text-shadow: 1px 1px 0 var(--button-hilight);
+}
+
+/* ── Tab control ──
+   A row of tabs over a raised page. A tab is 18 px tall and stands on the
+   page; the selected tab is 2 px taller, reaches 2 px past each side, and
+   covers the page's top edge, so it reads as the front card. Corners are
+   cut one pixel on the diagonal. */
+.tab-strip {
+  display: flex;
+  align-items: flex-end;
+  height: 20px;
+  padding-left: 2px;
+}
+.tab {
+  position: relative;
+  height: 18px;
+  padding: 0 6px 0 7px;
+  /* A tab keeps its label on one line; a narrow control scrolls instead. */
+  flex-shrink: 0;
+  border: 0;
+  font: inherit;
+  color: var(--button-text);
+  background: var(--button-face);
+  box-shadow: var(--edge-tab);
+  clip-path: polygon(
+    0 2px,
+    1px 2px,
+    1px 1px,
+    2px 1px,
+    2px 0,
+    calc(100% - 2px) 0,
+    calc(100% - 2px) 1px,
+    calc(100% - 1px) 1px,
+    calc(100% - 1px) 2px,
+    100% 2px,
+    100% 100%,
+    0 100%
+  );
+  cursor: default;
+}
+.tab[aria-selected='true'] {
+  z-index: 1;
+  height: 22px;
+  margin: 0 -2px -2px;
+  padding: 0 8px 2px 9px;
+}
+.tab:focus {
+  outline: none;
+}
+/* The focused tab draws a dotted box around its label. */
+.tab:focus .tab-label {
+  outline: 1px dotted var(--button-text);
+}
+.tab-label {
+  display: block;
+  padding: 0 1px;
+  line-height: var(--ui-line-height);
+}
+.tab-page {
+  position: relative;
+  padding: 2px;
+  background: var(--button-face);
+  box-shadow: var(--edge-raised);
+}
+
+/* ── Group box ──
+   An etched frame whose caption sits on its top line. */
+.group-box {
+  position: relative;
+  min-width: 0;
+  border: 0;
+  padding: 18px 8px 8px;
+}
+.group-box::before {
+  content: '';
+  position: absolute;
+  inset: 6px 0 0;
+  box-shadow: var(--edge-etched);
+  pointer-events: none;
+}
+.group-box > legend {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  z-index: 1;
+  padding: 0 1px;
+  line-height: var(--ui-line-height);
+  background: var(--button-face);
+}
+
+/* ── Check box ──
+   A 13 px field edge around a window-colour well with a check mark in the
+   window text colour; greyed, the well is the face colour and the mark grey.
+   The mark is seven 1 by 2 px columns, so it takes the scheme's colours. */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 16px;
+}
+.check-box {
+  --check-mark: linear-gradient(var(--window-text) 0 0);
+  appearance: none;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  background: var(--window) no-repeat;
+  box-shadow: var(--edge-field);
+}
+.check-box:disabled {
+  --check-mark: linear-gradient(var(--button-shadow) 0 0);
+  background-color: var(--button-face);
+}
+.check-box:checked {
+  background-image:
+    var(--check-mark), var(--check-mark), var(--check-mark), var(--check-mark), var(--check-mark),
+    var(--check-mark), var(--check-mark);
+  background-position:
+    3px 5px,
+    4px 6px,
+    5px 7px,
+    6px 6px,
+    7px 5px,
+    8px 4px,
+    9px 3px;
+  background-size: 1px 2px;
+}
+
+/* ── List box ── */
+.list-box {
+  list-style: none;
+  overflow: hidden;
+  padding: 2px;
+  background: var(--window);
+  box-shadow: var(--edge-field);
+}
+.list-box > li {
+  padding: 0 2px;
+  line-height: var(--ui-line-height);
+  white-space: nowrap;
+}
+.list-box[aria-disabled='true'] > li {
+  color: var(--button-shadow);
+}
+.list-box > li.selected {
+  background: var(--highlight);
+  color: var(--highlight-text);
+}
+/* A list with icons (the wallpaper list) gives every line the icon's height
+   and sets the icon before the text with the file dialog's spacing. */
+.list-box.has-icons > li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 16px;
+}
+.list-box-icon {
+  flex-shrink: 0;
+}
+/* A working list (ListBox.jsx) scrolls, and shows focus as 98 does: a dotted
+   rectangle round the chosen line. */
+.list-box[role='listbox'] {
+  overflow-y: auto;
+  outline: none;
+}
+.list-box[role='listbox']:focus > li.selected {
+  outline: 1px dotted var(--highlight-text);
+  outline-offset: -1px;
+}
+
+/* ── Drop-down list (DropDownList.jsx): a combo that cannot be typed in ──
+   With focus, the field's text draws in the highlight colour. The open list
+   hangs under the combo, one line per option, or stands above it when the
+   dialog has no room below. */
+.drop-down-list .combo-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0 2px;
+  line-height: 16px;
+  white-space: nowrap;
+  outline: none;
+}
+.drop-down-list .combo-field:focus {
+  background: var(--highlight);
+  color: var(--highlight-text);
+  outline: 1px dotted var(--highlight-text);
+  outline-offset: -1px;
+}
+/* Disabled, the combo greys its face and its text. */
+.drop-down-list[aria-disabled='true'] {
+  color: var(--button-shadow);
+  background: var(--button-face);
+}
+.drop-down-options {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 100%;
+  list-style: none;
+  padding: 1px;
+  background: var(--window);
+  box-shadow: inset 0 0 0 1px var(--window-frame);
+}
+.drop-down-options.drop-up {
+  top: auto;
+  bottom: 100%;
+}
+.drop-down-options > li {
+  padding: 0 2px;
+  line-height: var(--ui-line-height);
+  white-space: nowrap;
+  cursor: default;
+}
+.drop-down-options > li.selected {
+  background: var(--highlight);
+  color: var(--highlight-text);
+}
+
+/* ── Spin field: a text field with up and down arrow buttons ── */
+.spin-field {
+  display: flex;
+  width: 46px;
+  height: 20px;
+  padding: 2px;
+  box-shadow: var(--edge-field);
+  background: var(--window);
+}
+.spin-field:has(input:disabled) {
+  background: var(--button-face);
+}
+.spin-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 2px;
+  border: 0;
+  font: inherit;
+  color: var(--window-text);
+  background: transparent;
+}
+.spin-field input:disabled {
+  color: var(--button-shadow);
+}
+.spin-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 16px;
+}
+.spin-up,
+.spin-down {
+  flex: 1;
+  background: var(--button-face);
+  box-shadow: var(--edge-raised);
+}
+
+/* ── Slider: a sunken groove with a raised thumb ── */
+.slider {
+  position: relative;
+  display: block;
+  height: 22px;
+}
+.slider-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 4px;
+  box-shadow: var(--edge-field);
+}
+.slider-thumb {
+  position: absolute;
+  left: calc(50% - 5px);
+  top: 0;
+  width: 11px;
+  height: 21px;
+  background: var(--button-face);
+  box-shadow: var(--edge-raised);
+}
+
+/* ── Tooltip (shell/Tooltip.jsx): the clock, Quick Launch, task, caption and dialog buttons ── */
+.tooltip {
+  position: fixed;
+  background: var(--info-window);
+  border: 1px solid var(--button-dk-shadow);
+  padding: 2px 6px;
+  /* Above windows and dialogs (the file chooser stacks at 100 and 110), below the boot and crash screens. */
+  z-index: 1000;
+  white-space: nowrap;
+  pointer-events: none;
+}

@@ -2,6 +2,7 @@
 @import './styles/boot.css';
 @import './styles/desktop.css';
 @import './styles/window.css';
+@import './styles/controls.css';
 @import './styles/windows-ie.css';
 @import './styles/taskbar.css';
 @import './styles/menus.css';
