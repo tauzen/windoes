@@ -46,28 +46,40 @@
   padding: 2px 0;
 }
 
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+/* One rule for every menu row: Start menu, Start submenu and pop-up menu
+   items. Each class below adds only its own layout, size and padding. */
+.menu-item,
+.submenu-item,
+.context-menu-item {
+  position: relative;
   width: 100%;
   border: 0;
   background: transparent;
   text-align: left;
   font: inherit;
   color: inherit;
-  min-height: 36px;
-  padding: 2px 20px 2px 4px;
   cursor: default;
   white-space: nowrap;
-  position: relative;
 }
+/* One highlight. The pop-up menu hook focuses the item under a moving
+   pointer, so a pop-up menu item needs only focus, for mouse and keyboard
+   alike. */
 .menu-item:hover,
 .menu-item:focus,
-.menu-item:focus-visible {
+.submenu-item:hover,
+.submenu-item:focus,
+.context-menu-item:focus {
   background: var(--highlight);
   color: var(--highlight-text);
   outline: none;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 2px 20px 2px 4px;
 }
 
 /* An app item gets --app-icon from the app table (apps.js); a shell item
@@ -170,24 +182,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  font: inherit;
-  color: inherit;
   min-height: 20px;
   padding: 2px 20px 2px 4px;
-  position: relative;
-  cursor: default;
-  white-space: nowrap;
-}
-.submenu-item:hover,
-.submenu-item:focus,
-.submenu-item:focus-visible {
-  background: var(--highlight);
-  color: var(--highlight-text);
-  outline: none;
 }
 /* A greyed row (Documents' empty list, a pop-up menu's disabled item):
    embossed grey at rest, plain grey on the highlight, as 98 draws a disabled
@@ -261,24 +257,8 @@
 }
 .context-menu-item {
   display: block;
-  position: relative;
-  width: 100%;
   min-height: 18px;
   padding: 2px 24px;
-  border: 0;
-  background: transparent;
-  text-align: left;
-  font: inherit;
-  color: inherit;
-  cursor: default;
-  white-space: nowrap;
-}
-/* The pop-up menu hook focuses the item under a moving pointer, so focus is
-   the one highlight for mouse and keyboard alike. */
-.context-menu-item:focus {
-  background: var(--highlight);
-  color: var(--highlight-text);
-  outline: none;
 }
 .context-menu-item.default-action {
   font-weight: bold;
