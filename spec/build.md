@@ -36,13 +36,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F128-every-windows-98-combo-drops-the-same-list` (🟠 ACTIVE): Every Windows 98 combo drops the same list
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #290 is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #291 is merged. Now:
 
-- `F127-the-shell-s-windows-98-controls-are-styled-in-one-controls-sheet`: finding 4; `styles.css`, `dialogs.css`, `window.css`, `taskbar.css`, `RadioButton.jsx`, a new `controls.css`.
+- `F128-every-windows-98-combo-drops-the-same-list`: finding 5b; `AddressBar.jsx`, `DropDownList.jsx`, `ListBox.jsx`, `ie-window.jsx`, `controls.css`, `responsive.css`, four tests.
 
-Then finding 5b (one drop list) and gap 32 (disabled, tooltip and menu text colours), which both edit the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last.
+Then `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (gap 32; after F128, both edit `controls.css`). Gap 36 (IE Links band; Notepad Page Setup and Print) stays last. Then a changelog PR and a fresh quality pass.
 
 ## PARKED
 
