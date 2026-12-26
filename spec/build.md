@@ -37,7 +37,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Display Properties is complete (sheet, Background, Appearance). Now: a changelog PR for the December changes, then a fresh quality pass (`spec/quality/2026-12-5.md`), whose findings become the next tickets.
+Display Properties is complete (sheet, Background, Appearance). The December changelog merged (#271). Now: a fresh quality pass (`spec/quality/2026-12-5.md`), whose findings become the next tickets.
 
 ## PARKED
 
