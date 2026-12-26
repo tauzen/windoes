@@ -36,8 +36,10 @@
    --scrollbar-fill paints the scrollbar track and the pressed task button.
    98 draws a 2 px checkerboard of 3D highlight and face when the 3D
    highlight equals the window colour, else the solid Scrollbar colour
-   (Wine dlls/user32/scroll.c, dlls/comctl32/tab.c). A custom property
-   resolves its colours where it is declared, so each scheme declares it. */
+   (Wine dlls/user32/scroll.c, dlls/comctl32/tab.c). --scrollbar-track is
+   the one solid track colour Firefox can draw: the 3D light that stands for
+   the checkerboard, or the solid Scrollbar colour. A custom property
+   resolves its colours where it is declared, so each scheme declares them. */
 :root,
 [data-scheme='standard'] {
   --desktop: #008080;
@@ -67,6 +69,7 @@
   --scrollbar: #c0c0c0;
   --scrollbar-fill: repeating-conic-gradient(var(--button-hilight) 0 25%, var(--button-face) 0 50%)
     0 0 / 2px 2px;
+  --scrollbar-track: var(--button-light);
 }
 [data-scheme='desert'] {
   --desktop: #a28d68;
@@ -91,6 +94,7 @@
   --scrollbar: #d5ccbb;
   --scrollbar-fill: repeating-conic-gradient(var(--button-hilight) 0 25%, var(--button-face) 0 50%)
     0 0 / 2px 2px;
+  --scrollbar-track: var(--button-light);
 }
 [data-scheme='lilac'] {
   --desktop: #6a5aa8;
@@ -115,6 +119,7 @@
   --scrollbar: #aea8d9;
   --scrollbar-fill: repeating-conic-gradient(var(--button-hilight) 0 25%, var(--button-face) 0 50%)
     0 0 / 2px 2px;
+  --scrollbar-track: var(--button-light);
 }
 [data-scheme='rainy-day'] {
   --desktop: #4f657d;
@@ -138,6 +143,7 @@
   --inactive-caption-text: #c1ccd9;
   --scrollbar: #9aaec4;
   --scrollbar-fill: var(--scrollbar);
+  --scrollbar-track: var(--scrollbar);
 }
 [data-scheme='spruce'] {
   --desktop: #2e5a3a;
@@ -161,6 +167,7 @@
   --inactive-caption-text: #2e5a3a;
   --scrollbar: #b4d4ba;
   --scrollbar-fill: var(--scrollbar);
+  --scrollbar-track: var(--scrollbar);
 }
 [data-scheme='high-contrast-black'] {
   --desktop: #000;
@@ -184,6 +191,7 @@
   --inactive-caption-text: #fff;
   --scrollbar: #000;
   --scrollbar-fill: var(--scrollbar);
+  --scrollbar-track: var(--scrollbar);
 }
 
 /* ── 3D edges ──
@@ -267,7 +275,7 @@ body {
 /* Native shell scrollbars; embedded applications have their own documents. */
 @supports (-moz-appearance: none) {
   * {
-    scrollbar-color: var(--button-face) var(--button-light);
+    scrollbar-color: var(--button-face) var(--scrollbar-track);
   }
 }
 
