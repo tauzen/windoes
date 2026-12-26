@@ -198,12 +198,6 @@ function ExplorerDeleteQuestion() {
       title={question?.type === 'directory' ? 'Confirm Folder Delete' : 'Confirm File Delete'}
       closeId="explorerDeleteCloseBtn"
       onClose={answerNo}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          answerNo();
-        }
-      }}
       buttons={[
         {
           id: 'explorerDeleteYesBtn',
@@ -556,12 +550,6 @@ function EmptyRecycleBinQuestion({ items, open }) {
       title={items.length === 1 ? 'Confirm File Delete' : 'Confirm Multiple File Delete'}
       closeId="recycleBinEmptyCloseBtn"
       onClose={answerNo}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          answerNo();
-        }
-      }}
       buttons={[
         {
           id: 'recycleBinEmptyYesBtn',

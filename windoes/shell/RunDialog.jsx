@@ -84,7 +84,6 @@ export default function RunDialog() {
               onChange={(e) => setRunValue(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') runCommand();
-                if (e.key === 'Escape') closeDialog();
               }}
             />
             {/* 98 drops a command history list here; Windoes keeps none yet. */}

@@ -493,9 +493,6 @@ export default function FileChooserDialog() {
                 if (e.key === 'Enter') {
                   e.preventDefault();
                   confirmChoice();
-                } else if (e.key === 'Escape') {
-                  e.preventDefault();
-                  close(null);
                 }
               }}
             />
@@ -551,12 +548,6 @@ export default function FileChooserDialog() {
         title={config.confirmLabel}
         closeId="fileChooserOverwriteCloseBtn"
         onClose={cancelOverwrite}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            cancelOverwrite();
-          }
-        }}
         buttons={[
           {
             id: 'fileChooserReplaceBtn',
