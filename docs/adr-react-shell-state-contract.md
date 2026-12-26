@@ -93,10 +93,10 @@ Action types in use today, grouped by slice:
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
   `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`, `RUN_DIALOG_OPEN` (also
   closes the Start menu), `RUN_DIALOG_CLOSE`, `DISPLAY_PROPERTIES_OPEN` (starts
-  the Background tab's draft from the desktop background),
-  `DISPLAY_PROPERTIES_CLOSE`, `DISPLAY_BACKGROUND_CHOOSE`,
-  `DISPLAY_BACKGROUND_APPLY` (puts the draft on the desktop),
-  `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`, `PATTERN_DIALOG_CLOSE`
+  the Background and Appearance tabs' drafts from the desktop background and
+  colour scheme), `DISPLAY_PROPERTIES_CLOSE`, `DISPLAY_BACKGROUND_CHOOSE`,
+  `DISPLAY_SCHEME_CHOOSE`, `DISPLAY_PROPERTIES_APPLY` (puts both drafts on the
+  shell), `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`, `PATTERN_DIALOG_CLOSE`
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **messageBox**: `MESSAGE_BOX_SHOW`, `MESSAGE_BOX_DISMISS`. Any code shows a
   message box by dispatching `MESSAGE_BOX_SHOW`; `shell/MessageBox.jsx` draws
@@ -111,11 +111,13 @@ Action types in use today, grouped by slice:
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
 - **paint**: `PAINT_SET_TITLE`
 - **desktop**: `DESKTOP_ICONS_RESTORE`, `DESKTOP_BACKGROUND_RESTORE`,
-  `DESKTOP_ICON_MOVE`, `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`,
-  `DESKTOP_ICON_SELECT`. `desktop-storage.js` restores positions
-  (`windoes.desktopIconPositions`) and the background
-  (`windoes.desktopBackground`) from `localStorage` once at start and saves
-  each whenever it changes, so no action needs its own save call.
+  `DESKTOP_SCHEME_RESTORE`, `DESKTOP_ICON_MOVE`, `DESKTOP_ICONS_LINE_UP`,
+  `DESKTOP_ICONS_ARRANGE`, `DESKTOP_ICON_SELECT`. `desktop-storage.js`
+  restores positions (`windoes.desktopIconPositions`), the background
+  (`windoes.desktopBackground`) and the colour scheme (`windoes.colourScheme`)
+  from `localStorage` once at start and saves each whenever it changes, so no
+  action needs its own save call. `shell/ColourScheme.jsx` puts the scheme on
+  the root element as `data-scheme`.
 - **cursor**: `BUSY_CURSOR_SHOW`, `BUSY_CURSOR_HIDE`. `shell/BusyCursor.jsx`
   dispatches `BUSY_CURSOR_HIDE` after `BUSY_CURSOR_MS`; each new
   show restarts that time.

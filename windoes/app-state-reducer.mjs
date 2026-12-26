@@ -1,3 +1,4 @@
+import { STANDARD_SCHEME, validScheme } from './colour-schemes.mjs';
 import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgrounds.mjs';
 
 /** @typedef {import('./desktop-backgrounds.mjs').DesktopBackground} DesktopBackground */
@@ -27,6 +28,8 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  * @property {boolean} displayPropertiesOpen - The Display Properties sheet is open.
  * @property {DesktopBackground} backgroundDraft - The wallpaper and pattern chosen on the
  *   Background tab; Apply or OK puts them on the desktop.
+ * @property {string} schemeDraft - The colour scheme chosen on the Appearance tab; Apply or
+ *   OK puts it on the shell.
  * @property {{ pattern: string | null } | null} patternDialog - The pattern chosen in the
  *   open Pattern dialog, or null while it is closed.
  * @property {{ path: string, type: string } | null} deleteQuestion - The item Explorer's
@@ -123,6 +126,7 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   An icon without an entry sits where the default column puts it.
  * @property {string | null} selectedId - Element id of the selected desktop icon.
  * @property {DesktopBackground} background - The wallpaper and pattern the desktop draws.
+ * @property {string} scheme - The colour scheme of the whole shell (colour-schemes.mjs).
  */
 
 /**
@@ -203,7 +207,8 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   | { type: 'DISPLAY_PROPERTIES_OPEN' }
  *   | { type: 'DISPLAY_PROPERTIES_CLOSE' }
  *   | { type: 'DISPLAY_BACKGROUND_CHOOSE', change: Partial<DesktopBackground> }
- *   | { type: 'DISPLAY_BACKGROUND_APPLY' }
+ *   | { type: 'DISPLAY_SCHEME_CHOOSE', scheme: string }
+ *   | { type: 'DISPLAY_PROPERTIES_APPLY' }
  *   | { type: 'PATTERN_DIALOG_OPEN' }
  *   | { type: 'PATTERN_DIALOG_CHOOSE', pattern: string | null }
  *   | { type: 'PATTERN_DIALOG_CLOSE', accept: boolean }
@@ -223,6 +228,7 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   | { type: 'PAINT_SET_TITLE', title: string }
  *   | { type: 'DESKTOP_ICONS_RESTORE', positions: unknown }
  *   | { type: 'DESKTOP_BACKGROUND_RESTORE', background: unknown }
+ *   | { type: 'DESKTOP_SCHEME_RESTORE', scheme: unknown }
  *   | { type: 'DESKTOP_ICON_MOVE', id: string, x: number, y: number }
  *   | { type: 'DESKTOP_ICONS_LINE_UP', grid: DesktopIconGrid }
  *   | { type: 'DESKTOP_ICONS_ARRANGE' }
@@ -251,6 +257,7 @@ export const initialState = {
     runOpen: false,
     displayPropertiesOpen: false,
     backgroundDraft: NO_BACKGROUND,
+    schemeDraft: STANDARD_SCHEME,
     patternDialog: null,
     deleteQuestion: null,
   },
@@ -306,6 +313,7 @@ export const initialState = {
     positions: {},
     selectedId: null,
     background: NO_BACKGROUND,
+    scheme: STANDARD_SCHEME,
   },
   cursor: {
     busy: false,
@@ -807,6 +815,7 @@ export function reduce(current, action) {
       return withDialogs(current, {
         displayPropertiesOpen: true,
         backgroundDraft: current.desktop.background,
+        schemeDraft: current.desktop.scheme,
         patternDialog: null,
       });
     case 'DISPLAY_PROPERTIES_CLOSE':
@@ -817,10 +826,20 @@ export function reduce(current, action) {
       if (sameBackground(draft, current.dialogs.backgroundDraft)) return current;
       return withDialogs(current, { backgroundDraft: draft });
     }
-    case 'DISPLAY_BACKGROUND_APPLY':
-      if (sameBackground(current.dialogs.backgroundDraft, current.desktop.background))
-        return current;
-      return withDesktop(current, { background: current.dialogs.backgroundDraft });
+    case 'DISPLAY_SCHEME_CHOOSE': {
+      const scheme = validScheme(action.scheme);
+      if (scheme === current.dialogs.schemeDraft) return current;
+      return withDialogs(current, { schemeDraft: scheme });
+    }
+    case 'DISPLAY_PROPERTIES_APPLY': {
+      const { backgroundDraft, schemeDraft } = current.dialogs;
+      const { background, scheme } = current.desktop;
+      if (sameBackground(backgroundDraft, background) && schemeDraft === scheme) return current;
+      return withDesktop(current, {
+        background: sameBackground(backgroundDraft, background) ? background : backgroundDraft,
+        scheme: schemeDraft,
+      });
+    }
     case 'PATTERN_DIALOG_OPEN':
       if (current.dialogs.patternDialog) return current;
       return withDialogs(current, {
@@ -921,6 +940,8 @@ export function reduce(current, action) {
       return withDesktop(current, { positions: savedDesktopPositions(action.positions) });
     case 'DESKTOP_BACKGROUND_RESTORE':
       return withDesktop(current, { background: validBackground(action.background) });
+    case 'DESKTOP_SCHEME_RESTORE':
+      return withDesktop(current, { scheme: validScheme(action.scheme) });
     case 'DESKTOP_ICON_MOVE': {
       const old = current.desktop.positions[action.id];
       if (old?.x === action.x && old?.y === action.y) return current;

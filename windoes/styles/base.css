@@ -1,11 +1,7 @@
 /* Sans and Mono use an 11 px em; Text uses native 8 by 16 text-mode cells. */
 @import './fonts.css';
 
-/* ── Windows 98 palette and 3D edges ──
-   Colours are the Windows Standard scheme (Wine sysparams.c, 98.css).
-   Each edge is a stack of inset box-shadows, so it takes no layout space:
-   an element with a 2 px edge reserves it with 2 px of padding.
-   Shadows listed first paint on top, which gives the 98 corner pixels. */
+/* ── Fonts, sizes and fixed colours ── */
 :root {
   --ui-font: 'Windoes Sans', sans-serif;
   /* Text lines are 13 px apart, as in Windows 98. */
@@ -13,11 +9,33 @@
   --mono-font: 'Windoes Mono', monospace;
   --text-mode-font: 'Windoes Text', monospace;
   --taskbar-height: 28px;
-  --desktop: #008080;
   /* Desktop icon labels: 98 draws them white on a dark desktop colour. */
   --desktop-text: #fff;
   /* A desktop pattern draws its set pixels in black over the desktop colour. */
   --desktop-pattern: #000;
+  /* Inline file chooser error. 98 shows these in a message box; this is the
+     dark red of the 98 20-colour system palette. */
+  --error-text: #800000;
+  /* Text mode (BIOS and blue screen): colours of the 16-colour VGA palette. */
+  --text-mode-black: #000;
+  --text-mode-grey: #aaaaaa;
+  --text-mode-blue: #0000aa;
+  --text-mode-white: #ffffff;
+  /* "It's now safe to turn off your computer": a 98 bitmap screen, not a
+     scheme colour. Orange text on black. */
+  --shutdown-screen: var(--text-mode-black);
+  --shutdown-screen-text: #ff8000;
+}
+
+/* ── Windows 98 colour schemes ──
+   The Appearance tab of Display Properties sets `data-scheme` on the root
+   element (shell/ColourScheme.jsx); its sample sets it on the sample alone.
+   The ids are those of colour-schemes.mjs. Windows Standard is the default
+   (Wine sysparams.c, 98.css); the other schemes are drawn for Windoes after
+   the 98 schemes of the same name. */
+:root,
+[data-scheme='standard'] {
+  --desktop: #008080;
   --button-face: #c0c0c0;
   --button-hilight: #fff;
   --button-light: #dfdfdf;
@@ -41,19 +59,121 @@
   --inactive-caption: #808080;
   --gradient-inactive-caption: #c0c0c0;
   --inactive-caption-text: #c0c0c0;
-  /* Inline file chooser error. 98 shows these in a message box; this is the
-     dark red of the 98 20-colour system palette. */
-  --error-text: #800000;
-  /* Text mode (BIOS and blue screen): colours of the 16-colour VGA palette. */
-  --text-mode-black: #000;
-  --text-mode-grey: #aaaaaa;
-  --text-mode-blue: #0000aa;
-  --text-mode-white: #ffffff;
-  /* "It's now safe to turn off your computer": a 98 bitmap screen, not a
-     scheme colour. Orange text on black. */
-  --shutdown-screen: var(--text-mode-black);
-  --shutdown-screen-text: #ff8000;
+}
+[data-scheme='desert'] {
+  --desktop: #a28d68;
+  --button-face: #d5ccbb;
+  --button-hilight: #fff;
+  --button-light: #eae6dd;
+  --button-shadow: #a28d68;
+  --button-dk-shadow: #000;
+  --button-text: #000;
+  --window: #fff;
+  --window-text: #000;
+  --window-frame: #000;
+  --info-window: #ffffe1;
+  --highlight: #008080;
+  --highlight-text: #fff;
+  --active-caption: #008080;
+  --gradient-active-caption: #40c0c0;
+  --caption-text: #fff;
+  --inactive-caption: #a28d68;
+  --gradient-inactive-caption: #d5ccbb;
+  --inactive-caption-text: #eae6dd;
+}
+[data-scheme='lilac'] {
+  --desktop: #6a5aa8;
+  --button-face: #aea8d9;
+  --button-hilight: #fff;
+  --button-light: #d7d4ec;
+  --button-shadow: #5a4eb1;
+  --button-dk-shadow: #000;
+  --button-text: #000;
+  --window: #fff;
+  --window-text: #000;
+  --window-frame: #000;
+  --info-window: #ffffe1;
+  --highlight: #5a4eb1;
+  --highlight-text: #fff;
+  --active-caption: #5a4eb1;
+  --gradient-active-caption: #a89ce8;
+  --caption-text: #fff;
+  --inactive-caption: #8d86c0;
+  --gradient-inactive-caption: #d7d4ec;
+  --inactive-caption-text: #000;
+}
+[data-scheme='rainy-day'] {
+  --desktop: #4f657d;
+  --button-face: #8399b1;
+  --button-hilight: #c1ccd9;
+  --button-light: #a2b2c5;
+  --button-shadow: #4f657d;
+  --button-dk-shadow: #000;
+  --button-text: #000;
+  --window: #fff;
+  --window-text: #000;
+  --window-frame: #000;
+  --info-window: #ffffe1;
+  --highlight: #4f657d;
+  --highlight-text: #fff;
+  --active-caption: #4f657d;
+  --gradient-active-caption: #a2b2c5;
+  --caption-text: #fff;
+  --inactive-caption: #64788f;
+  --gradient-inactive-caption: #8399b1;
+  --inactive-caption-text: #c1ccd9;
+}
+[data-scheme='spruce'] {
+  --desktop: #2e5a3a;
+  --button-face: #a2c8a9;
+  --button-hilight: #d0e4d4;
+  --button-light: #b9d6be;
+  --button-shadow: #5e9a6c;
+  --button-dk-shadow: #000;
+  --button-text: #000;
+  --window: #fff;
+  --window-text: #000;
+  --window-frame: #000;
+  --info-window: #ffffe1;
+  --highlight: #5e9a6c;
+  --highlight-text: #fff;
+  --active-caption: #3a7048;
+  --gradient-active-caption: #82b48e;
+  --caption-text: #fff;
+  --inactive-caption: #7fa888;
+  --gradient-inactive-caption: #c3dbc8;
+  --inactive-caption-text: #2e5a3a;
+}
+[data-scheme='high-contrast-black'] {
+  --desktop: #000;
+  --button-face: #000;
+  --button-hilight: #fff;
+  --button-light: #c0c0c0;
+  --button-shadow: #808080;
+  --button-dk-shadow: #fff;
+  --button-text: #fff;
+  --window: #000;
+  --window-text: #fff;
+  --window-frame: #fff;
+  --info-window: #000;
+  --highlight: #800080;
+  --highlight-text: #fff;
+  --active-caption: #800080;
+  --gradient-active-caption: #800080;
+  --caption-text: #fff;
+  --inactive-caption: #008000;
+  --gradient-inactive-caption: #008000;
+  --inactive-caption-text: #fff;
+}
 
+/* ── 3D edges ──
+   Each edge is a stack of inset box-shadows, so it takes no layout space:
+   an element with a 2 px edge reserves it with 2 px of padding.
+   Shadows listed first paint on top, which gives the 98 corner pixels.
+   A custom property resolves its colours where it is declared, so every
+   scheme root declares the edges again in its own colours. */
+:root,
+[data-scheme] {
   /* Push button: outer white/black, inner light/grey. */
   --edge-raised:
     inset -1px -1px var(--button-dk-shadow), inset 1px 1px var(--button-hilight),
@@ -144,23 +264,57 @@ body {
 ::-webkit-scrollbar-button:active {
   box-shadow: var(--edge-sunken);
 }
+/* Arrows: 7 by 4 px pixel art in the button text colour, one 1 px line of
+   1, 3, 5 and 7 px per layer, so they follow the scheme. */
 ::-webkit-scrollbar-button {
   width: 16px;
   height: 16px;
-  background-position: center;
+  background-image:
+    linear-gradient(var(--button-text) 0 0), linear-gradient(var(--button-text) 0 0),
+    linear-gradient(var(--button-text) 0 0), linear-gradient(var(--button-text) 0 0);
   background-repeat: no-repeat;
 }
+::-webkit-scrollbar-button:vertical {
+  background-size:
+    1px 1px,
+    3px 1px,
+    5px 1px,
+    7px 1px;
+}
+::-webkit-scrollbar-button:horizontal {
+  background-size:
+    1px 1px,
+    1px 3px,
+    1px 5px,
+    1px 7px;
+}
 ::-webkit-scrollbar-button:vertical:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M3 0 7 4H0z'/%3E%3C/svg%3E");
+  background-position:
+    7px 6px,
+    6px 7px,
+    5px 8px,
+    4px 9px;
 }
 ::-webkit-scrollbar-button:vertical:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7L3 4z'/%3E%3C/svg%3E");
+  background-position:
+    7px 9px,
+    6px 8px,
+    5px 7px,
+    4px 6px;
 }
 ::-webkit-scrollbar-button:horizontal:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 3 4 0v7z'/%3E%3C/svg%3E");
+  background-position:
+    6px 7px,
+    7px 6px,
+    8px 5px,
+    9px 4px;
 }
 ::-webkit-scrollbar-button:horizontal:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='7'%3E%3Cpath d='M0 0 4 3 0 7z'/%3E%3C/svg%3E");
+  background-position:
+    9px 7px,
+    8px 6px,
+    7px 5px,
+    6px 4px;
 }
 ::-webkit-scrollbar-corner {
   background: var(--button-face);

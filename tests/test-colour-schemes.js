@@ -1,0 +1,168 @@
+// The Appearance tab of Display Properties recolours the shell. Choosing a
+// scheme redraws the tab's sample at once and leaves the shell alone; OK puts
+// the scheme on the desktop, window captions, menus, dialogs and the taskbar
+// (read here as computed colours). Cancel drops a choice, the applied scheme
+// survives a reload, and Windows Standard brings back the shell pixel for
+// pixel.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { launchBrowser, startStaticServer } = require('./launch-browser');
+const { waitForBoot } = require('./helpers/test-harness');
+
+const SCHEMES = ['Desert', 'High Contrast Black', 'Lilac', 'Rainy Day', 'Spruce'];
+
+async function openAppearance(page) {
+  await page.mouse.click(760, 300, { button: 'right' });
+  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
+  await page.waitForSelector('#displayProperties.active');
+  await page.click('#displayProperties-tab-appearance');
+}
+
+async function chooseScheme(page, name) {
+  await page.click('#displayScheme');
+  await page.locator('#displayScheme-list [role="option"]', { hasText: name }).click();
+}
+
+// The colours the sample draws: desktop, active caption and window face.
+function sampleColours(page) {
+  return page.evaluate(() => {
+    const style = (selector) => getComputedStyle(document.querySelector(selector));
+    return {
+      desktop: style('.appearance-preview').backgroundColor,
+      caption: style('.sample-active .sample-caption').backgroundImage,
+      face: style('.sample-window').backgroundColor,
+    };
+  });
+}
+
+// The colours the shell draws. My Computer is the active window; the Start
+// menu is open for its reading.
+async function shellColours(page) {
+  await page.click('#startButton');
+  await page.waitForSelector('#startMenu.open');
+  const colours = await page.evaluate(() => {
+    const style = (selector) => getComputedStyle(document.querySelector(selector));
+    return {
+      desktop: style('body').backgroundColor,
+      caption: style('#myComputerWindow .titlebar').backgroundImage,
+      menu: style('#startMenu').backgroundColor,
+      taskbar: style('#theTaskbar').backgroundColor,
+    };
+  });
+  await page.keyboard.press('Escape');
+  await openAppearance(page);
+  colours.dialog = await page.evaluate(
+    () => getComputedStyle(document.querySelector('#displayProperties .dialog-box')).backgroundColor
+  );
+  colours.dialogCaption = await page.evaluate(
+    () =>
+      getComputedStyle(document.querySelector('#displayProperties .dialog-titlebar'))
+        .backgroundImage
+  );
+  await page.click('#displayPropertiesCancelBtn');
+  await page.click('#myComputerWindow .titlebar');
+  return colours;
+}
+
+// A full-screen capture with the clock text masked, as it changes each minute.
+function capture(page) {
+  return page.screenshot({ mask: [page.locator('#clock')], maskColor: '#ff00ff' });
+}
+
+async function run() {
+  const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
+  const browser = await launchBrowser();
+  const page = await browser.newPage({
+    viewport: { width: 800, height: 600 },
+    deviceScaleFactor: 1,
+  });
+  try {
+    await waitForBoot(page, baseUrl);
+    await page.dblclick('#iconMyComputer');
+    await page.waitForSelector('#myComputerWindow:not(.hidden)');
+    const standard = await shellColours(page);
+    await page.mouse.move(790, 300);
+    const standardCapture = await capture(page);
+
+    for (const name of SCHEMES) {
+      await openAppearance(page);
+      // The sample opens in the applied scheme.
+      const before = await sampleColours(page);
+      await chooseScheme(page, name);
+      assert.equal(
+        await page.textContent('#displayScheme'),
+        name,
+        `${name} shows in the Scheme list`
+      );
+      const sample = await sampleColours(page);
+      for (const part of ['desktop', 'caption', 'face']) {
+        assert.notEqual(
+          sample[part],
+          before[part],
+          `${name}: the sample ${part} changes before Apply`
+        );
+      }
+      assert.equal(
+        await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+        before.desktop,
+        `${name}: choosing leaves the desktop as it was`
+      );
+      await page.click('#displayPropertiesOkBtn');
+
+      const shell = await shellColours(page);
+      assert.equal(shell.desktop, sample.desktop, `${name}: the desktop takes the scheme`);
+      assert.equal(shell.caption, sample.caption, `${name}: the window caption takes the scheme`);
+      assert.equal(
+        shell.dialogCaption,
+        sample.caption,
+        `${name}: the dialog caption takes the scheme`
+      );
+      for (const surface of ['menu', 'dialog', 'taskbar']) {
+        assert.equal(shell[surface], sample.face, `${name}: the ${surface} takes the scheme`);
+      }
+      for (const [surface, colour] of Object.entries(shell)) {
+        assert.notEqual(
+          colour,
+          standard[surface],
+          `${name}: the ${surface} leaves Windows Standard`
+        );
+      }
+    }
+
+    // Cancel drops a choice; the last applied scheme stays.
+    const applied = await shellColours(page);
+    await openAppearance(page);
+    await chooseScheme(page, 'Desert');
+    await page.click('#displayPropertiesCancelBtn');
+    assert.deepEqual(await shellColours(page), applied, 'Cancel leaves the shell as it was');
+
+    // The applied scheme survives a reload.
+    await page.reload();
+    await page.waitForFunction(
+      () => document.getElementById('theDesktop')?.style.display !== 'none'
+    );
+    await page.dblclick('#iconMyComputer');
+    await page.waitForSelector('#myComputerWindow:not(.hidden)');
+    assert.deepEqual(await shellColours(page), applied, 'The scheme survives a reload');
+    await openAppearance(page);
+    assert.equal(await page.textContent('#displayScheme'), SCHEMES.at(-1), 'The sheet shows it');
+
+    // Windows Standard restores today's shell, pixel for pixel.
+    await chooseScheme(page, 'Windows Standard');
+    await page.click('#displayPropertiesApplyBtn');
+    await page.click('#displayPropertiesOkBtn');
+    assert.deepEqual(await shellColours(page), standard, 'Windows Standard restores the colours');
+    await page.mouse.move(790, 300);
+    assert(standardCapture.equals(await capture(page)), 'Windows Standard restores every pixel');
+
+    console.log('Colour schemes: sample, OK, Cancel, reload and Windows Standard passed');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

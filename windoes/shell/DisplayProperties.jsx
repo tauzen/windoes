@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { COLOUR_SCHEMES } from '../colour-schemes.mjs';
 import { WALLPAPERS, WALLPAPER_DISPLAYS, sameBackground } from '../desktop-backgrounds.mjs';
 import AccessLabel from './AccessLabel.jsx';
 import { DesktopPattern, DesktopWallpaper } from './DesktopBackground.jsx';
@@ -10,11 +11,11 @@ import PatternDialog from './PatternDialog.jsx';
 import TabControl, { steppedTabId, tabStepForKey } from './TabControl.jsx';
 
 // The Windows 98 Display Properties sheet that Desktop > Properties opens. Each
-// page is laid out as in 98. The Background tab works: its choice is a draft
-// in the store until Apply or OK puts it on the desktop. The controls of the
-// other pages are disabled until their tab works. The monitor preview is
-// drawn in CSS for Windoes (display-properties.css); its screen shows the
-// desktop background scaled down.
+// page is laid out as in 98. The Background and Appearance tabs work: their
+// choices are drafts in the store until Apply or OK puts them on the shell.
+// The controls of the other pages are disabled until their tab works. The
+// monitor preview is drawn in CSS for Windoes (display-properties.css); its
+// screen shows the desktop background scaled down.
 
 const TABS = [
   { id: 'background', label: 'Background' },
@@ -29,8 +30,8 @@ function closeSheet() {
   WindoesApp.state.dispatch({ type: 'DISPLAY_PROPERTIES_CLOSE' });
 }
 
-function applyBackground() {
-  WindoesApp.state.dispatch({ type: 'DISPLAY_BACKGROUND_APPLY' });
+function applyChanges() {
+  WindoesApp.state.dispatch({ type: 'DISPLAY_PROPERTIES_APPLY' });
 }
 
 /**
@@ -219,10 +220,13 @@ function ScreenSaverPage() {
   );
 }
 
+// The sample is drawn in the chosen scheme before Apply: its `data-scheme`
+// selects that scheme's palette block in base.css for the sample alone.
 function AppearancePage() {
+  const draft = WindoesApp.state.use((s) => s.dialogs.schemeDraft);
   return (
     <div className="display-page appearance-page">
-      <div className="appearance-preview" aria-hidden={true}>
+      <div className="appearance-preview" data-scheme={draft} aria-hidden={true}>
         <div className="sample-window sample-inactive">
           <div className="sample-caption sample-caption-inactive">Inactive Window</div>
         </div>
@@ -248,40 +252,48 @@ function AppearancePage() {
       </div>
       <div className="appearance-row">
         <div className="appearance-field appearance-scheme">
-          <DialogLabel htmlFor="displayScheme" label="S&cheme:" />
-          <Combo id="displayScheme" value="Windows Standard" />
+          <DialogLabel id="displaySchemeLabel" htmlFor="displayScheme" label="S&cheme:" />
+          <DropDownList
+            id="displayScheme"
+            options={COLOUR_SCHEMES}
+            value={draft}
+            labelledBy="displaySchemeLabel"
+            onChange={(scheme) =>
+              WindoesApp.state.dispatch({ type: 'DISPLAY_SCHEME_CHOOSE', scheme })
+            }
+          />
         </div>
         <PushButton label="Sa&ve As..." />
         <PushButton label="&Delete" />
       </div>
       <div className="appearance-row">
         <div className="appearance-field appearance-item">
-          <DialogLabel htmlFor="displayItem" label="&Item:" />
+          <DialogLabel htmlFor="displayItem" label="&Item:" className="disabled" />
           <Combo id="displayItem" value="Desktop" />
         </div>
         <div className="appearance-field appearance-size">
-          <DialogLabel htmlFor="displayItemSize" label="Si&ze:" />
+          <DialogLabel htmlFor="displayItemSize" label="Si&ze:" className="disabled" />
           <Combo id="displayItemSize" value="" />
         </div>
         <div className="appearance-field appearance-color">
-          <DialogLabel htmlFor="displayItemColor" label="Co&lor:" />
+          <DialogLabel htmlFor="displayItemColor" label="Co&lor:" className="disabled" />
           <button type="button" id="displayItemColor" className="color-button" disabled>
-            <span className="color-swatch" />
+            <span className="color-swatch" data-scheme={draft} />
             <span className="combo-drop" aria-hidden={true} />
           </button>
         </div>
       </div>
       <div className="appearance-row">
         <div className="appearance-field appearance-item">
-          <DialogLabel htmlFor="displayFont" label="&Font:" />
+          <DialogLabel htmlFor="displayFont" label="&Font:" className="disabled" />
           <Combo id="displayFont" value="" />
         </div>
         <div className="appearance-field appearance-size">
-          <DialogLabel htmlFor="displayFontSize" label="Si&ze:" />
+          <DialogLabel htmlFor="displayFontSize" label="Si&ze:" className="disabled" />
           <Combo id="displayFontSize" value="" />
         </div>
         <div className="appearance-field appearance-color">
-          <DialogLabel htmlFor="displayFontColor" label="Colo&r:" />
+          <DialogLabel htmlFor="displayFontColor" label="Colo&r:" className="disabled" />
           <button type="button" id="displayFontColor" className="color-button" disabled>
             <span className="color-swatch" />
             <span className="combo-drop" aria-hidden={true} />
@@ -415,8 +427,11 @@ const PAGES = {
 
 export default function DisplayProperties() {
   const open = WindoesApp.state.use((s) => s.dialogs.displayPropertiesOpen);
-  const draft = WindoesApp.state.use((s) => s.dialogs.backgroundDraft);
-  const applied = WindoesApp.state.use((s) => s.desktop.background);
+  const unchanged = WindoesApp.state.use(
+    (s) =>
+      sameBackground(s.dialogs.backgroundDraft, s.desktop.background) &&
+      s.dialogs.schemeDraft === s.desktop.scheme
+  );
   const [tabId, setTabId] = useState(TABS[0].id);
 
   // Each opening starts on Background, as in 98.
@@ -450,7 +465,7 @@ export default function DisplayProperties() {
             id: 'displayPropertiesOkBtn',
             label: 'OK',
             onClick: () => {
-              applyBackground();
+              applyChanges();
               closeSheet();
             },
             isDefault: true,
@@ -459,8 +474,8 @@ export default function DisplayProperties() {
           {
             id: 'displayPropertiesApplyBtn',
             label: 'Apply',
-            onClick: applyBackground,
-            disabled: sameBackground(draft, applied),
+            onClick: applyChanges,
+            disabled: unchanged,
           },
         ]}
       >
