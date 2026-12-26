@@ -1,6 +1,6 @@
 # ADR: React shell state contract
 
-_Status: Accepted (documents current state) · Last updated: 2026-12-19_
+_Status: Accepted (documents current state) · Last updated: 2026-12-26_
 
 ## Context
 
@@ -46,22 +46,22 @@ It is unit-tested in isolation (`tests/node/reducer.test.js`).
 `initialState` (`app-state-reducer.mjs`) defines the contract. New shell state
 belongs in one of these slices, not in module-level variables or the DOM:
 
-| Slice        | Owns                                                                                                                       |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `boot`       | BIOS/splash boot phases and progress.                                                                                      |
-| `menus`      | Start menu open flag and the open submenus (`openSubmenus`).                                                               |
-| `dialogs`    | Shut Down, Log Off, Run, Display Properties and Pattern dialogs and the Background tab's draft; "safe to turn off" screen. |
-| `windows`    | `stack`, `focusedId`, and `byId` window records (the window model).                                                        |
-| `windowMenu` | Window menu owner, index, position and keyboard-open flag.                                                                 |
-| `explorer`   | Explorer context-menu open flag, position and selected item.                                                               |
-| `notepad`    | Current document path.                                                                                                     |
-| `browser`    | IE history, plus the window title / status / task-button label.                                                            |
-| `app`        | Generic app window's title / status / task-button label.                                                                   |
-| `paint`      | Paint window title and task-button label.                                                                                  |
-| `bsod`       | Blue screen visibility, body text and footer prompt.                                                                       |
-| `messageBox` | The shell message box: open flag, title, text, icon, random flag.                                                          |
-| `desktop`    | Desktop icon positions, the selected icon and the background (wallpaper and pattern).                                      |
-| `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.                                                               |
+| Slice        | Owns                                                                                                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `boot`       | BIOS/splash boot phases and progress.                                                                                                                                                                                     |
+| `menus`      | Start menu open flag and the open submenus (`openSubmenus`).                                                                                                                                                              |
+| `dialogs`    | Shut Down, Log Off, Run, Display Properties and Pattern dialogs; the Background and Appearance tabs' drafts (`backgroundDraft`, `schemeDraft`); Explorer's delete question (`deleteQuestion`); "safe to turn off" screen. |
+| `windows`    | `stack`, `focusedId`, and `byId` window records (the window model).                                                                                                                                                       |
+| `windowMenu` | Window menu owner, index, position and keyboard-open flag.                                                                                                                                                                |
+| `explorer`   | Explorer context-menu open flag, position and selected item.                                                                                                                                                              |
+| `notepad`    | Current document path.                                                                                                                                                                                                    |
+| `browser`    | IE history, the page-loading flag, plus the window title / status / task-button label.                                                                                                                                    |
+| `app`        | Generic app window's title / status / task-button label.                                                                                                                                                                  |
+| `paint`      | Paint window title and task-button label.                                                                                                                                                                                 |
+| `bsod`       | Blue screen visibility, body text and footer prompt.                                                                                                                                                                      |
+| `messageBox` | The shell message box: open flag, title, text, icon, random flag.                                                                                                                                                         |
+| `desktop`    | Desktop icon positions, the selected icon, the background (wallpaper and pattern) and the colour scheme (`scheme`).                                                                                                       |
+| `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.                                                                                                                                                              |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -69,12 +69,12 @@ Window focus and z-index are **derived** from `windows.stack` by
 Some shell state predates this rule and lives outside the store. It stays
 where it is until a change moves it into a slice:
 
-| State                             | Owner                                                                                                              |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Desktop context menu              | `useState` (`desktopMenuAt`) in `shell-app.jsx`, passed to `shell/Desktop.jsx` and `shell/DesktopContextMenu.jsx`. |
-| Clock tip                         | `useState` (`clockTip`) in `shell/Taskbar.jsx`.                                                                    |
-| Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                        |
-| File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                       |
+| State                             | Owner                                                                                                                                         |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop context menu              | `useState` (`desktopMenuAt`) in `shell-app.jsx`, passed to `shell/Desktop.jsx` and `shell/DesktopContextMenu.jsx`.                            |
+| Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                                                   |
+| File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                                                  |
+| Recycle Bin view                  | `createRecycleBinView()` in `utility-windows.jsx`: the bin's items, the selected item and the Empty Recycle Bin question (`confirmingEmpty`). |
 
 ### 4. Action shape
 
@@ -91,12 +91,14 @@ Action types in use today, grouped by slice:
 - **windows**: `WINDOW_REGISTER`, `WINDOW_OPEN`, `WINDOW_CLOSE`,
   `WINDOW_FOCUS`, `WINDOW_MINIMIZE`, `WINDOW_RESTORE`, `WINDOW_MAXIMIZE_TOGGLE`
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
-  `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`, `RUN_DIALOG_OPEN` (also
-  closes the Start menu), `RUN_DIALOG_CLOSE`, `DISPLAY_PROPERTIES_OPEN` (starts
-  the Background and Appearance tabs' drafts from the desktop background and
-  colour scheme), `DISPLAY_PROPERTIES_CLOSE`, `DISPLAY_BACKGROUND_CHOOSE`,
+  `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`, `LOG_OFF_DIALOG_OPEN`,
+  `LOG_OFF_DIALOG_CLOSE`, `RUN_DIALOG_OPEN` (also closes the Start menu),
+  `RUN_DIALOG_CLOSE`, `DISPLAY_PROPERTIES_OPEN` (starts the Background and
+  Appearance tabs' drafts from the desktop background and colour scheme),
+  `DISPLAY_PROPERTIES_CLOSE`, `DISPLAY_BACKGROUND_CHOOSE`,
   `DISPLAY_SCHEME_CHOOSE`, `DISPLAY_PROPERTIES_APPLY` (puts both drafts on the
-  shell), `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`, `PATTERN_DIALOG_CLOSE`
+  shell), `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`,
+  `PATTERN_DIALOG_CLOSE`, `DELETE_QUESTION_SHOW`, `DELETE_QUESTION_HIDE`
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **messageBox**: `MESSAGE_BOX_SHOW`, `MESSAGE_BOX_DISMISS`. Any code shows a
   message box by dispatching `MESSAGE_BOX_SHOW`; `shell/MessageBox.jsx` draws
@@ -107,7 +109,8 @@ Action types in use today, grouped by slice:
   `EXPLORER_ITEM_SELECT`
 - **notepad**: `NOTEPAD_SET_FILE_PATH`
 - **browser**: `BROWSER_NAVIGATE`, `BROWSER_BACK`, `BROWSER_FORWARD`,
-  `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`
+  `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`,
+  `BROWSER_LOAD_END` (clears the loading flag that `BROWSER_SET_PAGE` sets)
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
 - **paint**: `PAINT_SET_TITLE`
 - **desktop**: `DESKTOP_ICONS_RESTORE`, `DESKTOP_BACKGROUND_RESTORE`,

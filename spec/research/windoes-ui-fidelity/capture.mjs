@@ -1,5 +1,7 @@
 // Captures the Windoes shell surfaces at 1x (deviceScaleFactor 1) into
-// ./screenshots for the Windows 98 / Me fidelity survey (report.md).
+// ./screenshots for the Windows 98 / Me fidelity survey (report.md): boot, desktop,
+// menus, windows, dialogs, each Display Properties tab, the tooltip, and the desktop
+// with two windows in each colour scheme.
 // Run from the repository root:  node spec/research/windoes-ui-fidelity/capture.mjs
 // Set CAPTURE_OUT_DIR to write somewhere else and keep the committed survey shots.
 // It starts its own Vite dev server and headless Chromium, and stops both.
@@ -7,6 +9,7 @@ import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COLOUR_SCHEMES } from '../../../windoes/colour-schemes.mjs';
 
 const require = createRequire(import.meta.url);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -303,6 +306,118 @@ try {
   await shot('30-bsod');
   await page.keyboard.press('Space');
   await settle();
+
+  // Display Properties: one shot per tab, in the sheet's own tab order.
+  await page.mouse.click(700, 100, { button: 'right' });
+  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
+  await page.waitForSelector('#displayProperties.active');
+  const tabIds = await page.$$eval('#displayProperties [role="tab"]', (tabs) =>
+    tabs.map((tab) => tab.dataset.tabId)
+  );
+  for (const tabId of tabIds) {
+    await page.click(`#displayProperties [role="tab"][data-tab-id="${tabId}"]`);
+    await settle();
+    await shotEl(`31-display-${tabId}`, '#displayProperties .dialog-box', 2);
+  }
+
+  // The Pattern dialog over the Background tab.
+  await page.click('#displayProperties [role="tab"][data-tab-id="background"]');
+  await page.click('#displayPatternBtn');
+  await page.waitForSelector('#patternDialog.active');
+  await settle();
+  await shotEl('32-pattern-dialog', '#patternDialog .dialog-box', 2);
+  await app(() => window.WindoesApp.state.dispatch({ type: 'PATTERN_DIALOG_CLOSE' }));
+  await app(() => window.WindoesApp.state.dispatch({ type: 'DISPLAY_PROPERTIES_CLOSE' }));
+  await settle();
+
+  // The Explorer address list, open after a visit to the second folder.
+  await app(() => window.WindoesApp.open.myComputer());
+  await page.waitForSelector('#myComputerWindow:not(.hidden)');
+  await app(() => {
+    const el = document.getElementById('myComputerWindow');
+    Object.assign(el.style, { left: '120px', top: '60px', width: '500px', height: '360px' });
+  });
+  await settle(600);
+  if ((await items.count()) > 1) {
+    await items.nth(1).dblclick();
+    await settle(600);
+  }
+  await page.focus('#explorerAddress');
+  await page.keyboard.press('F4');
+  await page.waitForSelector('#explorerAddressHistoryList');
+  await settle();
+  await shotEl('33-address-list', '#myComputerWindow', 2);
+  await page.keyboard.press('Escape');
+  await page.click('#myComputerCloseBtn');
+  await settle();
+
+  // A shell tooltip: Quick Launch Internet Explorer after the show delay.
+  await page.hover('#qlIE');
+  await page.waitForSelector('[role="tooltip"]');
+  await settle();
+  await shot('34-tooltip', { x: 0, y: 500, width: 320, height: 100 });
+  await page.mouse.move(400, 200);
+  await settle();
+
+  // Start menu, Favorites cascade.
+  await page.click('#startButton');
+  await settle();
+  await page.hover('#menuFavorites');
+  await page.waitForSelector('#favoritesSubmenu.open');
+  await settle();
+  await shot('35-start-menu-favorites', { x: 0, y: 160, width: 640, height: 440 });
+  await page.keyboard.press('Escape');
+  await page.mouse.click(600, 200);
+  await settle();
+
+  // Log Off dialog, from the Start menu.
+  await page.click('#startButton');
+  await page.click('#menuLogOff');
+  await page.waitForSelector('#logOffDialog.active');
+  await settle();
+  await shotEl('36-log-off-dialog', '#logOffDialog .dialog-box', 2);
+  await app(() => window.WindoesApp.state.dispatch({ type: 'LOG_OFF_DIALOG_CLOSE' }));
+  await settle();
+
+  // Desktop context menu, Arrange Icons cascade.
+  await page.mouse.click(480, 230, { button: 'right' });
+  await settle();
+  await page.getByRole('menuitem', { name: 'Arrange Icons', exact: true }).hover();
+  await settle(700);
+  await shot('37-desktop-arrange-icons', { x: 460, y: 210, width: 340, height: 300 });
+  await page.keyboard.press('Escape');
+  await page.mouse.click(700, 100);
+  await settle();
+
+  // The desktop with an active and an inactive window, once per colour scheme.
+  await app(() => window.WindoesApp.open.notepad());
+  await page.waitForSelector('#notepadWindow:not(.hidden)');
+  await app(() => window.WindoesApp.open.myComputer());
+  await page.waitForSelector('#myComputerWindow:not(.hidden)');
+  await app(() => {
+    Object.assign(document.getElementById('notepadWindow').style, {
+      left: '40px',
+      top: '30px',
+      width: '480px',
+      height: '340px',
+    });
+    Object.assign(document.getElementById('myComputerWindow').style, {
+      left: '260px',
+      top: '140px',
+      width: '500px',
+      height: '360px',
+    });
+  });
+  await page.mouse.move(790, 10);
+  for (const { id } of COLOUR_SCHEMES) {
+    await app(
+      (scheme) => window.WindoesApp.state.dispatch({ type: 'DESKTOP_SCHEME_RESTORE', scheme }),
+      id
+    );
+    await page.waitForFunction((scheme) => document.documentElement.dataset.scheme === scheme, id);
+    await settle();
+    await shot(`38-scheme-${id}`);
+  }
 
   writeFileSync(
     path.join(outDir, 'metrics.json'),

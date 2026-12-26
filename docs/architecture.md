@@ -19,7 +19,7 @@ WindoesApp (window-global)
    ├─ state  ── useSyncExternalStore store over app-state-reducer.mjs
    ├─ events ── typed one-shot event buses (window/explorer/notepad/desktopIcon)
    ├─ config ── simulator.config.js (overridable for tests)
-   └─ open/runDialog/browser/... ── legacy imperative service handles (bridge)
+   └─ open/browser/fileChooser/sound/WindowManager ── legacy imperative service handles (bridge)
 
 Embedded apps (standalone, in iframes)
    public/applications/{ascii-runner,minecraft,minesweeper,solitaire,paint,winamp-player}
@@ -105,8 +105,8 @@ roadmap).
 ## Shared constants
 
 Magic numbers and shared literals (timeouts, sizing, the default Notepad save
-path, taskbar-label truncation budgets, …) live in `windoes/constants.js` so
-they have one named home instead of being scattered across modules.
+path, …) live in `windoes/constants.js` so they have one named home instead of
+being scattered across modules.
 
 ## Tooling & tests
 
