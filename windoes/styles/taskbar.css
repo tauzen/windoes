@@ -112,7 +112,6 @@
   padding: 0 6px;
   font: inherit;
   color: var(--button-text);
-  font-weight: normal;
   cursor: default;
   display: flex;
   align-items: center;
