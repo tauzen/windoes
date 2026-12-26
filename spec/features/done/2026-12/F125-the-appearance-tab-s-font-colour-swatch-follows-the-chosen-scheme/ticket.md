@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F125 · The Appearance tab's font colour swatch follows the chosen scheme

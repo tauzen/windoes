@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme` (🟠 ACTIVE): The Appearance tab's font colour swatch follows the chosen scheme
-
 ## NEXT
 
 From `spec/quality/2026-12-5.md`. Everything through #286 is merged. Now:
@@ -56,6 +54,7 @@ After #287 merges: finding 4 (one controls sheet; moves the tooltip out of `task
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme` (🟢 PROVEN): The Appearance tab's font colour swatch follows the chosen scheme; landed 2026-12-26
 - `F124-the-wallpaper-list-shows-an-icon-on-each-line` (🟢 PROVEN): The wallpaper list shows an icon on each line; landed 2026-12-26
 - `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme` (🟢 PROVEN): The pressed task button and the scrollbar track follow the Windows 98 rule for each scheme; landed 2026-12-26
 - `F122-the-recycle-bin-uses-the-shell-s-file-icon-rule-and-the-store-s-question` (🟢 PROVEN): The Recycle Bin uses the shell's file icon rule and the store's question; landed 2026-12-26
@@ -65,6 +64,5 @@ After #287 merges: finding 4 (one controls sheet; moves the tooltip out of `task
 - `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers` (🟢 PROVEN): Tests read scheme and tab lists from the page and share Display Properties helpers; landed 2026-12-26
 - `F117-the-internet-explorer-address-field-shows-store-state` (🟢 PROVEN): The Internet Explorer address field shows store state; landed 2026-12-26
 - `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home` (🟢 PROVEN): Embossed text, the vertical etched line and the sheet button row each have one home; landed 2026-12-26
-- `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now` (🟢 PROVEN): Docs and the fidelity capture cover what the shell has now; landed 2026-12-26
-- 2026-12: 93 landed. spec/features/done/2026-12/
+- 2026-12: 94 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
