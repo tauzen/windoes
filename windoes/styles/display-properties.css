@@ -192,11 +192,14 @@
   box-shadow: var(--edge-field);
   overflow: hidden;
 }
+/* Each sample window sets its own text colour: inherited, it would be the
+   sheet's, in the applied scheme rather than the chosen one. */
 .sample-window {
   position: absolute;
   display: flex;
   flex-direction: column;
   padding: 4px;
+  color: var(--button-text);
   background: var(--button-face);
   box-shadow: var(--edge-window);
 }
@@ -273,7 +276,6 @@
   height: 21px;
   line-height: 21px;
   text-align: center;
-  color: var(--button-text);
   box-shadow: var(--edge-default);
 }
 .appearance-row {

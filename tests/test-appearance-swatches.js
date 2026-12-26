@@ -1,7 +1,8 @@
 // The Appearance tab of Display Properties shows the chosen scheme before
 // Apply. With each scheme chosen and not applied, the item Color swatch
 // shows that scheme's desktop and the font Color swatch shows its window
-// text, the colours the sample above them draws.
+// text, the colours the sample above them draws. The sample's menu and
+// message text draw in the chosen scheme's button text, on its button face.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -16,6 +17,10 @@ function colours(page) {
       fontSwatch: style('#displayFontColor .color-swatch').backgroundColor,
       desktop: style('.appearance-preview').backgroundColor,
       windowText: style('.sample-client').color,
+      face: style('.sample-active').backgroundColor,
+      buttonText: style('.sample-ok').color,
+      menuText: style('.sample-menu > span:first-child').color,
+      messageText: style('.sample-message-body > span:first-child').color,
     };
   });
 }
@@ -48,6 +53,13 @@ async function run() {
         seen.fontSwatch,
         seen.windowText,
         `${name}: the font swatch shows the window text`
+      );
+      assert.notEqual(seen.buttonText, seen.face, `${name}: button text differs from the face`);
+      assert.equal(seen.menuText, seen.buttonText, `${name}: the sample menu text is button text`);
+      assert.equal(
+        seen.messageText,
+        seen.buttonText,
+        `${name}: the sample message text is button text`
       );
       textColours.add(seen.fontSwatch);
     }
