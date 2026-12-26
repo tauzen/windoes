@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-25
+landed: 2026-12-26
 ---
 
 # F109 · The Background tab sets the desktop wallpaper and pattern

@@ -35,8 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern` (🟠 ACTIVE): The Background tab sets the desktop wallpaper and pattern
-
 ## NEXT
 
 Display Properties, as the owner chose (2026-12-25): the sheet, a working Background tab and working Appearance schemes. In order, each after the one before merges:
@@ -56,6 +54,7 @@ After those, a fresh quality pass.
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios` (🟢 PROVEN): CI survives a busy GitHub file server when it fetches the VirtualBoks BIOS; landed 2026-12-26
+- `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern` (🟢 PROVEN): The Background tab sets the desktop wallpaper and pattern; landed 2026-12-26
 - `F108-desktop-properties-opens-the-windows-98-display-properties-sheet` (🟢 PROVEN): Desktop Properties opens the Windows 98 Display Properties sheet; landed 2026-12-26
 - `F107-the-explorer-status-bar-shows-the-location-icon` (🟢 PROVEN): The Explorer status bar shows the location icon; landed 2026-12-26
 - `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (🟢 PROVEN): Internet Explorer and Explorer toolbars draw one ToolbarButton; landed 2026-12-26
@@ -64,6 +63,5 @@ After those, a fresh quality pass.
 - `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟢 PROVEN): Run, Internet Explorer and Explorer share one Windows 98 combo; landed 2026-12-25
 - `F102-every-internet-explorer-and-explorer-band-has-the-windows-98-grip-and-shared-chrome-lives-in-one-sheet` (🟢 PROVEN): Every Internet Explorer and Explorer band has the Windows 98 grip, and shared chrome lives in one sheet; landed 2026-12-24
 - `F101-task-labels-have-one-truncation-rule-and-the-recycle-bin-window-shows-its-full-icon` (🟢 PROVEN): Task labels have one truncation rule, and the Recycle Bin window shows its full icon; landed 2026-12-24
-- `F100-explorer-has-one-selection-and-right-click-selects-as-in-windows-98` (🟢 PROVEN): Explorer has one selection, and right-click selects as in Windows 98; landed 2026-12-23
-- 2026-12: 78 landed. spec/features/done/2026-12/
+- 2026-12: 79 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
