@@ -42,9 +42,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 From `spec/quality/2026-12-5.md`. Waves A and B and findings 5a, 10 and 11 are merged (#273 to #284), plus the title-bar double-click fix (#283). Now, on disjoint files:
 
-- `F122-the-recycle-bin-uses-the-shell-s-file-icon-rule-and-the-store-s-question`: finding 9; `utility-windows.jsx`, `fs-explorer.jsx`, the reducer, two tests, the ADR.
-- `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme`: gap 31; `base.css`, `taskbar.css`, `test-colour-schemes.js`. The worker picks the Scrollbar colours.
-- `F124-the-wallpaper-list-shows-an-icon-on-each-line`: gap 34; `DisplayProperties.jsx`, `ListBox.jsx`, `dialogs.css`.
+- `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme`: gap 31; in review (#287) after a Firefox track fix.
 
 Then finding 6 (after F123, both edit `test-colour-schemes.js`), finding 4 (controls sheet), finding 5b, gaps 32, 33 and 36, and a changelog PR.
 
