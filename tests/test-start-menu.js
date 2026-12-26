@@ -97,29 +97,11 @@ async function run() {
 
     console.log('Start menu: hover delay, crossing, click, and keyboard passed');
 
-    // At 800x600 the Start menu holds every 98 SE root entry in order. My
-    // Documents, On the Internet and a favorite open their windows; every
-    // other new entry shows a message box whose OK leaves the shell as it was.
+    // At 800x600, My Documents, On the Internet and a favorite open their
+    // windows; every other new entry shows a message box whose OK leaves the
+    // shell as it was. test-access-keys.js checks the root entries and order.
     const small = await browser.newPage({ viewport: { width: 800, height: 600 } });
     await waitForBoot(small, baseUrl);
-    assert.deepEqual(
-      await small.$$eval('#startMenu [role="menuitem"]', (items) =>
-        items.map((item) => item.textContent.trim())
-      ),
-      [
-        'Windoes Update',
-        'Programs',
-        'Favorites',
-        'Documents',
-        'Settings',
-        'Find',
-        'Help',
-        'Run...',
-        'Log Off...',
-        'Shut Down...',
-      ],
-      'The Start menu lists the 98 SE root entries in order'
-    );
 
     const choose = async (rootId, itemId) => {
       await small.click('#startButton');
@@ -183,7 +165,7 @@ async function run() {
       'ie',
       'A favorite opens in Internet Explorer'
     );
-    console.log('Start menu: 98 order, Favorites, Documents, Settings and Find targets passed');
+    console.log('Start menu: Favorites, Documents, Settings and Find targets passed');
 
     // Log Off asks first. No closes the question and leaves every window as
     // it was; Yes reloads through the boot screen to a fresh desktop.

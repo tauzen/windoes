@@ -58,12 +58,14 @@ async function waitForBoot(page, baseUrl, timeout = DEFAULT_BOOT_TIMEOUT_MS) {
 // Button face, highlight, light, shadow and dark shadow: the Windows 98 chrome.
 const CHROME_COLOURS = ['c0c0c0', 'ffffff', 'dfdfdf', '808080', '000000'];
 
-// The pixels of a screenshot of `clip`, as rows of RGB hex colours ('rrggbb').
-async function capturePixelRows(page, clip) {
-  const png = await page.screenshot({ clip });
-  return page.evaluate(async (b64) => {
-    const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-    const bitmap = await createImageBitmap(new Blob([bytes], { type: 'image/png' }), {
+// The pixels of a PNG image, as rows of RGB hex colours ('rrggbb'). `source`
+// is `{ url }` for an image the page serves or `{ base64 }` for PNG bytes.
+function pixelRows(page, source) {
+  return page.evaluate(async ({ url, base64 }) => {
+    const blob = url
+      ? await (await fetch(url)).blob()
+      : new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], { type: 'image/png' });
+    const bitmap = await createImageBitmap(blob, {
       colorSpaceConversion: 'none',
       premultiplyAlpha: 'none',
     });
@@ -82,7 +84,27 @@ async function capturePixelRows(page, clip) {
       rows.push(row);
     }
     return rows;
-  }, png.toString('base64'));
+  }, source);
+}
+
+// The pixels of a screenshot of `clip`, as rows of RGB hex colours ('rrggbb').
+async function capturePixelRows(page, clip) {
+  const png = await page.screenshot({ clip });
+  return pixelRows(page, { base64: png.toString('base64') });
+}
+
+// The pixels of the image at `url`, relative to the page, as rows of RGB hex
+// colours ('rrggbb').
+function imagePixelRows(page, url) {
+  return pixelRows(page, { url });
+}
+
+// Desktop > Properties: right-click the desktop at (`x`, `y`) and wait for the
+// Display Properties sheet.
+async function openDisplayProperties(page, x = 700, y = 100) {
+  await page.mouse.click(x, y, { button: 'right' });
+  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
+  await page.waitForSelector('#displayProperties.active');
 }
 
 // Pixel count per RGB hex colour ('rrggbb') in a screenshot of `clip`.
@@ -111,7 +133,9 @@ module.exports = {
   CHROME_COLOURS,
   capturePixelRows,
   captureColours,
+  imagePixelRows,
   inkRowStarts,
+  openDisplayProperties,
   createAssertTracker,
   waitForBoot,
 };
