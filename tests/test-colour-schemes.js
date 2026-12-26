@@ -1,9 +1,9 @@
 // The Appearance tab of Display Properties recolours the shell. Choosing a
 // scheme redraws the tab's sample at once and leaves the shell alone; OK puts
-// the scheme on the desktop, window captions, menus, dialogs and the taskbar
-// (read here as computed colours). Cancel drops a choice, the applied scheme
-// survives a reload, and Windows Standard brings back the shell pixel for
-// pixel.
+// the scheme on the desktop, window captions, menus, dialogs, the taskbar,
+// text fields and selected text (read here as computed colours). Cancel drops
+// a choice, the applied scheme survives a reload, and Windows Standard brings
+// back the shell pixel for pixel. Disabled combos emboss their drop arrows.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -23,7 +23,8 @@ async function chooseScheme(page, name) {
   await page.locator('#displayScheme-list [role="option"]', { hasText: name }).click();
 }
 
-// The colours the sample draws: desktop, active caption and window face.
+// The colours the sample draws: desktop, active caption, window face and
+// Selected Items.
 function sampleColours(page) {
   return page.evaluate(() => {
     const style = (selector) => getComputedStyle(document.querySelector(selector));
@@ -31,6 +32,7 @@ function sampleColours(page) {
       desktop: style('.appearance-preview').backgroundColor,
       caption: style('.sample-active .sample-caption').backgroundImage,
       face: style('.sample-window').backgroundColor,
+      selected: style('.sample-menu-selected').backgroundColor,
     };
   });
 }
@@ -67,6 +69,31 @@ async function shellColours(page) {
 // A full-screen capture with the clock text masked, as it changes each minute.
 function capture(page) {
   return page.screenshot({ mask: [page.locator('#clock')], maskColor: '#ff00ff' });
+}
+
+// The background of selected text in Notepad.
+async function notepadSelection(page) {
+  await page.evaluate(() => WindoesApp.open.notepad());
+  await page.waitForSelector('#notepadText', { state: 'visible' });
+  const colour = await page.$eval(
+    '#notepadText',
+    (el) => getComputedStyle(el, '::selection').backgroundColor
+  );
+  await page.evaluate(() => WindoesApp.WindowManager.close('notepad'));
+  await page.waitForSelector('#notepadText', { state: 'hidden' });
+  return colour;
+}
+
+// The two layers of a disabled combo's drop arrow: the highlight below
+// (null when it is not drawn) and the shadow on top.
+function dropArrow(page, field) {
+  return page.$eval(`${field} + .combo-drop`, (drop) => {
+    const below = getComputedStyle(drop, '::before');
+    return {
+      hilight: below.content === 'none' ? null : below.backgroundColor,
+      shadow: getComputedStyle(drop, '::after').backgroundColor,
+    };
+  });
 }
 
 async function run() {
@@ -127,6 +154,11 @@ async function run() {
           `${name}: the ${surface} leaves Windows Standard`
         );
       }
+      assert.equal(
+        await notepadSelection(page),
+        sample.selected,
+        `${name}: selected text in Notepad takes Selected Items`
+      );
     }
 
     // Cancel drops a choice; the last applied scheme stays.
@@ -149,13 +181,58 @@ async function run() {
 
     // Windows Standard restores today's shell, pixel for pixel.
     await chooseScheme(page, 'Windows Standard');
+    const standardSample = await sampleColours(page);
     await page.click('#displayPropertiesApplyBtn');
     await page.click('#displayPropertiesOkBtn');
     assert.deepEqual(await shellColours(page), standard, 'Windows Standard restores the colours');
     await page.mouse.move(790, 300);
     assert(standardCapture.equals(await capture(page)), 'Windows Standard restores every pixel');
+    assert.equal(
+      await notepadSelection(page),
+      standardSample.selected,
+      'Windows Standard: selected text in Notepad takes Selected Items'
+    );
 
-    console.log('Colour schemes: sample, OK, Cancel, reload and Windows Standard passed');
+    // The disabled combos on the Appearance and Screen Saver tabs draw the
+    // embossed grey arrow: button shadow over button highlight.
+    const embossed = { hilight: 'rgb(255, 255, 255)', shadow: 'rgb(128, 128, 128)' };
+    await openAppearance(page);
+    assert.deepEqual(await dropArrow(page, '#displayItem'), embossed, 'Item arrow embosses');
+    await page.click('#displayProperties-tab-screen-saver');
+    assert.deepEqual(
+      await dropArrow(page, '#displayScreenSaver'),
+      embossed,
+      'Screen Saver arrow embosses'
+    );
+
+    // In High Contrast Black the fields and the Go button draw white text.
+    await page.click('#displayProperties-tab-appearance');
+    await chooseScheme(page, 'High Contrast Black');
+    await page.click('#displayPropertiesOkBtn');
+    const textColour = (selector) => page.$eval(selector, (el) => getComputedStyle(el).color);
+    const white = 'rgb(255, 255, 255)';
+    await page.evaluate(() => WindoesApp.open.internetExplorer());
+    await page.waitForSelector('#ieWindow', { state: 'visible' });
+    for (const field of ['#addressInput', '#goBtn', '#explorerAddress']) {
+      assert.equal(await textColour(field), white, `High Contrast Black: ${field} text is white`);
+    }
+    await page.evaluate(() => WindoesApp.state.dispatch({ type: 'RUN_DIALOG_OPEN' }));
+    await page.waitForSelector('#runInput', { state: 'visible' });
+    assert.equal(await textColour('#runInput'), white, 'High Contrast Black: Run Open is white');
+    await page.press('#runInput', 'Escape');
+    await page.evaluate(() => {
+      WindoesApp.fileChooser.open({ mode: 'save', startPath: '/C:/My Documents/note.txt' });
+    });
+    await page.waitForSelector('#fileChooserNameInput', { state: 'visible' });
+    assert.equal(
+      await textColour('#fileChooserNameInput'),
+      white,
+      'High Contrast Black: File name is white'
+    );
+
+    console.log(
+      'Colour schemes: sample, OK, Cancel, reload, Windows Standard, fields, selection and disabled arrows passed'
+    );
   } finally {
     await browser.close();
     server.close();

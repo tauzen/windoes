@@ -265,6 +265,8 @@
 .file-chooser-new-folder-input {
   flex: 1;
   font: inherit;
+  color: var(--window-text);
+  background: var(--window);
   border: 1px solid var(--window-frame);
   padding: 1px 2px;
   outline: none;
@@ -296,6 +298,7 @@
   box-shadow: var(--edge-field);
   padding: 2px 6px;
   font: inherit;
+  color: var(--window-text);
   background: var(--window);
   outline: none;
 }
@@ -688,6 +691,7 @@
   padding: 0 2px;
   border: 0;
   font: inherit;
+  color: var(--window-text);
   background: transparent;
 }
 .spin-field input:disabled {
