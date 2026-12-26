@@ -167,11 +167,13 @@
   box-shadow: none;
 }
 
-/* Windows 98 caption, shared by windows and dialogs. A caption is inactive
-   when its window is not focused, when a dialog is open over the windows, or
-   when another dialog is open over its dialog. */
+/* Windows 98 caption, shared by windows, dialogs and the Appearance tab's
+   sample windows. A caption is inactive when its window is not focused, when
+   a dialog is open over the windows, or when another dialog is open over its
+   dialog. */
 .titlebar,
-.dialog-titlebar {
+.dialog-titlebar,
+.sample-caption {
   height: 18px;
   flex-shrink: 0;
   background: linear-gradient(to right, var(--active-caption), var(--gradient-active-caption));
@@ -184,7 +186,8 @@
 }
 .titlebar.inactive,
 body:has(.dialog-overlay.active) .titlebar,
-.dialog-overlay:has(~ .dialog-overlay.active) .dialog-titlebar {
+.dialog-overlay:has(~ .dialog-overlay.active) .dialog-titlebar,
+.sample-caption-inactive {
   background: linear-gradient(to right, var(--inactive-caption), var(--gradient-inactive-caption));
   color: var(--inactive-caption-text);
 }

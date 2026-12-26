@@ -29,6 +29,17 @@
   flex-shrink: 0;
 }
 
+/* The three sunken wells that show the desktop colour: the monitor's screen,
+   the pattern preview and the Appearance sample. */
+.monitor-screen,
+.pattern-preview,
+.appearance-preview {
+  padding: 2px;
+  background: var(--desktop);
+  background-clip: content-box;
+  box-shadow: var(--edge-field);
+}
+
 /* ── Monitor preview ──
    Drawn for Windoes: a flat grey case with a sunken screen and a green power
    light, on a neck and a wide foot. The screen shows the desktop background:
@@ -52,10 +63,6 @@
 .monitor-screen {
   width: 156px;
   height: 116px;
-  padding: 2px;
-  background: var(--desktop);
-  background-clip: content-box;
-  box-shadow: var(--edge-field);
 }
 .monitor-desktop {
   position: relative;
@@ -147,10 +154,6 @@
   width: 110px;
   height: 87px;
   margin-bottom: 6px;
-  padding: 2px;
-  background: var(--desktop);
-  background-clip: content-box;
-  box-shadow: var(--edge-field);
 }
 .pattern-preview .desktop-pattern {
   inset: 2px;
@@ -186,10 +189,6 @@
   position: relative;
   flex-shrink: 0;
   height: 154px;
-  padding: 2px;
-  background: var(--desktop);
-  background-clip: content-box;
-  box-shadow: var(--edge-field);
   overflow: hidden;
 }
 /* Each sample window sets its own text colour: inherited, it would be the
@@ -221,17 +220,10 @@
   width: 180px;
   height: 62px;
 }
+/* The title bar rule draws the caption (window.css); its text keeps an
+   18 px line. */
 .sample-caption {
-  height: 18px;
-  padding: 0 3px;
   line-height: 18px;
-  font-weight: bold;
-  color: var(--caption-text);
-  background: linear-gradient(to right, var(--active-caption), var(--gradient-active-caption));
-}
-.sample-caption-inactive {
-  color: var(--inactive-caption-text);
-  background: linear-gradient(to right, var(--inactive-caption), var(--gradient-inactive-caption));
 }
 .sample-menu {
   display: flex;
