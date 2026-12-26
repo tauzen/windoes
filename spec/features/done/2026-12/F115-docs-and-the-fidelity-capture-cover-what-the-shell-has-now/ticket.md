@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-26
+landed: 2026-12-26
 ---
 
 # F115 · Docs and the fidelity capture cover what the shell has now
