@@ -36,14 +36,16 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F126-the-appearance-sample-reuses-the-title-bar-rule-and-one-sunken-well` (🟠 ACTIVE): The Appearance sample reuses the title bar rule and one sunken well
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #286 is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #288 is merged. Now:
 
-- `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme`: gap 31; in review (#287) after a Firefox track fix.
-- `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme`: gap 33; `DisplayProperties.jsx`, `display-properties.css`, a new test.
+- `F126-the-appearance-sample-reuses-the-title-bar-rule-and-one-sunken-well`: finding 6; `window.css`, `display-properties.css`, `test-colour-schemes.js`.
+- Coordinator PR: changelog (#289).
 
-After #287 merges: finding 4 (one controls sheet; moves the tooltip out of `taskbar.css`). After F125 and #287: finding 6 (Appearance sample reuses the title bar rule; edits `display-properties.css` and `test-colour-schemes.js`). Then finding 5b and gap 32, which need the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last. Then a changelog PR.
+Then finding 4 (one controls sheet; after F126, both edit `window.css`), then finding 5b and gap 32, which need the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last.
 
 ## PARKED
 
