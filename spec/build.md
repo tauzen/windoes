@@ -38,7 +38,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now` (🟠 ACTIVE): Docs and the fidelity capture cover what the shell has now
 - `F114-menu-items-share-one-style-rule` (🟠 ACTIVE): Menu items share one style rule
-- `F113-escape-cancels-every-dialog-through-the-shared-frame` (🟠 ACTIVE): Escape cancels every dialog through the shared frame
 
 ## NEXT
 
@@ -61,6 +60,7 @@ Then finding 8 (IE address field from the store; waits for F115, which edits the
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F113-escape-cancels-every-dialog-through-the-shared-frame` (🟢 PROVEN): Escape cancels every dialog through the shared frame; landed 2026-12-26
 - `F112-text-fields-and-selected-text-follow-the-colour-scheme` (🟢 PROVEN): Text fields and selected text follow the colour scheme; landed 2026-12-26
 - `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios` (🟢 PROVEN): CI survives a busy GitHub file server when it fetches the VirtualBoks BIOS; landed 2026-12-26
 - `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes` (🟢 PROVEN): The Appearance tab recolours the shell with Windows 98 schemes; landed 2026-12-26
@@ -70,6 +70,5 @@ Then finding 8 (IE address field from the store; waits for F115, which edits the
 - `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (🟢 PROVEN): Internet Explorer and Explorer toolbars draw one ToolbarButton; landed 2026-12-26
 - `F105-the-run-dialog-opens-through-the-shell-store` (🟢 PROVEN): The Run dialog opens through the shell store; landed 2026-12-26
 - `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip` (🟢 PROVEN): Quick Launch, task, caption and dialog buttons show the Windows 98 tooltip; landed 2026-12-25
-- `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟢 PROVEN): Run, Internet Explorer and Explorer share one Windows 98 combo; landed 2026-12-25
-- 2026-12: 81 landed. spec/features/done/2026-12/
+- 2026-12: 82 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

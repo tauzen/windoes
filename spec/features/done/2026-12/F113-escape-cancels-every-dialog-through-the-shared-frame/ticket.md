@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-26
+landed: 2026-12-26
 ---
 
 # F113 · Escape cancels every dialog through the shared frame
