@@ -35,7 +35,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F107-the-explorer-status-bar-shows-the-location-icon` (🟠 ACTIVE): The Explorer status bar shows the location icon
-- `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (🟠 ACTIVE): Internet Explorer and Explorer toolbars draw one ToolbarButton
 
 ## NEXT
 
@@ -58,6 +57,7 @@ After those, a fresh quality pass.
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (🟢 PROVEN): Internet Explorer and Explorer toolbars draw one ToolbarButton; landed 2026-12-26
 - `F105-the-run-dialog-opens-through-the-shell-store` (🟢 PROVEN): The Run dialog opens through the shell store; landed 2026-12-26
 - `F104-quick-launch-task-caption-and-dialog-buttons-show-the-windows-98-tooltip` (🟢 PROVEN): Quick Launch, task, caption and dialog buttons show the Windows 98 tooltip; landed 2026-12-25
 - `F103-run-internet-explorer-and-explorer-share-one-windows-98-combo` (🟢 PROVEN): Run, Internet Explorer and Explorer share one Windows 98 combo; landed 2026-12-25
@@ -67,6 +67,5 @@ After those, a fresh quality pass.
 - `F099-internet-explorer-opens-pages-that-load-and-shows-a-windows-98-error-page-for-sites-that-refuse` (🟢 PROVEN): Internet Explorer opens pages that load, and shows a Windows 98 error page for sites that refuse; landed 2026-12-23
 - `F097-shell-text-fields-show-no-browser-autofill-and-ie-has-a-windows-98-autocomplete-list` (🟢 PROVEN): Shell text fields show no browser autofill, and IE has a Windows 98 AutoComplete list; landed 2026-12-23
 - `F098-task-buttons-share-the-taskbar-at-one-width` (🟢 PROVEN): Task buttons share the taskbar at one width; landed 2026-12-22
-- `F096-explorer-sends-deleted-items-to-the-recycle-bin` (🟢 PROVEN): Explorer sends deleted items to the Recycle Bin; landed 2026-12-22
-- 2026-12: 74 landed. spec/features/done/2026-12/
+- 2026-12: 75 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
