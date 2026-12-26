@@ -186,7 +186,7 @@
   padding: 2px 20px 2px 4px;
 }
 /* A greyed row draws embossed at rest (the greyed-controls rule in
-   dialogs.css) and plain grey on the highlight, as 98 draws a disabled menu
+   controls.css) and plain grey on the highlight, as 98 draws a disabled menu
    item. */
 .submenu-item[aria-disabled='true']:hover,
 .submenu-item[aria-disabled='true']:focus,
