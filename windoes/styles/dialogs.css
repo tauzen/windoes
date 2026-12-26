@@ -448,9 +448,18 @@
 }
 
 /* ── Greyed controls ──
-   98 draws the text of a disabled push button or static label embossed:
-   grey, over a hilight copy one pixel down and right. */
+   98 draws greyed text embossed: grey, over a hilight copy one pixel down
+   and right. The one rule for a disabled push button or toolbar button, a
+   greyed static label, a disabled menu row (Documents' empty list, a pop-up
+   menu's disabled item) and the Display Properties labels that are greyed:
+   every label of a page without working controls (only Background and
+   Appearance have them so far) and a label marked `disabled`. */
 .dialog-btn:disabled,
+.tb-btn:disabled,
+.submenu-item[aria-disabled='true'],
+.context-menu-item[aria-disabled='true'],
+.display-page:not(.background-page, .appearance-page) label,
+.display-page label.disabled,
 .disabled-text {
   color: var(--button-shadow);
   text-shadow: 1px 1px 0 var(--button-hilight);

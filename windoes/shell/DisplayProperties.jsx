@@ -234,7 +234,7 @@ function AppearancePage() {
           <div className="sample-caption">Active Window</div>
           <div className="sample-menu">
             <span>Normal</span>
-            <span className="sample-menu-disabled">Disabled</span>
+            <span className="disabled-text">Disabled</span>
             <span className="sample-menu-selected">Selected</span>
           </div>
           <div className="sample-client">

@@ -580,10 +580,6 @@ iframe {
 .tb-btn:active {
   box-shadow: var(--edge-thin-sunken);
 }
-.tb-btn:disabled {
-  color: var(--button-shadow);
-  text-shadow: 1px 1px 0 var(--button-hilight);
-}
 .tb-btn:disabled:hover,
 .tb-btn:disabled:active {
   box-shadow: none;
@@ -607,8 +603,7 @@ iframe {
 .tb-sep {
   width: 2px;
   height: 32px;
-  border-left: 1px solid var(--button-shadow);
-  border-right: 1px solid var(--button-hilight);
+  box-shadow: var(--edge-etched-vline);
   margin: 0 2px;
 }
 
