@@ -1,13 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
+import { WALLPAPERS, WALLPAPER_DISPLAYS, sameBackground } from '../desktop-backgrounds.mjs';
 import AccessLabel from './AccessLabel.jsx';
+import { DesktopPattern, DesktopWallpaper } from './DesktopBackground.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
+import DropDownList from './DropDownList.jsx';
+import ListBox from './ListBox.jsx';
+import PatternDialog from './PatternDialog.jsx';
 import TabControl, { steppedTabId, tabStepForKey } from './TabControl.jsx';
 
 // The Windows 98 Display Properties sheet that Desktop > Properties opens. Each
-// page is laid out as in 98; its controls are disabled until the tab works.
-// The monitor preview is drawn in CSS for Windoes (display-properties.css),
-// and its screen shows the current desktop colour.
+// page is laid out as in 98. The Background tab works: its choice is a draft
+// in the store until Apply or OK puts it on the desktop. The controls of the
+// other pages are disabled until their tab works. The monitor preview is
+// drawn in CSS for Windoes (display-properties.css); its screen shows the
+// desktop background scaled down.
 
 const TABS = [
   { id: 'background', label: 'Background' },
@@ -22,12 +29,48 @@ function closeSheet() {
   WindoesApp.state.dispatch({ type: 'DISPLAY_PROPERTIES_CLOSE' });
 }
 
-/** The monitor picture; `children` draw on its screen over the desktop colour. */
-function MonitorPreview({ children }) {
+function applyBackground() {
+  WindoesApp.state.dispatch({ type: 'DISPLAY_BACKGROUND_APPLY' });
+}
+
+/**
+ * The monitor picture. Its screen shows `background`, or the desktop's own
+ * background without one: the pattern at its own size, as in 98, and the
+ * wallpaper scaled from the real screen to the preview screen.
+ */
+function MonitorPreview({ background }) {
+  const applied = WindoesApp.state.use((s) => s.desktop.background);
+  const shown = background ?? applied;
+  const screenRef = useRef(null);
+  const [scale, setScale] = useState(null);
+
+  useLayoutEffect(() => {
+    const screen = screenRef.current;
+    setScale({
+      x: screen.clientWidth / window.innerWidth,
+      y: screen.clientHeight / window.innerHeight,
+    });
+  }, []);
+
   return (
     <div className="monitor-preview" aria-hidden={true}>
       <div className="monitor-case">
-        <div className="monitor-screen">{children}</div>
+        <div className="monitor-screen">
+          <div className="monitor-desktop" ref={screenRef}>
+            <DesktopPattern pattern={shown.pattern} />
+            {scale && (
+              <DesktopWallpaper
+                wallpaper={shown.wallpaper}
+                display={shown.display}
+                style={{
+                  width: window.innerWidth,
+                  height: window.innerHeight,
+                  transform: `scale(${scale.x}, ${scale.y})`,
+                }}
+              />
+            )}
+          </div>
+        </div>
         <div className="monitor-light" />
       </div>
       <div className="monitor-neck" />
@@ -47,9 +90,15 @@ function GroupBox({ label, className = '', children }) {
   );
 }
 
-function PushButton({ label, className = '' }) {
+function PushButton({ label, className = '', id, disabled = true, onClick }) {
   return (
-    <button type="button" className={['dialog-btn', className].filter(Boolean).join(' ')} disabled>
+    <button
+      type="button"
+      id={id}
+      className={['dialog-btn', className].filter(Boolean).join(' ')}
+      disabled={disabled}
+      onClick={onClick}
+    >
       <AccessLabel label={label} />
     </button>
   );
@@ -73,34 +122,60 @@ function CheckBox({ id, label, checked = false }) {
   );
 }
 
-function ListBox({ items, selected, className = '' }) {
-  return (
-    <ul className={['list-box', className].filter(Boolean).join(' ')} aria-disabled={true}>
-      {items.map((item) => (
-        <li key={item} className={item === selected ? 'selected' : undefined}>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
+const WALLPAPER_ITEMS = [
+  { id: null, label: '(None)' },
+  ...WALLPAPERS.map((wallpaper) => ({ id: wallpaper.id, label: wallpaper.name })),
+];
+
+function chooseBackground(change) {
+  WindoesApp.state.dispatch({ type: 'DISPLAY_BACKGROUND_CHOOSE', change });
 }
 
+// As in 98, Display is greyed while the wallpaper is (None), and Pattern...
+// while a tiled or stretched wallpaper covers the whole screen.
 function BackgroundPage() {
+  const draft = WindoesApp.state.use((s) => s.dialogs.backgroundDraft);
+  const patternShows = !draft.wallpaper || draft.display === 'center';
   return (
     <div className="display-page background-page">
-      <MonitorPreview />
+      <MonitorPreview background={draft} />
       <div className="background-wallpaper">
         <DialogLabel
+          id="displayWallpaperLabel"
           htmlFor="displayWallpaperList"
           label="Select an HTML &Document or a picture:"
         />
         <div className="background-wallpaper-row">
-          <ListBox items={['(None)']} selected="(None)" className="wallpaper-list" />
+          <ListBox
+            id="displayWallpaperList"
+            items={WALLPAPER_ITEMS}
+            selectedId={draft.wallpaper}
+            labelledBy="displayWallpaperLabel"
+            className="wallpaper-list"
+            onSelect={(wallpaper) => chooseBackground({ wallpaper })}
+          />
           <div className="background-wallpaper-buttons">
             <PushButton label="&Browse..." />
-            <PushButton label="&Pattern..." />
-            <DialogLabel htmlFor="displayWallpaperMode" label="D&isplay:" />
-            <Combo id="displayWallpaperMode" value="Center" />
+            <PushButton
+              id="displayPatternBtn"
+              label="&Pattern..."
+              disabled={!patternShows}
+              onClick={() => WindoesApp.state.dispatch({ type: 'PATTERN_DIALOG_OPEN' })}
+            />
+            <DialogLabel
+              id="displayWallpaperModeLabel"
+              htmlFor="displayWallpaperMode"
+              label="D&isplay:"
+              className={draft.wallpaper ? undefined : 'disabled'}
+            />
+            <DropDownList
+              id="displayWallpaperMode"
+              options={WALLPAPER_DISPLAYS}
+              value={draft.display}
+              labelledBy="displayWallpaperModeLabel"
+              disabled={!draft.wallpaper}
+              onChange={(display) => chooseBackground({ display })}
+            />
           </div>
         </div>
       </div>
@@ -340,6 +415,8 @@ const PAGES = {
 
 export default function DisplayProperties() {
   const open = WindoesApp.state.use((s) => s.dialogs.displayPropertiesOpen);
+  const draft = WindoesApp.state.use((s) => s.dialogs.backgroundDraft);
+  const applied = WindoesApp.state.use((s) => s.desktop.background);
   const [tabId, setTabId] = useState(TABS[0].id);
 
   // Each opening starts on Background, as in 98.
@@ -350,34 +427,50 @@ export default function DisplayProperties() {
   const Page = PAGES[tabId];
 
   return (
-    <Dialog
-      id="displayProperties"
-      open={open}
-      className="display-properties"
-      title="Display Properties"
-      closeId="displayPropertiesCloseBtn"
-      onClose={closeSheet}
-      onKeyDown={(event) => {
-        const step = tabStepForKey(event);
-        if (step) {
-          event.preventDefault();
-          setTabId(steppedTabId(TABS, tabId, step));
-        } else if (event.key === 'Escape') {
-          event.preventDefault();
-          closeSheet();
-        }
-      }}
-      buttons={[
-        { id: 'displayPropertiesOkBtn', label: 'OK', onClick: closeSheet, isDefault: true },
-        { id: 'displayPropertiesCancelBtn', label: 'Cancel', onClick: closeSheet },
-        { id: 'displayPropertiesApplyBtn', label: 'Apply', disabled: true },
-      ]}
-    >
-      {open && (
-        <TabControl id="displayProperties" tabs={TABS} selectedId={tabId} onSelect={setTabId}>
-          <Page />
-        </TabControl>
-      )}
-    </Dialog>
+    <>
+      <Dialog
+        id="displayProperties"
+        open={open}
+        className="display-properties"
+        title="Display Properties"
+        closeId="displayPropertiesCloseBtn"
+        onClose={closeSheet}
+        onKeyDown={(event) => {
+          const step = tabStepForKey(event);
+          if (step) {
+            event.preventDefault();
+            setTabId(steppedTabId(TABS, tabId, step));
+          } else if (event.key === 'Escape') {
+            event.preventDefault();
+            closeSheet();
+          }
+        }}
+        buttons={[
+          {
+            id: 'displayPropertiesOkBtn',
+            label: 'OK',
+            onClick: () => {
+              applyBackground();
+              closeSheet();
+            },
+            isDefault: true,
+          },
+          { id: 'displayPropertiesCancelBtn', label: 'Cancel', onClick: closeSheet },
+          {
+            id: 'displayPropertiesApplyBtn',
+            label: 'Apply',
+            onClick: applyBackground,
+            disabled: sameBackground(draft, applied),
+          },
+        ]}
+      >
+        {open && (
+          <TabControl id="displayProperties" tabs={TABS} selectedId={tabId} onSelect={setTabId}>
+            <Page />
+          </TabControl>
+        )}
+      </Dialog>
+      <PatternDialog />
+    </>
   );
 }

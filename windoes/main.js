@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import ShellApp from './shell-app.jsx';
 import { BOOT_SEQUENCE_DELAY_MS } from './constants.js';
-import { keepDesktopPositions } from './desktop-positions.js';
+import { keepDesktop } from './desktop-storage.js';
 
 let bootTimerId = null;
 
@@ -13,7 +13,7 @@ async function bootstrap() {
     throw new Error('Missing #app root element');
   }
 
-  keepDesktopPositions();
+  keepDesktop();
   const root = createRoot(appRoot);
   flushSync(() => {
     root.render(React.createElement(ShellApp));

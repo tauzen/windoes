@@ -4,7 +4,8 @@ import AccessLabel from './AccessLabel.jsx';
 // The Windows 98 tab control of a property sheet: a row of tabs over one page.
 // The selected tab stands 2 px taller and wider than the others and covers the
 // page's top edge, so it reads as the front card. The caller owns which tab is
-// selected. Clicking a tab selects it and focuses it; Left and Right move
+// selected. Pressing a tab selects it and focuses it; a click event selects it
+// too, so a script or a screen reader can choose a tab. Left and Right move
 // between tabs while the strip has focus. Ctrl+Tab and Ctrl+Shift+Tab work
 // from anywhere in the sheet, so the sheet handles them with `tabStepForKey`.
 
@@ -74,10 +75,11 @@ export default function TabControl({ id, tabs, selectedId, onSelect, className =
               aria-controls={`${id}-page`}
               tabIndex={selected ? 0 : -1}
               onMouseDown={(event) => {
-                // Focus follows the click on the tab, as in 98.
+                // 98 selects on mouse down, and focus follows to the tab.
                 event.preventDefault();
                 selectAndFocus(tab.id);
               }}
+              onClick={() => selectAndFocus(tab.id)}
             >
               <span className="tab-label">
                 <AccessLabel label={tab.label} />

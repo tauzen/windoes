@@ -46,22 +46,22 @@ It is unit-tested in isolation (`tests/node/reducer.test.js`).
 `initialState` (`app-state-reducer.mjs`) defines the contract. New shell state
 belongs in one of these slices, not in module-level variables or the DOM:
 
-| Slice        | Owns                                                                |
-| ------------ | ------------------------------------------------------------------- |
-| `boot`       | BIOS/splash boot phases and progress.                               |
-| `menus`      | Start menu open flag and the open submenus (`openSubmenus`).        |
-| `dialogs`    | Shut Down, Log Off and Run dialogs; "safe to turn off" screen.      |
-| `windows`    | `stack`, `focusedId`, and `byId` window records (the window model). |
-| `windowMenu` | Window menu owner, index, position and keyboard-open flag.          |
-| `explorer`   | Explorer context-menu open flag, position and selected item.        |
-| `notepad`    | Current document path.                                              |
-| `browser`    | IE history, plus the window title / status / task-button label.     |
-| `app`        | Generic app window's title / status / task-button label.            |
-| `paint`      | Paint window title and task-button label.                           |
-| `bsod`       | Blue screen visibility, body text and footer prompt.                |
-| `messageBox` | The shell message box: open flag, title, text, icon, random flag.   |
-| `desktop`    | Desktop icon positions and the selected icon.                       |
-| `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.        |
+| Slice        | Owns                                                                                                                       |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `boot`       | BIOS/splash boot phases and progress.                                                                                      |
+| `menus`      | Start menu open flag and the open submenus (`openSubmenus`).                                                               |
+| `dialogs`    | Shut Down, Log Off, Run, Display Properties and Pattern dialogs and the Background tab's draft; "safe to turn off" screen. |
+| `windows`    | `stack`, `focusedId`, and `byId` window records (the window model).                                                        |
+| `windowMenu` | Window menu owner, index, position and keyboard-open flag.                                                                 |
+| `explorer`   | Explorer context-menu open flag, position and selected item.                                                               |
+| `notepad`    | Current document path.                                                                                                     |
+| `browser`    | IE history, plus the window title / status / task-button label.                                                            |
+| `app`        | Generic app window's title / status / task-button label.                                                                   |
+| `paint`      | Paint window title and task-button label.                                                                                  |
+| `bsod`       | Blue screen visibility, body text and footer prompt.                                                                       |
+| `messageBox` | The shell message box: open flag, title, text, icon, random flag.                                                          |
+| `desktop`    | Desktop icon positions, the selected icon and the background (wallpaper and pattern).                                      |
+| `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.                                                               |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -92,7 +92,11 @@ Action types in use today, grouped by slice:
   `WINDOW_FOCUS`, `WINDOW_MINIMIZE`, `WINDOW_RESTORE`, `WINDOW_MAXIMIZE_TOGGLE`
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
   `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`, `RUN_DIALOG_OPEN` (also
-  closes the Start menu), `RUN_DIALOG_CLOSE`
+  closes the Start menu), `RUN_DIALOG_CLOSE`, `DISPLAY_PROPERTIES_OPEN` (starts
+  the Background tab's draft from the desktop background),
+  `DISPLAY_PROPERTIES_CLOSE`, `DISPLAY_BACKGROUND_CHOOSE`,
+  `DISPLAY_BACKGROUND_APPLY` (puts the draft on the desktop),
+  `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`, `PATTERN_DIALOG_CLOSE`
 - **bsod**: `BSOD_SHOW`, `BSOD_DISMISS`
 - **messageBox**: `MESSAGE_BOX_SHOW`, `MESSAGE_BOX_DISMISS`. Any code shows a
   message box by dispatching `MESSAGE_BOX_SHOW`; `shell/MessageBox.jsx` draws
@@ -106,11 +110,12 @@ Action types in use today, grouped by slice:
   `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
 - **paint**: `PAINT_SET_TITLE`
-- **desktop**: `DESKTOP_ICONS_RESTORE`, `DESKTOP_ICON_MOVE`,
-  `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`, `DESKTOP_ICON_SELECT`.
-  `desktop-positions.js` restores positions from `localStorage`
-  (`windoes.desktopIconPositions`) once at start and saves them whenever
-  `desktop.positions` changes, so no action needs its own save call.
+- **desktop**: `DESKTOP_ICONS_RESTORE`, `DESKTOP_BACKGROUND_RESTORE`,
+  `DESKTOP_ICON_MOVE`, `DESKTOP_ICONS_LINE_UP`, `DESKTOP_ICONS_ARRANGE`,
+  `DESKTOP_ICON_SELECT`. `desktop-storage.js` restores positions
+  (`windoes.desktopIconPositions`) and the background
+  (`windoes.desktopBackground`) from `localStorage` once at start and saves
+  each whenever it changes, so no action needs its own save call.
 - **cursor**: `BUSY_CURSOR_SHOW`, `BUSY_CURSOR_HIDE`. `shell/BusyCursor.jsx`
   dispatches `BUSY_CURSOR_HIDE` after `BUSY_CURSOR_MS`; each new
   show restarts that time.

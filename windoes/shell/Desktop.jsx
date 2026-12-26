@@ -4,6 +4,7 @@ import WindoesApp from '../app-state.js';
 import { APPS, appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
 import { recycleBin } from '../recycle-bin.js';
+import { DesktopPattern, DesktopWallpaper } from './DesktopBackground.jsx';
 
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
@@ -92,14 +93,16 @@ function useRecycleBinFull() {
 }
 
 /**
- * The desktop and its icons. Icon positions and the selected icon come from
- * the `desktop` store slice; this component measures the default layout and
- * draws each icon where its saved position puts it.
+ * The desktop, its background and its icons. Icon positions, the selected
+ * icon and the background come from the `desktop` store slice; this component
+ * measures the default layout and draws each icon where its saved position
+ * puts it.
  */
 export default function Desktop({ onOpenMenu }) {
   const bootDone = WindoesApp.state.use((s) => s.boot.done);
   const iconPositions = WindoesApp.state.use((s) => s.desktop.positions);
   const selectedId = WindoesApp.state.use((s) => s.desktop.selectedId);
+  const background = WindoesApp.state.use((s) => s.desktop.background);
   const recycleBinFull = useRecycleBinFull();
   const iconsRef = useRef(null);
   // Pointer bookkeeping for the drag in progress.
@@ -274,6 +277,8 @@ export default function Desktop({ onOpenMenu }) {
       onClick={onDesktopClick}
       onContextMenu={openMenu}
     >
+      <DesktopPattern pattern={background.pattern} />
+      <DesktopWallpaper wallpaper={background.wallpaper} display={background.display} />
       <div
         className="desktop-icons"
         id="desktopIcons"
