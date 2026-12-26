@@ -405,21 +405,46 @@ async function runTests() {
       'A message from a non-app frame does not reach the storage bridge'
     );
 
-    // Refresh with a typed shell-origin URL must apply the same rule as Go,
-    // not keep the remote page's flags.
+    // Refresh reloads the page shown, not the text typed since, and goes
+    // through navigate() so the page gets its own sandbox flags again. The
+    // frame is given the remote page's flags first: a Refresh that set
+    // `frame.src` directly would keep them.
     await page.fill('#addressInput', `${baseUrl}/applications/solitaire/index.html`);
+    await page.click('#goBtn');
+    const ieGoFrame = await waitForIeFrame(page, /applications\/solitaire\/index\.html/);
+    await page.fill('#addressInput', IE_REMOTE_URL);
+    await page.$eval('#browserFrame', (el) =>
+      el.setAttribute('sandbox', 'allow-scripts allow-same-origin')
+    );
+    await ieGoFrame.evaluate(() => {
+      window.refreshMarker = true;
+    });
     await page.click('#refreshBtn');
-    const ieRefreshFrame = await waitForIeFrame(page, /applications\/solitaire\/index\.html/);
-    const ieRefreshSandbox = await page.getAttribute('#browserFrame', 'sandbox');
-    assert(
-      ieRefreshSandbox === 'allow-scripts',
-      `Refresh to a shell-origin page gets "${ieRefreshSandbox}"`
-    );
-    const ieRefreshAccess = await ieRefreshFrame.evaluate(probeShellAccess);
-    assert(
-      ieRefreshAccess.parentDocumentError === 'SecurityError',
-      'A shell-origin page loaded by Refresh cannot read window.parent.document'
-    );
+    let ieRefreshFrame = null;
+    for (let i = 0; i < 100 && !ieRefreshFrame; i++) {
+      const frame = await (await page.$('#browserFrame'))?.contentFrame();
+      const marked = await frame?.evaluate(() => window.refreshMarker === true).catch(() => true);
+      if (frame && marked === false) ieRefreshFrame = frame;
+      else await page.waitForTimeout(50);
+    }
+    assert(ieRefreshFrame !== null, 'Refresh reloads the frame');
+    if (ieRefreshFrame) {
+      await ieRefreshFrame.waitForLoadState('load');
+      assert(
+        /applications\/solitaire\/index\.html/.test(ieRefreshFrame.url()),
+        `Refresh reloads the page shown, not the typed address (${ieRefreshFrame.url()})`
+      );
+      const ieRefreshSandbox = await page.getAttribute('#browserFrame', 'sandbox');
+      assert(
+        ieRefreshSandbox === 'allow-scripts',
+        `Refresh of a shell-origin page gets "${ieRefreshSandbox}"`
+      );
+      const ieRefreshAccess = await ieRefreshFrame.evaluate(probeShellAccess);
+      assert(
+        ieRefreshAccess.parentDocumentError === 'SecurityError',
+        'A shell-origin page loaded by Refresh cannot read window.parent.document'
+      );
+    }
 
     // ── Test 9: Dev server CORS covers app files only ──────────────────────
     console.log('\nTest 9: Dev server allows cross-origin reads of app files only');

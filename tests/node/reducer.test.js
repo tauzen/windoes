@@ -391,15 +391,18 @@ test('BROWSER_HISTORY_RESET clears history and is a no-op when already empty', a
   assert.equal(same, next);
 });
 
-test('BROWSER_SET_PAGE updates IE title and status together and starts loading', async () => {
+test('BROWSER_SET_PAGE shows the page in the address field, title and status, and starts loading', async () => {
   const { reduce } = await loadReducerModule();
   const fresh = await freshState();
   assert.equal(fresh.browser.loading, false);
-  const next = reduce(fresh, {
+  const typed = reduce(fresh, { type: 'BROWSER_SET_ADDRESS', address: 'exam' });
+  const next = reduce(typed, {
     type: 'BROWSER_SET_PAGE',
+    url: 'https://example.com',
     title: 'https://example.com - Windoes Internet Explorer',
     status: 'Opening page...',
   });
+  assert.equal(next.browser.address, 'https://example.com');
   assert.equal(next.browser.title, 'https://example.com - Windoes Internet Explorer');
   assert.equal(next.browser.status, 'Opening page...');
   assert.equal(next.browser.loading, true);
@@ -409,6 +412,7 @@ test('BROWSER_LOAD_END stops loading with its status, and a status change alone 
   const { reduce } = await loadReducerModule();
   let next = reduce(await freshState(), {
     type: 'BROWSER_SET_PAGE',
+    url: 'a',
     title: 'a',
     status: 'Opening page...',
   });
@@ -420,6 +424,20 @@ test('BROWSER_LOAD_END stops loading with its status, and a status change alone 
   assert.equal(reduce(next, { type: 'BROWSER_LOAD_END', status: 'Stopped' }), next);
   const done = reduce(next, { type: 'BROWSER_LOAD_END', status: 'Done' });
   assert.equal(done.browser.status, 'Done');
+});
+
+test('BROWSER_SET_ADDRESS changes only the address field and is a no-op when unchanged', async () => {
+  const { reduce } = await loadReducerModule();
+  const fresh = await freshState();
+  assert.equal(fresh.browser.address, 'about:blank');
+  let next = reduce(fresh, { type: 'BROWSER_NAVIGATE', url: 'https://example.com' });
+  next = reduce(next, { type: 'BROWSER_SET_ADDRESS', address: 'https://other.example' });
+  assert.equal(next.browser.address, 'https://other.example');
+  assert.deepEqual(next.browser.historyStack, ['https://example.com']);
+  assert.equal(next.browser.title, fresh.browser.title);
+  assert.equal(next.browser.loading, false);
+  const same = reduce(next, { type: 'BROWSER_SET_ADDRESS', address: 'https://other.example' });
+  assert.equal(same, next);
 });
 
 test('BROWSER_SET_STATUS updates status and is a no-op when unchanged', async () => {

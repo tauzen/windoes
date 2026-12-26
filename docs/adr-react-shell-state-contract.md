@@ -55,7 +55,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | `windowMenu` | Window menu owner, index, position and keyboard-open flag.                                                                                                                                                                |
 | `explorer`   | Explorer context-menu open flag, position and selected item.                                                                                                                                                              |
 | `notepad`    | Current document path.                                                                                                                                                                                                    |
-| `browser`    | IE history, the page-loading flag, plus the window title / status / task-button label.                                                                                                                                    |
+| `browser`    | IE history, the address field text, the page-loading flag, plus the window title / status / task-button label.                                                                                                            |
 | `app`        | Generic app window's title / status / task-button label.                                                                                                                                                                  |
 | `paint`      | Paint window title and task-button label.                                                                                                                                                                                 |
 | `bsod`       | Blue screen visibility, body text and footer prompt.                                                                                                                                                                      |
@@ -109,7 +109,9 @@ Action types in use today, grouped by slice:
   `EXPLORER_ITEM_SELECT`
 - **notepad**: `NOTEPAD_SET_FILE_PATH`
 - **browser**: `BROWSER_NAVIGATE`, `BROWSER_BACK`, `BROWSER_FORWARD`,
-  `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE`, `BROWSER_SET_STATUS`,
+  `BROWSER_HISTORY_RESET`, `BROWSER_SET_PAGE` (also puts the page in the
+  address field), `BROWSER_SET_ADDRESS` (the text typed or highlighted in the
+  address field), `BROWSER_SET_STATUS`,
   `BROWSER_LOAD_END` (clears the loading flag that `BROWSER_SET_PAGE` sets)
 - **app**: `APP_SET_PAGE`, `APP_SET_STATUS`
 - **paint**: `PAINT_SET_TITLE`
