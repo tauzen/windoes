@@ -35,38 +35,6 @@
     height: 24px;
   }
 
-  /* A dialog fits the screen: the title bar and the buttons stay in view
-     and the content between them scrolls. The overlay shrinks a wide box. */
-  .dialog-box {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    max-height: 100%;
-  }
-  .dialog-titlebar,
-  .dialog-buttons {
-    flex-shrink: 0;
-  }
-  .dialog-content {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    overflow: auto;
-  }
-  /* A part never draws narrower than its content; the content scrolls. */
-  .dialog-content > * {
-    flex-shrink: 0;
-    min-width: min-content;
-  }
-  .dialog-buttons {
-    flex-wrap: wrap;
-  }
-  /* The file list gives up height first, so Open stays in view. */
-  .dialog-content > .file-chooser-list-frame {
-    flex-shrink: 1;
-    min-height: 66px;
-  }
-
   .toolbar {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;

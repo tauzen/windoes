@@ -5,7 +5,7 @@ import { useDialogFocus } from './dialog-focus.js';
 // The frame every shell dialog shares: overlay, caption, close button, focus
 // trap and the button row with its default button. Callers supply the body;
 // it sits in `.dialog-content`, the part that scrolls when the dialog is
-// taller or wider than a touch screen.
+// taller or wider than the screen.
 //
 // `buttons` is a list of `{ id, label, onClick, isDefault, disabled }`. The
 // default button takes initial focus unless `initialFocusRef` names another

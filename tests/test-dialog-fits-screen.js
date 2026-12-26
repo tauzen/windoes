@@ -1,8 +1,9 @@
-// In the touch layout every dialog fits the screen. On a short landscape and a
-// narrow portrait phone screen, the Display Properties sheet, the Run dialog
-// and the file dialog keep the close button and OK whole on screen, and the
-// part between the title bar and the buttons scrolls to every control while
-// the close button stays in view.
+// Every dialog fits a screen shorter or narrower than it, whatever the layout.
+// On short landscape screens on both sides of the touch layout's 700 px limit
+// and on a narrow portrait phone screen, the Display Properties sheet, the
+// Run dialog and the file dialog keep the close button and OK whole on
+// screen, and the part between the title bar and the buttons scrolls to
+// every control while the close button stays in view.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -11,6 +12,8 @@ const { waitForBoot } = require('./helpers/test-harness');
 const SCREENS = [
   { width: 568, height: 320 },
   { width: 320, height: 568 },
+  { width: 844, height: 390 },
+  { width: 800, height: 400 },
 ];
 
 const DIALOGS = [
@@ -125,9 +128,7 @@ async function run() {
       }
       await page.close();
     }
-    console.log(
-      'Dialogs fit short and narrow touch screens: close, OK and every control reachable'
-    );
+    console.log('Dialogs fit short and narrow screens: close, OK and every control reachable');
   } finally {
     await browser.close();
     server.close();

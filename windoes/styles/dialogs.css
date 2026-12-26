@@ -11,20 +11,36 @@
   justify-content: center;
 }
 
+/* A dialog fits the screen at any size: a box taller or wider than the
+   screen shrinks to it, the title bar and the buttons stay in view, and the
+   content between them scrolls. On a screen that holds the box, nothing
+   shrinks and the box draws at its 98 size. */
 .dialog-box {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 100%;
   background: var(--button-face);
   box-shadow: var(--edge-window);
   padding: 4px;
 }
 
 .dialog-titlebar {
+  flex-shrink: 0;
   margin-bottom: 2px;
 }
 
-/* The callers' content between the title bar and the buttons. It draws no
-   box of its own; the touch layout makes it the part that scrolls. */
+/* The callers' content between the title bar and the buttons. */
 .dialog-content {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+}
+/* A part never draws narrower than its content; the content scrolls. */
+.dialog-content > * {
+  flex-shrink: 0;
+  min-width: min-content;
 }
 
 .dialog-body {
@@ -67,6 +83,8 @@
 
 .dialog-buttons {
   display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
   padding: 8px 16px 12px;
@@ -132,11 +150,10 @@
 }
 
 /* ── File Chooser Dialog (Open / Save As) ── */
+/* The minimum yields to a narrower screen, so the box fits it. */
 .file-chooser-box {
-  min-width: 440px;
+  min-width: min(440px, 100%);
   max-width: 520px;
-  display: flex;
-  flex-direction: column;
 }
 .file-chooser-toolbar {
   display: flex;
@@ -193,8 +210,11 @@
   background-image: url('/icons/new-folder-16.png');
 }
 /* The frame draws the field edge; the list scrolls inside it, so rows and
-   the scrollbar never cover the edge. */
+   the scrollbar never cover the edge. On a short screen the list gives up
+   height first, so Open stays in view. */
 .file-chooser-list-frame {
+  flex-shrink: 1;
+  min-height: 66px;
   margin: 0 10px;
   height: 200px;
   padding: 2px;
@@ -312,7 +332,7 @@
 
 /* ── Shutdown Dialog ── */
 .shutdown-dialog .dialog-box {
-  min-width: 310px;
+  min-width: min(310px, 100%);
   max-width: 340px;
 }
 /* 98 darkens the whole screen behind Shut Down with a 2x2 black checkerboard:

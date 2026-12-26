@@ -5,8 +5,9 @@
 .display-properties .dialog-box {
   width: 404px;
 }
+/* 6 px below the caption: the title bar's 2 px margin and 4 px more. */
 .display-properties .tab-control {
-  margin: 6px 6px 0;
+  margin: 4px 6px 0;
 }
 .display-properties .tab-page {
   height: 362px;
