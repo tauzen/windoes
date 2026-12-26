@@ -36,13 +36,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F127-the-shell-s-windows-98-controls-are-styled-in-one-controls-sheet` (🟠 ACTIVE): The shell's Windows 98 controls are styled in one controls sheet
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #289 (the December changelog) is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #290 is merged. Now:
 
-- `F126-the-appearance-sample-reuses-the-title-bar-rule-and-one-sunken-well`: finding 6; `window.css`, `display-properties.css`, `test-colour-schemes.js`.
+- `F127-the-shell-s-windows-98-controls-are-styled-in-one-controls-sheet`: finding 4; `styles.css`, `dialogs.css`, `window.css`, `taskbar.css`, `RadioButton.jsx`, a new `controls.css`.
 
-Then finding 4 (one controls sheet; after F126, both edit `window.css`), then finding 5b and gap 32, which need the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last.
+Then finding 5b (one drop list) and gap 32 (disabled, tooltip and menu text colours), which both edit the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last.
 
 ## PARKED
 
