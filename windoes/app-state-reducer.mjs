@@ -19,6 +19,7 @@
  * @property {boolean} shutdownOpen
  * @property {boolean} shutdownScreenVisible
  * @property {boolean} logOffOpen - The Log Off confirm dialog is open.
+ * @property {boolean} runOpen - The Run dialog is open.
  * @property {{ path: string, type: string } | null} deleteQuestion - The item Explorer's
  *   "send to the Recycle Bin" question asks about, or null while it is closed.
  */
@@ -187,6 +188,8 @@
  *   | { type: 'DELETE_QUESTION_SHOW', path: string, itemType: string }
  *   | { type: 'DELETE_QUESTION_HIDE' }
  *   | { type: 'LOG_OFF_DIALOG_CLOSE' }
+ *   | { type: 'RUN_DIALOG_OPEN' }
+ *   | { type: 'RUN_DIALOG_CLOSE' }
  *   | { type: 'BSOD_SHOW', message: string }
  *   | { type: 'BSOD_DISMISS' }
  *   | { type: 'MESSAGE_BOX_SHOW', title: string, text: string, icon: string, random?: boolean }
@@ -227,6 +230,7 @@ export const initialState = {
     shutdownOpen: false,
     shutdownScreenVisible: false,
     logOffOpen: false,
+    runOpen: false,
     deleteQuestion: null,
   },
   windows: {
@@ -767,6 +771,14 @@ export function reduce(current, action) {
     case 'LOG_OFF_DIALOG_CLOSE':
       if (!current.dialogs.logOffOpen) return current;
       return withDialogs(current, { logOffOpen: false });
+    case 'RUN_DIALOG_OPEN':
+      // Run opens from the Start menu, so opening it also closes that menu.
+      return withDialogs(withMenus(current, { startOpen: false, openSubmenus: [] }), {
+        runOpen: true,
+      });
+    case 'RUN_DIALOG_CLOSE':
+      if (!current.dialogs.runOpen) return current;
+      return withDialogs(current, { runOpen: false });
     case 'DELETE_QUESTION_SHOW':
       return withDialogs(current, {
         deleteQuestion: { path: action.path, type: action.itemType },

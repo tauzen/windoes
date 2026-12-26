@@ -25,7 +25,7 @@ async function runTests() {
     });
 
     console.log('\nTest 1: the Run dialog has focus as it shows, and Escape closes it');
-    await page.evaluate(() => window.WindoesApp.runDialog.open());
+    await page.evaluate(() => window.WindoesApp.state.dispatch({ type: 'RUN_DIALOG_OPEN' }));
     await page.waitForSelector('#runDialog.active');
     assert(
       await page.evaluate(() =>

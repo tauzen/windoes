@@ -959,7 +959,7 @@ async function runTests() {
     await page.evaluate(() => {
       const startButton = document.getElementById('startButton');
       startButton?.focus();
-      WindoesApp.runDialog.open();
+      WindoesApp.state.dispatch({ type: 'RUN_DIALOG_OPEN' });
     });
     await page.waitForTimeout(120);
 

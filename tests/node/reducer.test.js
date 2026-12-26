@@ -215,6 +215,23 @@ test('LOG_OFF_DIALOG_OPEN and LOG_OFF_DIALOG_CLOSE open and close only the Log O
   );
 });
 
+test('RUN_DIALOG_OPEN opens Run and closes the Start menu; RUN_DIALOG_CLOSE closes Run', async () => {
+  const { reduce } = await loadReducerModule();
+  const fresh = await freshState();
+  assert.equal(fresh.dialogs.runOpen, false);
+  const menuOpen = reduce(reduce(fresh, { type: 'START_MENU_TOGGLE' }), {
+    type: 'MENU_SUBMENUS_KEEP',
+    keep: ['programs'],
+  });
+  assert.deepEqual(menuOpen.menus, { startOpen: true, openSubmenus: ['programs'] });
+  const open = reduce(menuOpen, { type: 'RUN_DIALOG_OPEN' });
+  assert.deepEqual(open.dialogs, { ...fresh.dialogs, runOpen: true });
+  assert.deepEqual(open.menus, fresh.menus, 'the Start menu and its submenus close');
+  const closed = reduce(open, { type: 'RUN_DIALOG_CLOSE' });
+  assert.deepEqual(closed.dialogs, fresh.dialogs);
+  assert.equal(reduce(closed, { type: 'RUN_DIALOG_CLOSE' }), closed, 'a repeat close is a no-op');
+});
+
 test('DELETE_QUESTION_SHOW and DELETE_QUESTION_HIDE hold the item the Recycle Bin question asks about', async () => {
   const { reduce } = await loadReducerModule();
   const fresh = await freshState();

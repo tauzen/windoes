@@ -276,7 +276,7 @@ try {
   }
 
   // Run dialog.
-  await app(() => window.WindoesApp.runDialog.open());
+  await app(() => window.WindoesApp.state.dispatch({ type: 'RUN_DIALOG_OPEN' }));
   await settle();
   await shotEl('28-run-dialog', '.run-dialog .dialog-box', 2);
   await page.keyboard.press('Escape');
