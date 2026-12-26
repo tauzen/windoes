@@ -6,6 +6,31 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
+- Desktop right-click > Properties opens the Windows 98 Display Properties
+  sheet instead of a message box, with the Background, Screen Saver,
+  Appearance, Effects, Web and Settings tabs; a click, Left and Right on the
+  tab strip, or Ctrl+Tab switches tabs. The Background tab sets a wallpaper
+  drawn for Windoes (Confetti, Green Hills, Lattice, Night Sky or Pebbles),
+  centred, tiled or stretched, or a pattern (Chevrons, Diagonals, Dots, Grid or
+  Hearts) over the desktop colour. The Appearance tab sets a colour scheme
+  (Windows Standard, Desert, High Contrast Black, Lilac, Rainy Day or Spruce)
+  for the desktop, windows, captions, menus, dialogs and the taskbar. The
+  monitor preview and the scheme sample follow the selection, Apply and OK put
+  it on the shell, Cancel drops it, and the choice stays after a reload.
+  Desktop icon labels keep a box of the desktop colour, so they stay readable
+  over a wallpaper.
+- Every dialog fits a screen smaller than itself: its title bar and buttons
+  stay in view and the content between them scrolls.
+- My Computer and Explorer have the Windows 98 drop-down address field of
+  Internet Explorer: its drop button, F4 or Alt+Down lists the folders the
+  window has visited, newest first, and choosing one opens it. Run, Internet
+  Explorer and Explorer share one combo.
+- The My Computer and Explorer status bar shows the 16 px My Computer icon
+  before "My Computer", laid out like Internet Explorer's zone panel.
+- Quick Launch, taskbar, caption (Minimize, Maximize, Restore, Close) and file
+  dialog Up One Level and Create New Folder buttons show the Windows 98
+  pale-yellow tooltip after a half-second rest instead of the browser's own; a
+  click or key hides it. The clock tooltip stays fully on screen.
 - Shell text fields (the Internet Explorer and Explorer address bars, Run's
   Open box, and the file dialog's File name box) no longer show the browser's
   own autofill list. Typing in the Internet Explorer address bar drops a
@@ -113,10 +138,9 @@ All notable changes to this project are documented in this file.
   two-paragraph random errors, such as the Internet Explorer page fault, show
   each paragraph on its own line instead of running together; long lines still
   wrap.
-- Desktop Properties and every Help > About box show one product text: "Windoes,
-  a Windows 98 SE style desktop in the browser. Version 4.10.2222 A". The
-  Millennium Edition version, the Microsoft copyright line and the OEM product
-  id are gone.
+- Every Help > About box shows one product text: "Windoes, a Windows 98 SE
+  style desktop in the browser. Version 4.10.2222 A". The Millennium Edition
+  version, the Microsoft copyright line and the OEM product id are gone.
 - `windoes/public/icons/` holds only the 92 icon files the shell reads: 61
   unread files are gone, so boot no longer downloads them.
 - File chooser list items no longer tint on hover, as in 98, and the inline
