@@ -75,8 +75,8 @@
     height: 30px;
   }
   .address-item {
-    height: 34px;
     font-size: 22px;
+    line-height: 34px;
   }
   .address-list {
     max-height: 50vh;

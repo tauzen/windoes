@@ -86,6 +86,16 @@ async function runTests() {
       listBox.left === combo.left && listBox.top === combo.bottom && listBox.width === combo.width,
       `the list opens under the combo at its width (${JSON.stringify({ combo, listBox })})`
     );
+    // The address list is a drop list like every dialog drop-down: its lines
+    // are as tall as the UI line, not a taller line of its own.
+    const lines = await page.$eval('#addressHistoryList', (el) => ({
+      line: el.firstElementChild.getBoundingClientRect().height,
+      ui: parseFloat(getComputedStyle(el).getPropertyValue('--ui-line-height')),
+    }));
+    assert(
+      lines.line === lines.ui,
+      `each line is one UI line tall, as in a drop-down list (${JSON.stringify(lines)})`
+    );
 
     console.log('\nTest 2: Escape closes the list');
     await page.keyboard.press('Escape');
