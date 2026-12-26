@@ -45,13 +45,17 @@ export function makeDraggable(titlebarEl, windowEl) {
 
     const sourceId = windowEl.dataset.windowId || windowEl.id;
     window.WindoesApp?.WindowManager?.bringToFront?.(sourceId);
-    setDragOverlayActive(true);
+    // The overlay waits for the first move: shown on the press, it would take
+    // the release, so a click or double-click would miss the title bar.
 
     e.preventDefault();
   }
 
   function pointerMove(e) {
     if (!isDragging) return;
+    // Over the whole screen while moving, so a frame under the pointer
+    // cannot take the move events.
+    setDragOverlayActive(true);
 
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
