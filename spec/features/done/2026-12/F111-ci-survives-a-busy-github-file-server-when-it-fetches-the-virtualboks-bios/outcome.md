@@ -1,0 +1,3 @@
+# Outcome
+
+The VirtualBoks firmware download retries a network error or a 5xx answer after 1, 2 and 4 s; a 4xx answer or a checksum mismatch fails at once. CI restores the staged BIOS from `actions/cache`, keyed on the pinned checksums, and saves it only on a miss. Proven on the main deploy run 51955882064: its test job logged a cache hit and both firmware files `(cached)`, with no download. The deploy job itself still downloads the firmware in `npm ci`, now with the retry. The owner merged PR #268 as `c8b44fcf5511a296881a41e202ab0b51d37dbb2f` after the review bot approved it with no findings.

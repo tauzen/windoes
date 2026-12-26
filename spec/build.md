@@ -44,8 +44,6 @@ Display Properties, as the owner chose (2026-12-25): the sheet, a working Backgr
 - `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern`: our own wallpapers and patterns; running; art needs owner approval.
 - `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes`: schemes through the palette variables.
 
-Beside them: `F111-ci-survives-a-busy-github-file-server-when-it-fetches-the-virtualboks-bios`, retry and cache for the CI firmware download; `scripts/fetch-vm-assets.mjs` and `.github/workflows/test.yml` only.
-
 After those, a fresh quality pass.
 
 ## PARKED
