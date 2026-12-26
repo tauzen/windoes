@@ -8,6 +8,7 @@ import ShutDown from './shell/ShutDown.jsx';
 import LogOffDialog from './shell/LogOffDialog.jsx';
 import DesktopContextMenu from './shell/DesktopContextMenu.jsx';
 import RunDialog from './shell/RunDialog.jsx';
+import DisplayProperties from './shell/DisplayProperties.jsx';
 import MessageBox from './shell/MessageBox.jsx';
 import NotepadShortcuts from './shell/NotepadShortcuts.jsx';
 import FileChooserDialog from './shell/FileChooserDialog.jsx';
@@ -29,6 +30,7 @@ export default function ShellApp() {
       <LogOffDialog />
       <DesktopContextMenu position={desktopMenuAt} onClose={() => setDesktopMenuAt(null)} />
       <RunDialog />
+      <DisplayProperties />
       <MessageBox />
       <NotepadShortcuts />
       <FileChooserDialog />

@@ -52,7 +52,8 @@ export function useDialogFocus({ isOpen, dialogRef, initialFocusRef, onInitialFo
     focusFirst();
 
     function onKeyDown(e) {
-      if (e.key !== 'Tab') return;
+      // Ctrl+Tab switches the page of a property sheet, not the focus.
+      if (e.key !== 'Tab' || e.ctrlKey) return;
 
       const focusable = getFocusable(dialog);
       if (focusable.length === 0) {

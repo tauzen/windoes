@@ -20,6 +20,7 @@
  * @property {boolean} shutdownScreenVisible
  * @property {boolean} logOffOpen - The Log Off confirm dialog is open.
  * @property {boolean} runOpen - The Run dialog is open.
+ * @property {boolean} displayPropertiesOpen - The Display Properties sheet is open.
  * @property {{ path: string, type: string } | null} deleteQuestion - The item Explorer's
  *   "send to the Recycle Bin" question asks about, or null while it is closed.
  */
@@ -190,6 +191,8 @@
  *   | { type: 'LOG_OFF_DIALOG_CLOSE' }
  *   | { type: 'RUN_DIALOG_OPEN' }
  *   | { type: 'RUN_DIALOG_CLOSE' }
+ *   | { type: 'DISPLAY_PROPERTIES_OPEN' }
+ *   | { type: 'DISPLAY_PROPERTIES_CLOSE' }
  *   | { type: 'BSOD_SHOW', message: string }
  *   | { type: 'BSOD_DISMISS' }
  *   | { type: 'MESSAGE_BOX_SHOW', title: string, text: string, icon: string, random?: boolean }
@@ -231,6 +234,7 @@ export const initialState = {
     shutdownScreenVisible: false,
     logOffOpen: false,
     runOpen: false,
+    displayPropertiesOpen: false,
     deleteQuestion: null,
   },
   windows: {
@@ -779,6 +783,12 @@ export function reduce(current, action) {
     case 'RUN_DIALOG_CLOSE':
       if (!current.dialogs.runOpen) return current;
       return withDialogs(current, { runOpen: false });
+    case 'DISPLAY_PROPERTIES_OPEN':
+      if (current.dialogs.displayPropertiesOpen) return current;
+      return withDialogs(current, { displayPropertiesOpen: true });
+    case 'DISPLAY_PROPERTIES_CLOSE':
+      if (!current.dialogs.displayPropertiesOpen) return current;
+      return withDialogs(current, { displayPropertiesOpen: false });
     case 'DELETE_QUESTION_SHOW':
       return withDialogs(current, {
         deleteQuestion: { path: action.path, type: action.itemType },

@@ -1,7 +1,7 @@
 import WindoesApp from '../app-state.js';
 
 /**
- * The product line that Desktop Properties and every About box show, built
+ * The product line that every About box shows, built
  * from `product` in `simulator.config.js`.
  *
  * @returns {string} For example 'Windoes, a Windows 98 SE style desktop in the browser. Version 4.10.2222 A'.

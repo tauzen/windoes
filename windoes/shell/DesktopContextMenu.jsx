@@ -1,7 +1,6 @@
 import WindoesApp from '../app-state.js';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
-import { productText } from './product-text.js';
 
 const ITEMS = [
   {
@@ -66,12 +65,7 @@ export default function DesktopContextMenu({ position, onClose }) {
     if (action === 'refresh') {
       WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_SHOW' });
     } else if (action === 'properties') {
-      WindoesApp.state.dispatch({
-        type: 'MESSAGE_BOX_SHOW',
-        title: 'Display Properties',
-        text: productText(),
-        icon: 'info',
-      });
+      WindoesApp.state.dispatch({ type: 'DISPLAY_PROPERTIES_OPEN' });
     } else if (action === 'new-text-document') {
       WindoesApp.open.notepad();
     } else if (action === 'arrange-type') {
