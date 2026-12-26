@@ -83,6 +83,16 @@
   --edge-band: inset 0 1px var(--button-hilight), inset 0 -1px var(--button-shadow);
   /* An etched line: a 2 px tall shadow line over a hilight line. */
   --edge-etched-line: inset 0 1px var(--button-shadow), inset 0 -1px var(--button-hilight);
+  /* An etched frame (group boxes): shadow then hilight inward on the top
+     and left, hilight then shadow inward on the bottom and right. */
+  --edge-etched:
+    inset 1px 1px var(--button-shadow), inset -1px -1px var(--button-hilight),
+    inset 2px 2px var(--button-hilight), inset -2px -2px var(--button-shadow);
+  /* A tab of a tab control: hilight on the left and top, black then grey on
+     the right, open at the bottom where it meets its page. */
+  --edge-tab:
+    inset -1px 0 var(--button-dk-shadow), inset 1px 1px var(--button-hilight),
+    inset -2px 0 var(--button-shadow);
   /* The top side of the window edge alone (light, then hilight), for a bar
      docked at the screen bottom: the taskbar. */
   --edge-window-top: inset 0 1px var(--button-light), inset 0 2px var(--button-hilight);

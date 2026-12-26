@@ -1,0 +1,147 @@
+// Desktop > Properties opens the Windows 98 Display Properties sheet, not a
+// message box. It starts on Background; clicking a tab, Ctrl+Tab and
+// Ctrl+Shift+Tab switch pages, and the selected tab stands over the page's top
+// edge. The monitor preview shows the current desktop colour. OK, Cancel,
+// Escape and the close button each close the sheet.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { launchBrowser, startStaticServer } = require('./launch-browser');
+const { capturePixelRows, waitForBoot } = require('./helpers/test-harness');
+
+const TABS = ['background', 'screen-saver', 'appearance', 'effects', 'web', 'settings'];
+
+async function openSheet(page) {
+  await page.mouse.click(700, 100, { button: 'right' });
+  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
+  await page.waitForSelector('#displayProperties.active');
+}
+
+async function selectedTab(page) {
+  return page.evaluate(() => {
+    const tab = document.querySelector('#displayProperties [role="tab"][aria-selected="true"]');
+    return tab?.dataset.tabId;
+  });
+}
+
+// The selected tab is taller than the others and reaches over the page edge.
+async function tabGeometry(page) {
+  return page.evaluate(() => {
+    const box = (el) => el.getBoundingClientRect();
+    const tabs = [...document.querySelectorAll('#displayProperties [role="tab"]')];
+    const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
+    const other = tabs.find((tab) => tab !== selected);
+    const page = box(document.querySelector('#displayProperties [role="tabpanel"]'));
+    return {
+      selectedTop: box(selected).top,
+      otherTop: box(other).top,
+      selectedBottom: box(selected).bottom,
+      otherBottom: box(other).bottom,
+      pageTop: page.top,
+      pageClass: document.querySelector('#displayProperties .display-page')?.className,
+    };
+  });
+}
+
+async function assertShows(page, tab, how) {
+  assert.equal(await selectedTab(page), tab, `${how} selects ${tab}`);
+  const geometry = await tabGeometry(page);
+  assert.match(geometry.pageClass, new RegExp(`\\b${tab}-page\\b`), `${how} shows the ${tab} page`);
+  assert(geometry.selectedTop < geometry.otherTop, `The ${tab} tab stands above the others`);
+  assert(
+    geometry.selectedBottom > geometry.pageTop && geometry.otherBottom <= geometry.pageTop,
+    `The ${tab} tab covers the page's top edge; the others stop on it`
+  );
+}
+
+// The RGB hex colour at the centre of the monitor preview's screen.
+async function previewColour(page) {
+  const box = await page.locator('#displayProperties .monitor-screen').boundingBox();
+  const [[colour]] = await capturePixelRows(page, {
+    x: Math.round(box.x + box.width / 2),
+    y: Math.round(box.y + box.height / 2),
+    width: 1,
+    height: 1,
+  });
+  return colour;
+}
+
+async function assertClosed(page, how) {
+  await page.waitForSelector('#displayProperties:not(.active)', { state: 'attached' });
+  assert.equal(await page.isVisible('#displayProperties'), false, `${how} closes the sheet`);
+}
+
+async function run() {
+  const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
+  const browser = await launchBrowser();
+  const page = await browser.newPage({
+    viewport: { width: 800, height: 600 },
+    deviceScaleFactor: 1,
+  });
+  try {
+    await waitForBoot(page, baseUrl);
+    const [[desktop]] = await capturePixelRows(page, { x: 700, y: 100, width: 1, height: 1 });
+
+    await openSheet(page);
+    assert.equal(await page.isVisible('#messageBox'), false, 'Properties opens no message box');
+    await assertShows(page, 'background', 'Opening');
+    assert.equal(await previewColour(page), desktop, 'The monitor shows the desktop colour');
+
+    // The preview follows the desktop colour, not a fixed picture.
+    await page.evaluate(() => document.documentElement.style.setProperty('--desktop', '#800080'));
+    assert.equal(await previewColour(page), '800080', 'The monitor follows a new desktop colour');
+    await page.evaluate(() => document.documentElement.style.removeProperty('--desktop'));
+
+    for (const tab of TABS) {
+      await page.click(`#displayProperties-tab-${tab}`);
+      await assertShows(page, tab, `Clicking ${tab}`);
+    }
+
+    // Ctrl+Tab steps right and wraps; Ctrl+Shift+Tab steps back. Both work
+    // with focus on a button below the page.
+    await page.focus('#displayPropertiesCancelBtn');
+    await page.keyboard.press('Control+Tab');
+    await assertShows(page, 'background', 'Ctrl+Tab from Settings');
+    await page.keyboard.press('Control+Tab');
+    await assertShows(page, 'screen-saver', 'Ctrl+Tab');
+    assert.equal(
+      await page.evaluate(() => document.activeElement?.id),
+      'displayPropertiesCancelBtn',
+      'Ctrl+Tab leaves focus where it was'
+    );
+    await page.keyboard.press('Control+Shift+Tab');
+    await page.keyboard.press('Control+Shift+Tab');
+    await assertShows(page, 'settings', 'Ctrl+Shift+Tab from Background');
+
+    assert.equal(
+      await page.isDisabled('#displayPropertiesApplyBtn'),
+      true,
+      'Apply is greyed while nothing changed'
+    );
+
+    await page.click('#displayPropertiesOkBtn');
+    await assertClosed(page, 'OK');
+
+    await openSheet(page);
+    await assertShows(page, 'background', 'Opening again');
+    await page.click('#displayPropertiesCancelBtn');
+    await assertClosed(page, 'Cancel');
+
+    await openSheet(page);
+    await page.keyboard.press('Escape');
+    await assertClosed(page, 'Escape');
+
+    await openSheet(page);
+    await page.click('#displayPropertiesCloseBtn');
+    await assertClosed(page, 'The close button');
+
+    console.log('Display Properties: opening, tabs, preview colour and closing passed');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

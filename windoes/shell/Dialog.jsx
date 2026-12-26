@@ -3,10 +3,13 @@ import AccessLabel, { accessKeyOf } from './AccessLabel.jsx';
 import { useDialogFocus } from './dialog-focus.js';
 
 // The frame every shell dialog shares: overlay, caption, close button, focus
-// trap and the button row with its default button. Callers supply the body.
+// trap and the button row with its default button. Callers supply the body;
+// it sits in `.dialog-content`, the part that scrolls when the dialog is
+// taller or wider than the screen.
 //
-// `buttons` is a list of `{ id, label, onClick, isDefault }`. The default
-// button takes initial focus unless `initialFocusRef` names another control.
+// `buttons` is a list of `{ id, label, onClick, isDefault, disabled }`. The
+// default button takes initial focus unless `initialFocusRef` names another
+// control. A disabled button draws greyed, as Apply does before a change.
 //
 // A body label is a `DialogLabel`: its access letter, marked with `&`, draws
 // underlined. As in 98, Alt and the letter, or the letter alone when focus is
@@ -100,16 +103,17 @@ export default function Dialog({
             ×
           </button>
         </div>
-        {children}
+        <div className="dialog-content">{children}</div>
         {buttons.length > 0 && (
           <div className="dialog-buttons">
-            {buttons.map(({ id: buttonId, label, onClick, isDefault }) => (
+            {buttons.map(({ id: buttonId, label, onClick, isDefault, disabled }) => (
               <button
                 key={label}
                 ref={isDefault ? defaultButtonRef : undefined}
                 className={isDefault ? 'dialog-btn default' : 'dialog-btn'}
                 id={buttonId}
                 onClick={onClick}
+                disabled={disabled}
               >
                 {label}
               </button>

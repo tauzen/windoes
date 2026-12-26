@@ -106,22 +106,16 @@ async function dialogText(page, open) {
   return text;
 }
 
-// Desktop Properties and every About box name the product from
-// `product` in `simulator.config.js`.
+// Every About box names the product from `product` in `simulator.config.js`.
 async function checkProductText(page) {
   const product = 'Windoes, a Windows 98 SE style desktop in the browser. Version 4.10.2222 A';
-  const properties = await dialogText(page, async () => {
-    await page.mouse.click(500, 60, { button: 'right' });
-    await page.locator('#contextMenu').getByRole('menuitem', { name: 'Properties' }).click();
-  });
-  assert.equal(properties, product, 'Desktop Properties shows the product text');
   await placeWindow(page, 'notepad', { left: 300, top: 200 });
   const about = await dialogText(page, async () => {
     await page.locator('#notepadWindowHelpMenu').click();
     await page.getByRole('menuitem', { name: 'About Notepad' }).click();
   });
-  assert.equal(about, product, 'About Notepad shows the same product text');
-  console.log('Desktop Properties and About Notepad: same product text passed');
+  assert.equal(about, product, 'About Notepad shows the product text');
+  console.log('About Notepad: product text passed');
 }
 
 // Desktop Arrange Icons is a submenu, as in 98: by Name and by Type work, by
