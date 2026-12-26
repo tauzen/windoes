@@ -16,6 +16,7 @@ In Display Properties, the Background tab works as in Windows 98: the user picks
 - The choice is shell store state, kept in local storage, and the desktop draws it.
 - New art goes in the PR with 1x and 4x previews on an orphan `previews/wallpapers` branch, for owner approval. No Microsoft wallpaper or pattern, and none traced from one.
 - Start at the Background tab page of the Display Properties sheet.
+- Fix the review note on the sheet (`F108-…/review-3.md`): a tab also switches on a click event, so screen readers and scripts can select it.
 
 ## Out of scope
 
