@@ -159,6 +159,15 @@ disabled state (`-disabled`) from the colour drawing. After editing them, run
 of date. Add `--preview out.png` to also draw every icon at 1x and 8x for
 review.
 
+The desktop wallpapers of the Display Properties Background tab are drawn as
+text pixel files in `windoes/wallpaper-src/`, one `wallpaper` frame per file;
+the list of wallpapers and the 8x8 desktop patterns live in
+`windoes/desktop-backgrounds.mjs`. After editing a wallpaper, run
+`node scripts/build-wallpapers.mjs` and commit the regenerated
+`windoes/public/wallpapers/<id>.png`; the unit tests fail while they are out
+of date. Add `--preview DIR` to also draw every wallpaper and pattern at 1x
+and 4x for review.
+
 `npm run test:winamp-skin-diff` compares Winamp in the shell with a reference
 screenshot of the classic skin, fetched at run time (network needed). It
 rewrites `tests/winamp-skin/diff/` (diff images and a geometry report, for

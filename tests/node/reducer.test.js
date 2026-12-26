@@ -481,6 +481,57 @@ test('DESKTOP_ICONS_RESTORE keeps only stored positions with a finite x and y', 
   assert.deepEqual(fromJunk.desktop.positions, {});
 });
 
+test('DESKTOP_BACKGROUND_RESTORE keeps known wallpapers, displays and patterns only', async () => {
+  const { reduce } = await loadReducerModule();
+  const current = await freshState();
+  const restore = (background) =>
+    reduce(current, { type: 'DESKTOP_BACKGROUND_RESTORE', background }).desktop.background;
+  assert.deepEqual(restore({ wallpaper: 'night-sky', display: 'tile', pattern: 'grid' }), {
+    wallpaper: 'night-sky',
+    display: 'tile',
+    pattern: 'grid',
+  });
+  assert.deepEqual(restore({ wallpaper: 'clouds', display: 'fill', pattern: 'weave' }), {
+    wallpaper: null,
+    display: 'center',
+    pattern: null,
+  });
+  assert.deepEqual(restore('junk'), { wallpaper: null, display: 'center', pattern: null });
+});
+
+test('The Background tab draft reaches the desktop only on apply; a reopened sheet drops it', async () => {
+  const { reduce } = await loadReducerModule();
+  let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
+  state = reduce(state, { type: 'DISPLAY_BACKGROUND_CHOOSE', change: { wallpaper: 'lattice' } });
+  assert.equal(state.dialogs.backgroundDraft.wallpaper, 'lattice');
+  assert.equal(state.desktop.background.wallpaper, null, 'Choosing leaves the desktop');
+
+  state = reduce(state, { type: 'DISPLAY_BACKGROUND_APPLY' });
+  assert.equal(state.desktop.background.wallpaper, 'lattice');
+
+  state = reduce(state, { type: 'DISPLAY_BACKGROUND_CHOOSE', change: { display: 'stretch' } });
+  state = reduce(state, { type: 'DISPLAY_PROPERTIES_CLOSE' });
+  state = reduce(state, { type: 'DISPLAY_PROPERTIES_OPEN' });
+  assert.equal(state.desktop.background.display, 'center', 'Cancel leaves the desktop');
+  assert.deepEqual(state.dialogs.backgroundDraft, state.desktop.background);
+});
+
+test('The Pattern dialog changes the draft pattern on OK only', async () => {
+  const { reduce } = await loadReducerModule();
+  let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
+  state = reduce(state, { type: 'PATTERN_DIALOG_OPEN' });
+  state = reduce(state, { type: 'PATTERN_DIALOG_CHOOSE', pattern: 'dots' });
+  state = reduce(state, { type: 'PATTERN_DIALOG_CLOSE', accept: false });
+  assert.equal(state.dialogs.patternDialog, null);
+  assert.equal(state.dialogs.backgroundDraft.pattern, null, 'Cancel keeps the pattern');
+
+  state = reduce(state, { type: 'PATTERN_DIALOG_OPEN' });
+  state = reduce(state, { type: 'PATTERN_DIALOG_CHOOSE', pattern: 'dots' });
+  state = reduce(state, { type: 'PATTERN_DIALOG_CLOSE', accept: true });
+  assert.equal(state.dialogs.backgroundDraft.pattern, 'dots', 'OK takes the pattern');
+  assert.equal(state.desktop.background.pattern, null, 'The desktop waits for Apply');
+});
+
 test('DESKTOP_ICONS_LINE_UP snaps icons in order to the nearest free grid cell', async () => {
   const { reduce } = await loadReducerModule();
   const current = await freshState();

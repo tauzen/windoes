@@ -1,0 +1,41 @@
+# Lattice: grey laths crossing over and under on navy, a 32x32 tile.
+# Drawn for Windoes by code on this grid; not traced, extracted or converted from any wallpaper.
+color n #000080
+color h #ffffff
+color w #c0c0c0
+color s #808080
+color k #000000
+
+frame wallpaper
+hwwsknnnnnnnnnnnhwwsknnnnnnnnnnn
+whwwsknnnnnnnnnhwhwwsknnnnnnnnnh
+wshwwsknnnnnnnhwwshwwsknnnnnnnhw
+sknhwwsknnnnnhwwsknhwwsknnnnnhww
+knnnhwwsknnnhwwsknnnhwwsknnnhwws
+nnnnnhwwsknhwwsknnnnnhwwsknhwwsk
+nnnnnnhwwshwwsknnnnnnnhwwshwwskn
+nnnnnnnhwhwwsknnnnnnnnnhwhwwsknn
+nnnnnnnnhwwsknnnnnnnnnnnhwwsknnn
+nnnnnnnhwwsksknnnnnnnnnhwwsksknn
+nnnnnnhwwskwwsknnnnnnnhwwskwwskn
+nnnnnhwwsknhwwsknnnnnhwwsknhwwsk
+knnnhwwsknnnhwwsknnnhwwsknnnhwws
+sknhwwsknnnnnhwwsknhwwsknnnnnhww
+wskwwsknnnnnnnhwwskwwsknnnnnnnhw
+wwsksknnnnnnnnnhwwsksknnnnnnnnnh
+hwwsknnnnnnnnnnnhwwsknnnnnnnnnnn
+whwwsknnnnnnnnnhwhwwsknnnnnnnnnh
+wshwwsknnnnnnnhwwshwwsknnnnnnnhw
+sknhwwsknnnnnhwwsknhwwsknnnnnhww
+knnnhwwsknnnhwwsknnnhwwsknnnhwws
+nnnnnhwwsknhwwsknnnnnhwwsknhwwsk
+nnnnnnhwwshwwsknnnnnnnhwwshwwskn
+nnnnnnnhwhwwsknnnnnnnnnhwhwwsknn
+nnnnnnnnhwwsknnnnnnnnnnnhwwsknnn
+nnnnnnnhwwsksknnnnnnnnnhwwsksknn
+nnnnnnhwwskwwsknnnnnnnhwwskwwskn
+nnnnnhwwsknhwwsknnnnnhwwsknhwwsk
+knnnhwwsknnnhwwsknnnhwwsknnnhwws
+sknhwwsknnnnnhwwsknhwwsknnnnnhww
+wskwwsknnnnnnnhwwskwwsknnnnnnnhw
+wwsksknnnnnnnnnhwwsksknnnnnnnnnh

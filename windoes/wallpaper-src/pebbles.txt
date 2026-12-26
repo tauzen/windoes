@@ -1,0 +1,60 @@
+# Pebbles: round stones with a light top and a shadow, on sand, a 48x48 tile.
+# Drawn for Windoes by code on this grid; not traced, extracted or converted from any wallpaper.
+color . #d8c8a0
+color g #c0b088
+color o #a89870
+color a #a09078
+color b #887868
+color c #b8b0a0
+color h #f0e8d8
+color d #605040
+
+frame wallpaper
+o.................bbbdd.............bbbbbbbbbbdd
+.g........aaaa....obdo...............bbbbbbbbddo
+.....g.gaahaaaaa......................bbbbbdddo.
+.......aaaaaaaaaao.....................oooooo...
+.......aaaaaaaaado..............................
+........aaaaaaadd...........................aaaa
+aa....g..aaaaddo.......aaaaaaa............aaaaaa
+aaao......oooo........ahhaaaaaao........aahhaaaa
+aaaao.................aaaaaaaaao........aaaaaaaa
+aaado.................aaaaaaaado...g....aaaaaaaa
+addd.........g.bb.....aaaaaaddo.........aaaaaaaa
+dddo..........bbbbb.....aadddo...........aaaaaaa
+do...........bhbbbbo......................aaaadd
+.............bhbbbbo...................g....oooo
+.............bbbbbbb......g.....g...............
+.............bbbbbbd............................
+.............bbbbbdo................cccccg....g.
+.............bbbbbdo...............chhcccco.....
+..............bbbdd................ccccccco.....
+bb............obdd.................ccccccdo..bbb
+bbb............oo...................ccccdd..bhhb
+bbb.......cccc........g..............ccdo...bbbb
+bbd......ccccccc......................g.....bbbb
+ddo.....cchccccc.............................bbb
+o......gchhcccccc.g...............bbbbb.......od
+........ccccccccco................bhbbbb........
+........ccccccccdo......aaaaa.....bbbbbbo......g
+........cccccccdd......ahhaaaa....bbbbdd........
+........ccccccddo......aaaaaaao....bbdd.........
+.........ccccddd.......aaaaaado.................
+..........ccddo........aaaaadd..................
+........................aaaddo..................
+.........................ooo....................
+......g.aaaaa..................g................
+......aaaaaaaaa...........g.....................
+c....aahhaaaaaaao............................ccc
+cc...aahhaaaaaaaa....g........g.............chcc
+cco..aaaaaaaaaaad..g........................hhcc
+ccd..aaaaaaaaaadd..........................ccccc
+cdo..aaaaaaaaaddo..........cchccccc.........cccc
+dd....aaaaaaaddd...bbb....chhhcccccc......g.cccc
+d......aaaadddo..bbbbbb...cccccccccd.........ccd
+........ooooo....bhbbbb...cccccccddo............
+................bhhbbbbb....cccdddo.............
+..........g.....bbbbbbbb...............bbbbbb...
+................bbbbbbbd.............bbhbbbbbbb.
+................bbbbbbdd............bbhhbbbbbbbb
+o...........g....bbbbddo............bbbbbbbbbbbb

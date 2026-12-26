@@ -24,7 +24,10 @@
   height: 100%;
   padding: 8px 10px;
 }
-.display-page label {
+/* The label of a disabled control draws greyed and embossed, as in 98. Only
+   the Background page has working controls so far. */
+.display-page:not(.background-page) label,
+.display-page label.disabled {
   color: var(--button-shadow);
   text-shadow: 1px 1px 0 var(--button-hilight);
 }
@@ -34,7 +37,9 @@
 
 /* ── Monitor preview ──
    Drawn for Windoes: a flat grey case with a sunken screen and a green power
-   light, on a neck and a wide foot. The screen shows the desktop colour. */
+   light, on a neck and a wide foot. The screen shows the desktop background:
+   the pattern at its own size and the wallpaper scaled from the real screen
+   (`.monitor-desktop`, whose wallpaper layer is the screen's size, scaled). */
 .monitor-preview {
   display: flex;
   flex-direction: column;
@@ -57,6 +62,18 @@
   background: var(--desktop);
   background-clip: content-box;
   box-shadow: var(--edge-field);
+}
+.monitor-desktop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.monitor-desktop .desktop-wallpaper {
+  inset: auto;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
 }
 .monitor-light {
   position: absolute;
@@ -107,6 +124,46 @@
 }
 .background-wallpaper-buttons label {
   margin-top: 8px;
+}
+
+/* ── Pattern dialog ──
+   The pattern list beside a preview of the chosen pattern over the desktop
+   colour, at its own size. */
+.pattern-dialog .dialog-box {
+  width: 286px;
+}
+.pattern-dialog .dialog-buttons {
+  justify-content: flex-end;
+  padding: 7px 6px 6px;
+}
+.pattern-body {
+  display: flex;
+  gap: 12px;
+  padding: 10px 10px 0;
+}
+.pattern-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pattern-column:first-child {
+  flex: 1;
+}
+.pattern-list {
+  height: 120px;
+}
+.pattern-preview {
+  position: relative;
+  width: 110px;
+  height: 87px;
+  margin-bottom: 6px;
+  padding: 2px;
+  background: var(--desktop);
+  background-clip: content-box;
+  box-shadow: var(--edge-field);
+}
+.pattern-preview .desktop-pattern {
+  inset: 2px;
 }
 
 /* ── Screen Saver ── */

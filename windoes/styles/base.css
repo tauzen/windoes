@@ -16,6 +16,8 @@
   --desktop: #008080;
   /* Desktop icon labels: 98 draws them white on a dark desktop colour. */
   --desktop-text: #fff;
+  /* A desktop pattern draws its set pixels in black over the desktop colour. */
+  --desktop-pattern: #000;
   --button-face: #c0c0c0;
   --button-hilight: #fff;
   --button-light: #dfdfdf;

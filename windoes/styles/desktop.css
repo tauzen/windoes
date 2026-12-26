@@ -6,7 +6,39 @@
   padding: 4px 4px calc(var(--taskbar-height) + 4px);
 }
 
+/* The background (DesktopBackground.jsx) under the icons: the pattern over the
+   desktop colour, then the wallpaper. Center and Tile draw the picture at its
+   own size from the screen's centre or top-left corner; Stretch fills the
+   screen. Each pixel stays a square when it is scaled. */
+.desktop-pattern,
+.desktop-wallpaper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.desktop-pattern {
+  background: var(--desktop-pattern);
+  mask-size: 8px 8px;
+  mask-repeat: repeat;
+}
+.desktop-wallpaper {
+  image-rendering: pixelated;
+}
+.wallpaper-center {
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.wallpaper-tile {
+  background-position: 0 0;
+  background-repeat: repeat;
+}
+.wallpaper-stretch {
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
 .desktop-icons {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
@@ -55,6 +87,12 @@
   line-height: var(--ui-line-height);
   max-width: 72px;
   word-wrap: break-word;
+}
+
+/* 98 draws a desktop icon's label on a box of the desktop colour, so it stays
+   readable over a wallpaper or a pattern. */
+.desktop .icon-label {
+  background: var(--desktop);
 }
 
 /* The desktop sets each icon's --app-icon from the app table (apps.js), a folder
