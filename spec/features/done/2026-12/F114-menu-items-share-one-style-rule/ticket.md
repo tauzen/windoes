@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-26
+landed: 2026-12-26
 ---
 
 # F114 · Menu items share one style rule
