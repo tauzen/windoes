@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-24
+landed: 2026-12-26
 ---
 
 # F105 · The Run dialog opens through the shell store
