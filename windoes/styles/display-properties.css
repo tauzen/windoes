@@ -315,6 +315,10 @@
   background: var(--desktop);
   box-shadow: inset 0 0 0 1px var(--button-shadow);
 }
+/* The font Color swatch shows the chosen scheme's window text. */
+.color-swatch-text {
+  background: var(--window-text);
+}
 .color-button .combo-drop {
   box-shadow: none;
 }
