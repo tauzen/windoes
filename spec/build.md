@@ -40,10 +40,9 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #288 is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #289 (the December changelog) is merged. Now:
 
 - `F126-the-appearance-sample-reuses-the-title-bar-rule-and-one-sunken-well`: finding 6; `window.css`, `display-properties.css`, `test-colour-schemes.js`.
-- Coordinator PR: changelog (#289).
 
 Then finding 4 (one controls sheet; after F126, both edit `window.css`), then finding 5b and gap 32, which need the controls sheet. Gap 36 (IE Links band; Notepad Page Setup and Print) stays last.
 
