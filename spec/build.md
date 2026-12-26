@@ -36,9 +36,22 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now` (🟠 ACTIVE): Docs and the fidelity capture cover what the shell has now
+- `F114-menu-items-share-one-style-rule` (🟠 ACTIVE): Menu items share one style rule
+- `F113-escape-cancels-every-dialog-through-the-shared-frame` (🟠 ACTIVE): Escape cancels every dialog through the shared frame
+- `F112-text-fields-and-selected-text-follow-the-colour-scheme` (🟠 ACTIVE): Text fields and selected text follow the colour scheme
+
 ## NEXT
 
-Display Properties is complete (sheet, Background, Appearance). The December changelog merged (#271). Now: a fresh quality pass (`spec/quality/2026-12-5.md`), whose findings become the next tickets.
+From `spec/quality/2026-12-5.md`, wave A, running together on disjoint files:
+
+- GitHub issue #272: My Computer labels lose the desktop-colour box (gap 29); `desktop.css` and a test.
+- `F112-text-fields-and-selected-text-follow-the-colour-scheme`: finding 1; `base.css`, `window.css`, `dialogs.css`, `windows-ie.css`, `test-colour-schemes.js`.
+- `F113-escape-cancels-every-dialog-through-the-shared-frame`: finding 2; `Dialog.jsx` and the dialogs that carry their own Escape.
+- `F114-menu-items-share-one-style-rule`: finding 7; `menus.css`.
+- `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now`: findings 12 and 14; the two docs and `capture.mjs`.
+
+Then finding 8 (IE address field from the store; waits for F115, which edits the ADR), and waves B to E in the quality file. Gap 31 (scrollbar colours per scheme): the worker picks each scheme's Scrollbar colour unless the owner chooses.
 
 ## PARKED
 
