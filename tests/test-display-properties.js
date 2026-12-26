@@ -6,15 +6,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { capturePixelRows, waitForBoot } = require('./helpers/test-harness');
-
-const TABS = ['background', 'screen-saver', 'appearance', 'effects', 'web', 'settings'];
-
-async function openSheet(page) {
-  await page.mouse.click(700, 100, { button: 'right' });
-  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
-  await page.waitForSelector('#displayProperties.active');
-}
+const { capturePixelRows, openDisplayProperties, waitForBoot } = require('./helpers/test-harness');
 
 async function selectedTab(page) {
   return page.evaluate(() => {
@@ -81,7 +73,7 @@ async function run() {
     await waitForBoot(page, baseUrl);
     const [[desktop]] = await capturePixelRows(page, { x: 700, y: 100, width: 1, height: 1 });
 
-    await openSheet(page);
+    await openDisplayProperties(page);
     assert.equal(await page.isVisible('#messageBox'), false, 'Properties opens no message box');
     await assertShows(page, 'background', 'Opening');
     assert.equal(await previewColour(page), desktop, 'The monitor shows the desktop colour');
@@ -91,7 +83,13 @@ async function run() {
     assert.equal(await previewColour(page), '800080', 'The monitor follows a new desktop colour');
     await page.evaluate(() => document.documentElement.style.removeProperty('--desktop'));
 
-    for (const tab of TABS) {
+    // Every tab on the strip, in order.
+    const tabs = await page.$$eval('#displayProperties [role="tab"]', (strip) =>
+      strip.map((tab) => tab.dataset.tabId)
+    );
+    // A strip that failed to render must fail here; Ctrl+Tab below needs two tabs.
+    assert.ok(tabs.length >= 2, `The sheet has its tabs (${tabs.length})`);
+    for (const tab of tabs) {
       await page.click(`#displayProperties-tab-${tab}`);
       await assertShows(page, tab, `Clicking ${tab}`);
     }
@@ -100,9 +98,9 @@ async function run() {
     // with focus on a button below the page.
     await page.focus('#displayPropertiesCancelBtn');
     await page.keyboard.press('Control+Tab');
-    await assertShows(page, 'background', 'Ctrl+Tab from Settings');
+    await assertShows(page, tabs[0], 'Ctrl+Tab from the last tab');
     await page.keyboard.press('Control+Tab');
-    await assertShows(page, 'screen-saver', 'Ctrl+Tab');
+    await assertShows(page, tabs[1], 'Ctrl+Tab');
     assert.equal(
       await page.evaluate(() => document.activeElement?.id),
       'displayPropertiesCancelBtn',
@@ -110,7 +108,7 @@ async function run() {
     );
     await page.keyboard.press('Control+Shift+Tab');
     await page.keyboard.press('Control+Shift+Tab');
-    await assertShows(page, 'settings', 'Ctrl+Shift+Tab from Background');
+    await assertShows(page, tabs.at(-1), 'Ctrl+Shift+Tab from the first tab');
 
     assert.equal(
       await page.isDisabled('#displayPropertiesApplyBtn'),
@@ -121,16 +119,16 @@ async function run() {
     await page.click('#displayPropertiesOkBtn');
     await assertClosed(page, 'OK');
 
-    await openSheet(page);
+    await openDisplayProperties(page);
     await assertShows(page, 'background', 'Opening again');
     await page.click('#displayPropertiesCancelBtn');
     await assertClosed(page, 'Cancel');
 
-    await openSheet(page);
+    await openDisplayProperties(page);
     await page.keyboard.press('Escape');
     await assertClosed(page, 'Escape');
 
-    await openSheet(page);
+    await openDisplayProperties(page);
     await page.click('#displayPropertiesCloseBtn');
     await assertClosed(page, 'The close button');
 

@@ -7,46 +7,21 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { capturePixelRows, waitForBoot } = require('./helpers/test-harness');
+const {
+  capturePixelRows,
+  imagePixelRows,
+  openDisplayProperties,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const TEAL = '008080';
 const BLACK = '000000';
 const WIDTH = 800;
 const HEIGHT = 600;
 
-async function openSheet(page) {
-  await page.mouse.click(700, 100, { button: 'right' });
-  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
-  await page.waitForSelector('#displayProperties.active');
-}
-
 async function pixel(page, x, y) {
   const [[colour]] = await capturePixelRows(page, { x, y, width: 1, height: 1 });
   return colour;
-}
-
-// The RGB hex pixels of a wallpaper's picture, as rows.
-async function wallpaperPixels(page, id) {
-  return page.evaluate(async (url) => {
-    const image = new Image();
-    image.src = url;
-    await image.decode();
-    const ctx = new OffscreenCanvas(image.width, image.height).getContext('2d');
-    ctx.drawImage(image, 0, 0);
-    const data = ctx.getImageData(0, 0, image.width, image.height).data;
-    const rows = [];
-    for (let y = 0; y < image.height; y++) {
-      const row = [];
-      for (let x = 0; x < image.width; x++) {
-        const i = (y * image.width + x) * 4;
-        row.push(
-          [data[i], data[i + 1], data[i + 2]].map((v) => v.toString(16).padStart(2, '0')).join('')
-        );
-      }
-      rows.push(row);
-    }
-    return rows;
-  }, `wallpapers/${id}.png`);
 }
 
 async function selectedWallpaper(page) {
@@ -184,10 +159,10 @@ async function run() {
   try {
     await waitForBoot(page, baseUrl);
     assert.equal(await pixel(page, 696, 200), TEAL, 'The desktop starts plain');
-    const nightSky = await wallpaperPixels(page, 'night-sky');
+    const nightSky = await imagePixelRows(page, 'wallpapers/night-sky.png');
 
     // A click event alone switches the tab (no mouse down).
-    await openSheet(page);
+    await openDisplayProperties(page);
     await page.evaluate(() => document.querySelector('#displayProperties-tab-settings').click());
     assert.equal(
       await page.evaluate(
@@ -230,7 +205,7 @@ async function run() {
     await assertGridPattern(page, 'Center leaves the pattern round the picture');
     await assertLabelReadable(page, 'Center');
 
-    await openSheet(page);
+    await openDisplayProperties(page);
     assert.equal(
       await selectedWallpaper(page),
       'Night Sky',
@@ -249,7 +224,7 @@ async function run() {
     await assertLabelReadable(page, 'Tile');
 
     // Keys: Down in the Display list picks the option after Tile.
-    await openSheet(page);
+    await openDisplayProperties(page);
     await page.focus('#displayWallpaperMode');
     await page.keyboard.press('ArrowDown');
     assert.equal(await page.textContent('#displayWallpaperMode'), 'Stretch', 'Down picks Stretch');
@@ -258,7 +233,7 @@ async function run() {
     await assertFolderLabelPlain(page, 'Stretch');
 
     // Cancel drops a change: the desktop keeps the stretched Night Sky.
-    await openSheet(page);
+    await openDisplayProperties(page);
     await chooseWallpaper(page, '(None)');
     assert.equal(await applyDisabled(page), false, 'A change enables Apply');
     assert(!(await previewColours(page)).has(nightSky[0][0]), 'The preview drops the wallpaper');
@@ -268,7 +243,7 @@ async function run() {
     // The applied choice survives a reload.
     await waitForBoot(page, baseUrl);
     await assertWallpaper(page, 'stretch', nightSky, 'After a reload');
-    await openSheet(page);
+    await openDisplayProperties(page);
     assert.equal(await selectedWallpaper(page), 'Night Sky', 'The sheet keeps the choice');
     assert.equal(await page.textContent('#displayWallpaperMode'), 'Stretch');
     await chooseWallpaper(page, '(None)');

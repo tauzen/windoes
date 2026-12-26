@@ -7,14 +7,10 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { waitForBoot } = require('./helpers/test-harness');
-
-const SCHEMES = ['Desert', 'High Contrast Black', 'Lilac', 'Rainy Day', 'Spruce'];
+const { openDisplayProperties, waitForBoot } = require('./helpers/test-harness');
 
 async function openAppearance(page) {
-  await page.mouse.click(760, 300, { button: 'right' });
-  await page.getByRole('menuitem', { name: 'Properties', exact: true }).click();
-  await page.waitForSelector('#displayProperties.active');
+  await openDisplayProperties(page, 760, 300);
   await page.click('#displayProperties-tab-appearance');
 }
 
@@ -111,7 +107,21 @@ async function run() {
     await page.mouse.move(790, 300);
     const standardCapture = await capture(page);
 
-    for (const name of SCHEMES) {
+    // The Scheme list, in order, apart from the applied Windows Standard.
+    await openAppearance(page);
+    const standardName = await page.textContent('#displayScheme');
+    await page.click('#displayScheme');
+    const schemes = (
+      await page.$$eval('#displayScheme-list [role="option"]', (options) =>
+        options.map((option) => option.textContent)
+      )
+    ).filter((name) => name !== standardName);
+    // A list that failed to render must fail here, not skip every check below.
+    assert.ok(schemes.length > 0, 'The Scheme list offers schemes besides Windows Standard');
+    await page.keyboard.press('Escape');
+    await page.click('#displayPropertiesCancelBtn');
+
+    for (const name of schemes) {
       await openAppearance(page);
       // The sample opens in the applied scheme.
       const before = await sampleColours(page);
@@ -164,7 +174,7 @@ async function run() {
     // Cancel drops a choice; the last applied scheme stays.
     const applied = await shellColours(page);
     await openAppearance(page);
-    await chooseScheme(page, 'Desert');
+    await chooseScheme(page, schemes[0]);
     await page.click('#displayPropertiesCancelBtn');
     assert.deepEqual(await shellColours(page), applied, 'Cancel leaves the shell as it was');
 
@@ -177,10 +187,10 @@ async function run() {
     await page.waitForSelector('#myComputerWindow:not(.hidden)');
     assert.deepEqual(await shellColours(page), applied, 'The scheme survives a reload');
     await openAppearance(page);
-    assert.equal(await page.textContent('#displayScheme'), SCHEMES.at(-1), 'The sheet shows it');
+    assert.equal(await page.textContent('#displayScheme'), schemes.at(-1), 'The sheet shows it');
 
     // Windows Standard restores today's shell, pixel for pixel.
-    await chooseScheme(page, 'Windows Standard');
+    await chooseScheme(page, standardName);
     const standardSample = await sampleColours(page);
     await page.click('#displayPropertiesApplyBtn');
     await page.click('#displayPropertiesOkBtn');
@@ -231,7 +241,7 @@ async function run() {
     );
 
     console.log(
-      'Colour schemes: sample, OK, Cancel, reload, Windows Standard, fields, selection and disabled arrows passed'
+      `Colour schemes (${schemes.join(', ')}): sample, OK, Cancel, reload, Windows Standard, fields, selection and disabled arrows passed`
     );
   } finally {
     await browser.close();
