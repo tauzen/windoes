@@ -468,11 +468,6 @@
   box-shadow: var(--edge-raised);
   padding: 0 10px;
 }
-.combo:has(input:disabled),
-.combo input:disabled {
-  background: var(--button-face);
-  color: var(--button-shadow);
-}
 
 /* ── Tab control ──
    A row of tabs over a raised page. A tab is 18 px tall and stands on the
