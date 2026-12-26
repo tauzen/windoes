@@ -12,7 +12,8 @@
 .display-properties .tab-page {
   height: 362px;
 }
-.display-properties .dialog-buttons {
+.display-properties .dialog-buttons,
+.pattern-dialog .dialog-buttons {
   justify-content: flex-end;
   padding: 7px 6px 6px;
 }
@@ -23,14 +24,6 @@
   gap: 6px;
   height: 100%;
   padding: 8px 10px;
-}
-/* The label of a disabled control draws greyed and embossed, as in 98. Only
-   the Background and Appearance pages have working controls so far; their
-   disabled labels carry `disabled`. */
-.display-page:not(.background-page, .appearance-page) label,
-.display-page label.disabled {
-  color: var(--button-shadow);
-  text-shadow: 1px 1px 0 var(--button-hilight);
 }
 .display-page .dialog-btn {
   flex-shrink: 0;
@@ -132,10 +125,6 @@
    colour, at its own size. */
 .pattern-dialog .dialog-box {
   width: 286px;
-}
-.pattern-dialog .dialog-buttons {
-  justify-content: flex-end;
-  padding: 7px 6px 6px;
 }
 .pattern-body {
   display: flex;
@@ -249,10 +238,6 @@
 .sample-menu > span {
   padding: 0 6px;
   line-height: 17px;
-}
-.sample-menu-disabled {
-  color: var(--button-shadow);
-  text-shadow: 1px 1px 0 var(--button-hilight);
 }
 .sample-menu-selected {
   background: var(--highlight);
