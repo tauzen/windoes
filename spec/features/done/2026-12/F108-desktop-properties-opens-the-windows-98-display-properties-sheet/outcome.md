@@ -1,0 +1,3 @@
+# Outcome
+
+Desktop > Properties opens the Windows 98 Display Properties sheet: six tabs laid out as in 98 with their controls greyed, a reusable `shell/TabControl.jsx`, and a monitor preview drawn from palette boxes that shows the desktop colour. Every dialog now fits any screen smaller than itself: title bar and buttons stay in view and the content scrolls (`.dialog-content` in `dialogs.css`). The review bot blocked twice on short screens (568x320, then 844x390) before approving; the board now asks for four screen sizes on dialog work. Its non-blocking note, that a tab ignores a synthetic click, moved to the Background tab ticket. The owner merged PR #267 as `a97c988617367371cb31ba5d84da36c96b9deb2c`.
