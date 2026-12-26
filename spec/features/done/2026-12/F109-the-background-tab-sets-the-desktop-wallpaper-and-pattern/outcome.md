@@ -1,0 +1,3 @@
+# Outcome
+
+The Display Properties Background tab works: five wallpapers drawn for Windoes (Confetti, Green Hills, Lattice, Night Sky, Pebbles) shown Center, Tile or Stretch, five 8x8 patterns (Chevrons, Diagonals, Dots, Grid, Hearts), a preview that follows the selection, Apply, OK and Cancel, and the choice kept in local storage with the icon positions (`desktop-storage.js`). Wallpapers are text pixel sources in `windoes/wallpaper-src/`, built by `scripts/build-wallpapers.mjs`; a unit test fails when a PNG is stale. A tab now also switches on a click event. The owner approved the art and merged PR #269 as `d3511395e87a9040deb0679e356529d304c008e1` after the review bot approved it with no findings.

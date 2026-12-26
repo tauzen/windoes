@@ -35,12 +35,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes` (🟠 ACTIVE): The Appearance tab recolours the shell with Windows 98 schemes
+
 ## NEXT
 
 Display Properties, as the owner chose (2026-12-25): the sheet, a working Background tab and working Appearance schemes. In order, each after the one before merges:
 
-- `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern`: our own wallpapers and patterns; running; art needs owner approval.
-- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes`: schemes through the palette variables.
+- `F110-the-appearance-tab-recolours-the-shell-with-windows-98-schemes`: schemes through the palette variables; running.
 
 After those, a fresh quality pass.
 
