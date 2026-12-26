@@ -36,17 +36,19 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers` (🟠 ACTIVE): Tests read scheme and tab lists from the page and share Display Properties helpers
+- `F117-the-internet-explorer-address-field-shows-store-state` (🟠 ACTIVE): The Internet Explorer address field shows store state
+- `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home` (🟠 ACTIVE): Embossed text, the vertical etched line and the sheet button row each have one home
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`, wave A, running together on disjoint files:
+From `spec/quality/2026-12-5.md`. Wave A is merged (#273 to #277). Wave B, running together on disjoint files:
 
-- GitHub issue #272: My Computer labels lose the desktop-colour box (gap 29); `desktop.css` and a test.
-- `F112-text-fields-and-selected-text-follow-the-colour-scheme`: finding 1; `base.css`, `window.css`, `dialogs.css`, `windows-ie.css`, `test-colour-schemes.js`.
-- `F113-escape-cancels-every-dialog-through-the-shared-frame`: finding 2; `Dialog.jsx` and the dialogs that carry their own Escape.
-- `F114-menu-items-share-one-style-rule`: finding 7; `menus.css`.
-- `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now`: findings 12 and 14; the two docs and `capture.mjs`.
+- `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home`: finding 3; stylesheets and `DisplayProperties.jsx`.
+- `F117-the-internet-explorer-address-field-shows-store-state`: finding 8; `ie-window.jsx`, the reducer, its tests, the ADR.
+- `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers`: finding 13; the harness and four tests.
 
-Then finding 8 (IE address field from the store; waits for F115, which edits the ADR), and waves B to E in the quality file. Gap 31 (scrollbar colours per scheme): the worker picks each scheme's Scrollbar colour unless the owner chooses.
+Then finding 10 (dead JS; after F117, both edit `ie-window.jsx` and the reducer), and waves C to E. Gap 31 (scrollbar colours per scheme): the worker picks each scheme's Scrollbar colour unless the owner chooses.
 
 ## PARKED
 
