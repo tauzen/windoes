@@ -32,12 +32,6 @@ export default function PatternDialog() {
       title="Pattern"
       closeId="patternDialogCloseBtn"
       onClose={() => close(false)}
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          event.preventDefault();
-          close(false);
-        }
-      }}
       buttons={[
         { id: 'patternDialogOkBtn', label: 'OK', onClick: () => close(true), isDefault: true },
         { id: 'patternDialogCancelBtn', label: 'Cancel', onClick: () => close(false) },

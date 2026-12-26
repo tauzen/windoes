@@ -14,7 +14,7 @@ import { useDialogFocus } from './dialog-focus.js';
 // A body label is a `DialogLabel`: its access letter, marked with `&`, draws
 // underlined. As in 98, Alt and the letter, or the letter alone when focus is
 // not in a text field, focuses the label's control; a radio button is chosen
-// too.
+// too. Escape that the body has not handled closes the dialog, as Cancel does.
 
 function isTextField(element) {
   return (
@@ -90,6 +90,11 @@ export default function Dialog({
         onKeyDown={(event) => {
           onKeyDown?.(event);
           if (event.defaultPrevented) return;
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            onClose?.();
+            return;
+          }
           const control = accessKeyControl(event, event.currentTarget);
           if (!control) return;
           event.preventDefault();

@@ -455,9 +455,6 @@ export default function DisplayProperties() {
           if (step) {
             event.preventDefault();
             setTabId(steppedTabId(TABS, tabId, step));
-          } else if (event.key === 'Escape') {
-            event.preventDefault();
-            closeSheet();
           }
         }}
         buttons={[
