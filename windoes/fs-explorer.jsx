@@ -208,7 +208,7 @@ async function refreshExplorerView() {
         path: childPath,
         type: entry.type,
         system: !!entry.system,
-        icon: FOLDER_ICON_CLASS[fileIconKind(entry.type, childPath)],
+        icon: folderIconClass(entry.type, childPath),
       });
     }
 
@@ -327,6 +327,12 @@ const FOLDER_ICON_CLASS = {
   image: 'folder-icon-image',
   text: 'folder-icon-file',
 };
+
+// The icon class a folder window draws for an entry. Explorer folders and the
+// Recycle Bin (with the item's original path) both use it.
+function folderIconClass(type, path) {
+  return FOLDER_ICON_CLASS[fileIconKind(type, path)];
+}
 
 async function openFile(path) {
   if (isPngFile(path)) {
@@ -518,6 +524,7 @@ export {
   deleteSelection,
   displayPath,
   fileIconKind,
+  folderIconClass,
   getExplorerViewState,
   getNavigationViewState,
   goBack,

@@ -194,6 +194,12 @@ async function runTests() {
     assert((await binCall(page, 'list')).value.length === 2, 'No keeps every stored item');
 
     await chooseFileMenu(page, 'Empty Recycle Bin');
+    await page.waitForSelector('#recycleBinEmptyDialog.active');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#recycleBinEmptyDialog.active', { state: 'detached' });
+    assert((await binCall(page, 'list')).value.length === 2, 'Escape keeps every stored item');
+
+    await chooseFileMenu(page, 'Empty Recycle Bin');
     await page.click('#recycleBinEmptyYesBtn');
     await page.waitForSelector('#recycleBinWindow .recycle-bin-empty-text');
     assert(
@@ -206,6 +212,33 @@ async function runTests() {
       'Yes deletes every stored item'
     );
     assert(!(await fsCall(page, 'exists', `${DOCS}/Letter.txt`)), 'emptied items are gone');
+
+    console.log('\nTest 5: a recycled item keeps the icon Explorer gives its file type');
+    await fsCall(page, 'writeFile', `${DOCS}/Photo.png`, 'not really a picture');
+    await fsCall(page, 'writeFile', `${DOCS}/Page.htm`, '<p>hi</p>');
+    await fsCall(page, 'writeFile', `${DOCS}/Letter.txt`, 'Dear Sir');
+    await binCall(page, 'send', `${DOCS}/Photo.png`);
+    await binCall(page, 'send', `${DOCS}/Page.htm`);
+    await binCall(page, 'send', `${DOCS}/Letter.txt`);
+    await page.waitForFunction(
+      () => document.querySelectorAll('#recycleBinWindow .folder-item').length === 3
+    );
+    const icons = await page.$$eval('#recycleBinWindow .folder-item', (items) =>
+      items.map((item) => [
+        item.querySelector('.icon-label').textContent,
+        item.querySelector('.folder-item-icon').className,
+      ])
+    );
+    const iconOf = (name) => icons.find(([label]) => label === name)?.[1] || '';
+    assert(
+      iconOf('Photo.png').includes('folder-icon-image'),
+      `a recycled .png shows the image icon (got ${iconOf('Photo.png')})`
+    );
+    assert(iconOf('Page.htm').includes('folder-icon-html'), 'a recycled .htm shows the HTML icon');
+    assert(
+      iconOf('Letter.txt').includes('folder-icon-file'),
+      'a recycled .txt shows the text icon'
+    );
   } finally {
     await browser.close();
     server.close();

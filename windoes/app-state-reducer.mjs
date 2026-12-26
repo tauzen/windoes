@@ -34,6 +34,9 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   open Pattern dialog, or null while it is closed.
  * @property {{ path: string, type: string } | null} deleteQuestion - The item Explorer's
  *   "send to the Recycle Bin" question asks about, or null while it is closed.
+ * @property {{ count: number, name: string } | null} emptyBinQuestion - The Empty Recycle
+ *   Bin question: how many items it deletes and the first item's name, or null while it
+ *   is closed.
  */
 
 /**
@@ -202,6 +205,8 @@ import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgr
  *   | { type: 'LOG_OFF_DIALOG_OPEN' }
  *   | { type: 'DELETE_QUESTION_SHOW', path: string, itemType: string }
  *   | { type: 'DELETE_QUESTION_HIDE' }
+ *   | { type: 'EMPTY_BIN_QUESTION_SHOW', count: number, name: string }
+ *   | { type: 'EMPTY_BIN_QUESTION_HIDE' }
  *   | { type: 'LOG_OFF_DIALOG_CLOSE' }
  *   | { type: 'RUN_DIALOG_OPEN' }
  *   | { type: 'RUN_DIALOG_CLOSE' }
@@ -261,6 +266,7 @@ export const initialState = {
     schemeDraft: STANDARD_SCHEME,
     patternDialog: null,
     deleteQuestion: null,
+    emptyBinQuestion: null,
   },
   windows: {
     stack: [],
@@ -870,6 +876,13 @@ export function reduce(current, action) {
     case 'DELETE_QUESTION_HIDE':
       if (!current.dialogs.deleteQuestion) return current;
       return withDialogs(current, { deleteQuestion: null });
+    case 'EMPTY_BIN_QUESTION_SHOW':
+      return withDialogs(current, {
+        emptyBinQuestion: { count: action.count, name: action.name },
+      });
+    case 'EMPTY_BIN_QUESTION_HIDE':
+      if (!current.dialogs.emptyBinQuestion) return current;
+      return withDialogs(current, { emptyBinQuestion: null });
     case 'BSOD_SHOW':
       if (current.bsod.active) return current;
       return { ...current, bsod: { active: true, ...splitBsodMessage(action.message) } };

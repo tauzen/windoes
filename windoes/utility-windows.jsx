@@ -8,10 +8,10 @@ import { appById } from './apps.js';
 import { basename, parentPath } from './virtual-fs.js';
 import { recycleBin } from './recycle-bin.js';
 import { createListenerSet } from './listener-set.mjs';
-import { isHtmlFilePath } from './browser-url.mjs';
 import {
   answerDeleteQuestion,
   deleteSelection,
+  folderIconClass,
   getNavigationViewState,
   goBack,
   goForward,
@@ -189,30 +189,46 @@ function ExplorerDeleteQuestion() {
     return () => document.removeEventListener('keydown', onDocumentKeyDown);
   }, []);
 
-  const answerNo = () => answerDeleteQuestion(false);
+  return (
+    <ConfirmQuestion
+      idPrefix="explorerDelete"
+      open={!!question}
+      title={question?.type === 'directory' ? 'Confirm Folder Delete' : 'Confirm File Delete'}
+      text={
+        question &&
+        `Are you sure you want to send '${basename(question.path)}' to the ${appById('recycleBin').label}?`
+      }
+      onAnswer={answerDeleteQuestion}
+    />
+  );
+}
+
+// The shell's Yes/No question with a warning icon. Yes is the default; No, the
+// close button and Escape answer no. Element ids start with `idPrefix`.
+function ConfirmQuestion({ idPrefix, open, title, text, onAnswer }) {
+  const answerNo = () => onAnswer(false);
   return createPortal(
     <Dialog
-      id="explorerDeleteDialog"
-      open={!!question}
+      id={`${idPrefix}Dialog`}
+      open={open}
       boxClassName="message-box"
-      title={question?.type === 'directory' ? 'Confirm Folder Delete' : 'Confirm File Delete'}
-      closeId="explorerDeleteCloseBtn"
+      title={title}
+      closeId={`${idPrefix}CloseBtn`}
       onClose={answerNo}
       buttons={[
         {
-          id: 'explorerDeleteYesBtn',
+          id: `${idPrefix}YesBtn`,
           label: 'Yes',
-          onClick: () => answerDeleteQuestion(true),
+          onClick: () => onAnswer(true),
           isDefault: true,
         },
-        { id: 'explorerDeleteNoBtn', label: 'No', onClick: answerNo },
+        { id: `${idPrefix}NoBtn`, label: 'No', onClick: answerNo },
       ]}
     >
       <div className="dialog-body">
         <MessageBoxIcon name="warning" />
-        <div className="dialog-text" id="explorerDeleteText">
-          {question &&
-            `Are you sure you want to send '${basename(question.path)}' to the ${appById('recycleBin').label}?`}
+        <div className="dialog-text" id={`${idPrefix}Text`}>
+          {text}
         </div>
       </div>
     </Dialog>,
@@ -442,12 +458,12 @@ function closeNotepad() {
 // Recycle Bin
 // ══════════════════════════════════════════════
 
-// The window's view of the bin: its items (oldest first), the selected item's
-// id, and whether the Empty Recycle Bin question is showing.
+// The window's view of the bin: its items (oldest first) and the selected
+// item's id. The Empty Recycle Bin question is `dialogs.emptyBinQuestion`.
 function createRecycleBinView() {
   const listeners = createListenerSet();
-  /** @type {{ items: import('./recycle-bin.js').RecycledItem[], selectedId: string | null, confirmingEmpty: boolean }} */
-  let state = { items: [], selectedId: null, confirmingEmpty: false };
+  /** @type {{ items: import('./recycle-bin.js').RecycledItem[], selectedId: string | null }} */
+  let state = { items: [], selectedId: null };
   return {
     get: () => state,
     /** @param {Partial<typeof state>} patch */
@@ -512,11 +528,17 @@ async function restoreSelectedItem() {
 }
 
 function askToEmptyRecycleBin() {
-  if (recycleBinView.get().items.length > 0) recycleBinView.set({ confirmingEmpty: true });
+  const { items } = recycleBinView.get();
+  if (!items.length) return;
+  WindoesApp.state.dispatch({
+    type: 'EMPTY_BIN_QUESTION_SHOW',
+    count: items.length,
+    name: items[0].name,
+  });
 }
 
 async function answerEmptyRecycleBin(yes) {
-  recycleBinView.set({ confirmingEmpty: false });
+  WindoesApp.state.dispatch({ type: 'EMPTY_BIN_QUESTION_HIDE' });
   if (!yes) return;
   try {
     await recycleBin.empty();
@@ -535,47 +557,26 @@ function originalLocation(originalPath) {
   return /^[A-Za-z]:$/.test(folder) ? folder + '\\' : folder;
 }
 
-function recycledItemIcon(item) {
-  if (item.type === 'directory') return 'folder-icon-folder';
-  return isHtmlFilePath(item.originalPath) ? 'folder-icon-html' : 'folder-icon-file';
-}
-
-function EmptyRecycleBinQuestion({ items, open }) {
-  const answerNo = () => answerEmptyRecycleBin(false);
-  return createPortal(
-    <Dialog
-      id="recycleBinEmptyDialog"
-      open={open}
-      boxClassName="message-box"
-      title={items.length === 1 ? 'Confirm File Delete' : 'Confirm Multiple File Delete'}
-      closeId="recycleBinEmptyCloseBtn"
-      onClose={answerNo}
-      buttons={[
-        {
-          id: 'recycleBinEmptyYesBtn',
-          label: 'Yes',
-          onClick: () => answerEmptyRecycleBin(true),
-          isDefault: true,
-        },
-        { id: 'recycleBinEmptyNoBtn', label: 'No', onClick: answerNo },
-      ]}
-    >
-      <div className="dialog-body">
-        <MessageBoxIcon name="warning" />
-        <div className="dialog-text" id="recycleBinEmptyText">
-          {items.length === 1
-            ? `Are you sure you want to delete '${items[0].name}'?`
-            : `Are you sure you want to delete these ${items.length} items?`}
-        </div>
-      </div>
-    </Dialog>,
-    document.body
+function EmptyRecycleBinQuestion() {
+  const question = WindoesApp.state.use((s) => s.dialogs.emptyBinQuestion);
+  return (
+    <ConfirmQuestion
+      idPrefix="recycleBinEmpty"
+      open={!!question}
+      title={question?.count === 1 ? 'Confirm File Delete' : 'Confirm Multiple File Delete'}
+      text={
+        question &&
+        (question.count === 1
+          ? `Are you sure you want to delete '${question.name}'?`
+          : `Are you sure you want to delete these ${question.count} items?`)
+      }
+      onAnswer={answerEmptyRecycleBin}
+    />
   );
 }
 
 function RecycleBinView() {
-  const { items, selectedId, confirmingEmpty } = useRecycleBinView();
-  const question = <EmptyRecycleBinQuestion items={items} open={confirmingEmpty} />;
+  const { items, selectedId } = useRecycleBinView();
 
   if (!items.length) {
     return (
@@ -583,7 +584,6 @@ function RecycleBinView() {
         <div className="explorer-empty">
           <div className="recycle-bin-empty-text">{appById('recycleBin').label} is empty.</div>
         </div>
-        {question}
       </div>
     );
   }
@@ -603,12 +603,13 @@ function RecycleBinView() {
           title={`${item.name}\nDeleted: ${new Date(item.deletedAt).toLocaleString()}`}
           onClick={() => recycleBinView.set({ selectedId: item.id })}
         >
-          <div className={`icon-graphic folder-item-icon ${recycledItemIcon(item)}`}></div>
+          <div
+            className={`icon-graphic folder-item-icon ${folderIconClass(item.type, item.originalPath)}`}
+          ></div>
           <span className="icon-label">{item.name}</span>
           <span className="recycle-bin-origin">{originalLocation(item.originalPath)}</span>
         </div>
       ))}
-      {question}
     </div>
   );
 }
@@ -653,7 +654,12 @@ WindoesApp.WindowManager.register('recycleBin', {
       folderViewMenu(refreshRecycleBin),
       FOLDER_HELP_MENU,
     ],
-    view: <RecycleBinView />,
+    view: (
+      <>
+        <RecycleBinView />
+        <EmptyRecycleBinQuestion />
+      </>
+    ),
     statusBar: <RecycleBinStatusLeft />,
   },
   taskButton: { id: 'recycleBinTaskBtn', app: 'recycleBin', iconFull: recycleBinFull },
@@ -661,7 +667,8 @@ WindoesApp.WindowManager.register('recycleBin', {
 
 function openRecycleBin() {
   openWindowBoilerplate('recycleBin');
-  recycleBinView.set({ selectedId: null, confirmingEmpty: false });
+  recycleBinView.set({ selectedId: null });
+  WindoesApp.state.dispatch({ type: 'EMPTY_BIN_QUESTION_HIDE' });
   refreshRecycleBin();
 }
 

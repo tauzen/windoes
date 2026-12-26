@@ -254,6 +254,24 @@ test('DELETE_QUESTION_SHOW and DELETE_QUESTION_HIDE hold the item the Recycle Bi
   );
 });
 
+test('EMPTY_BIN_QUESTION_SHOW and EMPTY_BIN_QUESTION_HIDE hold what the Empty Recycle Bin question asks about', async () => {
+  const { reduce } = await loadReducerModule();
+  const fresh = await freshState();
+  assert.equal(fresh.dialogs.emptyBinQuestion, null);
+  const asked = reduce(fresh, { type: 'EMPTY_BIN_QUESTION_SHOW', count: 2, name: 'Letter.txt' });
+  assert.deepEqual(asked.dialogs, {
+    ...fresh.dialogs,
+    emptyBinQuestion: { count: 2, name: 'Letter.txt' },
+  });
+  const hidden = reduce(asked, { type: 'EMPTY_BIN_QUESTION_HIDE' });
+  assert.deepEqual(hidden.dialogs, fresh.dialogs);
+  assert.equal(
+    reduce(hidden, { type: 'EMPTY_BIN_QUESTION_HIDE' }),
+    hidden,
+    'a repeat hide is a no-op'
+  );
+});
+
 test('START_MENU_TOGGLE opens then closes the start menu', async () => {
   const { reduce } = await loadReducerModule();
   let next = reduce(await freshState(), { type: 'START_MENU_TOGGLE' });
