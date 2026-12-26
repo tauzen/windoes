@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-26
+landed: 2026-12-26
 ---
 
 # F111 · CI survives a busy GitHub file server when it fetches the VirtualBoks BIOS
