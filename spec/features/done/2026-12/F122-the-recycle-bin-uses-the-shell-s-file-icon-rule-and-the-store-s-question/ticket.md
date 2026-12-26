@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F122 · The Recycle Bin uses the shell's file icon rule and the store's question

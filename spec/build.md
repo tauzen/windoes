@@ -38,7 +38,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F124-the-wallpaper-list-shows-an-icon-on-each-line` (🟠 ACTIVE): The wallpaper list shows an icon on each line
 - `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme` (🟠 ACTIVE): The pressed task button and the scrollbar track follow the Windows 98 rule for each scheme
-- `F122-the-recycle-bin-uses-the-shell-s-file-icon-rule-and-the-store-s-question` (🟠 ACTIVE): The Recycle Bin uses the shell's file icon rule and the store's question
 
 ## NEXT
 
@@ -59,6 +58,7 @@ Then finding 6 (after F123, both edit `test-colour-schemes.js`), finding 4 (cont
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F122-the-recycle-bin-uses-the-shell-s-file-icon-rule-and-the-store-s-question` (🟢 PROVEN): The Recycle Bin uses the shell's file icon rule and the store's question; landed 2026-12-26
 - `F121-the-inert-display-properties-combos-are-disabled-drop-down-lists` (🟢 PROVEN): The inert Display Properties combos are disabled drop-down lists; landed 2026-12-26
 - `F120-dead-and-restated-css-goes` (🟢 PROVEN): Dead and restated CSS goes; landed 2026-12-26
 - `F119-dead-javascript-goes` (🟢 PROVEN): Dead JavaScript goes; landed 2026-12-26
@@ -68,6 +68,5 @@ Then finding 6 (after F123, both edit `test-colour-schemes.js`), finding 4 (cont
 - `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now` (🟢 PROVEN): Docs and the fidelity capture cover what the shell has now; landed 2026-12-26
 - `F114-menu-items-share-one-style-rule` (🟢 PROVEN): Menu items share one style rule; landed 2026-12-26
 - `F113-escape-cancels-every-dialog-through-the-shared-frame` (🟢 PROVEN): Escape cancels every dialog through the shared frame; landed 2026-12-26
-- `F112-text-fields-and-selected-text-follow-the-colour-scheme` (🟢 PROVEN): Text fields and selected text follow the colour scheme; landed 2026-12-26
-- 2026-12: 90 landed. spec/features/done/2026-12/
+- 2026-12: 91 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
