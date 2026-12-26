@@ -38,7 +38,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F118-tests-read-scheme-and-tab-lists-from-the-page-and-share-display-properties-helpers` (🟠 ACTIVE): Tests read scheme and tab lists from the page and share Display Properties helpers
 - `F117-the-internet-explorer-address-field-shows-store-state` (🟠 ACTIVE): The Internet Explorer address field shows store state
-- `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home` (🟠 ACTIVE): Embossed text, the vertical etched line and the sheet button row each have one home
 
 ## NEXT
 
@@ -59,6 +58,7 @@ Then finding 10 (dead JS; after F117, both edit `ie-window.jsx` and the reducer)
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F116-embossed-text-the-vertical-etched-line-and-the-sheet-button-row-each-have-one-home` (🟢 PROVEN): Embossed text, the vertical etched line and the sheet button row each have one home; landed 2026-12-26
 - `F115-docs-and-the-fidelity-capture-cover-what-the-shell-has-now` (🟢 PROVEN): Docs and the fidelity capture cover what the shell has now; landed 2026-12-26
 - `F114-menu-items-share-one-style-rule` (🟢 PROVEN): Menu items share one style rule; landed 2026-12-26
 - `F113-escape-cancels-every-dialog-through-the-shared-frame` (🟢 PROVEN): Escape cancels every dialog through the shared frame; landed 2026-12-26
@@ -68,6 +68,5 @@ Then finding 10 (dead JS; after F117, both edit `ie-window.jsx` and the reducer)
 - `F109-the-background-tab-sets-the-desktop-wallpaper-and-pattern` (🟢 PROVEN): The Background tab sets the desktop wallpaper and pattern; landed 2026-12-26
 - `F108-desktop-properties-opens-the-windows-98-display-properties-sheet` (🟢 PROVEN): Desktop Properties opens the Windows 98 Display Properties sheet; landed 2026-12-26
 - `F107-the-explorer-status-bar-shows-the-location-icon` (🟢 PROVEN): The Explorer status bar shows the location icon; landed 2026-12-26
-- `F106-internet-explorer-and-explorer-toolbars-draw-one-toolbarbutton` (🟢 PROVEN): Internet Explorer and Explorer toolbars draw one ToolbarButton; landed 2026-12-26
-- 2026-12: 84 landed. spec/features/done/2026-12/
+- 2026-12: 85 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

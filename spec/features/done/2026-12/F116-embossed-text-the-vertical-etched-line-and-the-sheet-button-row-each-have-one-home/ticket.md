@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-26
 ---
 
 # F116 · Embossed text, the vertical etched line and the sheet button row each have one home
