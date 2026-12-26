@@ -156,6 +156,24 @@ async function assertLabelReadable(page, how) {
   );
 }
 
+// Only a desktop icon's label has the desktop-colour box; a folder window's
+// item label, inside the desktop element, draws on the window.
+async function assertFolderLabelPlain(page, how) {
+  await page.evaluate(() => WindoesApp.open.myComputer());
+  await page.waitForSelector('#myComputerWindow .folder-item .icon-label');
+  const backgrounds = await page.evaluate(() => ({
+    desktop: getComputedStyle(document.querySelector('#theDesktop .icon .icon-label'))
+      .backgroundColor,
+    folder: getComputedStyle(
+      document.querySelector('#myComputerWindow .folder-item:not(.selected) .icon-label')
+    ).backgroundColor,
+  }));
+  assert.equal(backgrounds.desktop, 'rgb(0, 128, 128)', `${how}: a desktop label keeps its box`);
+  assert.equal(backgrounds.folder, 'rgba(0, 0, 0, 0)', `${how}: a folder label has no box`);
+  await page.evaluate(() => WindoesApp.WindowManager.close('myComputer'));
+  await page.waitForSelector('#myComputerWindow', { state: 'hidden' });
+}
+
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
@@ -237,6 +255,7 @@ async function run() {
     assert.equal(await page.textContent('#displayWallpaperMode'), 'Stretch', 'Down picks Stretch');
     await closeSheet(page, '#displayPropertiesOkBtn');
     await assertWallpaper(page, 'stretch', nightSky, 'Stretch');
+    await assertFolderLabelPlain(page, 'Stretch');
 
     // Cancel drops a change: the desktop keeps the stretched Night Sky.
     await openSheet(page);

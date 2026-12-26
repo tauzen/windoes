@@ -90,8 +90,9 @@
 }
 
 /* 98 draws a desktop icon's label on a box of the desktop colour, so it stays
-   readable over a wallpaper or a pattern. */
-.desktop .icon-label {
+   readable over a wallpaper or a pattern. Folder windows sit inside the desktop
+   element, so the rule names the icon container, not the desktop. */
+.desktop-icons .icon-label {
   background: var(--desktop);
 }
 
