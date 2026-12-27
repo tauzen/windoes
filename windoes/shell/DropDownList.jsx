@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { listKey, useChosenLineInView } from './drop-list.js';
 
 // The Windows 98 drop-down list: a combo whose field shows the chosen option
 // and cannot be typed in. A click on the field or the drop button opens the
@@ -46,6 +47,8 @@ export default function DropDownList({
     if (list.getBoundingClientRect().bottom > bottom) setUp(true);
   }, [open]);
 
+  useChosenLineInView(listRef, highlight);
+
   function choose(optionIndex) {
     setHighlight(null);
     const option = options[optionIndex];
@@ -58,20 +61,20 @@ export default function DropDownList({
 
   function onKeyDown(event) {
     if (disabled) return;
-    const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
-    if ((event.key === 'ArrowDown' && event.altKey) || event.key === 'F4') {
+    const key = listKey(event);
+    if (key === 'toggle') {
       event.preventDefault();
       toggle();
-    } else if (step) {
+    } else if (typeof key === 'number') {
       event.preventDefault();
-      const next = Math.max(0, Math.min((open ? highlight : index) + step, options.length - 1));
+      const next = Math.max(0, Math.min((open ? highlight : index) + key, options.length - 1));
       if (open) setHighlight(next);
       else choose(next);
-    } else if (open && (event.key === 'Enter' || event.key === ' ')) {
+    } else if (open && (key === 'choose' || event.key === ' ')) {
       event.preventDefault();
       event.stopPropagation();
       choose(highlight);
-    } else if (open && event.key === 'Escape') {
+    } else if (open && key === 'close') {
       // Escape closes the list, not the dialog round it.
       event.preventDefault();
       event.stopPropagation();
@@ -120,7 +123,7 @@ export default function DropDownList({
       {open && (
         <ul
           ref={listRef}
-          className={up ? 'drop-down-options drop-up' : 'drop-down-options'}
+          className={up ? 'drop-list drop-down-options drop-up' : 'drop-list drop-down-options'}
           id={listId}
           role="listbox"
           aria-labelledby={labelledBy}
@@ -130,7 +133,6 @@ export default function DropDownList({
               key={option.id}
               role="option"
               aria-selected={optionIndex === highlight}
-              className={optionIndex === highlight ? 'selected' : undefined}
               onMouseDown={(event) => event.preventDefault()}
               onMouseEnter={() => setHighlight(optionIndex)}
               onClick={() => choose(optionIndex)}

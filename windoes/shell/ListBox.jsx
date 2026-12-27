@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { useChosenLineInView } from './drop-list.js';
 
 // The Windows 98 single-selection list box: a white field with one line per
 // item and the chosen line in the highlight colour. A click chooses a line;
@@ -22,9 +23,7 @@ export default function ListBox({ id, items, selectedId, onSelect, labelledBy, c
   const listRef = useRef(null);
   const lineId = (itemId) => `${id}-${itemId ?? 'none'}`;
 
-  useEffect(() => {
-    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
-  }, [selectedId]);
+  useChosenLineInView(listRef, selectedId);
 
   function onKeyDown(event) {
     const index = items.findIndex((item) => item.id === selectedId);

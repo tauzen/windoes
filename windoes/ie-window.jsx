@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════
 // IE Window
 // ══════════════════════════════════════════════
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import WindoesApp from './app-state.js';
 import { openWindowBoilerplate } from './launch-helpers.js';
@@ -14,6 +14,7 @@ import {
 import { VirtualFS } from './virtual-fs.js';
 import { once } from './once.mjs';
 import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
+import { listKey, useChosenLineInView } from './shell/drop-list.js';
 import { useMenuDismiss } from './shell/popup-menu.js';
 import AddressBar from './shell/AddressBar.jsx';
 import ToolbarButton from './shell/ToolbarButton.jsx';
@@ -70,13 +71,11 @@ function addressMatches(entries, typed) {
 // the user types and lists the visited pages that start with the typed text.
 // Focus stays in the field; the field's keys move the highlight.
 function AddressSuggestList({ open, onChoose, listRef }) {
-  useEffect(() => {
-    listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
-  }, [listRef, open.index]);
+  useChosenLineInView(listRef, open.index);
   return (
     <div
       ref={listRef}
-      className="address-list"
+      className="drop-list address-list"
       id="addressSuggestList"
       role="listbox"
       aria-label="AutoComplete"
@@ -148,16 +147,17 @@ function IeAddressBar() {
 
   // Enter opens the address in the field and closes the AutoComplete list.
   function onKeyDown(event) {
-    if (event.key === 'Enter') {
+    const key = listKey(event);
+    if (key === 'choose') {
       closeSuggest();
       navigate(address);
       return;
     }
     if (!suggest) return;
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    if (typeof key === 'number') {
       event.preventDefault();
-      moveSuggest(event.key === 'ArrowDown' ? 1 : -1);
-    } else if (event.key === 'Escape') {
+      moveSuggest(key);
+    } else if (key === 'close') {
       event.preventDefault();
       closeSuggest();
     }

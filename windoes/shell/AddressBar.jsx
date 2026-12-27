@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { listKey } from './drop-list.js';
 import { usePopupMenu } from './popup-menu.js';
 import { TextField } from './TextField.jsx';
 
@@ -17,7 +18,7 @@ function AddressHistoryList({ id, open, entries, onClose, onChoose, getAnchors }
   return (
     <div
       ref={listRef}
-      className="address-list"
+      className="drop-list address-list"
       id={id}
       role="menu"
       aria-label="Address history"
@@ -94,7 +95,7 @@ export default function AddressBar({
   }
 
   function onFieldKeyDown(event) {
-    if (event.key === 'F4' || (event.altKey && event.key === 'ArrowDown')) {
+    if (listKey(event) === 'toggle') {
       event.preventDefault();
       if (list) closeList();
       else openList(true);
