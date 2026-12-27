@@ -348,7 +348,7 @@
 }
 .effects-icons > li.selected {
   background: none;
-  color: var(--button-shadow);
+  color: var(--gray-text);
 }
 .effects-icons > li.selected .effects-icon-label {
   background: var(--highlight);

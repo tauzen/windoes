@@ -113,7 +113,7 @@
 
 /* Explorer empty state */
 .explorer-empty {
-  color: var(--button-shadow);
+  color: var(--gray-text);
   padding: 40px;
   text-align: center;
 }
@@ -129,7 +129,7 @@
 
 /* A Recycle Bin item names the folder it was deleted from under its label. */
 .recycle-bin-origin {
-  color: var(--button-shadow);
+  color: var(--gray-text);
   overflow-wrap: anywhere;
 }
 

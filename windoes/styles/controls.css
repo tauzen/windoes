@@ -279,7 +279,7 @@
   white-space: nowrap;
 }
 .list-box[aria-disabled='true'] > li {
-  color: var(--button-shadow);
+  color: var(--gray-text);
 }
 .list-box > li.selected {
   background: var(--highlight);
@@ -359,7 +359,7 @@
 }
 /* Disabled, the combo greys its face and its text. */
 .drop-down-list[aria-disabled='true'] {
-  color: var(--button-shadow);
+  color: var(--gray-text);
   background: var(--button-face);
 }
 .drop-down-options {
@@ -396,7 +396,7 @@
   background: transparent;
 }
 .spin-field input:disabled {
-  color: var(--button-shadow);
+  color: var(--gray-text);
 }
 .spin-buttons {
   display: flex;
@@ -438,6 +438,7 @@
 .tooltip {
   position: fixed;
   background: var(--info-window);
+  color: var(--info-text);
   border: 1px solid var(--button-dk-shadow);
   padding: 2px 6px;
   /* Above windows and dialogs (the file chooser stacks at 100 and 110), below the boot and crash screens. */
