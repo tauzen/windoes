@@ -81,6 +81,20 @@
   .address-list {
     max-height: 50vh;
   }
+  /* The Links band keeps only its chevron, so the address field keeps the
+     row; every link is in the chevron's menu. */
+  .links-band {
+    flex: none;
+  }
+  .links-band .toolbar-grip,
+  .links-label,
+  .links-list {
+    display: none;
+  }
+  .links-chevron {
+    width: 22px;
+    height: 34px;
+  }
 
   .start-btn {
     height: 38px;

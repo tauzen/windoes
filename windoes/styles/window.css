@@ -404,6 +404,102 @@ body:has(.dialog-overlay.active) .titlebar,
   background: url('/icons/html-document-16.png') no-repeat center;
 }
 
+/* Internet Explorer's address row: the address bar, then the Links band. The
+   address bar takes three fifths and the Links band the rest, but never less
+   than its grip, label and chevron. */
+.address-band-row {
+  display: flex;
+}
+.address-band-row .address-row {
+  flex: 3 1 0;
+  min-width: 0;
+}
+
+/* The Links band: grip, "Links", flat link buttons, then the chevron when
+   some links do not fit. Its padding is the address bar's. */
+.links-band {
+  flex: 2 1 0;
+  display: flex;
+  align-items: center;
+  padding: 3px 2px;
+  background: var(--button-face);
+  box-shadow: var(--edge-band);
+}
+.links-label {
+  margin-right: 2px;
+  white-space: nowrap;
+}
+.links-list {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 0;
+  overflow: hidden;
+}
+
+/* A link is flat until the pointer is on it, as in Windows 98. */
+.links-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 4px 0 3px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--button-text);
+  white-space: nowrap;
+  cursor: default;
+}
+.links-btn:hover {
+  box-shadow: var(--edge-thin-raised);
+}
+.links-btn:active {
+  box-shadow: var(--edge-thin-sunken);
+}
+/* A link that does not fit whole keeps its place but is not drawn. */
+.links-btn-hidden {
+  visibility: hidden;
+}
+.links-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background: url('/icons/html-document-16.png') no-repeat;
+}
+
+/* The chevron: our own mark of two 2 px wide angles, flat until hovered. */
+.links-chevron {
+  flex-shrink: 0;
+  width: 14px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+.links-chevron[hidden] {
+  display: none;
+}
+.links-chevron::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 7px;
+  margin: auto;
+  background: var(--button-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7'%3E%3Cpath d='M0 0h2v1h-2z M4 0h2v1h-2z M1 1h2v1h-2z M5 1h2v1h-2z M2 2h2v1h-2z M6 2h2v1h-2z M3 3h2v1h-2z M7 3h2v1h-2z M2 4h2v1h-2z M6 4h2v1h-2z M1 5h2v1h-2z M5 5h2v1h-2z M0 6h2v1h-2z M4 6h2v1h-2z'/%3E%3C/svg%3E")
+    no-repeat;
+}
+.links-chevron:hover {
+  box-shadow: var(--edge-thin-raised);
+}
+.links-chevron[aria-expanded='true'],
+.links-chevron:active {
+  box-shadow: var(--edge-thin-sunken);
+}
+
 /* Client area: field edge, contents (and their scrollbars) inside it. */
 .view {
   flex: 1;
