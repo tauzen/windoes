@@ -225,10 +225,14 @@
 .sample-caption {
   line-height: 18px;
 }
+/* The sample's menu bar draws in the chosen scheme's Menu colours, as the
+   shell's menu bars do. */
 .sample-menu {
   display: flex;
   height: 19px;
   align-items: center;
+  color: var(--menu-text);
+  background: var(--menu);
 }
 .sample-menu > span {
   padding: 0 6px;

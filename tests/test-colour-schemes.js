@@ -143,10 +143,11 @@ async function firefoxScrollbar(page) {
   });
 }
 
-// Menus, the tooltip and flat greyed text draw in the scheme's own Menu,
-// Menu Text, Info Window, Info Text and Gray Text colours. Each part must
-// draw the colour its scheme declares and follow its variable when the
-// variable changes. Returns the parts that do not, as readable lines.
+// Menus, window menu bars, the tooltip and flat greyed text draw in the
+// scheme's own Menu, Menu Text, Info Window, Info Text and Gray Text colours.
+// Each part must draw the colour its scheme declares and follow its variable
+// when the variable changes, so equal defaults cannot hide a part that reads
+// another colour. Returns the parts that do not, as readable lines.
 function schemeTextColours(page) {
   return page.evaluate(() => {
     const tooltip = document.createElement('div');
@@ -161,9 +162,13 @@ function schemeTextColours(page) {
     const probe = document.createElement('div');
     document.body.append(tooltip, list, probe);
     const menu = document.getElementById('startMenu');
+    const menubar = document.querySelector('#myComputerWindow .menubar');
+    const menubarItem = menubar.querySelector('.menubar-item');
     const parts = [
       ['menu', menu, 'backgroundColor', '--menu'],
       ['menu', menu, 'color', '--menu-text'],
+      ['menu bar', menubar, 'backgroundColor', '--menu'],
+      ['menu bar item', menubarItem, 'color', '--menu-text'],
       ['tooltip', tooltip, 'backgroundColor', '--info-window'],
       ['tooltip', tooltip, 'color', '--info-text'],
       ['greyed text', greyed, 'color', '--gray-text'],
@@ -180,15 +185,36 @@ function schemeTextColours(page) {
       const drawn = getComputedStyle(el)[property];
       if (drawn !== declared)
         wrong.push(`${part} ${property} is ${drawn}, not ${name} ${declared}`);
-      el.style.setProperty(name, marker);
+      // The marker goes on the part's own element, or for a menu bar item on
+      // the bar it inherits from.
+      const holder = el === menubarItem ? menubar : el;
+      holder.style.setProperty(name, marker);
       const followed = getComputedStyle(el)[property];
-      el.style.removeProperty(name);
+      holder.style.removeProperty(name);
       if (followed !== marker) wrong.push(`${part} ${property} does not read ${name}`);
     }
     tooltip.remove();
     list.remove();
     probe.remove();
     return wrong;
+  });
+}
+
+// The Appearance sample's menu bar draws in the chosen scheme's Menu and Menu
+// Text: its "Normal" item follows both variables when they change.
+function sampleMenuFollows(page) {
+  return page.evaluate(() => {
+    const bar = document.querySelector('.sample-menu');
+    const normal = bar.querySelector(':scope > span:first-child');
+    bar.style.setProperty('--menu', 'rgb(1, 2, 3)');
+    bar.style.setProperty('--menu-text', 'rgb(4, 5, 6)');
+    const seen = {
+      background: getComputedStyle(bar).backgroundColor,
+      text: getComputedStyle(normal).color,
+    };
+    bar.style.removeProperty('--menu');
+    bar.style.removeProperty('--menu-text');
+    return seen;
   });
 }
 
@@ -247,6 +273,11 @@ async function run() {
         `${name} shows in the Scheme list`
       );
       const sample = await sampleColours(page);
+      assert.deepEqual(
+        await sampleMenuFollows(page),
+        { background: 'rgb(1, 2, 3)', text: 'rgb(4, 5, 6)' },
+        `${name}: the sample menu bar draws in the Menu colours`
+      );
       for (const part of ['desktop', 'caption', 'face']) {
         assert.notEqual(
           sample[part],
