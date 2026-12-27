@@ -36,13 +36,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (🟠 ACTIVE): Greyed, tooltip and menu text take their own scheme colours
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #291 is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #292 is merged. Now:
 
-- `F128-every-windows-98-combo-drops-the-same-list`: finding 5b; `AddressBar.jsx`, `DropDownList.jsx`, `ListBox.jsx`, `ie-window.jsx`, `controls.css`, `responsive.css`, four tests.
+- `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours`: gap 32; `base.css`, `controls.css`, `display-properties.css`, `notepad-explorer.css`, `menus.css`, `test-colour-schemes.js`.
 
-Then `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (gap 32; after F128, both edit `controls.css`). Gap 36 (IE Links band; Notepad Page Setup and Print) stays last. Then a changelog PR and a fresh quality pass.
+Gap 36 (IE Links band; Notepad Page Setup and Print) stays last. Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 
 ## PARKED
 
