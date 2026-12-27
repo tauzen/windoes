@@ -5,6 +5,8 @@
 // a choice, the applied scheme survives a reload, and Windows Standard brings
 // back the shell pixel for pixel. Disabled combos emboss their drop arrows.
 // The pressed task button and the scrollbar track follow 98's fill rule.
+// Menus, the tooltip and flat greyed text draw in each scheme's own Menu,
+// Info and Gray Text colours.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -141,6 +143,81 @@ async function firefoxScrollbar(page) {
   });
 }
 
+// Menus, window menu bars, the tooltip and flat greyed text draw in the
+// scheme's own Menu, Menu Text, Info Window, Info Text and Gray Text colours.
+// Each part must draw the colour its scheme declares and follow its variable
+// when the variable changes, so equal defaults cannot hide a part that reads
+// another colour. Returns the parts that do not, as readable lines.
+function schemeTextColours(page) {
+  return page.evaluate(() => {
+    const tooltip = document.createElement('div');
+    tooltip.className = 'tooltip';
+    tooltip.textContent = 'Tip';
+    const list = document.createElement('ul');
+    list.className = 'list-box';
+    list.setAttribute('aria-disabled', 'true');
+    const greyed = document.createElement('li');
+    greyed.textContent = 'Greyed';
+    list.append(greyed);
+    const probe = document.createElement('div');
+    document.body.append(tooltip, list, probe);
+    const menu = document.getElementById('startMenu');
+    const menubar = document.querySelector('#myComputerWindow .menubar');
+    const menubarItem = menubar.querySelector('.menubar-item');
+    const parts = [
+      ['menu', menu, 'backgroundColor', '--menu'],
+      ['menu', menu, 'color', '--menu-text'],
+      ['menu bar', menubar, 'backgroundColor', '--menu'],
+      ['menu bar item', menubarItem, 'color', '--menu-text'],
+      ['tooltip', tooltip, 'backgroundColor', '--info-window'],
+      ['tooltip', tooltip, 'color', '--info-text'],
+      ['greyed text', greyed, 'color', '--gray-text'],
+    ];
+    const marker = 'rgb(1, 2, 3)';
+    const wrong = [];
+    for (const [part, el, property, name] of parts) {
+      if (!getComputedStyle(document.documentElement).getPropertyValue(name).trim()) {
+        wrong.push(`the scheme declares no ${name}`);
+        continue;
+      }
+      probe.style.color = `var(${name})`;
+      const declared = getComputedStyle(probe).color;
+      const drawn = getComputedStyle(el)[property];
+      if (drawn !== declared)
+        wrong.push(`${part} ${property} is ${drawn}, not ${name} ${declared}`);
+      // The marker goes on the part's own element, or for a menu bar item on
+      // the bar it inherits from.
+      const holder = el === menubarItem ? menubar : el;
+      holder.style.setProperty(name, marker);
+      const followed = getComputedStyle(el)[property];
+      holder.style.removeProperty(name);
+      if (followed !== marker) wrong.push(`${part} ${property} does not read ${name}`);
+    }
+    tooltip.remove();
+    list.remove();
+    probe.remove();
+    return wrong;
+  });
+}
+
+// The Appearance sample's menu bar draws in the chosen scheme's Menu and Menu
+// Text: its "Normal" item follows both variables when they change.
+function sampleMenuFollows(page) {
+  return page.evaluate(() => {
+    const bar = document.querySelector('.sample-menu');
+    const normal = bar.querySelector(':scope > span:first-child');
+    bar.style.setProperty('--menu', 'rgb(1, 2, 3)');
+    bar.style.setProperty('--menu-text', 'rgb(4, 5, 6)');
+    const seen = {
+      background: getComputedStyle(bar).backgroundColor,
+      text: getComputedStyle(normal).color,
+    };
+    bar.style.removeProperty('--menu');
+    bar.style.removeProperty('--menu-text');
+    return seen;
+  });
+}
+
 function expectFills(name) {
   const kind = SOLID_FILL.has(name) ? 'solid' : 'checkerboard';
   return { taskButton: kind, track: kind };
@@ -162,6 +239,11 @@ async function run() {
       await fills(page),
       expectFills('Windows Standard'),
       'Windows Standard: the pressed task button and the scrollbar track are a checkerboard'
+    );
+    assert.deepEqual(
+      await schemeTextColours(page),
+      [],
+      'Windows Standard: menus, the tooltip and greyed text take its colours'
     );
     await page.mouse.move(790, 300);
     const standardCapture = await capture(page);
@@ -191,6 +273,11 @@ async function run() {
         `${name} shows in the Scheme list`
       );
       const sample = await sampleColours(page);
+      assert.deepEqual(
+        await sampleMenuFollows(page),
+        { background: 'rgb(1, 2, 3)', text: 'rgb(4, 5, 6)' },
+        `${name}: the sample menu bar draws in the Menu colours`
+      );
       for (const part of ['desktop', 'caption', 'face']) {
         assert.notEqual(
           sample[part],
@@ -233,6 +320,11 @@ async function run() {
         firefox.thumb,
         firefox.track,
         `${name}: Firefox's flat scrollbar thumb stands out from its track`
+      );
+      assert.deepEqual(
+        await schemeTextColours(page),
+        [],
+        `${name}: menus, the tooltip and greyed text take its colours`
       );
       assert.equal(
         await notepadSelection(page),

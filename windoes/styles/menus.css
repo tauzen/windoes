@@ -4,7 +4,8 @@
   left: 2px;
   bottom: var(--taskbar-height);
   width: 220px;
-  background: var(--button-face);
+  background: var(--menu);
+  color: var(--menu-text);
   box-shadow: var(--edge-window);
   padding: 2px;
   display: none;
@@ -151,7 +152,8 @@
 .start-submenu {
   position: fixed;
   width: 200px;
-  background: var(--button-face);
+  background: var(--menu);
+  color: var(--menu-text);
   box-shadow: var(--edge-window);
   display: none;
   z-index: 26;
@@ -191,7 +193,7 @@
 .submenu-item[aria-disabled='true']:hover,
 .submenu-item[aria-disabled='true']:focus,
 .context-menu-item[aria-disabled='true']:focus {
-  color: var(--button-shadow);
+  color: var(--gray-text);
   text-shadow: none;
 }
 
@@ -240,7 +242,8 @@
 /* ── Right-click context menu ── */
 .context-menu {
   position: fixed;
-  background: var(--button-face);
+  background: var(--menu);
+  color: var(--menu-text);
   box-shadow: var(--edge-window);
   min-width: 160px;
   padding: 4px 2px;
