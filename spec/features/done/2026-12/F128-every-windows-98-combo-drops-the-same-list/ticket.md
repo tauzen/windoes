@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-27
 ---
 
 # F128 · Every Windows 98 combo drops the same list
