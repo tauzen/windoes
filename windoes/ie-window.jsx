@@ -201,13 +201,23 @@ function IeAddressBar() {
 }
 
 // How many link buttons fit whole in the list, from the start; the rest go to
-// the chevron menu. A list that is not drawn (the narrow layout) fits none.
-function fittingLinkCount(list) {
-  const width = list.clientWidth;
-  if (width === 0) return 0;
-  const buttons = [...list.children];
-  const firstOut = buttons.findIndex((button) => button.offsetLeft + button.offsetWidth > width);
-  return firstOut < 0 ? buttons.length : firstOut;
+// the chevron menu. The room is measured without the chevron, so the answer
+// does not depend on whether the chevron shows now: every link fits when all
+// of them fit the band's whole room; otherwise the chevron's width is kept
+// free and the links that fit before it show. A list that is not drawn (the
+// touch layout) fits none.
+function fittingLinkCount(list, chevron) {
+  const listWidth = list.clientWidth;
+  if (listWidth === 0) return 0;
+  // The chevron's width from the stylesheet, which holds while it is hidden.
+  const chevronWidth = parseFloat(getComputedStyle(chevron).width);
+  // The band's whole room: the list, plus the chevron's share while it shows.
+  const room = listWidth + (chevron.hidden ? 0 : chevronWidth);
+  const left = list.getBoundingClientRect().left;
+  const ends = [...list.children].map((button) => button.getBoundingClientRect().right - left);
+  if (ends.every((end) => end <= room)) return ends.length;
+  const firstOut = ends.findIndex((end) => end > room - chevronWidth);
+  return firstOut < 0 ? ends.length : firstOut;
 }
 
 // The chevron menu of the Links band: the links that do not fit, under the
@@ -245,7 +255,13 @@ function IeLinksBand() {
 
   useLayoutEffect(() => {
     const list = listRef.current;
-    const measure = () => setShown(fittingLinkCount(list));
+    const measure = () => {
+      const count = fittingLinkCount(list, chevronRef.current);
+      setShown(count);
+      // A menu whose chevron is gone (all links fit, or the band is hidden in
+      // the touch layout) must not stay open on its own.
+      if (count === LINKS.length || list.clientWidth === 0) setMenu(null);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(list);

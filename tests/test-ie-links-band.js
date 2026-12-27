@@ -166,6 +166,66 @@ async function runTests() {
       );
       await ctx.close();
     }
+
+    // The names the band draws once the number of hidden links holds for five
+    // frames (the band can measure twice as it resizes).
+    async function settledShown(page) {
+      await page.evaluate(() => (window.__linksSeen = []));
+      await page.waitForFunction(
+        () => {
+          const hidden = document.querySelectorAll('#ieWindow .links-btn-hidden').length;
+          const seen = window.__linksSeen;
+          seen.push(hidden);
+          if (seen.length > 5) seen.shift();
+          return seen.length === 5 && seen.every((count) => count === hidden);
+        },
+        undefined,
+        { polling: 'raf' }
+      );
+      return page.locator('#ieWindow .links-btn:not(.links-btn-hidden):visible').allTextContents();
+    }
+
+    console.log('\nTest 4: an open chevron menu closes when the band leaves the screen');
+    {
+      const { ctx, page } = await openPage(browser, { width: 800, height: 600 });
+      await openIe(page);
+      await page.evaluate(() => {
+        document.getElementById('ieWindow').style.width = '420px';
+      });
+      await settledShown(page);
+      await page.click('#linksChevron');
+      await page.waitForSelector('#linksChevronMenu');
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.waitForFunction(() => !document.getElementById('linksChevronMenu'));
+      assert(true, 'the chevron menu closes when the touch layout hides the band');
+      await ctx.close();
+    }
+
+    console.log('\nTest 5: one screen width draws the same links, whichever way it was reached');
+    {
+      // A maximised window follows the screen, as the review reproduced it.
+      const { ctx, page } = await openPage(browser, { width: 800, height: 600 });
+      await openIe(page);
+      await page.dblclick('#ieWindow .titlebar', { position: { x: 60, y: 8 } });
+      const resize = (width) => page.setViewportSize({ width, height: 600 });
+      let differ = null;
+      // Widths across the edge where the last link fits, in 4 px steps.
+      for (let width = 760; width <= 900 && !differ; width += 4) {
+        await resize(width - 60);
+        await settledShown(page);
+        await resize(width);
+        const fromNarrow = await settledShown(page);
+        await resize(width + 240);
+        await settledShown(page);
+        await resize(width);
+        const fromWide = await settledShown(page);
+        if (JSON.stringify(fromWide) !== JSON.stringify(fromNarrow)) {
+          differ = `${width} px: ${fromNarrow.join(', ')} from narrower, ${fromWide.join(', ')} from wider`;
+        }
+      }
+      assert(differ === null, `each screen width draws the same links (${differ ?? 'all match'})`);
+      await ctx.close();
+    }
   } finally {
     await browser.close();
     server.close();
