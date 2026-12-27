@@ -4,8 +4,8 @@
  * Each link button opens its page in the Internet Explorer frame, never in a
  * browser tab. In a narrow window the links that do not fit whole are hidden,
  * the chevron's menu lists exactly those, and choosing one opens it in the
- * frame. On a small screen the band keeps only the chevron, and its menu
- * lists every link.
+ * frame. On a touch screen the band is hidden and the address field takes the
+ * whole row; the Favorites menu has the same links.
  *
  * The test never leaves this machine: every request to another host gets a
  * small page that allows framing.
@@ -61,7 +61,7 @@ async function runTests() {
   async function openIe(page) {
     await waitForBoot(page, baseUrl);
     await page.evaluate(() => WindoesApp.open.internetExplorer());
-    await page.waitForSelector('#ieWindow .links-band', { state: 'visible' });
+    await page.waitForSelector('#ieWindow .address-row', { state: 'visible' });
     return page.evaluate(async () => (await import('./favorites.js')).LINKS);
   }
 
@@ -113,8 +113,19 @@ async function runTests() {
       await page.evaluate(() => {
         document.getElementById('ieWindow').style.width = '420px';
       });
+      // The band can measure more than once as it narrows: hiding links shows
+      // the chevron, which takes room from the list. Read it once the number
+      // of hidden links has held for five frames.
       await page.waitForFunction(
-        () => document.querySelectorAll('#ieWindow .links-btn-hidden').length > 0
+        () => {
+          const hidden = document.querySelectorAll('#ieWindow .links-btn-hidden').length;
+          const seen = (window.__linksSeen ||= []);
+          seen.push(hidden);
+          if (seen.length > 5) seen.shift();
+          return hidden > 0 && seen.length === 5 && seen.every((count) => count === hidden);
+        },
+        undefined,
+        { polling: 'raf' }
       );
       const { shown, menu } = await bandState(page);
       const names = links.map(({ name }) => name);
@@ -139,21 +150,19 @@ async function runTests() {
       await ctx.close();
     }
 
-    console.log('\nTest 3: on a 320x568 screen the band keeps only its chevron');
+    console.log('\nTest 3: on a 320x568 screen the address field takes the whole row');
     {
       const { ctx, page } = await openPage(browser, { width: 320, height: 568 });
-      const links = await openIe(page);
-      const { shown, menu } = await bandState(page);
-      assert(shown.length === 0, `no link button is drawn (got ${shown.join(', ')})`);
+      await openIe(page);
       assert(
-        JSON.stringify(menu) === JSON.stringify(links.map(({ name }) => name)),
-        `the chevron menu lists every link (got ${menu.join(', ')})`
+        !(await page.locator('#ieWindow .links-band').isVisible()),
+        'the Links band is hidden on a touch screen'
       );
-      const band = await page.locator('#ieWindow .links-band').boundingBox();
-      const chevron = await page.locator('#linksChevron').boundingBox();
+      const row = await page.locator('#ieWindow .address-row').boundingBox();
+      const go = await page.locator('#ieWindow #goBtn').boundingBox();
       assert(
-        band.width - chevron.width <= 4,
-        `the band is the chevron and its padding: ${band.width} px for a ${chevron.width} px chevron`
+        row.x + row.width - (go.x + go.width) <= 4,
+        `Go ends the address row: ${row.x + row.width - (go.x + go.width)} px after it`
       );
       await ctx.close();
     }
