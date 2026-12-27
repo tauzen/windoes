@@ -36,15 +36,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F130-internet-explorer-has-the-windows-98-links-band` (🟠 ACTIVE): Internet Explorer has the Windows 98 Links band
 - `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (🟠 ACTIVE): Greyed, tooltip and menu text take their own scheme colours
 
 ## NEXT
 
 From `spec/quality/2026-12-5.md`. Everything through #292 is merged. Now:
 
-- `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours`: gap 32; `base.css`, `controls.css`, `display-properties.css`, `notepad-explorer.css`, `menus.css`, `test-colour-schemes.js`.
+- `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours`: gap 32; in review (#293).
+- `F130-internet-explorer-has-the-windows-98-links-band`: gap 36; `ie-window.jsx`, `favorites.js`, `window.css`, `responsive.css`, `test-band-grips.js`, a new test.
 
-Gap 36 (IE Links band; Notepad Page Setup and Print) stays last. Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
+Then `F131-page-setup-and-print-answer-instead-of-staying-greyed` (gap 36; after F130, both edit `ie-window.jsx`). Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 
 ## PARKED
 
