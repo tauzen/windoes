@@ -40,10 +40,9 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #292 is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #293 is merged. Now:
 
-- `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours`: gap 32; in review (#293).
-- `F130-internet-explorer-has-the-windows-98-links-band`: gap 36; `ie-window.jsx`, `favorites.js`, `window.css`, `responsive.css`, `test-band-grips.js`, a new test.
+- `F130-internet-explorer-has-the-windows-98-links-band`: gap 36; in review (#294).
 
 Then `F131-page-setup-and-print-answer-instead-of-staying-greyed` (gap 36; after F130, both edit `ie-window.jsx`). Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 
