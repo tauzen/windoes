@@ -1,9 +1,10 @@
 // One behaviour for every pop-up menu that opens at a point: the desktop and
 // Explorer context menus, the taskbar window menu and the window menu-bar
 // dropdowns. While open, the menu stays inside the viewport, closes on a press
-// outside it (or a click into an embedded app's iframe), and takes Down, Up,
-// Home, End, Escape and the item letters wherever focus is in the page. The
-// Start menu shares the close rules through `useMenuDismiss`. Every menu, the
+// outside it (or a click into an embedded app's iframe) and when the screen
+// changes size, and takes Down, Up, Home, End, Escape and the item letters
+// wherever focus is in the page. The Start menu and IE's AutoComplete list
+// share the close rules through `useMenuDismiss`. Every menu, the
 // Start menu and the nested lists included, takes its keys through
 // `menuKeyDown` over the rows `menuItems` collects, and every cascading
 // submenu shares the hover delay through `useMenuHoverDelay` and its place
@@ -174,9 +175,10 @@ function takeMenuKey(event, items, { close, openSubmenu, closeSubmenu }) {
 
 /**
  * While `open`, close on a pointer press outside `getInside()` (capturing, so
- * a handler that stops propagation cannot hide it) and when focus moves into an
- * iframe: a press inside an embedded app never reaches this document, the
- * window blurs instead.
+ * a handler that stops propagation cannot hide it), when focus moves into an
+ * iframe (a press inside an embedded app never reaches this document, the
+ * window blurs instead), and when the window resizes, as Windows 98 closes
+ * every menu when the screen changes size.
  *
  * @param {object} options
  * @param {unknown} options.open - Truthy while the menu shows.
@@ -197,11 +199,16 @@ export function useMenuDismiss({ open, getInside, onClose }) {
     function onWindowBlur() {
       if (document.activeElement?.tagName === 'IFRAME') latest.current.onClose();
     }
+    function onResize() {
+      latest.current.onClose();
+    }
     document.addEventListener('pointerdown', onPointerDown, true);
     window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('resize', onResize);
     return () => {
       document.removeEventListener('pointerdown', onPointerDown, true);
       window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('resize', onResize);
     };
   }, [open]);
 }
