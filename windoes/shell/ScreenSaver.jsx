@@ -6,6 +6,13 @@ import { createPipes } from '../pipes.mjs';
 // key input, `screenSaver.running` covers the whole screen with Pipes; any
 // mouse move, click, wheel or key ends it. The input that ends it goes no
 // further, so the windows and focus stay as they were.
+//
+// Input inside an app frame counts too. Same-origin frames are listened to
+// directly; a sandboxed app (an opaque origin) reports its input with a
+// `windoes-activity` message (`public/applications/shared/activity.js`).
+// While Pipes runs it holds keyboard focus, so a key pressed in an app ends
+// the screensaver in the shell and never reaches the app; focus then goes back
+// where it was.
 
 // One Pipes step every STEP_MS.
 const STEP_MS = 50;
@@ -62,6 +69,25 @@ function screenPoint(/** @type {MouseEvent} */ event) {
 }
 
 /**
+ * Call `handler` for each `windoes-activity` message from an app frame on the
+ * page. A sandboxed app frame has an opaque origin ("null"); a message from
+ * anything else is ignored. Returns the unsubscribe.
+ *
+ * @param {() => void} handler
+ */
+function watchAppActivity(handler) {
+  const onMessage = (/** @type {MessageEvent} */ event) => {
+    if (event.data?.type !== 'windoes-activity' || event.origin !== 'null') return;
+    const fromFrame = [...document.querySelectorAll('iframe')].some(
+      (frame) => frame.contentWindow === event.source
+    );
+    if (fromFrame) handler();
+  };
+  window.addEventListener('message', onMessage);
+  return () => window.removeEventListener('message', onMessage);
+}
+
+/**
  * Pipes on a canvas that fills its parent, one canvas pixel per CSS pixel.
  *
  * @param {{ cell: number }} props - `cell`: the pipe grid cell in pixels.
@@ -102,9 +128,11 @@ export default function ScreenSaver() {
     };
     wait();
     const unwatch = watchInput(wait);
+    const unwatchApps = watchAppActivity(wait);
     return () => {
       window.clearTimeout(timeoutId);
       unwatch();
+      unwatchApps();
     };
   }, [ready, running, choice]);
 
@@ -129,8 +157,32 @@ export default function ScreenSaver() {
   }, [running]);
 
   if (!running) return null;
+  return <ScreenSaverCover />;
+}
+
+// The full-screen cover. It takes keyboard focus while it shows, so keys come
+// to the shell even when an app frame had focus, and gives focus back to the
+// element that had it.
+function ScreenSaverCover() {
+  const coverRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+
+  useLayoutEffect(() => {
+    const previous = /** @type {HTMLElement | null} */ (document.activeElement);
+    coverRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, []);
+
   return (
-    <div className="screen-saver" id="screenSaver" aria-hidden={true}>
+    <div
+      ref={coverRef}
+      className="screen-saver"
+      id="screenSaver"
+      role="img"
+      aria-label="Screen saver"
+      tabIndex={-1}
+    >
       <PipesCanvas cell={SCREEN_CELL} />
     </div>
   );

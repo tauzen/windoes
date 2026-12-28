@@ -179,8 +179,41 @@ async function run(jobDir) {
     assert.equal(await screenSaverShows(page), false, 'A mouse move ends the screensaver');
     assert.equal(await shellSnapshot(page), before, 'Windows and focus are kept after a move');
 
-    // (None) never starts, though the wait stays one minute.
+    // Input inside a sandboxed app counts as activity, and a key pressed with
+    // the app focused ends the screensaver in the shell, focus going back to
+    // the app.
     await page.evaluate(() => WindoesApp.WindowManager.close('notepad'));
+    await page.dblclick('#iconMinesweeper');
+    const appFrame = page.locator('#minesweeperFrame');
+    await appFrame.waitFor();
+    const frameBox = await appFrame.boundingBox();
+    await page.mouse.click(frameBox.x + frameBox.width / 2, frameBox.y + 8);
+    const frameFocused = () =>
+      page.evaluate(() => document.activeElement?.id === 'minesweeperFrame');
+    assert.equal(await frameFocused(), true, 'Minesweeper has focus');
+    // Check after every step: a move over a running screensaver would end it
+    // and hide that it had started.
+    let startedAt = null;
+    for (let step = 0; step < 5 && startedAt === null; step++) {
+      await page.mouse.move(frameBox.x + 20 + step * 7, frameBox.y + 30, { steps: 2 });
+      // The app's message reaches the shell before the clock moves on.
+      await page.waitForTimeout(100);
+      await page.clock.runFor(20_000);
+      if (await screenSaverShows(page)) startedAt = (step + 1) * 20;
+    }
+    assert.equal(
+      startedAt,
+      null,
+      `Moving the mouse in Minesweeper for 100 s keeps the 1-minute screensaver away (started after ${startedAt} s)`
+    );
+    await page.clock.runFor(MINUTE + 1000);
+    assert.equal(await screenSaverShows(page), true, 'It starts once Minesweeper is idle');
+    await page.keyboard.press('Escape');
+    assert.equal(await screenSaverShows(page), false, 'A key ends it with Minesweeper focused');
+    assert.equal(await frameFocused(), true, 'Focus goes back to Minesweeper');
+    await page.evaluate(() => WindoesApp.WindowManager.close('minesweeper'));
+
+    // (None) never starts, though the wait stays one minute.
     await openScreenSaverTab(page);
     await chooseSaver(page, '(None)');
     await page.click('#displayPropertiesOkBtn');
