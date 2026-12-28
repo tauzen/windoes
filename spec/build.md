@@ -36,11 +36,17 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F147-the-drag-overlay-shows-from-state` (🟠 ACTIVE): The drag overlay shows from state
+- `F146-the-list-box-steps-with-the-shared-list-keys` (🟠 ACTIVE): The list box steps with the shared list keys
+- `F145-the-internet-explorer-tests-share-one-fake-web` (🟠 ACTIVE): The Internet Explorer tests share one fake web
+- `F144-one-helper-turns-a-favorite-into-a-menu-label` (🟠 ACTIVE): One helper turns a favorite into a menu label
+- `F143-the-screensaver-wake-guard-ends-when-every-waking-input-is-released` (🟠 ACTIVE): The screensaver wake guard ends when every waking input is released
+- `F142-greyed-text-looks-greyed-in-high-contrast-black` (🟠 ACTIVE): Greyed text looks greyed in High Contrast Black
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Its first wave runs as F134 to F141, one PR each, on disjoint files. F141 bundles findings 4, 7 and 22. Next come waves B to E in the file's wave table, then the "Later" items one at a time.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Wave A (F134 to F141) is merged except F134, the window placement, in repair on PR #311. Wave B runs as F142 to F147; its two window-sheet items (gaps 31 and 33) wait for F134. Then waves C to E in the file's wave table, then the "Later" items one at a time.
 
 Owner choices from 2026-12-28:
 
