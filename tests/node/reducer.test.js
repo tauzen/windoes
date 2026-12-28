@@ -547,6 +547,8 @@ test('A rendered wallpaper starts stretched; a pixel wallpaper keeps the display
   assert.equal(choose({ wallpaper: 'pebbles' }), 'center', 'A pixel wallpaper keeps Center');
   assert.equal(choose({ display: 'tile' }), 'tile');
   assert.equal(choose({ wallpaper: 'still-life', display: 'tile' }), 'tile');
+  assert.equal(choose({ wallpaper: 'still-life' }), 'tile', 'The same wallpaper keeps its display');
+  assert.equal(choose({ wallpaper: 'blue-hour' }), 'stretch', 'Another wallpaper fills the screen');
 });
 
 test('a saved or typed screensaver choice keeps known savers and a 1 to 60 minute wait', async () => {
