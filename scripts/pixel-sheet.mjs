@@ -230,7 +230,7 @@ function ihdr(w, h) {
   const header = Buffer.alloc(13);
   header.writeUInt32BE(w, 0);
   header.writeUInt32BE(h, 4);
-  header.set([8, 6, 0, 0, 0], 8); // 8-bit RGBA, deflate, no filter, no interlace
+  header.set([8, 6, 0, 0, 0], 8); // 8-bit RGBA, deflate, adaptive filtering, no interlace
   return header;
 }
 
@@ -243,22 +243,94 @@ function scanlines({ w, h, pixels }) {
   return raw;
 }
 
+// PNG filter predictors on one byte: a = left, b = above, c = above left.
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+}
+
+function predict(type, a, b, c) {
+  if (type === 1) return a;
+  if (type === 2) return b;
+  if (type === 3) return (a + b) >> 1;
+  if (type === 4) return paeth(a, b, c);
+  return 0;
+}
+
+/**
+ * Scanlines with each row's filter chosen by the smallest sum of signed
+ * differences, the usual PNG heuristic. Smooth pictures compress far better
+ * than with filter 0.
+ */
+function filteredScanlines({ w, h, pixels }) {
+  const stride = w * 4;
+  const raw = Buffer.alloc(h * (stride + 1));
+  const row = new Uint8Array(stride);
+  for (let y = 0; y < h; y++) {
+    let best = Infinity;
+    for (let type = 0; type <= 4; type++) {
+      let sum = 0;
+      for (let i = 0; i < stride; i++) {
+        const at = y * stride + i;
+        const a = i >= 4 ? pixels[at - 4] : 0;
+        const b = y > 0 ? pixels[at - stride] : 0;
+        const c = i >= 4 && y > 0 ? pixels[at - stride - 4] : 0;
+        const value = (pixels[at] - predict(type, a, b, c)) & 255;
+        row[i] = value;
+        sum += value < 128 ? value : 256 - value;
+      }
+      if (sum < best) {
+        best = sum;
+        raw[y * (stride + 1)] = type;
+        raw.set(row, y * (stride + 1) + 1);
+      }
+    }
+  }
+  return raw;
+}
+
+/** The RGBA pixels of inflated scanlines, or null when they do not fit. */
+function unfilter(raw, w, h) {
+  const stride = w * 4;
+  if (raw.length !== h * (stride + 1)) return null;
+  const pixels = new Uint8Array(h * stride);
+  for (let y = 0; y < h; y++) {
+    const type = raw[y * (stride + 1)];
+    if (type > 4) return null;
+    for (let i = 0; i < stride; i++) {
+      const at = y * stride + i;
+      const a = i >= 4 ? pixels[at - 4] : 0;
+      const b = y > 0 ? pixels[at - stride] : 0;
+      const c = i >= 4 && y > 0 ? pixels[at - stride - 4] : 0;
+      pixels[at] = (raw[y * (stride + 1) + 1 + i] + predict(type, a, b, c)) & 255;
+    }
+  }
+  return pixels;
+}
+
 const PNG_SIGNATURE = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 
-/** Encode an RGBA image { w, h, pixels } as a PNG. */
-export function encodePng(image) {
+/**
+ * Encode an RGBA image { w, h, pixels } as a PNG. `filtered` picks a filter
+ * per row, for smooth pictures; without it every row has filter 0.
+ */
+export function encodePng(image, { filtered = false } = {}) {
+  const raw = filtered ? filteredScanlines(image) : scanlines(image);
   return Buffer.concat([
     PNG_SIGNATURE,
     chunk('IHDR', ihdr(image.w, image.h)),
-    chunk('IDAT', deflateSync(scanlines(image), { level: 9 })),
+    chunk('IDAT', deflateSync(raw, { level: 9 })),
     chunk('IEND', Buffer.alloc(0)),
   ]);
 }
 
 /**
  * Whether PNG `bytes` hold exactly the RGBA image { w, h, pixels }. This
- * compares the header and the inflated IDAT, not the file bytes, so another
- * zlib version cannot fail a `--check`.
+ * compares the header and the decoded pixels, not the file bytes, so another
+ * zlib version or row filter cannot fail a `--check`.
  */
 export function pngMatches(bytes, image) {
   if (!bytes.subarray(0, 8).equals(PNG_SIGNATURE)) return false;
@@ -273,9 +345,11 @@ export function pngMatches(bytes, image) {
     at += 12 + length;
   }
   if (!header || !header.equals(ihdr(image.w, image.h))) return false;
+  let pixels;
   try {
-    return inflateSync(Buffer.concat(idat)).equals(scanlines(image));
+    pixels = unfilter(inflateSync(Buffer.concat(idat)), image.w, image.h);
   } catch {
     return false;
   }
+  return pixels !== null && Buffer.from(pixels.buffer).equals(Buffer.from(image.pixels));
 }

@@ -1,5 +1,10 @@
 import { STANDARD_SCHEME, validScheme } from './colour-schemes.mjs';
-import { NO_BACKGROUND, sameBackground, validBackground } from './desktop-backgrounds.mjs';
+import {
+  NO_BACKGROUND,
+  changedBackground,
+  sameBackground,
+  validBackground,
+} from './desktop-backgrounds.mjs';
 
 /** @typedef {import('./desktop-backgrounds.mjs').DesktopBackground} DesktopBackground */
 
@@ -830,7 +835,7 @@ export function reduce(current, action) {
       if (!current.dialogs.displayPropertiesOpen) return current;
       return withDialogs(current, { displayPropertiesOpen: false, patternDialog: null });
     case 'DISPLAY_BACKGROUND_CHOOSE': {
-      const draft = validBackground({ ...current.dialogs.backgroundDraft, ...action.change });
+      const draft = changedBackground(current.dialogs.backgroundDraft, action.change);
       if (sameBackground(draft, current.dialogs.backgroundDraft)) return current;
       return withDialogs(current, { backgroundDraft: draft });
     }

@@ -3,7 +3,8 @@
 // (None); Center, Tile and Stretch place the wallpaper as named; icon labels
 // keep a box of the desktop colour over it. The monitor preview follows the
 // choice; Apply and OK put it on the desktop, Cancel drops it, and the choice
-// survives a reload. A tab also switches on a plain click event.
+// survives a reload. A rendered full-screen wallpaper starts stretched and
+// scales smoothly. A tab also switches on a plain click event.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -111,6 +112,29 @@ async function assertWallpaper(page, display, picture, how) {
     if (expected)
       assert.equal(actual, expected, `${how}: ${display} draws the picture at ${x},${y}`);
     else assert([BLACK, TEAL].includes(actual), `${how}: the pattern shows outside the picture`);
+  }
+}
+
+// A rendered wallpaper scales smoothly, so a screen pixel is the picture
+// pixel under its centre, give or take the blend of its neighbours. Blue Hour
+// has no hard edges, so a small tolerance holds everywhere.
+const SMOOTH_TOLERANCE = 6;
+const FILL_SAMPLES = [...SAMPLES, [798, 1], [798, 565], [300, 565]];
+
+async function assertFills(page, picture, how) {
+  const h = picture.length;
+  const w = picture[0].length;
+  for (const [x, y] of FILL_SAMPLES) {
+    const expected =
+      picture[Math.floor(((y + 0.5) * h) / HEIGHT)][Math.floor(((x + 0.5) * w) / WIDTH)];
+    const actual = await pixel(page, x, y);
+    const off = [0, 2, 4].map((at) =>
+      Math.abs(parseInt(actual.slice(at, at + 2), 16) - parseInt(expected.slice(at, at + 2), 16))
+    );
+    assert(
+      Math.max(...off) <= SMOOTH_TOLERANCE,
+      `${how}: the stretched picture shows ${expected} at ${x},${y}, not ${actual}`
+    );
   }
 }
 
@@ -251,7 +275,25 @@ async function run() {
     await waitForBoot(page, baseUrl);
     await assertGridPattern(page, 'The pattern after a reload');
 
-    console.log('Desktop background: pattern, Center, Tile, Stretch, Cancel and reload passed');
+    // A rendered wallpaper: choosing it from Center switches Display to
+    // Stretch, and it fills the screen at its own resolution.
+    const blueHour = await imagePixelRows(page, 'wallpapers/blue-hour.png');
+    assert.deepEqual([blueHour[0].length, blueHour.length], [1024, 768], 'Blue Hour is 1024x768');
+    await openDisplayProperties(page);
+    await chooseWallpaper(page, 'Night Sky');
+    await chooseDisplay(page, 'Center');
+    await chooseWallpaper(page, 'Blue Hour');
+    assert.equal(await page.textContent('#displayWallpaperMode'), 'Stretch', 'Blue Hour stretches');
+    assert((await previewColours(page)).size > 20, 'The preview shows the picture');
+    await closeSheet(page, '#displayPropertiesOkBtn');
+    await assertFills(page, blueHour, 'Blue Hour');
+    await assertLabelReadable(page, 'Blue Hour');
+    await waitForBoot(page, baseUrl);
+    await assertFills(page, blueHour, 'Blue Hour after a reload');
+
+    console.log(
+      'Desktop background: pattern, Center, Tile, Stretch, Cancel, reload and a rendered wallpaper passed'
+    );
   } finally {
     await browser.close();
     server.close();

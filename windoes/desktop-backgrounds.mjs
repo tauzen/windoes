@@ -1,8 +1,10 @@
 // The wallpapers and patterns the Display Properties Background tab offers,
 // and how the desktop draws a choice. Every wallpaper and pattern here is
 // drawn for Windoes; none is a Windows wallpaper or pattern, or traced from
-// one. A wallpaper's pixels are a text pixel file in `windoes/wallpaper-src/`
-// that `scripts/build-wallpapers.mjs` turns into `public/wallpapers/<id>.png`.
+// one. `scripts/build-wallpapers.mjs` writes each wallpaper to
+// `public/wallpapers/<id>.png`: a small pixel wallpaper from its text pixel
+// file in `windoes/wallpaper-src/`, a rendered one from the code that draws
+// it in `scripts/wallpaper-art.mjs`.
 
 /**
  * @typedef {'center' | 'tile' | 'stretch'} WallpaperDisplay
@@ -11,17 +13,27 @@
  * @property {string | null} wallpaper - Wallpaper id, or null for (None).
  * @property {WallpaperDisplay} display - How the wallpaper covers the screen.
  * @property {string | null} pattern - Pattern id, or null for (None).
+ *
+ * @typedef {Object} Wallpaper
+ * @property {string} id
+ * @property {string} name
+ * @property {boolean} [rendered] - A full-screen picture drawn by code: it
+ *   scales smoothly and starts stretched when chosen.
  */
 
 /** @type {DesktopBackground} */
 export const NO_BACKGROUND = { wallpaper: null, display: 'center', pattern: null };
 
+/** @type {Wallpaper[]} */
 export const WALLPAPERS = [
+  { id: 'blue-hour', name: 'Blue Hour', rendered: true },
   { id: 'confetti', name: 'Confetti' },
+  { id: 'fair-weather', name: 'Fair Weather', rendered: true },
   { id: 'green-hills', name: 'Green Hills' },
   { id: 'lattice', name: 'Lattice' },
   { id: 'night-sky', name: 'Night Sky' },
   { id: 'pebbles', name: 'Pebbles' },
+  { id: 'still-life', name: 'Still Life', rendered: true },
 ];
 
 /** @type {{ id: WallpaperDisplay, name: string }[]} */
@@ -111,7 +123,7 @@ export const PATTERNS = [
  *
  * @param {string} id
  */
-function wallpaperById(id) {
+export function wallpaperById(id) {
   return WALLPAPERS.find((wallpaper) => wallpaper.id === id);
 }
 
@@ -143,6 +155,21 @@ export function validBackground(stored) {
     display: display ? display.id : NO_BACKGROUND.display,
     pattern: typeof value.pattern === 'string' && patternById(value.pattern) ? value.pattern : null,
   };
+}
+
+/**
+ * The background after a change from the Background tab. A rendered
+ * wallpaper starts stretched to fill the screen unless the change names a
+ * display; a pixel wallpaper keeps the display there was.
+ *
+ * @param {DesktopBackground} current
+ * @param {Partial<DesktopBackground>} change
+ * @returns {DesktopBackground}
+ */
+export function changedBackground(current, change) {
+  const picked = change.wallpaper ? wallpaperById(change.wallpaper) : undefined;
+  const display = picked?.rendered && !change.display ? { display: 'stretch' } : {};
+  return validBackground({ ...current, ...display, ...change });
 }
 
 /**

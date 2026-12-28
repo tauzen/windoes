@@ -1,4 +1,4 @@
-import { patternById, patternMask, wallpaperUrl } from '../desktop-backgrounds.mjs';
+import { patternById, patternMask, wallpaperById, wallpaperUrl } from '../desktop-backgrounds.mjs';
 
 // The layers a desktop background draws over the desktop colour: the pattern
 // in the pattern colour, then the wallpaper placed by its display choice.
@@ -20,9 +20,10 @@ export function DesktopPattern({ pattern }) {
  */
 export function DesktopWallpaper({ wallpaper, display, style }) {
   if (!wallpaper) return null;
+  const scaling = wallpaperById(wallpaper)?.rendered ? 'wallpaper-smooth' : 'wallpaper-pixels';
   return (
     <div
-      className={`desktop-wallpaper wallpaper-${display}`}
+      className={`desktop-wallpaper wallpaper-${display} ${scaling}`}
       style={{ ...style, backgroundImage: `url("${wallpaperUrl(wallpaper)}")` }}
     />
   );

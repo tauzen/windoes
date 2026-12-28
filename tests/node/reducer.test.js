@@ -534,6 +534,21 @@ test('DESKTOP_SCHEME_RESTORE keeps known colour schemes only', async () => {
   assert.equal(await restore(null), 'standard');
 });
 
+test('A rendered wallpaper starts stretched; a pixel wallpaper keeps the display', async () => {
+  const { reduce } = await loadReducerModule();
+  let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
+  const choose = (change) => {
+    state = reduce(state, { type: 'DISPLAY_BACKGROUND_CHOOSE', change });
+    return state.dialogs.backgroundDraft.display;
+  };
+  assert.equal(choose({ wallpaper: 'night-sky' }), 'center');
+  assert.equal(choose({ wallpaper: 'still-life' }), 'stretch', 'Still Life fills the screen');
+  assert.equal(choose({ display: 'center' }), 'center', 'The Display list still rules');
+  assert.equal(choose({ wallpaper: 'pebbles' }), 'center', 'A pixel wallpaper keeps Center');
+  assert.equal(choose({ display: 'tile' }), 'tile');
+  assert.equal(choose({ wallpaper: 'still-life', display: 'tile' }), 'tile');
+});
+
 test('Display Properties drafts reach the shell only on apply; a reopened sheet drops them', async () => {
   const { reduce } = await loadReducerModule();
   let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
