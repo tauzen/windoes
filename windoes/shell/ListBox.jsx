@@ -1,13 +1,11 @@
 import { useRef } from 'react';
-import { useChosenLineInView } from './drop-list.js';
+import { listKey, stepLine, useChosenLineInView } from './drop-list.js';
 
 // The Windows 98 single-selection list box: a white field with one line per
 // item and the chosen line in the highlight colour. A click chooses a line;
 // Up, Down, Home and End move the choice while the list has focus, which 98
 // shows with a dotted rectangle round the chosen line. A line may carry a
 // 16 px icon before its text; a list with any icon gives every line room for it.
-
-const STEP_KEYS = { ArrowUp: -1, ArrowDown: 1 };
 
 /**
  * @param {object} props
@@ -26,14 +24,14 @@ export default function ListBox({ id, items, selectedId, onSelect, labelledBy, c
   useChosenLineInView(listRef, selectedId);
 
   function onKeyDown(event) {
-    const index = items.findIndex((item) => item.id === selectedId);
-    let next = index;
-    if (event.key in STEP_KEYS) next = index + STEP_KEYS[event.key];
-    else if (event.key === 'Home') next = 0;
-    else if (event.key === 'End') next = items.length - 1;
-    else return;
+    const next = stepLine(
+      listKey(event),
+      items.findIndex((item) => item.id === selectedId),
+      items.length
+    );
+    if (next === null) return;
     event.preventDefault();
-    const item = items[Math.max(0, Math.min(next, items.length - 1))];
+    const item = items[next];
     if (item.id !== selectedId) onSelect(item.id);
   }
 

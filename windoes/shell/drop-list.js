@@ -5,22 +5,43 @@ import { useEffect } from 'react';
 // drop-down lists draw it (`.drop-list` in controls.css).
 
 /**
- * What a key means to a combo and its drop list: F4 and Alt+Down open or
- * close the list, Up and Down step one line, Enter chooses the highlighted
- * line, and Escape closes the list.
+ * What a key means to a list and its combo: F4 and Alt+Down open or close a
+ * drop list, Up and Down step one line, Home and End go to the first and
+ * last line, Enter chooses the highlighted line, and Escape closes the list.
  *
  * @param {KeyboardEvent | import('react').KeyboardEvent} event
- * @returns {'toggle' | 'choose' | 'close' | -1 | 1 | null} The key's meaning; a
- *   step of -1 or 1 for Up and Down; null for any other key.
+ * @returns {'toggle' | 'choose' | 'close' | 'first' | 'last' | -1 | 1 | null} The
+ *   key's meaning; a step of -1 or 1 for Up and Down; null for any other key.
  */
 export function listKey(event) {
   const { key } = event;
   if (key === 'F4' || (key === 'ArrowDown' && event.altKey)) return 'toggle';
   if (key === 'ArrowUp') return -1;
   if (key === 'ArrowDown') return 1;
+  if (key === 'Home') return 'first';
+  if (key === 'End') return 'last';
   if (key === 'Enter') return 'choose';
   if (key === 'Escape') return 'close';
   return null;
+}
+
+/**
+ * The line a key from `listKey` moves to in a list of `count` lines: Up and
+ * Down step from `index`, Home and End go to the first and last line, and
+ * the line stays inside the list.
+ *
+ * @param {ReturnType<typeof listKey>} key - The key's meaning.
+ * @param {number} index - The current line; -1 when none.
+ * @param {number} count - The number of lines.
+ * @returns {number | null} The line; null when the key does not move.
+ */
+export function stepLine(key, index, count) {
+  let next;
+  if (typeof key === 'number') next = index + key;
+  else if (key === 'first') next = 0;
+  else if (key === 'last') next = count - 1;
+  else return null;
+  return Math.max(0, Math.min(next, count - 1));
 }
 
 /**
