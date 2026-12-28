@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { useEffect, useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
-import { showNoPrinterMessage } from './ie-window.jsx';
+import { showNoPrinterMessage } from './shell/no-printer.js';
 import { basename, parentPath } from './virtual-fs.js';
 import { recycleBin } from './recycle-bin.js';
 import { createListenerSet } from './listener-set.mjs';

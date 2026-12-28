@@ -33,8 +33,11 @@ async function checkFileItem(page, windowId, label, title, close) {
   const box = await messageBox(page);
   assert.equal(box.title, title, `${title} ${label} message title`);
   assert.equal(box.icon, 'warning', `${title} ${label} message icon`);
-  assert.match(box.text, /^No printer is installed\./, `${title} ${label} message text`);
-  assert.match(box.text, /click Start, point to Settings, and then click Printers\.$/);
+  assert.equal(
+    box.text,
+    'No printer is installed, so Windoes cannot print.',
+    `${title} ${label} message text`
+  );
   await closedBy(page, close);
 }
 
