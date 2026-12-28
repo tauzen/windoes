@@ -7,8 +7,8 @@ import { createPipes } from '../pipes.mjs';
 // mouse move, click, wheel or key ends it. The input that ends it goes no
 // further, so the windows and focus stay as they were.
 //
-// Input inside an app frame counts too. Same-origin frames are listened to
-// directly; a sandboxed app (an opaque origin) reports its input with a
+// Input inside an app frame counts too. No app frame is same-origin with the
+// shell, so a sandboxed app (an opaque origin) reports its input with a
 // `windoes-activity` message (`public/applications/shared/activity.js`).
 // While Pipes runs it holds keyboard focus, so a key pressed in an app ends
 // the screensaver in the shell and never reaches the app; focus then goes back
@@ -22,45 +22,17 @@ const SCREEN_CELL = 32;
 const INPUT_EVENTS = ['mousemove', 'mousedown', 'keydown', 'wheel', 'touchstart'];
 
 /**
- * Call `handler` for each mouse and key input on the shell page and in every
- * same-origin frame on it, before the page sees it. Returns the unsubscribe.
- * Input in an embedded app's frame never reaches the shell window, so each
- * frame is listened to as well, again after each load.
+ * Call `handler` for each mouse and key input on the shell page, before the
+ * page sees it. Returns the unsubscribe.
  *
  * @param {(event: Event) => void} handler
  */
 function watchInput(handler) {
-  /** @type {Set<Window>} */
-  const windows = new Set();
-  const listen = (/** @type {Window | null} */ win) => {
-    if (!win) return;
-    try {
-      INPUT_EVENTS.forEach((type) =>
-        win.addEventListener(type, handler, { capture: true, passive: false })
-      );
-      windows.add(win);
-    } catch {
-      // A cross-origin frame (a web page in Internet Explorer) cannot be watched.
-    }
-  };
-  const listenFrames = () =>
-    document.querySelectorAll('iframe').forEach((f) => listen(f.contentWindow));
-  const onLoad = (/** @type {Event} */ event) => {
-    if (event.target instanceof HTMLIFrameElement) listen(event.target.contentWindow);
-  };
-  listen(window);
-  listenFrames();
-  document.addEventListener('load', onLoad, true);
-  return () => {
-    document.removeEventListener('load', onLoad, true);
-    windows.forEach((win) => {
-      try {
-        INPUT_EVENTS.forEach((type) => win.removeEventListener(type, handler, { capture: true }));
-      } catch {
-        // The frame went cross-origin since; its listeners went with its page.
-      }
-    });
-  };
+  INPUT_EVENTS.forEach((type) =>
+    window.addEventListener(type, handler, { capture: true, passive: false })
+  );
+  return () =>
+    INPUT_EVENTS.forEach((type) => window.removeEventListener(type, handler, { capture: true }));
 }
 
 /** Where a mouse event happened on the screen, the same in every frame. */
