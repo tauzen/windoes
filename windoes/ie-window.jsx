@@ -20,7 +20,7 @@ import AddressBar from './shell/AddressBar.jsx';
 import ToolbarButton from './shell/ToolbarButton.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
-import { FAVORITES, HOME_PAGE, LINKS, SEARCH_PAGE } from './favorites.js';
+import { FAVORITES, HOME_PAGE, LINKS, SEARCH_PAGE, favoriteLabel } from './favorites.js';
 import { appById } from './apps.js';
 import { showNoPrinterMessage } from './shell/no-printer.js';
 
@@ -270,10 +270,9 @@ function IeLinksBand() {
     return () => observer.disconnect();
   }, []);
 
-  const hidden = LINKS.slice(shown).map(({ name, url }) => ({
-    // A link is a shortcut: no access letter; `&&` keeps a `&` in its name.
-    label: name.replaceAll('&', '&&'),
-    url,
+  const hidden = LINKS.slice(shown).map((link) => ({
+    label: favoriteLabel(link),
+    url: link.url,
   }));
 
   function openMenu(viaKeyboard) {
@@ -404,10 +403,9 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           { label: '&Add to Favorites...' },
           { label: '&Organize Favorites...' },
           MENU_SEPARATOR,
-          // A favorite is a shortcut: no access letter, as in 98; `&&` keeps a `&` in its name.
-          ...FAVORITES.map(({ name, url }) => ({
-            label: name.replaceAll('&', '&&'),
-            onSelect: () => navigate(url),
+          ...FAVORITES.map((favorite) => ({
+            label: favoriteLabel(favorite),
+            onSelect: () => navigate(favorite.url),
           })),
         ],
       },
