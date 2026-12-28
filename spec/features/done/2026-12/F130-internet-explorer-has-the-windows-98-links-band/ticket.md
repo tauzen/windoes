@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-28
 ---
 
 # F130 · Internet Explorer has the Windows 98 Links band
