@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F132-windoes-has-a-pipes-screensaver` (🟠 ACTIVE): Windoes has a Pipes screensaver
-
 ## NEXT
 
 Everything through #298 is merged; `spec/quality/2026-12-5.md` is done and issue #295 is closed. Now:
@@ -55,6 +53,7 @@ Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-n
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F132-windoes-has-a-pipes-screensaver` (🟢 PROVEN): Windoes has a Pipes screensaver; landed 2026-12-28
 - `F131-page-setup-and-print-answer-instead-of-staying-greyed` (🟢 PROVEN): Page Setup and Print answer instead of staying greyed; landed 2026-12-28
 - `F130-internet-explorer-has-the-windows-98-links-band` (🟢 PROVEN): Internet Explorer has the Windows 98 Links band; landed 2026-12-28
 - `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (🟢 PROVEN): Greyed, tooltip and menu text take their own scheme colours; landed 2026-12-27
@@ -64,6 +63,5 @@ Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-n
 - `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme` (🟢 PROVEN): The Appearance tab's font colour swatch follows the chosen scheme; landed 2026-12-26
 - `F124-the-wallpaper-list-shows-an-icon-on-each-line` (🟢 PROVEN): The wallpaper list shows an icon on each line; landed 2026-12-26
 - `F123-the-pressed-task-button-and-the-scrollbar-track-follow-the-windows-98-rule-for-each-scheme` (🟢 PROVEN): The pressed task button and the scrollbar track follow the Windows 98 rule for each scheme; landed 2026-12-26
-- `F122-the-recycle-bin-uses-the-shell-s-file-icon-rule-and-the-store-s-question` (🟢 PROVEN): The Recycle Bin uses the shell's file icon rule and the store's question; landed 2026-12-26
-- 2026-12: 100 landed. spec/features/done/2026-12/
+- 2026-12: 101 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
