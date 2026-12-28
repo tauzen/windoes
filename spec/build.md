@@ -36,13 +36,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F131-page-setup-and-print-answer-instead-of-staying-greyed` (🟠 ACTIVE): Page Setup and Print answer instead of staying greyed
+
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #293 is merged. Now:
+From `spec/quality/2026-12-5.md`. Everything through #294 is merged. Now:
 
-- `F130-internet-explorer-has-the-windows-98-links-band`: gap 36; in review (#294).
+- `F131-page-setup-and-print-answer-instead-of-staying-greyed`: gap 36, the last item of this pass; `utility-windows.jsx`, `ie-window.jsx`, `NotepadShortcuts.jsx`, a new test.
 
-Then `F131-page-setup-and-print-answer-instead-of-staying-greyed` (gap 36; after F130, both edit `ie-window.jsx`). Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
+Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 
 ## PARKED
 

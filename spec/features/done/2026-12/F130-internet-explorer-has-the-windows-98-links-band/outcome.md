@@ -1,0 +1,3 @@
+# Outcome
+
+Internet Explorer has the IE5 Links band at the right of the address row: 98 grip, "Links" label, flat page-icon buttons from `LINKS` in `favorites.js` (framing-allowed sites, never a browser tab), and a chevron menu for links that do not fit. In the touch layout the band is hidden and the address field takes the row. The bot blocked once: the chevron menu now closes when its band goes, and the fit is measured the same way from either resize direction. Open note: the menu keeps its position if the window resizes while it is open (in `.limen/quality-notes.md`). The owner merged PR #294 as `d951e638b3b4b4ebf92537a89e762400c52a3033`.
