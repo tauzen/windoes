@@ -1336,7 +1336,9 @@ async function runTests() {
     // ── Test 31: Sizes read from CSS on the touch layout ────────────────────
     console.log('\nTest 31: Touch layout keeps dragged title bars clear; apps open at size');
 
-    const touchCtx = await browser.newContext({ viewport: { width: 600, height: 800 } });
+    // The widest touch screen: Solitaire's reported 680 px fits it, and every
+    // window is capped to the screen.
+    const touchCtx = await browser.newContext({ viewport: { width: 700, height: 800 } });
     const touchPage = await touchCtx.newPage();
     await touchPage.addInitScript(() => {
       window.__appSizes = {};

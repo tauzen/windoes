@@ -348,8 +348,9 @@ function boxInsets(el) {
   };
 }
 
-// Sizes the window so its `.view` content box, which the iframe fills, is
-// exactly the size the app reported.
+// Sets the window's preferred size so its `.view` content box, which the
+// iframe fills, is the size the app reported. The shared .window rule caps
+// the box to the work area.
 function resizeWindowFromIframe(config, width, height) {
   if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
     return;
@@ -358,8 +359,16 @@ function resizeWindowFromIframe(config, width, height) {
   const windowInsets = boxInsets(config.el);
   const viewInsets = boxInsets(config.el.querySelector('.view'));
   const titlebarHeight = config.el.querySelector('.titlebar')?.offsetHeight || 0;
-  config.el.style.width = width + windowInsets.x + viewInsets.x + 'px';
-  config.el.style.height = height + titlebarHeight + windowInsets.y + viewInsets.y + 'px';
+  setPreferredSize(
+    config.el,
+    width + windowInsets.x + viewInsets.x,
+    height + titlebarHeight + windowInsets.y + viewInsets.y
+  );
+}
+
+function setPreferredSize(el, width, height) {
+  el.style.setProperty('--window-width', width + 'px');
+  el.style.setProperty('--window-height', height + 'px');
 }
 
 const winampFrame = winampConfig.el.querySelector('#winampFrame');
@@ -565,9 +574,7 @@ function onAppMessage(e) {
     WindoesApp.WindowManager.close('winamp');
   }
   if (e.data.type === 'winamp-resize' && e.data.width > 0 && e.data.height > 0) {
-    const winampWindow = winampConfig.el;
-    winampWindow.style.width = e.data.width + 'px';
-    winampWindow.style.height = e.data.height + 'px';
+    setPreferredSize(winampConfig.el, e.data.width, e.data.height);
   }
   if (e.data.type === 'minesweeper-resize') {
     resizeWindowFromIframe(minesweeperConfig, e.data.width, e.data.height);
