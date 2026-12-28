@@ -56,6 +56,16 @@ async function assertWholeTitle(page, id, title, name) {
   );
 }
 
+/** Notepad's button label and tooltip both match its window caption. */
+async function assertNotepadTitle(page, title, when) {
+  const caption = await page.locator('#notepadTitle').textContent();
+  assert(caption === title, `Notepad ${when}: the caption is "${title}" (got "${caption}")`);
+  const { text } = await taskButton(page, 'notepadTaskBtn');
+  assert(text === title, `Notepad ${when}: the label is the whole title (got "${text}")`);
+  const tip = await tooltipAt(page, '#notepadTaskBtn');
+  assert(tip === title, `Notepad ${when}: the tooltip is the whole title (got "${tip}")`);
+}
+
 /** The file name of the image an element draws. */
 function iconFile(page, selector) {
   return page
@@ -126,12 +136,20 @@ async function runTests() {
     const ieTitle = await page.evaluate(() => WindoesApp.state.get().browser.title);
     await assertWholeTitle(page, 'taskButton', ieTitle, 'Internet Explorer');
 
+    console.log('\nTest 1b: Notepad shows its title and follows Save As');
     await page.evaluate(() => WindoesApp.open.notepad());
     await page.waitForSelector('#notepadTaskBtn', { state: 'visible' });
-    assert(
-      (await tooltipAt(page, '#notepadTaskBtn')) === 'Notepad',
-      'a window without a set title has its app name as tooltip'
+    await assertNotepadTitle(page, 'Untitled - Notepad', 'a new file');
+
+    await page.fill('#notepadText', 'Dear reader');
+    await page.click('#notepadWindowFileMenu');
+    await page.click('#notepadWindowFileMenuDropdown >> role=menuitem[name="Save As..."]');
+    await page.fill('#fileChooserNameInput', `${DOCS}/Letter.txt`);
+    await page.click('#fileChooserConfirmBtn');
+    await page.waitForFunction(
+      () => document.querySelector('#notepadTitle').textContent === 'Letter.txt - Notepad'
     );
+    await assertNotepadTitle(page, 'Letter.txt - Notepad', 'after Save As');
 
     console.log('\nTest 2: the tooltip covers the whole button, icon included');
     assert(

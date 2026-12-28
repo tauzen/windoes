@@ -315,7 +315,11 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
     ],
     view: <textarea className="notepad-textarea" id="notepadText" spellCheck={false}></textarea>,
   },
-  taskButton: { id: 'notepadTaskBtn', app: 'notepad' },
+  taskButton: {
+    id: 'notepadTaskBtn',
+    app: 'notepad',
+    label: (s) => notepadTitleFor(s.notepad.currentFilePath),
+  },
   onOpen: () => notepadConfig.el.querySelector('#notepadText').focus(),
 });
 
