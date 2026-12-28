@@ -18,7 +18,7 @@
 // Favorites items come from the Internet Explorer favorites (`favorites.js`).
 
 import { APPS } from '../apps.js';
-import { FAVORITES } from '../favorites.js';
+import { FAVORITES, favoriteLabel } from '../favorites.js';
 
 /** Start menu items for the apps of one `startMenu.group`, in table order. */
 function appItems(group) {
@@ -75,15 +75,13 @@ const DECLARED_ROOT_ITEMS = [
     id: 'menuFavorites',
     icon: 'favorites-menu',
     label: 'F&avorites',
-    // A favorite is a shortcut: no access letter, as in 98; `&&` keeps a `&`
-    // in its name.
     submenu: {
       key: 'favorites',
-      items: FAVORITES.map(({ name, url }) => ({
-        id: `subFavorite${name.replace(/\W/g, '')}`,
+      items: FAVORITES.map((favorite) => ({
+        id: `subFavorite${favorite.name.replace(/\W/g, '')}`,
         icon: 'html-document',
-        label: name.replaceAll('&', '&&'),
-        action: { kind: 'browse', url },
+        label: favoriteLabel(favorite),
+        action: { kind: 'browse', url: favorite.url },
       })),
     },
   },

@@ -19,3 +19,9 @@ export const FAVORITES = [
 // has its own Home button. They are favorites, so the same framing rule and
 // the same site check (`npm run check:ie-sites`) cover them.
 export const LINKS = FAVORITES.filter(({ url }) => url !== HOME_PAGE);
+
+// The menu label of a favorite. A favorite is a shortcut: no access letter,
+// as in 98; `&&` keeps a `&` in its name.
+export function favoriteLabel({ name }) {
+  return name.replaceAll('&', '&&');
+}
