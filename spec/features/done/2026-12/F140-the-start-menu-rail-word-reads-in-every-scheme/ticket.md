@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-28
 ---
 
 # F140 · The Start menu rail word reads in every scheme
