@@ -661,3 +661,13 @@ test('DESKTOP_ICON_MOVE and DESKTOP_ICON_SELECT are no-ops when unchanged', asyn
   assert.equal(selected.desktop.selectedId, 'iconA');
   assert.equal(reduce(selected, { type: 'DESKTOP_ICON_SELECT', id: 'iconA' }), selected);
 });
+
+test('DRAG_OVERLAY_SHOW and DRAG_OVERLAY_HIDE are no-ops when unchanged', async () => {
+  const { reduce } = await loadReducerModule();
+  const hidden = await freshState();
+  assert.equal(reduce(hidden, { type: 'DRAG_OVERLAY_HIDE' }), hidden);
+  const shown = reduce(hidden, { type: 'DRAG_OVERLAY_SHOW' });
+  assert.equal(shown.drag.overlay, true);
+  assert.equal(reduce(shown, { type: 'DRAG_OVERLAY_SHOW' }), shown);
+  assert.equal(reduce(shown, { type: 'DRAG_OVERLAY_HIDE' }).drag.overlay, false);
+});

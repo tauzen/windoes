@@ -149,6 +149,11 @@ import { NO_SCREEN_SAVER, sameScreenSaver, validScreenSaver } from './screen-sav
  * @property {number} busyRequest - Counts BUSY_CURSOR_SHOW actions, so a repeat show restarts the timeout.
  */
 /**
+ * @typedef {Object} DragState
+ * @property {boolean} overlay - A window drag is moving: cover the app frames so they
+ *   cannot take the pointer events. Drawn by `shell/DragOverlay.jsx`.
+ */
+/**
  * @typedef {Object} ScreenSaverState
  * @property {ScreenSaverChoice} choice - The screensaver that runs after `wait` idle minutes.
  * @property {ScreenSaverId | null} running - The screensaver covering the screen, or null.
@@ -182,6 +187,7 @@ import { NO_SCREEN_SAVER, sameScreenSaver, validScreenSaver } from './screen-sav
  * @property {MessageBoxState} messageBox
  * @property {DesktopState} desktop
  * @property {CursorState} cursor
+ * @property {DragState} drag
  * @property {ScreenSaverState} screenSaver
  */
 
@@ -258,6 +264,8 @@ import { NO_SCREEN_SAVER, sameScreenSaver, validScreenSaver } from './screen-sav
  *   | { type: 'DESKTOP_ICON_SELECT', id: string | null }
  *   | { type: 'BUSY_CURSOR_SHOW' }
  *   | { type: 'BUSY_CURSOR_HIDE' }
+ *   | { type: 'DRAG_OVERLAY_SHOW' }
+ *   | { type: 'DRAG_OVERLAY_HIDE' }
  *   | { type: 'SCREEN_SAVER_RESTORE', choice: unknown }
  *   | { type: 'SCREEN_SAVER_START', saver: ScreenSaverId }
  *   | { type: 'SCREEN_SAVER_STOP' }
@@ -347,6 +355,9 @@ export const initialState = {
   cursor: {
     busy: false,
     busyRequest: 0,
+  },
+  drag: {
+    overlay: false,
   },
   screenSaver: {
     choice: NO_SCREEN_SAVER,
@@ -1019,6 +1030,13 @@ export function reduce(current, action) {
     case 'BUSY_CURSOR_HIDE':
       if (!current.cursor.busy) return current;
       return { ...current, cursor: { ...current.cursor, busy: false } };
+
+    case 'DRAG_OVERLAY_SHOW':
+      if (current.drag.overlay) return current;
+      return { ...current, drag: { overlay: true } };
+    case 'DRAG_OVERLAY_HIDE':
+      if (!current.drag.overlay) return current;
+      return { ...current, drag: { overlay: false } };
 
     case 'SCREEN_SAVER_RESTORE':
       return {
