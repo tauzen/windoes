@@ -131,7 +131,7 @@ function CheckBox({ id, label, checked = false }) {
   return (
     <div className="check-row">
       <input type="checkbox" className="check-box" id={id} checked={checked} readOnly disabled />
-      <DialogLabel htmlFor={id} label={label} />
+      <DialogLabel htmlFor={id} label={label} className="disabled-text" />
     </div>
   );
 }
@@ -185,7 +185,7 @@ function BackgroundPage() {
               id="displayWallpaperModeLabel"
               htmlFor="displayWallpaperMode"
               label="D&isplay:"
-              className={draft.wallpaper ? undefined : 'disabled'}
+              className={draft.wallpaper ? undefined : 'disabled-text'}
             />
             <DropDownList
               id="displayWallpaperMode"
@@ -242,7 +242,7 @@ function ScreenSaverPage() {
           <DialogLabel
             htmlFor="displayWait"
             label="&Wait:"
-            className={off ? 'disabled' : undefined}
+            className={off ? 'disabled-text' : undefined}
           />
           <div className="spin-field">
             <input
@@ -353,7 +353,7 @@ function AppearancePage() {
             id="displayItemLabel"
             htmlFor="displayItem"
             label="&Item:"
-            className="disabled"
+            className="disabled-text"
           />
           <DropDownList
             id="displayItem"
@@ -369,7 +369,7 @@ function AppearancePage() {
             id="displayItemSizeLabel"
             htmlFor="displayItemSize"
             label="Si&ze:"
-            className="disabled"
+            className="disabled-text"
           />
           <DropDownList
             id="displayItemSize"
@@ -381,7 +381,7 @@ function AppearancePage() {
           />
         </div>
         <div className="appearance-field appearance-color">
-          <DialogLabel htmlFor="displayItemColor" label="Co&lor:" className="disabled" />
+          <DialogLabel htmlFor="displayItemColor" label="Co&lor:" className="disabled-text" />
           <button type="button" id="displayItemColor" className="color-button" disabled>
             <span className="color-swatch" data-scheme={draft} />
             <span className="combo-drop" aria-hidden={true} />
@@ -394,7 +394,7 @@ function AppearancePage() {
             id="displayFontLabel"
             htmlFor="displayFont"
             label="&Font:"
-            className="disabled"
+            className="disabled-text"
           />
           <DropDownList
             id="displayFont"
@@ -410,7 +410,7 @@ function AppearancePage() {
             id="displayFontSizeLabel"
             htmlFor="displayFontSize"
             label="Si&ze:"
-            className="disabled"
+            className="disabled-text"
           />
           <DropDownList
             id="displayFontSize"
@@ -422,7 +422,7 @@ function AppearancePage() {
           />
         </div>
         <div className="appearance-field appearance-color">
-          <DialogLabel htmlFor="displayFontColor" label="Colo&r:" className="disabled" />
+          <DialogLabel htmlFor="displayFontColor" label="Colo&r:" className="disabled-text" />
           <button type="button" id="displayFontColor" className="color-button" disabled>
             <span className="color-swatch color-swatch-text" data-scheme={draft} />
             <span className="combo-drop" aria-hidden={true} />

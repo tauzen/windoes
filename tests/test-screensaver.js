@@ -44,6 +44,17 @@ function tabState(page) {
   }));
 }
 
+// How a label's text is drawn: its colour and whether it is embossed.
+function labelInk(page, selector) {
+  return page.$eval(selector, (label) => {
+    const style = getComputedStyle(label);
+    return { color: style.color, embossed: style.textShadow !== 'none' };
+  });
+}
+
+const BLACK = { color: 'rgb(0, 0, 0)', embossed: false };
+const GREYED = { color: 'rgb(128, 128, 128)', embossed: true };
+
 // The colours of the whole screen that cover at least `min` pixels.
 async function mainColours(page, clip, min) {
   const counts = await captureColours(page, clip);
@@ -104,12 +115,24 @@ async function run(jobDir) {
       [true, true],
       'Both Settings... buttons are greyed'
     );
+    assert.deepEqual(await labelInk(page, 'label[for=displayWait]'), GREYED, 'Wait: is greyed');
+    assert.deepEqual(
+      await labelInk(page, 'label[for=displayPassword]'),
+      GREYED,
+      'Password protected is greyed'
+    );
     assert.equal(await page.locator('.monitor-saver').count(), 0, 'The monitor shows no saver');
 
     // Pipes: the monitor shows it running; Wait takes typed minutes.
     await chooseSaver(page, 'Pipes');
     tab = await tabState(page);
     assert(!tab.previewDisabled && !tab.waitDisabled, 'Pipes makes Preview and Wait work');
+    assert.deepEqual(await labelInk(page, 'label[for=displayWait]'), BLACK, 'Wait: is black');
+    assert.deepEqual(
+      await labelInk(page, 'label[for=displayPassword]'),
+      GREYED,
+      'Password protected stays greyed'
+    );
     await page.fill('#displayWait', '1');
     await page.keyboard.press('ArrowUp');
     assert.equal((await tabState(page)).wait, '2', 'Up adds a minute');
