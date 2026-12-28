@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-28
 ---
 
 # F135 · The Screen Saver tab's Wait label follows the Wait field

@@ -42,7 +42,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F138-notepad-s-task-button-shows-its-window-title` (🟠 ACTIVE): Notepad's task button shows its window title
 - `F137-re-choosing-the-current-rendered-wallpaper-keeps-its-display` (🟠 ACTIVE): Re-choosing the current rendered wallpaper keeps its Display
 - `F136-every-open-menu-closes-when-the-screen-resizes` (🟠 ACTIVE): Every open menu closes when the screen resizes
-- `F135-the-screen-saver-tab-s-wait-label-follows-the-wait-field` (🟠 ACTIVE): The Screen Saver tab's Wait label follows the Wait field
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
 ## NEXT
@@ -64,6 +63,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F135-the-screen-saver-tab-s-wait-label-follows-the-wait-field` (🟢 PROVEN): The Screen Saver tab's Wait label follows the Wait field; landed 2026-12-28
 - `F133-a-cancelled-touch-never-leaves-the-screensaver-s-cover-in-place` (🟢 PROVEN): A cancelled touch never leaves the screensaver's cover in place; landed 2026-12-28
 - `F132-windoes-has-a-pipes-screensaver` (🟢 PROVEN): Windoes has a Pipes screensaver; landed 2026-12-28
 - `F131-page-setup-and-print-answer-instead-of-staying-greyed` (🟢 PROVEN): Page Setup and Print answer instead of staying greyed; landed 2026-12-28
@@ -73,6 +73,5 @@ Owner choices from 2026-12-28:
 - `F127-the-shell-s-windows-98-controls-are-styled-in-one-controls-sheet` (🟢 PROVEN): The shell's Windows 98 controls are styled in one controls sheet; landed 2026-12-26
 - `F126-the-appearance-sample-reuses-the-title-bar-rule-and-one-sunken-well` (🟢 PROVEN): The Appearance sample reuses the title bar rule and one sunken well; landed 2026-12-26
 - `F125-the-appearance-tab-s-font-colour-swatch-follows-the-chosen-scheme` (🟢 PROVEN): The Appearance tab's font colour swatch follows the chosen scheme; landed 2026-12-26
-- `F124-the-wallpaper-list-shows-an-icon-on-each-line` (🟢 PROVEN): The wallpaper list shows an icon on each line; landed 2026-12-26
-- 2026-12: 102 landed. spec/features/done/2026-12/
+- 2026-12: 103 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
