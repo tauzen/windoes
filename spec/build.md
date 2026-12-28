@@ -36,11 +36,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F133-a-cancelled-touch-never-leaves-the-screensaver-s-cover-in-place` (🟠 ACTIVE): A cancelled touch never leaves the screensaver's cover in place
+
 ## NEXT
 
-Everything through #298 is merged; `spec/quality/2026-12-5.md` is done and issue #295 is closed. Now:
+Everything through #301 is merged (issues #295, #296 and #299 closed). Now:
 
-- `F132-windoes-has-a-pipes-screensaver`: issue #296; the Screen Saver tab, a screensaver overlay, desktop settings storage, a new test.
+- `F133-a-cancelled-touch-never-leaves-the-screensaver-s-cover-in-place`: follow-up from the Pipes review; coordinator fix, `ScreenSaver.jsx` and its test.
 
 Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 

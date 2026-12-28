@@ -1,0 +1,3 @@
+# Outcome
+
+The Screen Saver tab offers Pipes: our own Canvas 2D shaded pipes on black, Wait and Preview working, the choice saved with the desktop settings. After the idle wait it covers the screen; any key, move, click or tap ends it without reaching a window or app, and focus returns. Sandboxed apps report input through `public/applications/shared/activity.js`. The bot blocked four times on wake-input edge cases; three rounds were fixed, and the owner merged PR #301 as `8e5a06edb4cb785a2971915e7ee6c75f70c06d15` with the last one, a cancelled touch leaving the clear cover in place, filed as F133.
