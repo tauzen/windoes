@@ -38,10 +38,9 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Everything through #294 is merged. Now:
+Everything through #297 is merged; `spec/quality/2026-12-5.md` is done. Now:
 
-- `F131-page-setup-and-print-answer-instead-of-staying-greyed`: in review (#297), the last item of `spec/quality/2026-12-5.md`.
-- GitHub issue #295: the Screen Saver tab scrolls sideways; hosted job running.
+- GitHub issue #295: the Screen Saver tab scrolls sideways; fix in review (#298).
 
 Then `F132-windoes-has-a-pipes-screensaver` (issue #296; after the #295 fix merges, both edit the Screen Saver tab). Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 

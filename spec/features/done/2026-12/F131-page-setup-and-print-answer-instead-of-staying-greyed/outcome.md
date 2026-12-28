@@ -1,0 +1,3 @@
+# Outcome
+
+In Notepad and Internet Explorer, File > Page Setup and File > Print are enabled and show a warning message box titled with the app name: "No printer is installed, so Windoes cannot print." Notepad's Ctrl+P shows the same message and blocks the browser print dialog. The message lives in `windoes/shell/no-printer.js`; in review the coordinator dropped advice to use Start > Settings > Printers, which is not available. Open note: the test does not assert that Ctrl+P is default-prevented (in `.limen/quality-notes.md`). The owner merged PR #297 as `8d6a3305c6f9ad590c783872bb3d59cf370bb5a3` after the review bot approved it.
