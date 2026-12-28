@@ -121,18 +121,18 @@
 }
 
 /* ── Greyed controls ──
-   98 draws greyed text embossed: grey, over a hilight copy one pixel down
-   and right. The one rule for a disabled push button or toolbar button, a
-   greyed static label, a disabled menu row (Documents' empty list, a pop-up
-   menu's disabled item) and any greyed text or label, which carries the
-   `disabled-text` class. */
+   98 draws greyed text embossed: Gray Text, over a hilight copy one pixel
+   down and right; High Contrast Black draws it flat, with no copy. The one
+   rule for a disabled push button or toolbar button, a greyed static label,
+   a disabled menu row (Documents' empty list, a pop-up menu's disabled item)
+   and any greyed text or label, which carries the `disabled-text` class. */
 .dialog-btn:disabled,
 .tb-btn:disabled,
 .submenu-item[aria-disabled='true'],
 .context-menu-item[aria-disabled='true'],
 .disabled-text {
-  color: var(--button-shadow);
-  text-shadow: 1px 1px 0 var(--button-hilight);
+  color: var(--gray-text);
+  text-shadow: var(--gray-text-shadow);
 }
 
 /* ── Tab control ──
