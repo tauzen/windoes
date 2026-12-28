@@ -1,0 +1,15 @@
+/* ── Screensaver (shell/ScreenSaver.jsx) ──
+   Covers the whole screen, taskbar and dialogs included, on black with the
+   mouse pointer hidden. Pipes draws on a transparent canvas over the black. */
+.screen-saver {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: var(--screen-saver);
+  cursor: none;
+}
+.pipes {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

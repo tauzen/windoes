@@ -25,6 +25,8 @@
      scheme colour. Orange text on black. */
   --shutdown-screen: var(--text-mode-black);
   --shutdown-screen-text: #ff8000;
+  /* The screensaver draws on black in every scheme. */
+  --screen-saver: var(--text-mode-black);
 }
 
 /* ── Windows 98 colour schemes ──

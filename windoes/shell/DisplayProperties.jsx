@@ -2,20 +2,23 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { COLOUR_SCHEMES } from '../colour-schemes.mjs';
 import { WALLPAPERS, WALLPAPER_DISPLAYS, sameBackground } from '../desktop-backgrounds.mjs';
+import { SCREEN_SAVERS, WAIT_MAX, WAIT_MIN, sameScreenSaver } from '../screen-savers.mjs';
 import AccessLabel from './AccessLabel.jsx';
 import { DesktopPattern, DesktopWallpaper } from './DesktopBackground.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
 import DropDownList from './DropDownList.jsx';
 import ListBox from './ListBox.jsx';
 import PatternDialog from './PatternDialog.jsx';
+import { PipesCanvas } from './ScreenSaver.jsx';
 import TabControl, { steppedTabId, tabStepForKey } from './TabControl.jsx';
 
 // The Windows 98 Display Properties sheet that Desktop > Properties opens. Each
-// page is laid out as in 98. The Background and Appearance tabs work: their
-// choices are drafts in the store until Apply or OK puts them on the shell.
-// The controls of the other pages are disabled until their tab works. The
-// monitor preview is drawn in CSS for Windoes (display-properties.css); its
-// screen shows the desktop background scaled down.
+// page is laid out as in 98. The Background, Screen Saver and Appearance tabs
+// work: their choices are drafts in the store until Apply or OK puts them on
+// the shell. The controls of the other pages are disabled until their tab
+// works. The monitor preview is drawn in CSS for Windoes
+// (display-properties.css); its screen shows the desktop background scaled
+// down, or the chosen screensaver.
 
 const TABS = [
   { id: 'background', label: 'Background' },
@@ -34,12 +37,16 @@ function applyChanges() {
   WindoesApp.state.dispatch({ type: 'DISPLAY_PROPERTIES_APPLY' });
 }
 
+// The grid cell of Pipes on the monitor's small screen, in pixels.
+const PREVIEW_CELL = 8;
+
 /**
  * The monitor picture. Its screen shows `background`, or the desktop's own
  * background without one: the pattern at its own size, as in 98, and the
- * wallpaper scaled from the real screen to the preview screen.
+ * wallpaper scaled from the real screen to the preview screen. With a
+ * `saver` other than (None), the screen shows that screensaver running.
  */
-function MonitorPreview({ background }) {
+function MonitorPreview({ background, saver = 'none' }) {
   const applied = WindoesApp.state.use((s) => s.desktop.background);
   const shown = background ?? applied;
   const screenRef = useRef(null);
@@ -70,6 +77,11 @@ function MonitorPreview({ background }) {
                 }}
               />
             )}
+            {saver === 'pipes' && (
+              <div className="monitor-saver">
+                <PipesCanvas cell={PREVIEW_CELL} />
+              </div>
+            )}
           </div>
         </div>
         <div className="monitor-light" />
@@ -80,9 +92,9 @@ function MonitorPreview({ background }) {
   );
 }
 
-function GroupBox({ label, labelId, className = '', children }) {
+function GroupBox({ label, labelId, className = '', disabled = true, children }) {
   return (
-    <fieldset className={['group-box', className].filter(Boolean).join(' ')} disabled>
+    <fieldset className={['group-box', className].filter(Boolean).join(' ')} disabled={disabled}>
       <legend id={labelId}>
         <AccessLabel label={label} />
       </legend>
@@ -190,36 +202,75 @@ function BackgroundPage() {
   );
 }
 
+function chooseScreenSaver(change) {
+  WindoesApp.state.dispatch({ type: 'DISPLAY_SCREEN_SAVER_CHOOSE', change });
+}
+
+// As in 98, Preview and Wait are greyed while the screensaver is (None).
+// Settings..., Password protected and the energy settings stay greyed. Up and
+// Down in the Wait field, or its arrow buttons, step the minutes.
 function ScreenSaverPage() {
+  const draft = WindoesApp.state.use((s) => s.dialogs.screenSaverDraft);
+  const off = draft.saver === 'none';
+  const stepWait = (by) => chooseScreenSaver({ wait: draft.wait + by });
   return (
     <div className="display-page screen-saver-page">
-      <MonitorPreview />
-      <GroupBox label="&Screen Saver" labelId="displayScreenSaverLabel">
+      <MonitorPreview saver={draft.saver} />
+      <GroupBox label="&Screen Saver" labelId="displayScreenSaverLabel" disabled={false}>
         <div className="screen-saver-row">
           <DropDownList
             id="displayScreenSaver"
-            options={shownOption('(None)')}
-            value={SHOWN}
+            options={SCREEN_SAVERS}
+            value={draft.saver}
             labelledBy="displayScreenSaverLabel"
-            onChange={ignoreChange}
-            disabled
+            onChange={(saver) => chooseScreenSaver({ saver })}
             className="screen-saver-combo"
           />
           <PushButton label="Se&ttings..." />
-          <PushButton label="Pre&view" />
+          <PushButton
+            id="displayScreenSaverPreviewBtn"
+            label="Pre&view"
+            disabled={off}
+            onClick={() =>
+              WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_START', saver: draft.saver })
+            }
+          />
         </div>
         <div className="screen-saver-row">
           <CheckBox id="displayPassword" label="&Password protected" />
           <PushButton label="&Change..." />
-          <DialogLabel htmlFor="displayWait" label="&Wait:" />
+          <DialogLabel
+            htmlFor="displayWait"
+            label="&Wait:"
+            className={off ? 'disabled' : undefined}
+          />
           <div className="spin-field">
-            <input id="displayWait" value="14" readOnly disabled />
+            <input
+              id="displayWait"
+              role="spinbutton"
+              inputMode="numeric"
+              aria-valuemin={WAIT_MIN}
+              aria-valuemax={WAIT_MAX}
+              aria-valuenow={draft.wait}
+              value={draft.wait}
+              disabled={off}
+              onChange={(event) => {
+                const digits = event.target.value.replace(/\D/g, '');
+                if (digits) chooseScreenSaver({ wait: Number(digits) });
+              }}
+              onKeyDown={(event) => {
+                const by = { ArrowUp: 1, ArrowDown: -1 }[event.key];
+                if (!by) return;
+                event.preventDefault();
+                stepWait(by);
+              }}
+            />
             <span className="spin-buttons" aria-hidden={true}>
-              <span className="spin-up" />
-              <span className="spin-down" />
+              <SpinButton className="spin-up" disabled={off} onStep={() => stepWait(1)} />
+              <SpinButton className="spin-down" disabled={off} onStep={() => stepWait(-1)} />
             </span>
           </div>
-          <span className="disabled-text">minutes</span>
+          <span className={off ? 'disabled-text' : undefined}>minutes</span>
         </div>
       </GroupBox>
       <GroupBox label="Energy saving features of monitor">
@@ -231,6 +282,22 @@ function ScreenSaverPage() {
         </div>
       </GroupBox>
     </div>
+  );
+}
+
+// An arrow button of a spin field. Pressing it leaves focus in the field.
+function SpinButton({ className, disabled, onStep }) {
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      className={className}
+      disabled={disabled}
+      onMouseDown={(event) => {
+        event.preventDefault();
+        if (event.button === 0) onStep();
+      }}
+    />
   );
 }
 
@@ -499,7 +566,8 @@ export default function DisplayProperties() {
   const unchanged = WindoesApp.state.use(
     (s) =>
       sameBackground(s.dialogs.backgroundDraft, s.desktop.background) &&
-      s.dialogs.schemeDraft === s.desktop.scheme
+      s.dialogs.schemeDraft === s.desktop.scheme &&
+      sameScreenSaver(s.dialogs.screenSaverDraft, s.screenSaver.choice)
   );
   const [tabId, setTabId] = useState(TABS[0].id);
 

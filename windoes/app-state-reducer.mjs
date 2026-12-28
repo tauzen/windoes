@@ -5,8 +5,11 @@ import {
   sameBackground,
   validBackground,
 } from './desktop-backgrounds.mjs';
+import { NO_SCREEN_SAVER, sameScreenSaver, validScreenSaver } from './screen-savers.mjs';
 
 /** @typedef {import('./desktop-backgrounds.mjs').DesktopBackground} DesktopBackground */
+/** @typedef {import('./screen-savers.mjs').ScreenSaverChoice} ScreenSaverChoice */
+/** @typedef {import('./screen-savers.mjs').ScreenSaverId} ScreenSaverId */
 
 // ─── State shape ─────────────────────────────────────────────────────────────
 
@@ -35,6 +38,8 @@ import {
  *   Background tab; Apply or OK puts them on the desktop.
  * @property {string} schemeDraft - The colour scheme chosen on the Appearance tab; Apply or
  *   OK puts it on the shell.
+ * @property {ScreenSaverChoice} screenSaverDraft - The screensaver and wait chosen on the
+ *   Screen Saver tab; Apply or OK makes them the shell's.
  * @property {{ pattern: string | null } | null} patternDialog - The pattern chosen in the
  *   open Pattern dialog, or null while it is closed.
  * @property {{ path: string, type: string } | null} deleteQuestion - The item Explorer's
@@ -143,6 +148,11 @@ import {
  * @property {boolean} busy - Show the busy (wait) cursor over the whole shell.
  * @property {number} busyRequest - Counts BUSY_CURSOR_SHOW actions, so a repeat show restarts the timeout.
  */
+/**
+ * @typedef {Object} ScreenSaverState
+ * @property {ScreenSaverChoice} choice - The screensaver that runs after `wait` idle minutes.
+ * @property {ScreenSaverId | null} running - The screensaver covering the screen, or null.
+ */
 
 /**
  * @typedef {Object} DesktopIconGrid
@@ -172,6 +182,7 @@ import {
  * @property {MessageBoxState} messageBox
  * @property {DesktopState} desktop
  * @property {CursorState} cursor
+ * @property {ScreenSaverState} screenSaver
  */
 
 // ─── Action union ────────────────────────────────────────────────────────────
@@ -220,6 +231,7 @@ import {
  *   | { type: 'DISPLAY_BACKGROUND_CHOOSE', change: Partial<DesktopBackground> }
  *   | { type: 'DISPLAY_SCHEME_CHOOSE', scheme: string }
  *   | { type: 'DISPLAY_PROPERTIES_APPLY' }
+ *   | { type: 'DISPLAY_SCREEN_SAVER_CHOOSE', change: Partial<ScreenSaverChoice> }
  *   | { type: 'PATTERN_DIALOG_OPEN' }
  *   | { type: 'PATTERN_DIALOG_CHOOSE', pattern: string | null }
  *   | { type: 'PATTERN_DIALOG_CLOSE', accept: boolean }
@@ -246,6 +258,9 @@ import {
  *   | { type: 'DESKTOP_ICON_SELECT', id: string | null }
  *   | { type: 'BUSY_CURSOR_SHOW' }
  *   | { type: 'BUSY_CURSOR_HIDE' }
+ *   | { type: 'SCREEN_SAVER_RESTORE', choice: unknown }
+ *   | { type: 'SCREEN_SAVER_START', saver: ScreenSaverId }
+ *   | { type: 'SCREEN_SAVER_STOP' }
  * )} WindoesAction
  */
 
@@ -269,6 +284,7 @@ export const initialState = {
     displayPropertiesOpen: false,
     backgroundDraft: NO_BACKGROUND,
     schemeDraft: STANDARD_SCHEME,
+    screenSaverDraft: NO_SCREEN_SAVER,
     patternDialog: null,
     deleteQuestion: null,
     emptyBinQuestion: null,
@@ -331,6 +347,10 @@ export const initialState = {
   cursor: {
     busy: false,
     busyRequest: 0,
+  },
+  screenSaver: {
+    choice: NO_SCREEN_SAVER,
+    running: null,
   },
 };
 
@@ -829,6 +849,7 @@ export function reduce(current, action) {
         displayPropertiesOpen: true,
         backgroundDraft: current.desktop.background,
         schemeDraft: current.desktop.scheme,
+        screenSaverDraft: current.screenSaver.choice,
         patternDialog: null,
       });
     case 'DISPLAY_PROPERTIES_CLOSE':
@@ -844,14 +865,26 @@ export function reduce(current, action) {
       if (scheme === current.dialogs.schemeDraft) return current;
       return withDialogs(current, { schemeDraft: scheme });
     }
+    case 'DISPLAY_SCREEN_SAVER_CHOOSE': {
+      const draft = validScreenSaver({ ...current.dialogs.screenSaverDraft, ...action.change });
+      if (sameScreenSaver(draft, current.dialogs.screenSaverDraft)) return current;
+      return withDialogs(current, { screenSaverDraft: draft });
+    }
     case 'DISPLAY_PROPERTIES_APPLY': {
-      const { backgroundDraft, schemeDraft } = current.dialogs;
+      const { backgroundDraft, schemeDraft, screenSaverDraft } = current.dialogs;
       const { background, scheme } = current.desktop;
-      if (sameBackground(backgroundDraft, background) && schemeDraft === scheme) return current;
-      return withDesktop(current, {
-        background: sameBackground(backgroundDraft, background) ? background : backgroundDraft,
-        scheme: schemeDraft,
-      });
+      const screenSaverChanged = !sameScreenSaver(screenSaverDraft, current.screenSaver.choice);
+      const desktopChanged = !sameBackground(backgroundDraft, background) || schemeDraft !== scheme;
+      if (!screenSaverChanged && !desktopChanged) return current;
+      const applied = desktopChanged
+        ? withDesktop(current, {
+            background: sameBackground(backgroundDraft, background) ? background : backgroundDraft,
+            scheme: schemeDraft,
+          })
+        : current;
+      return screenSaverChanged
+        ? { ...applied, screenSaver: { ...applied.screenSaver, choice: screenSaverDraft } }
+        : applied;
     }
     case 'PATTERN_DIALOG_OPEN':
       if (current.dialogs.patternDialog) return current;
@@ -987,6 +1020,17 @@ export function reduce(current, action) {
       if (!current.cursor.busy) return current;
       return { ...current, cursor: { ...current.cursor, busy: false } };
 
+    case 'SCREEN_SAVER_RESTORE':
+      return {
+        ...current,
+        screenSaver: { ...current.screenSaver, choice: validScreenSaver(action.choice) },
+      };
+    case 'SCREEN_SAVER_START':
+      if (action.saver === 'none' || current.screenSaver.running === action.saver) return current;
+      return { ...current, screenSaver: { ...current.screenSaver, running: action.saver } };
+    case 'SCREEN_SAVER_STOP':
+      if (!current.screenSaver.running) return current;
+      return { ...current, screenSaver: { ...current.screenSaver, running: null } };
     default:
       return current;
   }

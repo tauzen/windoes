@@ -365,17 +365,13 @@ async function run() {
       'Windows Standard: selected text in Notepad takes Selected Items'
     );
 
-    // The disabled combos on the Appearance and Screen Saver tabs draw the
+    // The disabled combos on the Appearance and Settings tabs draw the
     // embossed grey arrow: button shadow over button highlight.
     const embossed = { hilight: 'rgb(255, 255, 255)', shadow: 'rgb(128, 128, 128)' };
     await openAppearance(page);
     assert.deepEqual(await dropArrow(page, '#displayItem'), embossed, 'Item arrow embosses');
-    await page.click('#displayProperties-tab-screen-saver');
-    assert.deepEqual(
-      await dropArrow(page, '#displayScreenSaver'),
-      embossed,
-      'Screen Saver arrow embosses'
-    );
+    await page.click('#displayProperties-tab-settings');
+    assert.deepEqual(await dropArrow(page, '#displayColors'), embossed, 'Colors arrow embosses');
 
     // In High Contrast Black the fields and the Go button draw white text.
     await page.click('#displayProperties-tab-appearance');

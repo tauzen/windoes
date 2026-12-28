@@ -76,6 +76,12 @@
   top: 0;
   transform-origin: 0 0;
 }
+/* A running screensaver on the monitor's screen, over the desktop. */
+.monitor-saver {
+  position: absolute;
+  inset: 0;
+  background: var(--screen-saver);
+}
 .monitor-light {
   position: absolute;
   right: 16px;
