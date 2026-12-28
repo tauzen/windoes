@@ -145,26 +145,29 @@ function swallowKeyUntilRelease(code, done) {
   window.addEventListener('blur', finish);
 }
 
-// The events a press of a mouse button or a touch brings after it.
+// The events a press of a mouse button or a touch brings after it, including
+// the cancel a browser sends when it takes a touch over.
 const PRESS_EVENTS = [
   'mousedown',
   'mouseup',
   'pointerdown',
   'pointerup',
+  'pointercancel',
   'click',
   'auxclick',
   'dblclick',
   'contextmenu',
   'touchend',
+  'touchcancel',
 ];
 
 /**
  * Swallow the rest of the press that woke the screensaver: its release, the
  * click, auxclick or context menu it brings, and any other button pressed
- * meanwhile. Once every button and finger is up, the events the browser sends
- * for that release (in the same task) are swallowed too; then `done` is
- * called. The cover stays in place until then, so none of them reach a
- * window, the desktop or an app frame.
+ * meanwhile. Once every button and finger is up, or the browser cancels the
+ * touch, the events the browser sends for that end (in the same task) are
+ * swallowed too; then `done` is called. The cover stays in place until then,
+ * so none of them reach a window, the desktop or an app frame.
  *
  * @param {() => void} done
  */
@@ -181,7 +184,9 @@ function swallowPressUntilRelease(done) {
     event.stopImmediatePropagation();
     const released =
       (event.type === 'mouseup' && /** @type {MouseEvent} */ (event).buttons === 0) ||
-      (event.type === 'touchend' && /** @type {TouchEvent} */ (event).touches.length === 0);
+      ((event.type === 'touchend' || event.type === 'touchcancel') &&
+        /** @type {TouchEvent} */ (event).touches.length === 0) ||
+      event.type === 'pointercancel';
     if (released) {
       window.clearTimeout(timeoutId);
       timeoutId = window.setTimeout(finish, 0);

@@ -260,6 +260,28 @@ async function run(jobDir) {
     );
     await page.keyboard.press('Escape');
 
+    // A waking touch that the browser cancels ends it too: no clear cover is
+    // left in the way, and the next click reaches the desktop.
+    await page.evaluate(() =>
+      WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_START', saver: 'pipes' })
+    );
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: 700, y: 450 }],
+    });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+    await page.clock.runFor(10);
+    assert.equal(await screenSaverShows(page), false, 'A cancelled touch ends the screensaver');
+    await page.mouse.click(700, 450, { button: 'right' });
+    assert.equal(
+      await page.evaluate(() => document.getElementById('contextMenu')?.classList.contains('open')),
+      true,
+      'After a cancelled touch the desktop takes the next click'
+    );
+    await page.keyboard.press('Escape');
+    await cdp.detach();
+
     // Input inside a sandboxed app counts as activity, and a key pressed with
     // the app focused ends the screensaver in the shell, focus going back to
     // the app.
