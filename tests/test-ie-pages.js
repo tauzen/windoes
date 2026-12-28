@@ -19,13 +19,16 @@ const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
 const {
   CHROME_COLOURS,
+  blankIe,
   captureColours,
   createAssertTracker,
+  fakeOutsideSites,
+  ieFrameUrl,
+  siteHost,
   waitForBoot,
 } = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
-const PAGE_TIMEOUT_MS = 10000;
 const BROWSER_ERROR_URL = 'chrome-error://chromewebdata/';
 
 const tracker = createAssertTracker();
@@ -46,25 +49,12 @@ function startRefusingServer() {
   });
 }
 
-function siteHost(url) {
-  return new URL(url).hostname.replace(/^www\./, '');
-}
-
 async function runTests() {
   const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
   const refuser = await startRefusingServer();
   const browser = await launchBrowser();
   const ctx = await browser.newContext({ deviceScaleFactor: 1 });
-  // Outside sites are faked: a page that allows framing, on the real address.
-  await ctx.route(
-    (url) => !['localhost', '127.0.0.1'].includes(url.hostname),
-    (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: '<h1 id="stub">Outside site</h1>',
-      })
-  );
+  await fakeOutsideSites(ctx);
   const page = await ctx.newPage();
   let openedTabs = 0;
   ctx.on('page', () => (openedTabs += 1));
@@ -98,23 +88,8 @@ async function runTests() {
     );
 
     const ieFrame = async () => (await page.$('#browserFrame')).contentFrame();
-    const blank = async () => {
-      await page.evaluate(() => WindoesApp.browser.navigate('about:blank'));
-      await page.waitForFunction(() => !document.getElementById('browserFrame').src);
-    };
-    // The URL the frame commits once it leaves the blank page: the site's own
-    // address, or the browser's error page when the site refuses.
-    const committedUrl = async () => {
-      const deadline = Date.now() + PAGE_TIMEOUT_MS;
-      while (Date.now() < deadline) {
-        const url = (await ieFrame()).url();
-        if (url && url !== 'about:blank') return url;
-        await page.waitForTimeout(100);
-      }
-      return 'timeout';
-    };
     const assertLoads = async (label, target) => {
-      const url = await committedUrl();
+      const url = await ieFrameUrl(page);
       assert(
         url !== BROWSER_ERROR_URL &&
           url.startsWith('https://') &&
@@ -133,16 +108,16 @@ async function runTests() {
       return { FAVORITES, HOME_PAGE, SEARCH_PAGE };
     });
 
-    await blank();
+    await blankIe(page);
     await page.click('#searchBtn');
     await assertLoads('Search', SEARCH_PAGE);
 
-    await blank();
+    await blankIe(page);
     await page.click('#homeBtn');
     await assertLoads('Home', HOME_PAGE);
 
     for (const { name, url } of favorites) {
-      await blank();
+      await blankIe(page);
       await page.locator('#ieWindow .menubar').getByRole('menuitem', { name: 'Favorites' }).click();
       await page.getByRole('menuitem', { name, exact: true }).click();
       await assertLoads(`Favorite ${name}`, url);
@@ -162,7 +137,7 @@ async function runTests() {
     };
 
     for (const address of ['google.com', 'github.com']) {
-      await blank();
+      await blankIe(page);
       await typeAddress(address);
       assert(await errorHeading(), `${address} shows our "cannot be displayed" page`);
       const frameUrl = (await ieFrame()).url();
@@ -210,7 +185,7 @@ async function runTests() {
 
     console.log('\nTest 5: an unlisted site that refuses by frame-ancestors shows our page');
     const refuserUrl = `http://localhost:${refuser.address().port}/refuses`;
-    await blank();
+    await blankIe(page);
     await typeAddress(refuserUrl);
     assert(await errorHeading(), `${refuserUrl} shows our "cannot be displayed" page`);
     assert(
