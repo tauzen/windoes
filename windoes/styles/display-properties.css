@@ -159,7 +159,13 @@
   inset: 2px;
 }
 
-/* ── Screen Saver ── */
+/* ── Screen Saver ──
+   The combo and the Password protected box share one column, so Change...
+   stands under Settings... At 140 px the password row (column, Change...,
+   Wait:, the spin field and "minutes") fits the 380 px page. */
+.screen-saver-page {
+  --screen-saver-column: 140px;
+}
 .screen-saver-page .monitor-preview {
   margin-bottom: 2px;
 }
@@ -171,11 +177,9 @@
 .screen-saver-row + .screen-saver-row {
   margin-top: 8px;
 }
-.screen-saver-combo {
-  width: 150px;
-}
+.screen-saver-combo,
 .screen-saver-row .check-row {
-  width: 150px;
+  width: var(--screen-saver-column);
 }
 .energy-text {
   flex: 1;

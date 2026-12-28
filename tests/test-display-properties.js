@@ -1,8 +1,9 @@
 // Desktop > Properties opens the Windows 98 Display Properties sheet, not a
 // message box. It starts on Background; clicking a tab, Ctrl+Tab and
 // Ctrl+Shift+Tab switch pages, and the selected tab stands over the page's top
-// edge. The monitor preview shows the current desktop colour. OK, Cancel,
-// Escape and the close button each close the sheet.
+// edge. At 800x600 every page fits the sheet with no sideways scroll. The
+// monitor preview shows the current desktop colour. OK, Cancel, Escape and the
+// close button each close the sheet.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -92,6 +93,15 @@ async function run() {
     for (const tab of tabs) {
       await page.click(`#displayProperties-tab-${tab}`);
       await assertShows(page, tab, `Clicking ${tab}`);
+      const content = await page.$eval('#displayProperties .dialog-content', (el) => ({
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+      }));
+      assert(
+        content.scrollWidth <= content.clientWidth,
+        `The ${tab} page fits the sheet with no sideways scroll ` +
+          `(scrollWidth ${content.scrollWidth}, clientWidth ${content.clientWidth})`
+      );
     }
 
     // Ctrl+Tab steps right and wraps; Ctrl+Shift+Tab steps back. Both work
@@ -132,7 +142,7 @@ async function run() {
     await page.click('#displayPropertiesCloseBtn');
     await assertClosed(page, 'The close button');
 
-    console.log('Display Properties: opening, tabs, preview colour and closing passed');
+    console.log('Display Properties: opening, tabs, page fit, preview colour and closing passed');
   } finally {
     await browser.close();
     server.close();
