@@ -21,6 +21,7 @@ import ToolbarButton from './shell/ToolbarButton.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 import { FAVORITES, HOME_PAGE, LINKS, SEARCH_PAGE } from './favorites.js';
+import { appById } from './apps.js';
 
 // Title and status render reactively from the canonical `browser` slice
 // instead of imperative `textContent` writes.
@@ -30,6 +31,17 @@ function IeTitleText() {
 
 function IeStatusText() {
   return <>{WindoesApp.state.use((s) => s.browser.status)}</>;
+}
+
+// Page Setup and Print in Internet Explorer and Notepad (`utility-windows.jsx`):
+// Windoes has no printers, so both answer that none is installed.
+export function showNoPrinterMessage(title) {
+  WindoesApp.state.dispatch({
+    type: 'MESSAGE_BOX_SHOW',
+    title,
+    text: 'No printer is installed.\n\nTo add a printer, click Start, point to Settings, and then click Printers.',
+    icon: 'warning',
+  });
 }
 
 // The brand box at the right end of the toolbar band: the still flag, waving
@@ -349,8 +361,14 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           { label: '&Open...' },
           { label: 'Save &As...' },
           MENU_SEPARATOR,
-          { label: 'Page Set&up...' },
-          { label: '&Print...' },
+          {
+            label: 'Page Set&up...',
+            onSelect: () => showNoPrinterMessage(appById('internetExplorer').label),
+          },
+          {
+            label: '&Print...',
+            onSelect: () => showNoPrinterMessage(appById('internetExplorer').label),
+          },
           MENU_SEPARATOR,
           { label: 'P&roperties' },
           { label: 'Wor&k Offline' },
