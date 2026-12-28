@@ -158,16 +158,20 @@ export function validBackground(stored) {
 }
 
 /**
- * The background after a change from the Background tab. A rendered
- * wallpaper starts stretched to fill the screen unless the change names a
- * display; a pixel wallpaper keeps the display there was.
+ * The background after a change from the Background tab. Picking a different
+ * rendered wallpaper starts it stretched to fill the screen unless the change
+ * names a display; picking the wallpaper already chosen, or a pixel
+ * wallpaper, keeps the display there was.
  *
  * @param {DesktopBackground} current
  * @param {Partial<DesktopBackground>} change
  * @returns {DesktopBackground}
  */
 export function changedBackground(current, change) {
-  const picked = change.wallpaper ? wallpaperById(change.wallpaper) : undefined;
+  const picked =
+    change.wallpaper && change.wallpaper !== current.wallpaper
+      ? wallpaperById(change.wallpaper)
+      : undefined;
   const display = picked?.rendered && !change.display ? { display: 'stretch' } : {};
   return validBackground({ ...current, ...display, ...change });
 }
