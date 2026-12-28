@@ -38,11 +38,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-Everything through #301 is merged (issues #295, #296 and #299 closed). Now:
-
-- `F133-a-cancelled-touch-never-leaves-the-screensaver-s-cover-in-place`: follow-up from the Pipes review; coordinator fix, `ScreenSaver.jsx` and its test.
-
-Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
+Everything through #303 is merged, including the December changelog. Now: a fresh quality pass (`spec/quality/2026-12-6.md`), which also reads `.limen/quality-notes.md`; its findings become the next tickets.
 
 ## PARKED
 
