@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-28
 ---
 
 # F138 · Notepad's task button shows its window title
