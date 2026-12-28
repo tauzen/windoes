@@ -81,6 +81,11 @@
   .address-list {
     max-height: 50vh;
   }
+  /* No Links band: the address field takes the whole row. Every link is also
+     on the Favorites menu. */
+  .links-band {
+    display: none;
+  }
 
   .start-btn {
     height: 38px;

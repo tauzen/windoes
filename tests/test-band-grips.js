@@ -63,6 +63,15 @@ async function run() {
       await expectGrip(page, `${name} menu bar`, await bandStart(page, `${id} .menubar`));
       await expectGrip(page, `${name} toolbar`, await bandStart(page, `${id} .toolbar`));
       await expectGrip(page, `${name} address bar`, await bandStart(page, `${id} .address-row`));
+      if (id === '#ieWindow') {
+        await expectGrip(
+          page,
+          'Internet Explorer Links',
+          await bandStart(page, `${id} .links-band`)
+        );
+        const label = await page.locator(`${id} .links-band .links-label`).textContent();
+        assert.equal(label, 'Links', 'the Links band is labelled "Links"');
+      }
     }
 
     await page.evaluate(() => window.WindoesApp.open.notepad());

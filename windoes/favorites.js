@@ -14,3 +14,8 @@ export const FAVORITES = [
   { name: 'Wiby', url: 'https://wiby.me' },
   { name: 'Wikipedia', url: 'https://wikipedia.org' },
 ];
+
+// The Links band of Internet Explorer: the favorites but the home page, which
+// has its own Home button. They are favorites, so the same framing rule and
+// the same site check (`npm run check:ie-sites`) cover them.
+export const LINKS = FAVORITES.filter(({ url }) => url !== HOME_PAGE);

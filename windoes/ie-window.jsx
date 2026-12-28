@@ -1,7 +1,7 @@
 // ══════════════════════════════════════════════
 // IE Window
 // ══════════════════════════════════════════════
-import { useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import WindoesApp from './app-state.js';
 import { openWindowBoilerplate } from './launch-helpers.js';
@@ -13,14 +13,14 @@ import {
 } from './browser-url.mjs';
 import { VirtualFS } from './virtual-fs.js';
 import { once } from './once.mjs';
-import { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
+import PopupMenuItems, { MENU_SEPARATOR } from './shell/PopupMenuItems.jsx';
 import { listKey, useChosenLineInView } from './shell/drop-list.js';
-import { useMenuDismiss } from './shell/popup-menu.js';
+import { useMenuDismiss, usePopupMenu } from './shell/popup-menu.js';
 import AddressBar from './shell/AddressBar.jsx';
 import ToolbarButton from './shell/ToolbarButton.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
-import { FAVORITES, HOME_PAGE, SEARCH_PAGE } from './favorites.js';
+import { FAVORITES, HOME_PAGE, LINKS, SEARCH_PAGE } from './favorites.js';
 
 // Title and status render reactively from the canonical `browser` slice
 // instead of imperative `textContent` writes.
@@ -200,6 +200,135 @@ function IeAddressBar() {
   );
 }
 
+// How many link buttons fit whole in the list, from the start; the rest go to
+// the chevron menu. The room is measured without the chevron, so the answer
+// does not depend on whether the chevron shows now: every link fits when all
+// of them fit the band's whole room; otherwise the chevron's width is kept
+// free and the links that fit before it show. A list that is not drawn (the
+// touch layout) fits none.
+function fittingLinkCount(list, chevron) {
+  const listWidth = list.clientWidth;
+  if (listWidth === 0) return 0;
+  // The chevron's width from the stylesheet, which holds while it is hidden.
+  const chevronWidth = parseFloat(getComputedStyle(chevron).width);
+  // The band's whole room: the list, plus the chevron's share while it shows.
+  const room = listWidth + (chevron.hidden ? 0 : chevronWidth);
+  const left = list.getBoundingClientRect().left;
+  const ends = [...list.children].map((button) => button.getBoundingClientRect().right - left);
+  if (ends.every((end) => end <= room)) return ends.length;
+  const firstOut = ends.findIndex((end) => end > room - chevronWidth);
+  return firstOut < 0 ? ends.length : firstOut;
+}
+
+// The chevron menu of the Links band: the links that do not fit, under the
+// chevron.
+function LinksMenu({ open, items, onClose, onChoose, getAnchors }) {
+  const menuRef = usePopupMenu({
+    open,
+    x: open.left,
+    y: open.top,
+    onClose,
+    getAnchors,
+    focusFirst: open.viaKeyboard,
+  });
+  return (
+    <div
+      ref={menuRef}
+      className="context-menu open"
+      id="linksChevronMenu"
+      role="menu"
+      aria-label="More links"
+    >
+      <PopupMenuItems items={items} onSelect={onChoose} />
+    </div>
+  );
+}
+
+// The Links band of Internet Explorer 5, at the right of the address bar:
+// grip, label, then one flat button per link. Links that do not fit whole
+// are hidden, and the chevron at the band's end lists them.
+function IeLinksBand() {
+  const listRef = useRef(null);
+  const chevronRef = useRef(null);
+  const [shown, setShown] = useState(LINKS.length);
+  const [menu, setMenu] = useState(null);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const measure = () => {
+      const count = fittingLinkCount(list, chevronRef.current);
+      setShown(count);
+      // A menu whose chevron is gone (all links fit, or the band is hidden in
+      // the touch layout) must not stay open on its own.
+      if (count === LINKS.length || list.clientWidth === 0) setMenu(null);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
+  const hidden = LINKS.slice(shown).map(({ name, url }) => ({
+    // A link is a shortcut: no access letter; `&&` keeps a `&` in its name.
+    label: name.replaceAll('&', '&&'),
+    url,
+  }));
+
+  function openMenu(viaKeyboard) {
+    const rect = chevronRef.current.getBoundingClientRect();
+    setMenu({ left: rect.left, top: rect.bottom, viaKeyboard });
+  }
+
+  function closeMenu() {
+    setMenu(null);
+  }
+
+  return (
+    <div className="links-band" role="toolbar" aria-label="Links">
+      <div className="toolbar-grip"></div>
+      <span className="links-label">Links</span>
+      <div className="links-list" ref={listRef}>
+        {LINKS.map(({ name, url }, index) => (
+          <button
+            key={url}
+            type="button"
+            className={index < shown ? 'links-btn' : 'links-btn links-btn-hidden'}
+            onClick={() => navigate(url)}
+          >
+            <span className="links-icon" aria-hidden="true"></span>
+            {name}
+          </button>
+        ))}
+      </div>
+      <button
+        ref={chevronRef}
+        type="button"
+        className="links-chevron"
+        id="linksChevron"
+        aria-label="More links"
+        aria-haspopup="menu"
+        aria-expanded={menu ? 'true' : 'false'}
+        hidden={hidden.length === 0}
+        onClick={(event) => (menu ? closeMenu() : openMenu(event.detail === 0))}
+      ></button>
+      {menu &&
+        createPortal(
+          <LinksMenu
+            open={menu}
+            items={hidden}
+            onClose={closeMenu}
+            onChoose={({ url }) => {
+              closeMenu();
+              navigate(url);
+            }}
+            getAnchors={() => [chevronRef.current]}
+          />,
+          document.body
+        )}
+    </div>
+  );
+}
+
 // Register IE shell window with JSX-rendered chrome
 const ieConfig = WindoesApp.WindowManager.register('ie', {
   template: {
@@ -328,7 +457,10 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           </div>
           <IeBrandBox />
         </div>
-        <IeAddressBar />
+        <div className="address-band-row">
+          <IeAddressBar />
+          <IeLinksBand />
+        </div>
       </>
     ),
     view: (
