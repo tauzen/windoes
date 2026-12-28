@@ -35,13 +35,6 @@
   letter-spacing: 1px;
 }
 
-.start-rail .rail-windoes {
-  color: var(--button-face);
-}
-.start-rail strong {
-  color: var(--caption-text);
-}
-
 .menu-list {
   flex: 1;
   padding: 2px 0;

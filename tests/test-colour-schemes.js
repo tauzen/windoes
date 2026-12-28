@@ -143,8 +143,9 @@ async function firefoxScrollbar(page) {
   });
 }
 
-// Menus, window menu bars, the tooltip and flat greyed text draw in the
-// scheme's own Menu, Menu Text, Info Window, Info Text and Gray Text colours.
+// Menus, window menu bars, the Start menu rail word, the tooltip and flat
+// greyed text draw in the scheme's own Menu, Menu Text, Caption Text, Info
+// Window, Info Text and Gray Text colours.
 // Each part must draw the colour its scheme declares and follow its variable
 // when the variable changes, so equal defaults cannot hide a part that reads
 // another colour. Returns the parts that do not, as readable lines.
@@ -164,18 +165,22 @@ function schemeTextColours(page) {
     const menu = document.getElementById('startMenu');
     const menubar = document.querySelector('#myComputerWindow .menubar');
     const menubarItem = menubar.querySelector('.menubar-item');
+    const rail = menu.querySelector('.start-rail');
+    // A part that inherits its colour names the element it inherits from.
     const parts = [
       ['menu', menu, 'backgroundColor', '--menu'],
       ['menu', menu, 'color', '--menu-text'],
       ['menu bar', menubar, 'backgroundColor', '--menu'],
-      ['menu bar item', menubarItem, 'color', '--menu-text'],
+      ['menu bar item', menubarItem, 'color', '--menu-text', menubar],
+      ['rail word', rail.querySelector('.rail-windoes'), 'color', '--caption-text', rail],
+      ['rail XD', rail.querySelector('strong'), 'color', '--caption-text', rail],
       ['tooltip', tooltip, 'backgroundColor', '--info-window'],
       ['tooltip', tooltip, 'color', '--info-text'],
       ['greyed text', greyed, 'color', '--gray-text'],
     ];
     const marker = 'rgb(1, 2, 3)';
     const wrong = [];
-    for (const [part, el, property, name] of parts) {
+    for (const [part, el, property, name, holder = el] of parts) {
       if (!getComputedStyle(document.documentElement).getPropertyValue(name).trim()) {
         wrong.push(`the scheme declares no ${name}`);
         continue;
@@ -185,9 +190,7 @@ function schemeTextColours(page) {
       const drawn = getComputedStyle(el)[property];
       if (drawn !== declared)
         wrong.push(`${part} ${property} is ${drawn}, not ${name} ${declared}`);
-      // The marker goes on the part's own element, or for a menu bar item on
-      // the bar it inherits from.
-      const holder = el === menubarItem ? menubar : el;
+      // The marker goes on the element the part takes its colour from.
       holder.style.setProperty(name, marker);
       const followed = getComputedStyle(el)[property];
       holder.style.removeProperty(name);
