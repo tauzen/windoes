@@ -1,14 +1,15 @@
 // Every window opens wholly on screen above the taskbar. At each screen size,
 // each shell window and embedded app opens with no part of its frame past the
 // right or bottom edge of the work area, so its close button is whole and can
-// be clicked. Embedded apps that report their size are checked after the
-// frame fits them.
+// be clicked.
 //
 // A window fits by shrinking before it moves: on the desktop layout, a window
 // whose preferred box starts right of the first column of desktop icons stays
-// right of it when it can shrink to fit there. An embedded app shows its
-// content at its preferred size wherever the work area is large enough: it
-// moves rather than shrinks.
+// right of it when it can shrink to fit there. An app that reports a fixed
+// size (Winamp, Minesweeper, Solitaire, Paint) moves rather than shrinks: it
+// is checked after a fresh size report, and its frame shows the reported size
+// wherever the work area is large enough. Apps that fill their frame (ASCII
+// Runner, Minecraft, VirtualBoks) shrink like shell windows.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -28,21 +29,48 @@ const SCREENS = [
 // icons into rows, so it has no icon column.
 const TOUCH_MAX_WIDTH = 700;
 
-// Window id, the `WindoesApp.open` call that opens it, and whether it embeds
-// an app whose content has a fixed size.
+// Window id, the `WindoesApp.open` call that opens it, and, for an app that
+// reports a fixed size, the app name in its `<name>-resize` message.
 const WINDOWS = [
   { id: 'myComputer', open: () => window.WindoesApp.open.myComputer() },
   { id: 'ie', open: () => window.WindoesApp.open.internetExplorer() },
   { id: 'recycleBin', open: () => window.WindoesApp.open.recycleBin() },
   { id: 'notepad', open: () => window.WindoesApp.open.notepad() },
-  { id: 'app', open: () => window.WindoesApp.open.app('asciiRunner'), embedded: true },
-  { id: 'winamp', open: () => window.WindoesApp.open.winamp(), embedded: true },
-  { id: 'minesweeper', open: () => window.WindoesApp.open.minesweeper(), embedded: true },
-  { id: 'solitaire', open: () => window.WindoesApp.open.solitaire(), embedded: true },
-  { id: 'minecraft', open: () => window.WindoesApp.open.minecraft(), embedded: true },
-  { id: 'paint', open: () => window.WindoesApp.open.paint(), embedded: true },
-  { id: 'virtualboks', open: () => window.WindoesApp.open.virtualboks(), embedded: true },
+  { id: 'app', open: () => window.WindoesApp.open.app('asciiRunner') },
+  { id: 'winamp', open: () => window.WindoesApp.open.winamp(), reports: 'winamp' },
+  { id: 'minesweeper', open: () => window.WindoesApp.open.minesweeper(), reports: 'minesweeper' },
+  { id: 'solitaire', open: () => window.WindoesApp.open.solitaire(), reports: 'solitaire' },
+  { id: 'minecraft', open: () => window.WindoesApp.open.minecraft() },
+  { id: 'paint', open: () => window.WindoesApp.open.paint(), reports: 'paint' },
+  { id: 'virtualboks', open: () => window.WindoesApp.open.virtualboks() },
 ];
+
+/** Count and last size of each app's `<name>-resize` reports, kept on the page. */
+function recordSizeReports() {
+  window.__sizeReports = {};
+  window.addEventListener('message', (e) => {
+    const match = /^(\w+)-resize$/.exec(e.data?.type || '');
+    if (!match) return;
+    const last = window.__sizeReports[match[1]];
+    window.__sizeReports[match[1]] = {
+      count: (last?.count || 0) + 1,
+      width: e.data.width,
+      height: e.data.height,
+    };
+  });
+}
+
+/** Opens the window; for a reporting app, waits for a size report sent after it opened. */
+async function openWindow(page, win) {
+  const before = await page.evaluate((name) => window.__sizeReports[name]?.count || 0, win.reports);
+  await page.evaluate(win.open);
+  if (!win.reports) return null;
+  await page.waitForFunction(
+    ({ name, before }) => (window.__sizeReports[name]?.count || 0) > before,
+    { name: win.reports, before }
+  );
+  return page.evaluate((name) => window.__sizeReports[name], win.reports);
+}
 
 /**
  * The window's box once it stops changing, its preferred box and minimum
@@ -69,6 +97,7 @@ async function settledBox(page, id) {
         return value;
       };
       const rect = el.getBoundingClientRect();
+      const frame = document.getElementById(`${id}Frame`)?.getBoundingClientRect();
       const taskbar = document.querySelector('.taskbar').getBoundingClientRect();
       const icons = [...document.querySelectorAll('#theDesktop .icon')].map((icon) =>
         icon.getBoundingClientRect()
@@ -81,6 +110,7 @@ async function settledBox(page, id) {
         bottom: rect.bottom,
         width: rect.width,
         height: rect.height,
+        frame: frame && { width: frame.width, height: frame.height },
         preferred: {
           left: px('--window-left'),
           width: px('--window-width'),
@@ -103,7 +133,7 @@ async function settledBox(page, id) {
 }
 
 /** Every way the window's box breaks the placement rule, as text. */
-function placementFaults(win, box, screen) {
+function placementFaults(box, screen, report) {
   const faults = [];
   if (box.left < 0) faults.push(`${-box.left} px past the left edge`);
   if (box.top < 0) faults.push(`${-box.top} px past the top edge`);
@@ -112,16 +142,23 @@ function placementFaults(win, box, screen) {
     faults.push(`${box.bottom - box.workBottom} px under the taskbar`);
   }
 
-  if (win.embedded) {
-    const width = Math.min(box.preferred.width, box.workRight);
-    const height = Math.min(box.preferred.height, box.workBottom);
-    if (Math.abs(box.width - width) > 0.5 || Math.abs(box.height - height) > 0.5) {
-      faults.push(`clipped to ${box.width}x${box.height}, wants ${width}x${height}`);
+  // A reporting app keeps its reported frame on each axis where the window
+  // is not capped to the work area.
+  if (report) {
+    const cappedX = box.width >= box.workRight - 0.5;
+    const cappedY = box.height >= box.workBottom - 0.5;
+    if (
+      (!cappedX && Math.abs(box.frame.width - report.width) > 0.5) ||
+      (!cappedY && Math.abs(box.frame.height - report.height) > 0.5)
+    ) {
+      faults.push(
+        `frame ${box.frame.width}x${box.frame.height}, reported ${report.width}x${report.height}`
+      );
     }
   }
 
   if (screen.width > TOUCH_MAX_WIDTH) {
-    const narrowest = win.embedded ? box.preferred.width : box.minWidth;
+    const narrowest = report ? box.preferred.width : box.minWidth;
     const fitsBeside = narrowest <= box.workRight - box.columnRight;
     const prefersBeside = box.preferred.left >= box.columnRight;
     if (prefersBeside && fitsBeside && box.left < box.columnRight) {
@@ -140,11 +177,12 @@ async function run() {
   try {
     for (const screen of SCREENS) {
       const page = await browser.newPage({ viewport: screen, deviceScaleFactor: 1 });
+      await page.addInitScript(recordSizeReports);
       await waitForBoot(page, baseUrl);
       for (const win of WINDOWS) {
-        await page.evaluate(win.open);
+        const report = await openWindow(page, win);
         const box = await settledBox(page, win.id);
-        const faults = placementFaults(win, box, screen);
+        const faults = placementFaults(box, screen, report);
         if (faults.length) {
           failures.push(`${win.id} at ${screen.width}x${screen.height}: ${faults.join(', ')}`);
         }

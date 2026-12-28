@@ -366,9 +366,14 @@ function resizeWindowFromIframe(config, width, height) {
   );
 }
 
+// The app reported a fixed content size: the window takes that size and,
+// where the work area is too small beside its preferred left, moves rather
+// than shrinks.
 function setPreferredSize(el, width, height) {
   el.style.setProperty('--window-width', width + 'px');
   el.style.setProperty('--window-height', height + 'px');
+  el.style.setProperty('--window-shrink-width', width + 'px');
+  el.style.setProperty('--window-shrink-height', height + 'px');
 }
 
 const winampFrame = winampConfig.el.querySelector('#winampFrame');
