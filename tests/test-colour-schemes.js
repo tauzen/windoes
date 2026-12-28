@@ -6,7 +6,8 @@
 // back the shell pixel for pixel. Disabled combos emboss their drop arrows.
 // The pressed task button and the scrollbar track follow 98's fill rule.
 // Menus, the tooltip and flat greyed text draw in each scheme's own Menu,
-// Info and Gray Text colours.
+// Info and Gray Text colours. A disabled button draws embossed grey, and
+// flat green in High Contrast Black.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -203,6 +204,43 @@ function schemeTextColours(page) {
   });
 }
 
+// A disabled push button: its text colour and shadow, and the scheme's 3D
+// shadow and hilight colours, which the embossed look draws from.
+function greyedButton(page) {
+  return page.evaluate(() => {
+    const button = document.createElement('button');
+    button.className = 'dialog-btn';
+    button.disabled = true;
+    button.textContent = 'Greyed';
+    const probe = document.createElement('div');
+    document.body.append(button, probe);
+    const read = (name) => {
+      probe.style.color = `var(${name})`;
+      return getComputedStyle(probe).color;
+    };
+    const seen = {
+      color: getComputedStyle(button).color,
+      textShadow: getComputedStyle(button).textShadow,
+      shadow: read('--button-shadow'),
+      hilight: read('--button-hilight'),
+    };
+    button.remove();
+    probe.remove();
+    return seen;
+  });
+}
+
+// 98 embosses greyed text in grey over a hilight copy; High Contrast Black
+// draws it flat in its green Gray Text, so it does not read as white text.
+async function assertGreyedButton(page, name) {
+  const { color, textShadow, shadow, hilight } = await greyedButton(page);
+  const expected =
+    name === 'High Contrast Black'
+      ? { color: 'rgb(0, 255, 0)', textShadow: 'none' }
+      : { color: shadow, textShadow: `${hilight} 1px 1px 0px` };
+  assert.deepEqual({ color, textShadow }, expected, `${name}: a disabled button draws greyed`);
+}
+
 // The Appearance sample's menu bar draws in the chosen scheme's Menu and Menu
 // Text: its "Normal" item follows both variables when they change.
 function sampleMenuFollows(page) {
@@ -248,6 +286,7 @@ async function run() {
       [],
       'Windows Standard: menus, the tooltip and greyed text take its colours'
     );
+    await assertGreyedButton(page, 'Windows Standard');
     await page.mouse.move(790, 300);
     const standardCapture = await capture(page);
 
@@ -329,6 +368,7 @@ async function run() {
         [],
         `${name}: menus, the tooltip and greyed text take its colours`
       );
+      await assertGreyedButton(page, name);
       assert.equal(
         await notepadSelection(page),
         sample.selected,
