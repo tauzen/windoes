@@ -22,7 +22,7 @@ WindoesApp (window-global)
    └─ open/browser/fileChooser/sound/WindowManager ── legacy imperative service handles (bridge)
 
 Embedded apps (standalone, in iframes)
-   public/applications/{ascii-runner,minecraft,minesweeper,solitaire,paint,winamp-player}
+   public/applications/{ascii-runner,minecraft,minesweeper,solitaire,paint,virtualboks,winamp-player}
    communicate with the shell via postMessage (origin- + source-checked).
 ```
 
@@ -97,10 +97,13 @@ Embedded apps (standalone, in iframes)
 Apps under `windoes/public/applications/` are standalone bundles loaded in
 sandboxed iframes and managed as an npm workspace. They talk to the shell via
 `postMessage`; the shell validates both `event.origin` and `event.source`
-before acting (`app-windows.jsx`). These apps are now covered by the shared
-ESLint config (the former `public/applications/**` ignore was removed); they
-remain outside the TypeScript configuration (tracked in the code-quality
-roadmap).
+before acting (`app-windows.jsx`). Every app also posts a `windoes-activity`
+message on its mouse and key input (`public/applications/shared/activity.js`);
+`shell/ScreenSaver.jsx` has its own listener for it, with the same checks, so
+input in an app counts as activity for the screensaver. These apps are now
+covered by the shared ESLint config (the former `public/applications/**`
+ignore was removed); they remain outside the TypeScript configuration
+(tracked in the code-quality roadmap).
 
 ## Shared constants
 

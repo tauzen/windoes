@@ -31,8 +31,8 @@ import { PATTERNS, WALLPAPERS } from '../windoes/desktop-backgrounds.mjs';
 import { ART } from './wallpaper-art.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const SRC_DIR = join(ROOT, 'windoes/wallpaper-src');
-export const OUT_DIR = join(ROOT, 'windoes/public/wallpapers');
+const SRC_DIR = join(ROOT, 'windoes/wallpaper-src');
+const OUT_DIR = join(ROOT, 'windoes/public/wallpapers');
 
 function fail(file, message) {
   throw new PixelSourceError(`${file}: ${message}`);
@@ -41,8 +41,8 @@ function fail(file, message) {
 /**
  * Build every wallpaper in memory: output file name → RGBA image, in id order.
  */
-export function buildWallpapers(srcDir = SRC_DIR) {
-  const sources = readdirSync(srcDir)
+export function buildWallpapers() {
+  const sources = readdirSync(SRC_DIR)
     .filter((f) => f.endsWith('.txt'))
     .sort();
   const pixelIds = new Set(WALLPAPERS.filter((w) => !w.rendered).map((w) => w.id));
@@ -60,7 +60,7 @@ export function buildWallpapers(srcDir = SRC_DIR) {
   }
   const files = new Map();
   for (const file of sources) {
-    const sheet = parseSheet(file, readFileSync(join(srcDir, file), 'utf8'), { layout: false });
+    const sheet = parseSheet(file, readFileSync(join(SRC_DIR, file), 'utf8'), { layout: false });
     if (!pixelIds.has(sheet.name))
       fail(file, 'not listed as a pixel wallpaper in desktop-backgrounds.mjs');
     if (sheet.frames.length !== 1 || sheet.frames[0].name !== 'wallpaper')
@@ -81,22 +81,22 @@ function isRendered(name) {
 }
 
 /** A wallpaper as PNG bytes. */
-export function wallpaperPng(name, image) {
+function wallpaperPng(name, image) {
   return encodePng(image, { filtered: isRendered(name) });
 }
 
 /**
- * Every built wallpaper that is missing from `outDir` or differs from it,
- * and every other file there, as messages.
+ * Every built wallpaper that is missing from public/wallpapers/ or differs
+ * from it, and every other file there, as messages.
  */
-export function checkWallpapers(files, outDir = OUT_DIR) {
+export function checkWallpapers(files) {
   const problems = [];
-  const present = existsSync(outDir) ? readdirSync(outDir).sort() : [];
+  const present = existsSync(OUT_DIR) ? readdirSync(OUT_DIR).sort() : [];
   for (const name of present) {
     if (!files.has(name)) problems.push(`${name}: no source`);
   }
   for (const [name, image] of files) {
-    const path = join(outDir, name);
+    const path = join(OUT_DIR, name);
     if (!existsSync(path)) problems.push(`${name}: missing`);
     else if (!pngMatches(readFileSync(path), image)) problems.push(`${name}: pixels differ`);
   }
@@ -112,7 +112,7 @@ const PATTERN_PAPER = [0, 128, 128, 255];
 const PATTERN_PATCH = 32;
 
 /** A 32x32 patch of a pattern's 8x8 tile. */
-export function patternImage(rows) {
+function patternImage(rows) {
   const w = PATTERN_PATCH;
   const pixels = new Uint8Array(w * w * 4);
   for (let y = 0; y < w; y++) {
@@ -155,7 +155,7 @@ function centreCrop(image) {
  * Write `wallpaper-<id>-1x.png`, `-4x.png` and `pattern-<id>-1x.png`, `-4x.png`
  * into `dir`. A rendered wallpaper's 4x preview is its centre only.
  */
-export function writePreviews(files, dir) {
+function writePreviews(files, dir) {
   mkdirSync(dir, { recursive: true });
   const images = [
     ...[...files].map(([name, image]) => [

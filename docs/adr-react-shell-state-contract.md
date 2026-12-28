@@ -46,22 +46,23 @@ It is unit-tested in isolation (`tests/node/reducer.test.js`).
 `initialState` (`app-state-reducer.mjs`) defines the contract. New shell state
 belongs in one of these slices, not in module-level variables or the DOM:
 
-| Slice        | Owns                                                                                                                                                                                                                                                                           |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `boot`       | BIOS/splash boot phases and progress.                                                                                                                                                                                                                                          |
-| `menus`      | Start menu open flag and the open submenus (`openSubmenus`).                                                                                                                                                                                                                   |
-| `dialogs`    | Shut Down, Log Off, Run, Display Properties and Pattern dialogs; the Background and Appearance tabs' drafts (`backgroundDraft`, `schemeDraft`); Explorer's delete question (`deleteQuestion`); the Empty Recycle Bin question (`emptyBinQuestion`); "safe to turn off" screen. |
-| `windows`    | `stack`, `focusedId`, and `byId` window records (the window model).                                                                                                                                                                                                            |
-| `windowMenu` | Window menu owner, index, position and keyboard-open flag.                                                                                                                                                                                                                     |
-| `explorer`   | Explorer context-menu open flag, position and selected item.                                                                                                                                                                                                                   |
-| `notepad`    | Current document path.                                                                                                                                                                                                                                                         |
-| `browser`    | IE history, the address field text, the page-loading flag, plus the window title / status / task-button label.                                                                                                                                                                 |
-| `app`        | Generic app window's title / status / task-button label.                                                                                                                                                                                                                       |
-| `paint`      | Paint window title and task-button label.                                                                                                                                                                                                                                      |
-| `bsod`       | Blue screen visibility, body text and footer prompt.                                                                                                                                                                                                                           |
-| `messageBox` | The shell message box: open flag, title, text, icon, random flag.                                                                                                                                                                                                              |
-| `desktop`    | Desktop icon positions, the selected icon, the background (wallpaper and pattern) and the colour scheme (`scheme`).                                                                                                                                                            |
-| `cursor`     | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.                                                                                                                                                                                                                   |
+| Slice         | Owns                                                                                                                                                                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `boot`        | BIOS/splash boot phases and progress.                                                                                                                                                                                                                                                                            |
+| `menus`       | Start menu open flag and the open submenus (`openSubmenus`).                                                                                                                                                                                                                                                     |
+| `dialogs`     | Shut Down, Log Off, Run, Display Properties and Pattern dialogs; the Background, Appearance and Screen Saver tabs' drafts (`backgroundDraft`, `schemeDraft`, `screenSaverDraft`); Explorer's delete question (`deleteQuestion`); the Empty Recycle Bin question (`emptyBinQuestion`); "safe to turn off" screen. |
+| `windows`     | `stack`, `focusedId`, and `byId` window records (the window model).                                                                                                                                                                                                                                              |
+| `windowMenu`  | Window menu owner, index, position and keyboard-open flag.                                                                                                                                                                                                                                                       |
+| `explorer`    | Explorer context-menu open flag, position and selected item.                                                                                                                                                                                                                                                     |
+| `notepad`     | Current document path.                                                                                                                                                                                                                                                                                           |
+| `browser`     | IE history, the address field text, the page-loading flag, plus the window title / status / task-button label.                                                                                                                                                                                                   |
+| `app`         | Generic app window's title / status / task-button label.                                                                                                                                                                                                                                                         |
+| `paint`       | Paint window title and task-button label.                                                                                                                                                                                                                                                                        |
+| `bsod`        | Blue screen visibility, body text and footer prompt.                                                                                                                                                                                                                                                             |
+| `messageBox`  | The shell message box: open flag, title, text, icon, random flag.                                                                                                                                                                                                                                                |
+| `desktop`     | Desktop icon positions, the selected icon, the background (wallpaper and pattern) and the colour scheme (`scheme`).                                                                                                                                                                                              |
+| `cursor`      | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.                                                                                                                                                                                                                                                     |
+| `screenSaver` | The chosen screensaver and wait (`choice`) and the screensaver that covers the screen now (`running`), drawn by `shell/ScreenSaver.jsx`.                                                                                                                                                                         |
 
 Window focus and z-index are **derived** from `windows.stack` by
 `recomputeWindowMeta` — they are never set directly.
@@ -75,6 +76,12 @@ where it is until a change moves it into a slice:
 | Taskbar window menu               | `useState` (`menu`) in `shell/Taskbar.jsx`.                                                                        |
 | File chooser and overwrite prompt | `useState` in `shell/FileChooserDialog.jsx`.                                                                       |
 | Recycle Bin view                  | `createRecycleBinView()` in `utility-windows.jsx`: the bin's items and the selected item.                          |
+| IE Links chevron menu             | `useState` (`menu`) in `ie-window.jsx`.                                                                            |
+| Address drop-down list            | `useState` (`list`) in `shell/AddressBar.jsx`.                                                                     |
+| Screensaver wake cover            | `useState` (`waking`) in `shell/ScreenSaver.jsx`.                                                                  |
+
+The open state of one control's own pop-up, such as a drop-down list or a
+chevron menu, may stay in that control's `useState`.
 
 ### 4. Action shape
 
@@ -93,11 +100,13 @@ Action types in use today, grouped by slice:
 - **dialogs**: `SHUTDOWN_DIALOG_OPEN`, `SHUTDOWN_DIALOG_CLOSE`,
   `SHUTDOWN_SCREEN_SHOW`, `SHUTDOWN_SCREEN_HIDE`, `LOG_OFF_DIALOG_OPEN`,
   `LOG_OFF_DIALOG_CLOSE`, `RUN_DIALOG_OPEN` (also closes the Start menu),
-  `RUN_DIALOG_CLOSE`, `DISPLAY_PROPERTIES_OPEN` (starts the Background and
-  Appearance tabs' drafts from the desktop background and colour scheme),
+  `RUN_DIALOG_CLOSE`, `DISPLAY_PROPERTIES_OPEN` (starts the Background,
+  Appearance and Screen Saver tabs' drafts from the desktop background, the
+  colour scheme and the screensaver choice),
   `DISPLAY_PROPERTIES_CLOSE`, `DISPLAY_BACKGROUND_CHOOSE`,
-  `DISPLAY_SCHEME_CHOOSE`, `DISPLAY_PROPERTIES_APPLY` (puts both drafts on the
-  shell), `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`,
+  `DISPLAY_SCHEME_CHOOSE`, `DISPLAY_SCREEN_SAVER_CHOOSE`,
+  `DISPLAY_PROPERTIES_APPLY` (puts the three drafts on the shell),
+  `PATTERN_DIALOG_OPEN`, `PATTERN_DIALOG_CHOOSE`,
   `PATTERN_DIALOG_CLOSE`, `DELETE_QUESTION_SHOW`, `DELETE_QUESTION_HIDE`,
   `EMPTY_BIN_QUESTION_SHOW` (holds the item count and the first item's name),
   `EMPTY_BIN_QUESTION_HIDE`
@@ -121,13 +130,19 @@ Action types in use today, grouped by slice:
   `DESKTOP_SCHEME_RESTORE`, `DESKTOP_ICON_MOVE`, `DESKTOP_ICONS_LINE_UP`,
   `DESKTOP_ICONS_ARRANGE`, `DESKTOP_ICON_SELECT`. `desktop-storage.js`
   restores positions (`windoes.desktopIconPositions`), the background
-  (`windoes.desktopBackground`) and the colour scheme (`windoes.colourScheme`)
+  (`windoes.desktopBackground`), the colour scheme (`windoes.colourScheme`)
+  and the screensaver choice (`windoes.screenSaver`)
   from `localStorage` once at start and saves each whenever it changes, so no
   action needs its own save call. `shell/ColourScheme.jsx` puts the scheme on
   the root element as `data-scheme`.
 - **cursor**: `BUSY_CURSOR_SHOW`, `BUSY_CURSOR_HIDE`. `shell/BusyCursor.jsx`
   dispatches `BUSY_CURSOR_HIDE` after `BUSY_CURSOR_MS`; each new
   show restarts that time.
+- **screenSaver**: `SCREEN_SAVER_RESTORE` (the saved choice, checked),
+  `SCREEN_SAVER_START`, `SCREEN_SAVER_STOP`. `shell/ScreenSaver.jsx` starts
+  the chosen screensaver after the wait with no input and stops it on the
+  next input. Input in an app frame counts through the `windoes-activity`
+  message (`public/applications/shared/activity.js`).
 
 ### 5. The `WindoesApp.*` bridge is legacy-only
 

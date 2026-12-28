@@ -10,8 +10,8 @@
  * `--check` holds.
  */
 
-export const ART_WIDTH = 1024;
-export const ART_HEIGHT = 768;
+const ART_WIDTH = 1024;
+const ART_HEIGHT = 768;
 
 // ── Shared helpers ──────────────────────────────────────────────────────────
 
