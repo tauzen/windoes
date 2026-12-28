@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-27
+landed: 2026-12-28
 ---
 
 # F131 · Page Setup and Print answer instead of staying greyed
