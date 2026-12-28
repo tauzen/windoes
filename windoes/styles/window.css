@@ -1,7 +1,11 @@
 /* ── Window frame ── */
 /* One placement rule. Each window sets only its preferred box in the
-   --window-* variables; this rule derives the box, capped to the work area
-   (the screen less the taskbar) and moved left or up so it ends inside it.
+   --window-* variables; this rule derives the box inside the work area (the
+   screen less the taskbar). A window keeps its preferred left and top and
+   shrinks toward --window-shrink-width and --window-shrink-height to end
+   inside the work area; only what still does not fit moves left or up. A
+   window whose content has a fixed size sets its shrink size to its
+   preferred size, so it moves instead. Nothing is larger than the work area.
    Drag, the size grip and maximise write inline styles over it. */
 .window {
   --window-left: clamp(90px, 12vw, 160px);
@@ -10,14 +14,26 @@
   --window-height: 560px;
   --window-min-width: 420px;
   --window-min-height: 320px;
+  --window-shrink-width: var(--window-min-width);
+  --window-shrink-height: var(--window-min-height);
   --work-width: 100vw;
   --work-height: calc(100vh - var(--taskbar-height));
-  width: min(var(--window-width), var(--work-width));
-  height: min(var(--window-height), var(--work-height));
+  --window-fit-width: min(
+    var(--window-width),
+    var(--work-width),
+    max(var(--window-shrink-width), var(--work-width) - var(--window-left))
+  );
+  --window-fit-height: min(
+    var(--window-height),
+    var(--work-height),
+    max(var(--window-shrink-height), var(--work-height) - var(--window-top))
+  );
+  width: var(--window-fit-width);
+  height: var(--window-fit-height);
   min-width: min(var(--window-min-width), var(--work-width));
   min-height: min(var(--window-min-height), var(--work-height));
-  left: max(0px, min(var(--window-left), var(--work-width) - var(--window-width)));
-  top: max(0px, min(var(--window-top), var(--work-height) - var(--window-height)));
+  left: max(0px, min(var(--window-left), var(--work-width) - var(--window-fit-width)));
+  top: max(0px, min(var(--window-top), var(--work-height) - var(--window-fit-height)));
   background: var(--button-face);
   box-shadow: var(--edge-window);
   position: absolute;
@@ -110,6 +126,19 @@
    the shared .window variables. The frame fit of an embedded app writes
    --window-width and --window-height on the element. The explorer and
    Notepad boxes are in notepad-explorer.css. */
+/* Embedded apps show content of a fixed size, so they move rather than
+   shrink. */
+#appWindow,
+#winampWindow,
+#minesweeperWindow,
+#solitaireWindow,
+#minecraftWindow,
+#virtualboksWindow,
+#paintWindow {
+  --window-shrink-width: var(--window-width);
+  --window-shrink-height: var(--window-height);
+}
+
 #appWindow {
   --window-left: clamp(110px, 15vw, 190px);
   --window-top: 28px;
