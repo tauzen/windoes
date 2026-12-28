@@ -172,12 +172,54 @@ async function run(jobDir) {
     assert.equal(await screenSaverShows(page), false, 'A key ends the screensaver');
     assert.equal(await shellSnapshot(page), before, 'Windows, focus and text are as they were');
 
+    // A held key ends it once: its auto-repeat and release reach nothing, and
+    // the next press goes to Notepad again.
+    await page.clock.runFor(MINUTE + 1000);
+    assert.equal(await screenSaverShows(page), true, 'It starts again after the wait');
+    await page.keyboard.down('x');
+    for (let repeat = 0; repeat < 3; repeat++) await page.keyboard.down('x');
+    await page.keyboard.up('x');
+    assert.equal(await screenSaverShows(page), false, 'A held key ends the screensaver');
+    assert.equal(await shellSnapshot(page), before, 'Its repeats do not reach Notepad');
+    const typed = await page.evaluate(
+      () => /** @type {HTMLTextAreaElement} */ (document.getElementById('notepadText')).value
+    );
+    await page.keyboard.press('y');
+    assert.equal(
+      await page.evaluate(
+        () => /** @type {HTMLTextAreaElement} */ (document.getElementById('notepadText')).value
+      ),
+      `${typed}y`,
+      'The next key goes to Notepad'
+    );
+    await page.keyboard.press('Backspace');
+
     // A mouse move ends it too.
     await page.clock.runFor(MINUTE + 1000);
     assert.equal(await screenSaverShows(page), true, 'It starts again after the wait');
     await page.mouse.move(400, 300, { steps: 2 });
     assert.equal(await screenSaverShows(page), false, 'A mouse move ends the screensaver');
     assert.equal(await shellSnapshot(page), before, 'Windows and focus are kept after a move');
+
+    // Resized while it runs, it draws at the new size, one canvas pixel per
+    // CSS pixel.
+    await page.evaluate(() =>
+      WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_START', saver: 'pipes' })
+    );
+    await page.setViewportSize({ width: 1000, height: 500 });
+    await page.clock.runFor(200);
+    assert.deepEqual(
+      await page.$eval('#screenSaver canvas', (canvas) => [
+        canvas.width,
+        canvas.height,
+        canvas.clientWidth,
+        canvas.clientHeight,
+      ]),
+      [1000, 500, 1000, 500],
+      'After a resize the canvas bitmap matches its size'
+    );
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({ width: 800, height: 600 });
 
     // Input inside a sandboxed app counts as activity, and a key pressed with
     // the app focused ends the screensaver in the shell, focus going back to

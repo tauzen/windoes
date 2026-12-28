@@ -89,6 +89,7 @@ function watchAppActivity(handler) {
 
 /**
  * Pipes on a canvas that fills its parent, one canvas pixel per CSS pixel.
+ * When the canvas changes size, the drawing starts again at the new size.
  *
  * @param {{ cell: number }} props - `cell`: the pipe grid cell in pixels.
  */
@@ -98,14 +99,50 @@ export function PipesCanvas({ cell }) {
   useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
-    canvas.width = canvas.clientWidth;
-    canvas.height = canvas.clientHeight;
-    const pipes = createPipes(canvas, { cell });
-    const intervalId = window.setInterval(pipes.step, STEP_MS);
-    return () => window.clearInterval(intervalId);
+    let pipes = /** @type {ReturnType<typeof createPipes> | null} */ (null);
+    const fit = () => {
+      if (pipes && canvas.width === canvas.clientWidth && canvas.height === canvas.clientHeight)
+        return;
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      pipes = createPipes(canvas, { cell });
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(canvas);
+    const intervalId = window.setInterval(() => pipes?.step(), STEP_MS);
+    return () => {
+      window.clearInterval(intervalId);
+      observer.disconnect();
+    };
   }, [cell]);
 
   return <canvas ref={canvasRef} className="pipes" />;
+}
+
+/**
+ * Swallow every further keydown, keypress and keyup of the key `code` (its
+ * auto-repeat and its release) before the page sees them, then call `done`
+ * once it is released or the shell window loses focus.
+ *
+ * @param {string} code - `KeyboardEvent.code` of the held key.
+ * @param {() => void} done
+ */
+function swallowKeyUntilRelease(code, done) {
+  const types = ['keydown', 'keypress', 'keyup'];
+  const finish = () => {
+    types.forEach((type) => window.removeEventListener(type, onKey, true));
+    window.removeEventListener('blur', finish);
+    done();
+  };
+  function onKey(/** @type {KeyboardEvent} */ event) {
+    if (event.code !== code) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (event.type === 'keyup') finish();
+  }
+  types.forEach((type) => window.addEventListener(type, onKey, true));
+  window.addEventListener('blur', finish);
 }
 
 export default function ScreenSaver() {
@@ -115,6 +152,8 @@ export default function ScreenSaver() {
   // The last mouse position seen, so that the move a browser reports when the
   // screensaver appears under a still mouse does not end it.
   const pointerRef = useRef(/** @type {string | null} */ (null));
+  // The element that had focus when the screensaver took it.
+  const previousFocusRef = useRef(/** @type {HTMLElement | null} */ (null));
 
   // The idle time: each input starts the wait again.
   useEffect(() => {
@@ -143,36 +182,50 @@ export default function ScreenSaver() {
           pointerRef.current = screenPoint(/** @type {MouseEvent} */ (event));
       });
     }
+    const restoreFocus = () => {
+      const previous = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+    };
     return watchInput((event) => {
       if (event.type === 'mousemove') {
-        const point = screenPoint(/** @type {MouseEvent} */ (event));
-        const still = pointerRef.current === null || pointerRef.current === point;
+        const mouse = /** @type {MouseEvent} */ (event);
+        const point = screenPoint(mouse);
+        // Without a position seen before, a real move still has a distance.
+        const still =
+          pointerRef.current === null
+            ? mouse.movementX === 0 && mouse.movementY === 0
+            : pointerRef.current === point;
         pointerRef.current = point;
         if (still) return;
       }
       event.preventDefault();
       event.stopImmediatePropagation();
       WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_STOP' });
+      // A held wake key repeats: focus goes back only once it is released, so
+      // neither its repeats nor its release reach the window or app.
+      if (event.type === 'keydown') {
+        swallowKeyUntilRelease(/** @type {KeyboardEvent} */ (event).code, restoreFocus);
+      } else {
+        restoreFocus();
+      }
     });
   }, [running]);
 
   if (!running) return null;
-  return <ScreenSaverCover />;
+  return <ScreenSaverCover previousFocusRef={previousFocusRef} />;
 }
 
 // The full-screen cover. It takes keyboard focus while it shows, so keys come
-// to the shell even when an app frame had focus, and gives focus back to the
-// element that had it.
-function ScreenSaverCover() {
+// to the shell even when an app frame had focus. The element that had focus
+// goes in `previousFocusRef`; the screensaver gives focus back when it ends.
+function ScreenSaverCover({ previousFocusRef }) {
   const coverRef = useRef(/** @type {HTMLDivElement | null} */ (null));
 
   useLayoutEffect(() => {
-    const previous = /** @type {HTMLElement | null} */ (document.activeElement);
+    previousFocusRef.current = /** @type {HTMLElement | null} */ (document.activeElement);
     coverRef.current?.focus({ preventScroll: true });
-    return () => {
-      if (previous?.isConnected) previous.focus({ preventScroll: true });
-    };
-  }, []);
+  }, [previousFocusRef]);
 
   return (
     <div
