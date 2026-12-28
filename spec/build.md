@@ -36,13 +36,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F132-windoes-has-a-pipes-screensaver` (🟠 ACTIVE): Windoes has a Pipes screensaver
+
 ## NEXT
 
-Everything through #297 is merged; `spec/quality/2026-12-5.md` is done. Now:
+Everything through #298 is merged; `spec/quality/2026-12-5.md` is done and issue #295 is closed. Now:
 
-- GitHub issue #295: the Screen Saver tab scrolls sideways; fix in review (#298).
+- `F132-windoes-has-a-pipes-screensaver`: issue #296; the Screen Saver tab, a screensaver overlay, desktop settings storage, a new test.
 
-Then `F132-windoes-has-a-pipes-screensaver` (issue #296; after the #295 fix merges, both edit the Screen Saver tab). Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
+Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 
 ## PARKED
 
