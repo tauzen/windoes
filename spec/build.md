@@ -36,9 +36,24 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟠 ACTIVE): Dead screensaver code, unused script exports and stale docs go
+- `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟠 ACTIVE): The Start menu rail word reads in every scheme
+- `F139-internet-explorer-s-back-and-forward-are-greyed-when-there-is-no-page-to-go-to` (🟠 ACTIVE): Internet Explorer's Back and Forward are greyed when there is no page to go to
+- `F138-notepad-s-task-button-shows-its-window-title` (🟠 ACTIVE): Notepad's task button shows its window title
+- `F137-re-choosing-the-current-rendered-wallpaper-keeps-its-display` (🟠 ACTIVE): Re-choosing the current rendered wallpaper keeps its Display
+- `F136-every-open-menu-closes-when-the-screen-resizes` (🟠 ACTIVE): Every open menu closes when the screen resizes
+- `F135-the-screen-saver-tab-s-wait-label-follows-the-wait-field` (🟠 ACTIVE): The Screen Saver tab's Wait label follows the Wait field
+- `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
+
 ## NEXT
 
-Everything through #303 is merged, including the December changelog. Now: a fresh quality pass (`spec/quality/2026-12-6.md`), which also reads `.limen/quality-notes.md`; its findings become the next tickets.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Its first wave runs as F134 to F141, one PR each, on disjoint files. F141 bundles findings 4, 7 and 22. Next come waves B to E in the file's wave table, then the "Later" items one at a time.
+
+Owner choices from 2026-12-28:
+
+- High Contrast Black Gray Text is green `#00ff00` (gap 28, wave B).
+- The Start rail word is `--caption-text` in every scheme (F140).
+- Display Properties must fit 320 px with no sideways scroll (gap 38). It runs after wave E.
 
 ## PARKED
 
