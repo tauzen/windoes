@@ -73,6 +73,13 @@ async function run(jobDir) {
     deviceScaleFactor: 1,
   });
   try {
+    // The shell's random crash timers draw their delays from Math.random; at
+    // its top they wait 25 minutes or more, longer than this test's minutes,
+    // so no random message box or blue screen takes focus. Pipes has its own
+    // seeded generator.
+    await page.addInitScript(() => {
+      Math.random = () => 0.999;
+    });
     await page.clock.install();
     await waitForBoot(page, baseUrl);
 
@@ -208,6 +215,13 @@ async function run(jobDir) {
     );
     await page.setViewportSize({ width: 1000, height: 500 });
     await page.clock.runFor(200);
+    // The canvas follows its size when the browser reports the resize.
+    await page.waitForFunction(() => {
+      const canvas = /** @type {HTMLCanvasElement} */ (
+        document.querySelector('#screenSaver canvas')
+      );
+      return canvas.width === 1000 && canvas.height === 500;
+    });
     assert.deepEqual(
       await page.$eval('#screenSaver canvas', (canvas) => [
         canvas.width,
