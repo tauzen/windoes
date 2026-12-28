@@ -1,0 +1,23 @@
+/* ── Screensaver (shell/ScreenSaver.jsx) ──
+   Covers the whole screen, taskbar and dialogs included, on black with the
+   mouse pointer hidden. Pipes draws on a transparent canvas over the black. */
+.screen-saver {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: var(--screen-saver);
+  cursor: none;
+  /* It holds focus only so keys come to the shell; nothing shows it. */
+  outline: none;
+}
+/* Pressed to wake: the desktop shows at once; the clear cover stays until the
+   press is over, so its release and click reach nothing under it. */
+.screen-saver.waking {
+  background: transparent;
+  cursor: default;
+}
+.pipes {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

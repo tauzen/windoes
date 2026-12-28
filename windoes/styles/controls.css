@@ -374,7 +374,10 @@
   bottom: 100%;
 }
 
-/* ── Spin field: a text field with up and down arrow buttons ── */
+/* ── Spin field: a text field with up and down arrow buttons ──
+   Each button is raised with a solid 5x3 triangle; pressed, it goes flat and
+   the triangle moves one pixel down and right; disabled, the triangle
+   embosses as the combo's drop arrow does. */
 .spin-field {
   display: flex;
   width: 46px;
@@ -405,9 +408,53 @@
 }
 .spin-up,
 .spin-down {
+  position: relative;
   flex: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
   background: var(--button-face);
   box-shadow: var(--edge-raised);
+}
+.spin-up::before,
+.spin-up::after,
+.spin-down::before,
+.spin-down::after {
+  position: absolute;
+  left: calc(50% - 3px);
+  top: calc(50% - 2px);
+  width: 5px;
+  height: 3px;
+  mask: var(--spin-arrow) no-repeat;
+}
+.spin-up {
+  --spin-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M2 0h1v1h1v1h1v1h-5v-1h1v-1h1z'/%3E%3C/svg%3E");
+}
+.spin-down {
+  --spin-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M0 0h5v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E");
+}
+.spin-up::after,
+.spin-down::after {
+  content: '';
+  background: var(--button-text);
+}
+.spin-up:disabled::before,
+.spin-down:disabled::before {
+  content: '';
+  transform: translate(1px, 1px);
+  background: var(--button-hilight);
+}
+.spin-up:disabled::after,
+.spin-down:disabled::after {
+  background: var(--button-shadow);
+}
+.spin-up:active:not(:disabled),
+.spin-down:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--button-shadow);
+}
+.spin-up:active:not(:disabled)::after,
+.spin-down:active:not(:disabled)::after {
+  transform: translate(1px, 1px);
 }
 
 /* ── Slider: a sunken groove with a raised thumb ── */

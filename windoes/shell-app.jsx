@@ -16,6 +16,7 @@ import FileChooserDialog from './shell/FileChooserDialog.jsx';
 import ExplorerContextMenu from './shell/ExplorerContextMenu.jsx';
 import DragOverlay from './shell/DragOverlay.jsx';
 import BusyCursor from './shell/BusyCursor.jsx';
+import ScreenSaver from './shell/ScreenSaver.jsx';
 
 export default function ShellApp() {
   const startButtonRef = useRef(null);
@@ -40,6 +41,7 @@ export default function ShellApp() {
       <DragOverlay />
       <BusyCursor />
       <RenderRegistryPortals />
+      <ScreenSaver />
     </>
   );
 }

@@ -549,6 +549,31 @@ test('A rendered wallpaper starts stretched; a pixel wallpaper keeps the display
   assert.equal(choose({ wallpaper: 'still-life', display: 'tile' }), 'tile');
 });
 
+test('a saved or typed screensaver choice keeps known savers and a 1 to 60 minute wait', async () => {
+  const { reduce } = await loadReducerModule();
+  const restore = async (choice) =>
+    reduce(await freshState(), { type: 'SCREEN_SAVER_RESTORE', choice }).screenSaver.choice;
+  assert.deepEqual(await restore({ saver: 'pipes', wait: 3 }), { saver: 'pipes', wait: 3 });
+  assert.deepEqual(await restore({ saver: 'mystify', wait: 0 }), { saver: 'none', wait: 1 });
+  assert.deepEqual(await restore({ saver: 'pipes', wait: 999 }), { saver: 'pipes', wait: 60 });
+  assert.deepEqual(await restore('junk'), { saver: 'none', wait: 14 });
+
+  let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
+  state = reduce(state, {
+    type: 'DISPLAY_SCREEN_SAVER_CHOOSE',
+    change: { saver: 'pipes', wait: 75 },
+  });
+  assert.deepEqual(state.dialogs.screenSaverDraft, { saver: 'pipes', wait: 60 });
+  assert.equal(state.screenSaver.choice.saver, 'none', 'Choosing leaves the shell');
+  state = reduce(state, { type: 'DISPLAY_PROPERTIES_APPLY' });
+  assert.deepEqual(state.screenSaver.choice, { saver: 'pipes', wait: 60 });
+  assert.equal(
+    reduce(state, { type: 'SCREEN_SAVER_START', saver: 'none' }),
+    state,
+    '(None) never runs'
+  );
+});
+
 test('Display Properties drafts reach the shell only on apply; a reopened sheet drops them', async () => {
   const { reduce } = await loadReducerModule();
   let state = reduce(await freshState(), { type: 'DISPLAY_PROPERTIES_OPEN' });
