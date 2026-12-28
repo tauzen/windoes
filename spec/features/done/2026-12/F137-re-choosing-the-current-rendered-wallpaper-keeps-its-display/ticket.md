@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-28
 ---
 
 # F137 · Re-choosing the current rendered wallpaper keeps its Display
