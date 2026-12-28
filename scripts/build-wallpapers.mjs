@@ -1,19 +1,23 @@
 #!/usr/bin/env node
 /**
- * Builds the desktop wallpapers from their text pixel sources.
+ * Builds the desktop wallpapers: the small pixel wallpapers from their text
+ * pixel sources, and the full-screen rendered ones from the code that draws
+ * them.
  *
- *   node scripts/build-wallpapers.mjs                write public/wallpapers/ from wallpaper-src/
+ *   node scripts/build-wallpapers.mjs                write public/wallpapers/
  *   node scripts/build-wallpapers.mjs --check        fail when a wallpaper differs from a fresh build
  *   node scripts/build-wallpapers.mjs --preview DIR  also draw every wallpaper and pattern
  *                                                    at 1x and 4x into DIR
  *
- * `windoes/wallpaper-src/<id>.txt` holds one frame, `wallpaper`, and becomes
- * `windoes/public/wallpapers/<id>.png`. The source format is the one in
- * scripts/pixel-sheet.mjs. Every pixel is opaque. The ids are the ones the
+ * A pixel wallpaper's `windoes/wallpaper-src/<id>.txt` holds one frame,
+ * `wallpaper`, and becomes `windoes/public/wallpapers/<id>.png`. The source
+ * format is the one in scripts/pixel-sheet.mjs. A rendered wallpaper (marked
+ * `rendered` in the list) is drawn by scripts/wallpaper-art.mjs instead and
+ * has no text source. Every pixel is opaque. The ids are the ones the
  * Background tab lists (windoes/desktop-backgrounds.mjs); a source without a
  * list entry, or an entry without a source, fails the build. The output is
  * committed; `--check` (run by the unit tests) keeps it in step with the
- * source.
+ * sources.
  *
  * Every wallpaper and pattern is drawn for Windoes. None is a Windows
  * wallpaper or pattern, or traced, extracted or converted from one.
@@ -24,6 +28,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PixelSourceError, encodePng, parseSheet, pngMatches } from './pixel-sheet.mjs';
 import { PATTERNS, WALLPAPERS } from '../windoes/desktop-backgrounds.mjs';
+import { ART } from './wallpaper-art.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SRC_DIR = join(ROOT, 'windoes/wallpaper-src');
@@ -40,15 +45,24 @@ export function buildWallpapers(srcDir = SRC_DIR) {
   const sources = readdirSync(srcDir)
     .filter((f) => f.endsWith('.txt'))
     .sort();
-  const ids = new Set(WALLPAPERS.map((wallpaper) => wallpaper.id));
-  for (const id of ids) {
+  const pixelIds = new Set(WALLPAPERS.filter((w) => !w.rendered).map((w) => w.id));
+  const renderedIds = WALLPAPERS.filter((w) => w.rendered).map((w) => w.id);
+  for (const id of pixelIds) {
     if (!sources.includes(`${id}.txt`))
       fail(`${id}.txt`, 'listed in desktop-backgrounds.mjs, missing');
+  }
+  for (const id of renderedIds) {
+    if (!ART[id]) fail(`${id}`, 'rendered in desktop-backgrounds.mjs, no art in wallpaper-art.mjs');
+  }
+  for (const id of Object.keys(ART)) {
+    if (!renderedIds.includes(id))
+      fail(`${id}`, 'art not listed as rendered in desktop-backgrounds.mjs');
   }
   const files = new Map();
   for (const file of sources) {
     const sheet = parseSheet(file, readFileSync(join(srcDir, file), 'utf8'), { layout: false });
-    if (!ids.has(sheet.name)) fail(file, 'not listed in desktop-backgrounds.mjs');
+    if (!pixelIds.has(sheet.name))
+      fail(file, 'not listed as a pixel wallpaper in desktop-backgrounds.mjs');
     if (sheet.frames.length !== 1 || sheet.frames[0].name !== 'wallpaper')
       fail(file, 'holds one frame, "wallpaper"');
     const [frame] = sheet.frames;
@@ -57,7 +71,18 @@ export function buildWallpapers(srcDir = SRC_DIR) {
     }
     files.set(`${sheet.name}.png`, frame);
   }
-  return files;
+  for (const id of renderedIds) files.set(`${id}.png`, ART[id]());
+  return new Map([...files].sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** Whether the wallpaper file `name` is a rendered one, stored with row filters. */
+function isRendered(name) {
+  return WALLPAPERS.some((w) => w.rendered && `${w.id}.png` === name);
+}
+
+/** A wallpaper as PNG bytes. */
+export function wallpaperPng(name, image) {
+  return encodePng(image, { filtered: isRendered(name) });
 }
 
 /**
@@ -111,16 +136,44 @@ function zoomed(image, zoom) {
   return { w, h, pixels };
 }
 
-/** Write `wallpaper-<id>-1x.png`, `-4x.png` and `pattern-<id>-1x.png`, `-4x.png` into `dir`. */
+// A rendered wallpaper's 4x preview zooms into this much of its centre.
+const CROP_WIDTH = 256;
+const CROP_HEIGHT = 192;
+
+function centreCrop(image) {
+  const left = (image.w - CROP_WIDTH) >> 1;
+  const top = (image.h - CROP_HEIGHT) >> 1;
+  const pixels = new Uint8Array(CROP_WIDTH * CROP_HEIGHT * 4);
+  for (let y = 0; y < CROP_HEIGHT; y++) {
+    const from = ((top + y) * image.w + left) * 4;
+    pixels.set(image.pixels.subarray(from, from + CROP_WIDTH * 4), y * CROP_WIDTH * 4);
+  }
+  return { w: CROP_WIDTH, h: CROP_HEIGHT, pixels };
+}
+
+/**
+ * Write `wallpaper-<id>-1x.png`, `-4x.png` and `pattern-<id>-1x.png`, `-4x.png`
+ * into `dir`. A rendered wallpaper's 4x preview is its centre only.
+ */
 export function writePreviews(files, dir) {
   mkdirSync(dir, { recursive: true });
   const images = [
-    ...[...files].map(([name, image]) => [`wallpaper-${name.replace(/\.png$/, '')}`, image]),
-    ...PATTERNS.map((pattern) => [`pattern-${pattern.id}`, patternImage(pattern.rows)]),
+    ...[...files].map(([name, image]) => [
+      `wallpaper-${name.replace(/\.png$/, '')}`,
+      image,
+      isRendered(name) ? centreCrop(image) : image,
+    ]),
+    ...PATTERNS.map((pattern) => {
+      const image = patternImage(pattern.rows);
+      return [`pattern-${pattern.id}`, image, image];
+    }),
   ];
-  for (const [name, image] of images) {
-    writeFileSync(join(dir, `${name}-1x.png`), encodePng(image));
-    writeFileSync(join(dir, `${name}-${ZOOM}x.png`), encodePng(zoomed(image, ZOOM)));
+  for (const [name, image, zoomPart] of images) {
+    writeFileSync(join(dir, `${name}-1x.png`), encodePng(image, { filtered: true }));
+    writeFileSync(
+      join(dir, `${name}-${ZOOM}x.png`),
+      encodePng(zoomed(zoomPart, ZOOM), { filtered: true })
+    );
   }
   return images.length;
 }
@@ -141,15 +194,18 @@ function main(argv) {
   if (check) {
     const problems = checkWallpapers(files);
     if (problems.length) {
-      console.error('public/wallpapers/ is out of date with wallpaper-src/:');
+      console.error('public/wallpapers/ is out of date with wallpaper-src/ and wallpaper-art.mjs:');
       for (const p of problems) console.error(`  ${p}`);
       console.error('Run: node scripts/build-wallpapers.mjs');
       return 1;
     }
-    console.log(`public/wallpapers/ matches wallpaper-src/ (${files.size} wallpapers)`);
+    console.log(
+      `public/wallpapers/ matches wallpaper-src/ and wallpaper-art.mjs (${files.size} wallpapers)`
+    );
   } else {
     mkdirSync(OUT_DIR, { recursive: true });
-    for (const [name, image] of files) writeFileSync(join(OUT_DIR, name), encodePng(image));
+    for (const [name, image] of files)
+      writeFileSync(join(OUT_DIR, name), wallpaperPng(name, image));
     console.log(`Wrote ${files.size} wallpapers to public/wallpapers/`);
   }
   if (previewAt !== -1) {

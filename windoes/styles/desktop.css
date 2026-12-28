@@ -9,7 +9,8 @@
 /* The background (DesktopBackground.jsx) under the icons: the pattern over the
    desktop colour, then the wallpaper. Center and Tile draw the picture at its
    own size from the screen's centre or top-left corner; Stretch fills the
-   screen. Each pixel stays a square when it is scaled. */
+   screen. A pixel wallpaper keeps each pixel a square when it is scaled; a
+   rendered full-screen picture scales smoothly. */
 .desktop-pattern,
 .desktop-wallpaper {
   position: absolute;
@@ -21,8 +22,11 @@
   mask-size: 8px 8px;
   mask-repeat: repeat;
 }
-.desktop-wallpaper {
+.wallpaper-pixels {
   image-rendering: pixelated;
+}
+.wallpaper-smooth {
+  image-rendering: auto;
 }
 .wallpaper-center {
   background-position: center;
