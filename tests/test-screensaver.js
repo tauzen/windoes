@@ -235,10 +235,34 @@ async function run(jobDir) {
     await page.keyboard.press('Escape');
     await page.setViewportSize({ width: 800, height: 600 });
 
+    // A right-click that wakes it is used up whole: no context menu opens on
+    // the desktop under it.
+    await page.evaluate(() => WindoesApp.WindowManager.close('notepad'));
+    await page.mouse.move(700, 450);
+    await page.evaluate(() =>
+      WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_START', saver: 'pipes' })
+    );
+    await page.mouse.down({ button: 'right' });
+    await page.mouse.up({ button: 'right' });
+    // The cover leaves once the browser has sent the release's own events.
+    await page.clock.runFor(10);
+    assert.equal(await screenSaverShows(page), false, 'A right-click ends the screensaver');
+    assert.equal(
+      await page.evaluate(() => document.getElementById('contextMenu')?.classList.contains('open')),
+      false,
+      'The right-click that woke it opens no desktop menu'
+    );
+    await page.mouse.click(700, 450, { button: 'right' });
+    assert.equal(
+      await page.evaluate(() => document.getElementById('contextMenu')?.classList.contains('open')),
+      true,
+      'The next right-click opens the desktop menu'
+    );
+    await page.keyboard.press('Escape');
+
     // Input inside a sandboxed app counts as activity, and a key pressed with
     // the app focused ends the screensaver in the shell, focus going back to
     // the app.
-    await page.evaluate(() => WindoesApp.WindowManager.close('notepad'));
     await page.dblclick('#iconMinesweeper');
     const appFrame = page.locator('#minesweeperFrame');
     await appFrame.waitFor();

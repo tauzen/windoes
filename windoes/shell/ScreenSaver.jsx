@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { createPipes } from '../pipes.mjs';
 
@@ -145,10 +145,63 @@ function swallowKeyUntilRelease(code, done) {
   window.addEventListener('blur', finish);
 }
 
+// The events a press of a mouse button or a touch brings after it.
+const PRESS_EVENTS = [
+  'mousedown',
+  'mouseup',
+  'pointerdown',
+  'pointerup',
+  'click',
+  'auxclick',
+  'dblclick',
+  'contextmenu',
+  'touchend',
+];
+
+/**
+ * Swallow the rest of the press that woke the screensaver: its release, the
+ * click, auxclick or context menu it brings, and any other button pressed
+ * meanwhile. Once every button and finger is up, the events the browser sends
+ * for that release (in the same task) are swallowed too; then `done` is
+ * called. The cover stays in place until then, so none of them reach a
+ * window, the desktop or an app frame.
+ *
+ * @param {() => void} done
+ */
+function swallowPressUntilRelease(done) {
+  let timeoutId = 0;
+  const finish = () => {
+    window.clearTimeout(timeoutId);
+    PRESS_EVENTS.forEach((type) => window.removeEventListener(type, onPress, true));
+    window.removeEventListener('blur', finish);
+    done();
+  };
+  function onPress(/** @type {Event} */ event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const released =
+      (event.type === 'mouseup' && /** @type {MouseEvent} */ (event).buttons === 0) ||
+      (event.type === 'touchend' && /** @type {TouchEvent} */ (event).touches.length === 0);
+    if (released) {
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(finish, 0);
+    }
+  }
+  PRESS_EVENTS.forEach((type) => window.addEventListener(type, onPress, true));
+  window.addEventListener('blur', finish);
+}
+
+// A move this long after the screensaver appears is the user's, even when
+// the shell has not yet seen where the pointer is.
+const SETTLE_MS = 300;
+
 export default function ScreenSaver() {
   const ready = WindoesApp.state.use((s) => s.boot.done);
   const choice = WindoesApp.state.use((s) => s.screenSaver.choice);
   const running = WindoesApp.state.use((s) => s.screenSaver.running);
+  // Pressed to wake: the screensaver stops drawing, but its cover stays until
+  // the press is over.
+  const [waking, setWaking] = useState(false);
   // The last mouse position seen, so that the move a browser reports when the
   // screensaver appears under a still mouse does not end it.
   const pointerRef = useRef(/** @type {string | null} */ (null));
@@ -182,44 +235,59 @@ export default function ScreenSaver() {
           pointerRef.current = screenPoint(/** @type {MouseEvent} */ (event));
       });
     }
+    const startedAt = performance.now();
+    let ending = false;
     const restoreFocus = () => {
       const previous = previousFocusRef.current;
       previousFocusRef.current = null;
       if (previous?.isConnected) previous.focus({ preventScroll: true });
     };
+    const stop = () => {
+      WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_STOP' });
+      setWaking(false);
+      restoreFocus();
+    };
     return watchInput((event) => {
+      if (ending) return;
       if (event.type === 'mousemove') {
         const mouse = /** @type {MouseEvent} */ (event);
         const point = screenPoint(mouse);
-        // Without a position seen before, a real move still has a distance.
+        // Without a position seen before, the browser's own move as the
+        // cover appears comes at once; a later move is the user's.
         const still =
           pointerRef.current === null
-            ? mouse.movementX === 0 && mouse.movementY === 0
+            ? performance.now() - startedAt < SETTLE_MS
             : pointerRef.current === point;
         pointerRef.current = point;
         if (still) return;
       }
       event.preventDefault();
       event.stopImmediatePropagation();
-      WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_STOP' });
-      // A held wake key repeats: focus goes back only once it is released, so
-      // neither its repeats nor its release reach the window or app.
+      ending = true;
       if (event.type === 'keydown') {
+        // A held wake key repeats: the screensaver goes at once, focus comes
+        // back once the key is released, so neither its repeats nor its
+        // release reach a window or app.
+        WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_STOP' });
         swallowKeyUntilRelease(/** @type {KeyboardEvent} */ (event).code, restoreFocus);
+      } else if (event.type === 'mousedown' || event.type === 'touchstart') {
+        // A press: the pipes go at once, the cover once the press is over.
+        setWaking(true);
+        swallowPressUntilRelease(stop);
       } else {
-        restoreFocus();
+        stop();
       }
     });
   }, [running]);
 
   if (!running) return null;
-  return <ScreenSaverCover previousFocusRef={previousFocusRef} />;
+  return <ScreenSaverCover previousFocusRef={previousFocusRef} waking={waking} />;
 }
 
 // The full-screen cover. It takes keyboard focus while it shows, so keys come
 // to the shell even when an app frame had focus. The element that had focus
 // goes in `previousFocusRef`; the screensaver gives focus back when it ends.
-function ScreenSaverCover({ previousFocusRef }) {
+function ScreenSaverCover({ previousFocusRef, waking }) {
   const coverRef = useRef(/** @type {HTMLDivElement | null} */ (null));
 
   useLayoutEffect(() => {
@@ -230,13 +298,13 @@ function ScreenSaverCover({ previousFocusRef }) {
   return (
     <div
       ref={coverRef}
-      className="screen-saver"
+      className={waking ? 'screen-saver waking' : 'screen-saver'}
       id="screenSaver"
       role="img"
       aria-label="Screen saver"
       tabIndex={-1}
     >
-      <PipesCanvas cell={SCREEN_CELL} />
+      {!waking && <PipesCanvas cell={SCREEN_CELL} />}
     </div>
   );
 }
