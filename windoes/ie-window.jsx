@@ -21,6 +21,8 @@ import ToolbarButton from './shell/ToolbarButton.jsx';
 import { CLOSE_ITEM, aboutItem } from './shell/WindowMenuBar.jsx';
 import fontStylesUrl from './styles/fonts.css?url';
 import { FAVORITES, HOME_PAGE, LINKS, SEARCH_PAGE } from './favorites.js';
+import { appById } from './apps.js';
+import { showNoPrinterMessage } from './shell/no-printer.js';
 
 // Title and status render reactively from the canonical `browser` slice
 // instead of imperative `textContent` writes.
@@ -349,8 +351,14 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           { label: '&Open...' },
           { label: 'Save &As...' },
           MENU_SEPARATOR,
-          { label: 'Page Set&up...' },
-          { label: '&Print...' },
+          {
+            label: 'Page Set&up...',
+            onSelect: () => showNoPrinterMessage(appById('internetExplorer').label),
+          },
+          {
+            label: '&Print...',
+            onSelect: () => showNoPrinterMessage(appById('internetExplorer').label),
+          },
           MENU_SEPARATOR,
           { label: 'P&roperties' },
           { label: 'Wor&k Offline' },

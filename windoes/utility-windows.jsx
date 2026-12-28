@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { useEffect, useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
+import { showNoPrinterMessage } from './shell/no-printer.js';
 import { basename, parentPath } from './virtual-fs.js';
 import { recycleBin } from './recycle-bin.js';
 import { createListenerSet } from './listener-set.mjs';
@@ -281,8 +282,8 @@ const notepadConfig = WindoesApp.WindowManager.register('notepad', {
           { label: '&Save', onSelect: notepadCommand('save') },
           { label: 'Save &As...', onSelect: notepadCommand('save-as') },
           MENU_SEPARATOR,
-          { label: 'Page Se&tup...' },
-          { label: '&Print' },
+          { label: 'Page Se&tup...', onSelect: notepadCommand('print') },
+          { label: '&Print', onSelect: notepadCommand('print') },
           MENU_SEPARATOR,
           { label: 'E&xit', onSelect: notepadCommand('exit') },
         ],
@@ -427,6 +428,10 @@ function processNotepadInteraction(command) {
   }
   if (command.type === 'save-as') {
     saveNotepadDocument(true);
+    return;
+  }
+  if (command.type === 'print') {
+    showNoPrinterMessage(appById('notepad').label);
     return;
   }
   if (command.type === 'exit') {

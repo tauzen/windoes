@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import WindoesApp from '../app-state.js';
 
-const SHORTCUTS = { s: 'save', o: 'open', n: 'new' };
+const SHORTCUTS = { s: 'save', o: 'open', n: 'new', p: 'print' };
 
-// Ctrl+N, Ctrl+O, Ctrl+S and Ctrl+Shift+S while focus is in Notepad. The File
-// menu itself is part of Notepad's menu bar (`utility-windows.jsx`).
+// Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+Shift+S and Ctrl+P while focus is in Notepad.
+// The File menu itself is part of Notepad's menu bar (`utility-windows.jsx`).
 export default function NotepadShortcuts() {
   useEffect(() => {
     function onDocumentKeyDown(e) {
