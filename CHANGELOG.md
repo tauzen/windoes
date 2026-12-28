@@ -10,16 +10,32 @@ All notable changes to this project are documented in this file.
   sheet instead of a message box, with the Background, Screen Saver,
   Appearance, Effects, Web and Settings tabs; a click, Left and Right on the
   tab strip, or Ctrl+Tab switches tabs. The Background tab sets a wallpaper
-  drawn for Windoes (Confetti, Green Hills, Lattice, Night Sky or Pebbles,
-  each listed with a picture icon), centred, tiled or stretched, or a pattern
-  (Chevrons, Diagonals, Dots, Grid or Hearts) over the desktop colour. The
-  Appearance tab sets a colour scheme (Windows Standard, Desert, High Contrast
-  Black, Lilac, Rainy Day or Spruce) for the desktop, windows, captions, menus,
-  dialogs and the taskbar. The monitor preview, the scheme sample and its
-  colour swatches follow the selection, Apply and OK put it on the shell,
-  Cancel drops it, and the choice stays after a reload. Desktop icon labels
-  keep a box of the desktop colour, so they stay readable over a wallpaper;
-  item labels in folder windows do not (#272).
+  drawn for Windoes, centred, tiled or stretched: small pixel pictures
+  (Confetti, Green Hills, Lattice, Night Sky or Pebbles) or full-screen
+  1024x768 pictures that open stretched and scale smoothly (Blue Hour, a deep
+  blue with a soft light; Fair Weather, clouds in a blue sky; Still Life,
+  glossy ray-traced spheres on a checker floor), each listed with a picture
+  icon (#299). It also sets a pattern (Chevrons, Diagonals, Dots, Grid or
+  Hearts) over the desktop colour. The Appearance tab sets a colour scheme
+  (Windows Standard, Desert, High Contrast Black, Lilac, Rainy Day or Spruce)
+  for the desktop, windows, captions, menus, dialogs and the taskbar. The
+  monitor preview, the scheme sample and its colour swatches follow the
+  selection, Apply and OK put it on the shell, Cancel drops it, and the choice
+  stays after a reload. Desktop icon labels keep a box of the desktop colour,
+  so they stay readable over a wallpaper; item labels in folder windows do not
+  (#272).
+- Windoes has a screensaver. On the Screen Saver tab of Display Properties,
+  choose Pipes and a wait in minutes, then Apply or OK. After that many
+  minutes with no mouse or key input, anywhere in the shell or its apps,
+  shaded pipes in bright colours grow across a black screen, turn at ball
+  joints, and start again when the screen is full. Any mouse move, click, tap
+  or key ends it, goes no further, and leaves the desktop as it was. Preview
+  shows it at once, and the monitor on the tab shows it small. The choice and
+  the wait survive a reload (#296).
+- File > Page Setup and File > Print in Notepad and Internet Explorer are no
+  longer greyed: each says that no printer is installed, so Windoes cannot
+  print. Ctrl+P in Notepad shows the same message instead of the browser's
+  print dialog.
 - Every colour scheme reaches the shell's text fields, the Go button and
   selected text, so they stay readable in High Contrast Black, and a disabled
   drop-down shows a greyed arrow. In High Contrast Black, Rainy Day and Spruce
@@ -37,7 +53,14 @@ All notable changes to this project are documented in this file.
 - My Computer and Explorer have the Windows 98 drop-down address field of
   Internet Explorer: its drop button, F4 or Alt+Down lists the folders the
   window has visited, newest first, and choosing one opens it. Run, Internet
-  Explorer and Explorer share one combo.
+  Explorer and Explorer share one combo, and its lists, Internet Explorer's
+  AutoComplete included, draw their lines at the height of a dialog drop-down.
+- Internet Explorer has the Windows 98 Links band at the right of the address
+  bar: the band grip, the label "Links", and a flat button with the page icon
+  for each link (FrogFind, Internet Archive, Wiby, Wikipedia). A link opens in
+  the Internet Explorer window. Links that do not fit go to the » menu at the
+  end of the band. On small screens the band is hidden, so the address field
+  keeps the row; the same links are on the Favorites menu.
 - The My Computer and Explorer status bar shows the 16 px My Computer icon
   before "My Computer", laid out like Internet Explorer's zone panel.
 - Quick Launch, taskbar, caption (Minimize, Maximize, Restore, Close) and file
