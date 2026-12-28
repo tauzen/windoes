@@ -36,7 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟠 ACTIVE): Dead screensaver code, unused script exports and stale docs go
 - `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟠 ACTIVE): The Start menu rail word reads in every scheme
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
@@ -59,6 +58,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟢 PROVEN): Dead screensaver code, unused script exports and stale docs go; landed 2026-12-28
 - `F139-internet-explorer-s-back-and-forward-are-greyed-when-there-is-no-page-to-go-to` (🟢 PROVEN): Internet Explorer's Back and Forward are greyed when there is no page to go to; landed 2026-12-28
 - `F138-notepad-s-task-button-shows-its-window-title` (🟢 PROVEN): Notepad's task button shows its window title; landed 2026-12-28
 - `F137-re-choosing-the-current-rendered-wallpaper-keeps-its-display` (🟢 PROVEN): Re-choosing the current rendered wallpaper keeps its Display; landed 2026-12-28
@@ -68,6 +68,5 @@ Owner choices from 2026-12-28:
 - `F132-windoes-has-a-pipes-screensaver` (🟢 PROVEN): Windoes has a Pipes screensaver; landed 2026-12-28
 - `F131-page-setup-and-print-answer-instead-of-staying-greyed` (🟢 PROVEN): Page Setup and Print answer instead of staying greyed; landed 2026-12-28
 - `F130-internet-explorer-has-the-windows-98-links-band` (🟢 PROVEN): Internet Explorer has the Windows 98 Links band; landed 2026-12-28
-- `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (🟢 PROVEN): Greyed, tooltip and menu text take their own scheme colours; landed 2026-12-27
-- 2026-12: 107 landed. spec/features/done/2026-12/
+- 2026-12: 108 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
