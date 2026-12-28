@@ -2,7 +2,8 @@
 // behaviour: opened near the bottom-right corner they stay on screen, the
 // arrow keys, Home and End move a navy highlight, Escape closes them, and a
 // press outside them, or into an embedded app, closes them. The Start menu
-// closes on the same outside press and app click. Desktop New and Arrange
+// closes on the same outside press and app click. When the screen changes
+// size, the desktop menu and the Start menu both close. Desktop New and Arrange
 // Icons open submenus on hover, click or Right. Desktop Properties and an
 // About box show the same product text.
 
@@ -94,6 +95,37 @@ async function checkStartMenuCloses(page, outside) {
   await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height / 2);
   await startMenu.waitFor({ state: 'hidden', timeout: 2000 });
   console.log('Start menu: outside click and app click passed');
+}
+
+// Windows 98 closes every menu when the screen changes size. The desktop menu
+// opens from a contextmenu event, not a click, so the Start menu stays open.
+async function checkMenusCloseOnResize(page) {
+  const startMenu = page.locator('#startMenu');
+  const contextMenu = page.locator('#contextMenu');
+  await page.click('#startButton');
+  await startMenu.waitFor({ state: 'visible' });
+  await page.dispatchEvent('#theDesktop', 'contextmenu', { clientX: 500, clientY: 60 });
+  await contextMenu.waitFor({ state: 'visible' });
+  assert.ok(await startMenu.isVisible(), 'Start menu stays open beside the desktop menu');
+
+  await page.setViewportSize({ width: VIEWPORT.width - 100, height: VIEWPORT.height - 100 });
+  await startMenu.waitFor({ state: 'hidden', timeout: 2000 });
+  await contextMenu.waitFor({ state: 'hidden', timeout: 2000 });
+  // The page gets the resize event after `setViewportSize` returns; a late one
+  // would close the menu the next right-click opens.
+  await page.evaluate(() => {
+    window.restored = new Promise((resolve) =>
+      window.addEventListener('resize', resolve, { once: true })
+    );
+  });
+  await page.setViewportSize(VIEWPORT);
+  await page.evaluate(() => window.restored);
+
+  await page.mouse.click(1015, 730, { button: 'right' });
+  await contextMenu.waitFor({ state: 'visible' });
+  await page.keyboard.press('Escape');
+  await contextMenu.waitFor({ state: 'hidden' });
+  console.log('Resize: desktop menu and Start menu close, desktop menu reopens');
 }
 
 async function dialogText(page, open) {
@@ -285,6 +317,7 @@ async function run() {
     // Empty desktop, clear of every window and icon.
     const outside = { x: 500, y: 60 };
     await checkStartMenuCloses(page, outside);
+    await checkMenusCloseOnResize(page);
 
     await checkMenu(page, {
       name: 'Desktop menu',
