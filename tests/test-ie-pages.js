@@ -1,5 +1,6 @@
 /**
- * Playwright tests for the pages Internet Explorer opens (issue #246).
+ * Playwright tests for the pages Internet Explorer opens (issue #246), and for
+ * Back and Forward, which are greyed when the history has no page to go to.
  *
  * Search, Home and every Favorite open a page that the browser draws in the
  * frame, not its own "refused to connect" error. A site that refuses to be
@@ -72,6 +73,29 @@ async function runTests() {
     await waitForBoot(page, baseUrl);
     await page.evaluate(() => WindoesApp.open.internetExplorer());
     await page.waitForSelector('#ieWindow', { state: 'visible' });
+
+    console.log('\nTest 0: Back and Forward are greyed when there is no page to go to');
+    const navState = () =>
+      page.evaluate(() => ({
+        back: document.getElementById('backBtn').disabled,
+        forward: document.getElementById('forwardBtn').disabled,
+      }));
+    let nav = await navState();
+    assert(nav.back && nav.forward, `a fresh window greys both (got: ${JSON.stringify(nav)})`);
+    await page.locator('#ieWindow .links-btn:not(.links-btn-hidden)').first().click();
+    await page.waitForFunction(() => !document.getElementById('backBtn').disabled);
+    nav = await navState();
+    assert(
+      !nav.back && nav.forward,
+      `after one link only Back is live (got: ${JSON.stringify(nav)})`
+    );
+    await page.click('#backBtn');
+    await page.waitForFunction(() => !document.getElementById('forwardBtn').disabled);
+    nav = await navState();
+    assert(
+      nav.back && !nav.forward,
+      `after Back only Forward is live (got: ${JSON.stringify(nav)})`
+    );
 
     const ieFrame = async () => (await page.$('#browserFrame')).contentFrame();
     const blank = async () => {
