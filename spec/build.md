@@ -38,7 +38,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟠 ACTIVE): Dead screensaver code, unused script exports and stale docs go
 - `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟠 ACTIVE): The Start menu rail word reads in every scheme
-- `F136-every-open-menu-closes-when-the-screen-resizes` (🟠 ACTIVE): Every open menu closes when the screen resizes
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
 ## NEXT
@@ -63,12 +62,12 @@ Owner choices from 2026-12-28:
 - `F139-internet-explorer-s-back-and-forward-are-greyed-when-there-is-no-page-to-go-to` (🟢 PROVEN): Internet Explorer's Back and Forward are greyed when there is no page to go to; landed 2026-12-28
 - `F138-notepad-s-task-button-shows-its-window-title` (🟢 PROVEN): Notepad's task button shows its window title; landed 2026-12-28
 - `F137-re-choosing-the-current-rendered-wallpaper-keeps-its-display` (🟢 PROVEN): Re-choosing the current rendered wallpaper keeps its Display; landed 2026-12-28
+- `F136-every-open-menu-closes-when-the-screen-resizes` (🟢 PROVEN): Every open menu closes when the screen resizes; landed 2026-12-28
 - `F135-the-screen-saver-tab-s-wait-label-follows-the-wait-field` (🟢 PROVEN): The Screen Saver tab's Wait label follows the Wait field; landed 2026-12-28
 - `F133-a-cancelled-touch-never-leaves-the-screensaver-s-cover-in-place` (🟢 PROVEN): A cancelled touch never leaves the screensaver's cover in place; landed 2026-12-28
 - `F132-windoes-has-a-pipes-screensaver` (🟢 PROVEN): Windoes has a Pipes screensaver; landed 2026-12-28
 - `F131-page-setup-and-print-answer-instead-of-staying-greyed` (🟢 PROVEN): Page Setup and Print answer instead of staying greyed; landed 2026-12-28
 - `F130-internet-explorer-has-the-windows-98-links-band` (🟢 PROVEN): Internet Explorer has the Windows 98 Links band; landed 2026-12-28
 - `F129-greyed-tooltip-and-menu-text-take-their-own-scheme-colours` (🟢 PROVEN): Greyed, tooltip and menu text take their own scheme colours; landed 2026-12-27
-- `F128-every-windows-98-combo-drops-the-same-list` (🟢 PROVEN): Every Windows 98 combo drops the same list; landed 2026-12-27
-- 2026-12: 106 landed. spec/features/done/2026-12/
+- 2026-12: 107 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
