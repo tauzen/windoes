@@ -333,6 +333,36 @@ async function run(jobDir) {
       0,
       'The release of the waking button reaches no desktop mouseup'
     );
+
+    // A mouse button pressed while a waking touch is held keeps the cover in
+    // place after the touch ends; its release reaches nothing either.
+    await page.evaluate(() => {
+      window.desktopPointerReleases = 0;
+      document
+        .getElementById('desktopIcons')
+        .addEventListener('pointerup', () => window.desktopPointerReleases++);
+      WindoesApp.state.dispatch({ type: 'SCREEN_SAVER_START', saver: 'pipes' });
+    });
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: 610, y: 410 }],
+    });
+    await page.mouse.down();
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.clock.runFor(10);
+    assert.equal(
+      await page.locator('#screenSaver').count(),
+      1,
+      'A button pressed during a waking touch keeps the cover after the touch ends'
+    );
+    await page.mouse.up();
+    await page.clock.runFor(10);
+    assert.equal(await screenSaverShows(page), false, 'Releasing that button ends the screensaver');
+    assert.equal(
+      await page.evaluate(() => window.desktopPointerReleases),
+      0,
+      'The release of that button reaches no desktop pointerup'
+    );
     await cdp.detach();
 
     // Input inside a sandboxed app counts as activity, and a key pressed with

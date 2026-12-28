@@ -165,7 +165,13 @@ function swallowPressUntilRelease(wake, done) {
   function onPress(/** @type {Event} */ event) {
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (event.type === 'mousedown' || event.type === 'mouseup') {
+    // The button mask comes from the pointer events too: cancelling a mouse
+    // `pointerdown` here stops the browser sending its `mousedown`.
+    const mousePointer =
+      event instanceof PointerEvent &&
+      event.pointerType === 'mouse' &&
+      (event.type === 'pointerdown' || event.type === 'pointerup');
+    if (mousePointer || event.type === 'mousedown' || event.type === 'mouseup') {
       buttons = /** @type {MouseEvent} */ (event).buttons;
     } else if (event.type.startsWith('touch')) {
       touches = /** @type {TouchEvent} */ (event).touches.length;
