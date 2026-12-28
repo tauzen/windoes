@@ -383,14 +383,11 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
           { label: '&Toolbars' },
           { label: 'Status &Bar' },
           MENU_SEPARATOR,
-          { label: '&Back', onSelect: onBackClick, enabled: () => getHistory().historyIndex > 0 },
+          { label: '&Back', onSelect: onBackClick, enabled: () => canGoBack(getHistory()) },
           {
             label: '&Forward',
             onSelect: onForwardClick,
-            enabled: () => {
-              const { historyStack, historyIndex } = getHistory();
-              return historyIndex < historyStack.length - 1;
-            },
+            enabled: () => canGoForward(getHistory()),
           },
           { label: '&Home Page', onSelect: onHomeClick },
           MENU_SEPARATOR,
@@ -433,13 +430,8 @@ const ieConfig = WindoesApp.WindowManager.register('ie', {
         <div className="toolbar-band">
           <div className="toolbar">
             <div className="toolbar-grip"></div>
-            <ToolbarButton id="backBtn" icon="back" label="Back" onClick={onBackClick} />
-            <ToolbarButton
-              id="forwardBtn"
-              icon="forward"
-              label="Forward"
-              onClick={onForwardClick}
-            />
+            <IeBackButton />
+            <IeForwardButton />
             <ToolbarButton id="stopBtn" icon="stop" label="Stop" onClick={onStopClick} />
             <ToolbarButton
               id="refreshBtn"
@@ -676,6 +668,42 @@ function getHistory() {
   return WindoesApp.state.get().browser;
 }
 
+// Whether the history holds a page before or after the one shown. The View
+// menu and the toolbar both read these, so they grey Back and Forward alike.
+function canGoBack({ historyIndex }) {
+  return historyIndex > 0;
+}
+
+function canGoForward({ historyStack, historyIndex }) {
+  return historyIndex < historyStack.length - 1;
+}
+
+function IeBackButton() {
+  const enabled = WindoesApp.state.use((s) => canGoBack(s.browser));
+  return (
+    <ToolbarButton
+      id="backBtn"
+      icon="back"
+      label="Back"
+      disabled={!enabled}
+      onClick={onBackClick}
+    />
+  );
+}
+
+function IeForwardButton() {
+  const enabled = WindoesApp.state.use((s) => canGoForward(s.browser));
+  return (
+    <ToolbarButton
+      id="forwardBtn"
+      icon="forward"
+      label="Forward"
+      disabled={!enabled}
+      onClick={onForwardClick}
+    />
+  );
+}
+
 function formatBrowserTitle(url) {
   return url + ' - Windoes Internet Explorer';
 }
@@ -844,18 +872,18 @@ function onHistoryClick() {
 }
 
 function onBackClick() {
-  const { historyStack, historyIndex } = getHistory();
-  if (historyIndex > 0) {
-    const targetUrl = historyStack[historyIndex - 1];
+  const browser = getHistory();
+  if (canGoBack(browser)) {
+    const targetUrl = browser.historyStack[browser.historyIndex - 1];
     WindoesApp.state.dispatch({ type: 'BROWSER_BACK' });
     navigate(targetUrl, false);
   }
 }
 
 function onForwardClick() {
-  const { historyStack, historyIndex } = getHistory();
-  if (historyIndex < historyStack.length - 1) {
-    const targetUrl = historyStack[historyIndex + 1];
+  const browser = getHistory();
+  if (canGoForward(browser)) {
+    const targetUrl = browser.historyStack[browser.historyIndex + 1];
     WindoesApp.state.dispatch({ type: 'BROWSER_FORWARD' });
     navigate(targetUrl, false);
   }
