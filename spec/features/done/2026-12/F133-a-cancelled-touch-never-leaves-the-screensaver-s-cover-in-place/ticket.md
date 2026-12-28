@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-28
 ---
 
 # F133 · A cancelled touch never leaves the screensaver's cover in place
