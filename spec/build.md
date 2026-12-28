@@ -40,11 +40,12 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-From `spec/quality/2026-12-5.md`. Everything through #294 is merged. Now:
+Everything through #294 is merged. Now:
 
-- `F131-page-setup-and-print-answer-instead-of-staying-greyed`: gap 36, the last item of this pass; `utility-windows.jsx`, `ie-window.jsx`, `NotepadShortcuts.jsx`, a new test.
+- `F131-page-setup-and-print-answer-instead-of-staying-greyed`: in review (#297), the last item of `spec/quality/2026-12-5.md`.
+- GitHub issue #295: the Screen Saver tab scrolls sideways; hosted job running.
 
-Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
+Then `F132-windoes-has-a-pipes-screensaver` (issue #296; after the #295 fix merges, both edit the Screen Saver tab). Then a changelog PR and a fresh quality pass, which also reads `.limen/quality-notes.md`.
 
 ## PARKED
 
