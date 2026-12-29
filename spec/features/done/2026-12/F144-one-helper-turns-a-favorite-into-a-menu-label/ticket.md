@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-29
 ---
 
 # F144 · One helper turns a favorite into a menu label
