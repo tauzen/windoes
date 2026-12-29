@@ -38,7 +38,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 - `F147-the-drag-overlay-shows-from-state` (🟠 ACTIVE): The drag overlay shows from state
 - `F146-the-list-box-steps-with-the-shared-list-keys` (🟠 ACTIVE): The list box steps with the shared list keys
-- `F145-the-internet-explorer-tests-share-one-fake-web` (🟠 ACTIVE): The Internet Explorer tests share one fake web
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
 ## NEXT
@@ -60,6 +59,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F145-the-internet-explorer-tests-share-one-fake-web` (🟢 PROVEN): The Internet Explorer tests share one fake web; landed 2026-12-29
 - `F144-one-helper-turns-a-favorite-into-a-menu-label` (🟢 PROVEN): One helper turns a favorite into a menu label; landed 2026-12-29
 - `F143-the-screensaver-wake-guard-ends-when-every-waking-input-is-released` (🟢 PROVEN): The screensaver wake guard ends when every waking input is released; landed 2026-12-29
 - `F142-greyed-text-looks-greyed-in-high-contrast-black` (🟢 PROVEN): Greyed text looks greyed in High Contrast Black; landed 2026-12-29
@@ -69,6 +69,5 @@ Owner choices from 2026-12-28:
 - `F138-notepad-s-task-button-shows-its-window-title` (🟢 PROVEN): Notepad's task button shows its window title; landed 2026-12-28
 - `F137-re-choosing-the-current-rendered-wallpaper-keeps-its-display` (🟢 PROVEN): Re-choosing the current rendered wallpaper keeps its Display; landed 2026-12-28
 - `F136-every-open-menu-closes-when-the-screen-resizes` (🟢 PROVEN): Every open menu closes when the screen resizes; landed 2026-12-28
-- `F135-the-screen-saver-tab-s-wait-label-follows-the-wait-field` (🟢 PROVEN): The Screen Saver tab's Wait label follows the Wait field; landed 2026-12-28
-- 2026-12: 112 landed. spec/features/done/2026-12/
+- 2026-12: 113 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
