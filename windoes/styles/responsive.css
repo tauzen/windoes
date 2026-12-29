@@ -21,10 +21,14 @@
     padding: 6px 2px;
   }
 
-  /* Touch windows have no minimum size. */
+  /* Touch windows have no minimum size, and they move before they shrink, so
+     a window takes the whole screen width rather than keep its desktop left
+     edge and shrink beside it. */
   .window {
     --window-min-width: 0px;
     --window-min-height: 0px;
+    --window-shrink-width: var(--window-width);
+    --window-shrink-height: var(--window-height);
   }
 
   .titlebar {

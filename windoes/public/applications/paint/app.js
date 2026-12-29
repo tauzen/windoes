@@ -1056,7 +1056,6 @@
     const visible = tb.style.display !== 'none';
     tb.style.display = visible ? 'none' : '';
     byId('menuToolBox', HTMLElement).classList.toggle('checked', !visible);
-    notifyParentSize();
   });
 
   byId('menuColorBox', HTMLElement).addEventListener('click', () => {
@@ -1065,7 +1064,6 @@
     const visible = cb.style.display !== 'none';
     cb.style.display = visible ? 'none' : '';
     byId('menuColorBox', HTMLElement).classList.toggle('checked', !visible);
-    notifyParentSize();
   });
 
   byId('menuStatusBar', HTMLElement).addEventListener('click', () => {
@@ -1074,7 +1072,6 @@
     const visible = sb.style.display !== 'none';
     sb.style.display = visible ? 'none' : '';
     byId('menuStatusBar', HTMLElement).classList.toggle('checked', !visible);
-    notifyParentSize();
   });
 
   byId('menuAbout', HTMLElement).addEventListener('click', () => {
@@ -1115,27 +1112,6 @@
   });
 
   // ============================================================
-  // NOTIFY PARENT OF SIZE
-  // ============================================================
-  function notifyParentSize() {
-    if (window.self !== window.top) {
-      requestAnimationFrame(() => {
-        const win = document.querySelector('.window');
-        if (win) {
-          window.parent.postMessage(
-            {
-              type: 'paint-resize',
-              width: win.scrollWidth,
-              height: win.scrollHeight,
-            },
-            '*'
-          );
-        }
-      });
-    }
-  }
-
-  // ============================================================
   // INIT - iframe mode
   // ============================================================
   if (window.self !== window.top) {
@@ -1143,7 +1119,6 @@
     document.body.classList.add('iframe-embedded');
     const titleBar = document.querySelector('.title-bar');
     if (titleBar instanceof HTMLElement) titleBar.style.display = 'none';
-    notifyParentSize();
 
     const launchFilePath = new URLSearchParams(window.location.search).get('filePath');
     if (launchFilePath) {

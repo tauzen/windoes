@@ -10,7 +10,9 @@
 // checked after a fresh size report, and its frame shows the reported size
 // wherever the work area is large enough. Apps that fill their frame (ASCII
 // Runner, Minecraft, Paint, VirtualBoks) shrink like shell windows, and a
-// narrow launch does not shrink a later launch on a wider screen.
+// narrow launch does not shrink a later launch on a wider screen. On the
+// touch layout every window moves before it shrinks, so it takes the whole
+// screen width when its preferred box does not fit.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -167,20 +169,27 @@ function placementFaults(box, screen, report) {
         `covers the icon column (left ${box.left}, column ends at ${box.columnRight}, preferred left ${box.preferred.left})`
       );
     }
+  } else {
+    // On the touch layout a window moves before it shrinks: it is as wide as
+    // its preferred box or the whole work area, whichever is narrower.
+    const wanted = Math.min(box.preferred.width, box.workRight);
+    if (box.width < wanted - 0.5) {
+      faults.push(`${box.width} px wide, ${wanted} px fit (preferred ${box.preferred.width})`);
+    }
   }
   return faults;
 }
 
 /**
- * Paint opened, sized and closed on a narrow screen, then reopened after the
- * screen widens: its frame width on the wide screen.
+ * Paint opened and closed on a narrow screen, then reopened after the screen
+ * widens: its frame width on the wide screen.
  */
 async function paintWidthAfterNarrowLaunch(browser, baseUrl, narrow, wide) {
   const page = await browser.newPage({ viewport: narrow, deviceScaleFactor: 1 });
   try {
     await page.addInitScript(recordSizeReports);
     await waitForBoot(page, baseUrl);
-    await openWindow(page, { open: () => window.WindoesApp.open.paint(), reports: 'paint' });
+    await page.evaluate(() => window.WindoesApp.open.paint());
     await settledBox(page, 'paint');
     await page.evaluate(() => window.WindoesApp.WindowManager.close('paint'));
     await page.setViewportSize(wide);
