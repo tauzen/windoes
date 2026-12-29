@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { listKey, useChosenLineInView } from './drop-list.js';
+import { listKey, stepLine, useChosenLineInView } from './drop-list.js';
 
 // The Windows 98 drop-down list: a combo whose field shows the chosen option
 // and cannot be typed in. A click on the field or the drop button opens the
-// list under it; a click on an option chooses it. With the list closed, Up
-// and Down choose the option before or after; Alt+Down and F4 open the list.
-// With it open, Up and Down move the highlight, Enter chooses the highlighted
+// list under it; a click on an option chooses it. With the list closed, Up,
+// Down, Home and End choose another option; Alt+Down and F4 open the list.
+// With it open, those keys move the highlight, Enter chooses the highlighted
 // option, and Escape or leaving the control closes the list unchanged.
 
 /**
@@ -62,12 +62,12 @@ export default function DropDownList({
   function onKeyDown(event) {
     if (disabled) return;
     const key = listKey(event);
+    const next = stepLine(key, open ? highlight : index, options.length);
     if (key === 'toggle') {
       event.preventDefault();
       toggle();
-    } else if (typeof key === 'number') {
+    } else if (next !== null) {
       event.preventDefault();
-      const next = Math.max(0, Math.min((open ? highlight : index) + key, options.length - 1));
       if (open) setHighlight(next);
       else choose(next);
     } else if (open && (key === 'choose' || event.key === ' ')) {

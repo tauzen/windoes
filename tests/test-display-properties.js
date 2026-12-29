@@ -3,7 +3,8 @@
 // Ctrl+Shift+Tab switch pages, and the selected tab stands over the page's top
 // edge. At 800x600 every page fits the sheet with no sideways scroll. The
 // monitor preview shows the current desktop colour. OK, Cancel, Escape and the
-// close button each close the sheet.
+// close button each close the sheet. Home and End move the wallpaper list and
+// the Display drop-down list to their first and last line.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -141,6 +142,46 @@ async function run() {
     await openDisplayProperties(page);
     await page.click('#displayPropertiesCloseBtn');
     await assertClosed(page, 'The close button');
+
+    // Home and End move the list box and a drop-down list to their first and
+    // last line, closed or open, by the same keys as Up and Down. End leaves a
+    // wallpaper chosen, which turns on the Display list.
+    await openDisplayProperties(page);
+    const wallpapers = '#displayWallpaperList';
+    const lines = await page.$$eval(`${wallpapers} [role="option"]`, (all) =>
+      all.map((line) => line.textContent)
+    );
+    const chosen = () => page.textContent(`${wallpapers} [aria-selected="true"]`);
+    await page.focus(wallpapers);
+    await page.keyboard.press('Home');
+    assert.equal(await chosen(), lines[0], 'Home chooses the first wallpaper');
+    await page.keyboard.press('End');
+    assert.equal(await chosen(), lines.at(-1), 'End chooses the last wallpaper');
+
+    const mode = '#displayWallpaperMode';
+    await page.focus(mode);
+    await page.keyboard.press('F4');
+    const modes = await page.$$eval(`${mode}-list [role="option"]`, (all) =>
+      all.map((line) => line.textContent)
+    );
+    await page.keyboard.press('Escape');
+    assert.ok(modes.length >= 3, `The Display list has its options (${modes.length})`);
+    await page.keyboard.press('End');
+    assert.equal(await page.textContent(mode), modes.at(-1), 'End chooses the last option');
+    await page.keyboard.press('Home');
+    assert.equal(await page.textContent(mode), modes[0], 'Home chooses the first option');
+    await page.keyboard.press('F4');
+    await page.keyboard.press('End');
+    assert.equal(
+      await page.textContent(`${mode}-list [aria-selected="true"]`),
+      modes.at(-1),
+      'End in the open list highlights the last option'
+    );
+    assert.equal(await page.textContent(mode), modes[0], 'The open list keeps the choice');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.textContent(mode), modes.at(-1), 'Enter chooses the last option');
+    await page.click('#displayPropertiesCancelBtn');
+    await assertClosed(page, 'Cancel after Home and End');
 
     console.log('Display Properties: opening, tabs, page fit, preview colour and closing passed');
   } finally {
