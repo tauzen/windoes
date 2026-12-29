@@ -36,7 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F147-the-drag-overlay-shows-from-state` (🟠 ACTIVE): The drag overlay shows from state
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
 ## NEXT
@@ -58,6 +57,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F147-the-drag-overlay-shows-from-state` (🟢 PROVEN): The drag overlay shows from state; landed 2026-12-29
 - `F146-the-list-box-steps-with-the-shared-list-keys` (🟢 PROVEN): The list box steps with the shared list keys; landed 2026-12-29
 - `F145-the-internet-explorer-tests-share-one-fake-web` (🟢 PROVEN): The Internet Explorer tests share one fake web; landed 2026-12-29
 - `F144-one-helper-turns-a-favorite-into-a-menu-label` (🟢 PROVEN): One helper turns a favorite into a menu label; landed 2026-12-29
@@ -67,6 +67,5 @@ Owner choices from 2026-12-28:
 - `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟢 PROVEN): The Start menu rail word reads in every scheme; landed 2026-12-28
 - `F139-internet-explorer-s-back-and-forward-are-greyed-when-there-is-no-page-to-go-to` (🟢 PROVEN): Internet Explorer's Back and Forward are greyed when there is no page to go to; landed 2026-12-28
 - `F138-notepad-s-task-button-shows-its-window-title` (🟢 PROVEN): Notepad's task button shows its window title; landed 2026-12-28
-- `F137-re-choosing-the-current-rendered-wallpaper-keeps-its-display` (🟢 PROVEN): Re-choosing the current rendered wallpaper keeps its Display; landed 2026-12-28
-- 2026-12: 114 landed. spec/features/done/2026-12/
+- 2026-12: 115 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
