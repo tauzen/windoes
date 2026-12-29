@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-29
 ---
 
 # F143 · The screensaver wake guard ends when every waking input is released

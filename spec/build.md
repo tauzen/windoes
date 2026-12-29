@@ -40,7 +40,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F146-the-list-box-steps-with-the-shared-list-keys` (🟠 ACTIVE): The list box steps with the shared list keys
 - `F145-the-internet-explorer-tests-share-one-fake-web` (🟠 ACTIVE): The Internet Explorer tests share one fake web
 - `F144-one-helper-turns-a-favorite-into-a-menu-label` (🟠 ACTIVE): One helper turns a favorite into a menu label
-- `F143-the-screensaver-wake-guard-ends-when-every-waking-input-is-released` (🟠 ACTIVE): The screensaver wake guard ends when every waking input is released
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
 
 ## NEXT
@@ -62,6 +61,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F143-the-screensaver-wake-guard-ends-when-every-waking-input-is-released` (🟢 PROVEN): The screensaver wake guard ends when every waking input is released; landed 2026-12-29
 - `F142-greyed-text-looks-greyed-in-high-contrast-black` (🟢 PROVEN): Greyed text looks greyed in High Contrast Black; landed 2026-12-29
 - `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟢 PROVEN): Dead screensaver code, unused script exports and stale docs go; landed 2026-12-28
 - `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟢 PROVEN): The Start menu rail word reads in every scheme; landed 2026-12-28
@@ -71,6 +71,5 @@ Owner choices from 2026-12-28:
 - `F136-every-open-menu-closes-when-the-screen-resizes` (🟢 PROVEN): Every open menu closes when the screen resizes; landed 2026-12-28
 - `F135-the-screen-saver-tab-s-wait-label-follows-the-wait-field` (🟢 PROVEN): The Screen Saver tab's Wait label follows the Wait field; landed 2026-12-28
 - `F133-a-cancelled-touch-never-leaves-the-screensaver-s-cover-in-place` (🟢 PROVEN): A cancelled touch never leaves the screensaver's cover in place; landed 2026-12-28
-- `F132-windoes-has-a-pipes-screensaver` (🟢 PROVEN): Windoes has a Pipes screensaver; landed 2026-12-28
-- 2026-12: 110 landed. spec/features/done/2026-12/
+- 2026-12: 111 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
