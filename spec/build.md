@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟠 ACTIVE): Every window opens wholly on screen above the taskbar
-
 ## NEXT
 
 The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up is F148: Paint reopens at its normal size after a narrow launch. Next: F148, then wave B's two window-sheet items (gaps 31 and 33), then waves C to E in the file's wave table, then the "Later" items one at a time.
@@ -63,9 +61,9 @@ Owner choices from 2026-12-28:
 - `F144-one-helper-turns-a-favorite-into-a-menu-label` (🟢 PROVEN): One helper turns a favorite into a menu label; landed 2026-12-29
 - `F143-the-screensaver-wake-guard-ends-when-every-waking-input-is-released` (🟢 PROVEN): The screensaver wake guard ends when every waking input is released; landed 2026-12-29
 - `F142-greyed-text-looks-greyed-in-high-contrast-black` (🟢 PROVEN): Greyed text looks greyed in High Contrast Black; landed 2026-12-29
+- `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟢 PROVEN): Every window opens wholly on screen above the taskbar; landed 2026-12-29
 - `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟢 PROVEN): Dead screensaver code, unused script exports and stale docs go; landed 2026-12-28
 - `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟢 PROVEN): The Start menu rail word reads in every scheme; landed 2026-12-28
 - `F139-internet-explorer-s-back-and-forward-are-greyed-when-there-is-no-page-to-go-to` (🟢 PROVEN): Internet Explorer's Back and Forward are greyed when there is no page to go to; landed 2026-12-28
-- `F138-notepad-s-task-button-shows-its-window-title` (🟢 PROVEN): Notepad's task button shows its window title; landed 2026-12-28
-- 2026-12: 115 landed. spec/features/done/2026-12/
+- 2026-12: 116 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

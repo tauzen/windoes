@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-29
 ---
 
 # F134 · Every window opens wholly on screen above the taskbar
