@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-29
 ---
 
 # F146 · The list box steps with the shared list keys
