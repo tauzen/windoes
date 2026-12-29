@@ -1,14 +1,43 @@
 /* ── Window frame ── */
+/* One placement rule. Each window sets only its preferred box in the
+   --window-* variables; this rule derives the box inside the work area (the
+   screen less the taskbar). A window keeps its preferred left and top and
+   shrinks toward --window-shrink-width and --window-shrink-height to end
+   inside the work area; only what still does not fit moves left or up. The
+   frame fit of an app that reports a fixed size sets the shrink size to the
+   reported size, so that window moves instead. Nothing is larger than the
+   work area.
+   Drag, the size grip and maximise write inline styles over it. */
 .window {
-  width: min(820px, calc(100vw - 100px));
-  height: min(560px, calc(100vh - 60px));
-  min-width: 420px;
-  min-height: 320px;
+  --window-left: clamp(90px, 12vw, 160px);
+  --window-top: 16px;
+  --window-width: 820px;
+  --window-height: 560px;
+  --window-min-width: 420px;
+  --window-min-height: 320px;
+  --window-shrink-width: var(--window-min-width);
+  --window-shrink-height: var(--window-min-height);
+  --work-width: 100vw;
+  --work-height: calc(100vh - var(--taskbar-height));
+  --window-fit-width: min(
+    var(--window-width),
+    var(--work-width),
+    max(var(--window-shrink-width), var(--work-width) - var(--window-left))
+  );
+  --window-fit-height: min(
+    var(--window-height),
+    var(--work-height),
+    max(var(--window-shrink-height), var(--work-height) - var(--window-top))
+  );
+  width: var(--window-fit-width);
+  height: var(--window-fit-height);
+  min-width: min(var(--window-min-width), var(--work-width));
+  min-height: min(var(--window-min-height), var(--work-height));
+  left: max(0px, min(var(--window-left), var(--work-width) - var(--window-fit-width)));
+  top: max(0px, min(var(--window-top), var(--work-height) - var(--window-fit-height)));
   background: var(--button-face);
   box-shadow: var(--edge-window);
   position: absolute;
-  left: clamp(90px, 12vw, 160px);
-  top: 16px;
   display: flex;
   flex-direction: column;
   padding: 4px;
@@ -64,8 +93,8 @@
   background: transparent;
   box-shadow: none;
   padding: 0;
-  min-width: unset;
-  min-height: unset;
+  --window-min-width: 0px;
+  --window-min-height: 0px;
   overflow: hidden;
 }
 
@@ -94,73 +123,73 @@
   );
 }
 
-/* Each window's default box is keyed on its template id, so it outranks the
-   shared .window rules. Drag, the size grip, maximise and iframe fit write
-   inline styles over it at run time. The explorer and Notepad boxes are in
-   notepad-explorer.css. */
+/* Each window's preferred box is keyed on its template id, so it outranks
+   the shared .window variables. The frame fit of an app that reports its
+   size writes the size and shrink variables on the element. The explorer
+   and Notepad boxes are in notepad-explorer.css. */
 #appWindow {
-  left: clamp(110px, 15vw, 190px);
-  top: 28px;
+  --window-left: clamp(110px, 15vw, 190px);
+  --window-top: 28px;
 }
 
 #winampWindow {
-  left: 200px;
-  top: 50px;
-  width: 275px;
-  height: 369px;
+  --window-left: 200px;
+  --window-top: 50px;
+  --window-width: 275px;
+  --window-height: 369px;
 }
 
 #minesweeperWindow {
-  left: 250px;
-  top: 80px;
-  width: 260px;
-  height: 280px;
-  min-width: 0;
-  min-height: 0;
+  --window-left: 250px;
+  --window-top: 80px;
+  --window-width: 260px;
+  --window-height: 280px;
+  --window-min-width: 0px;
+  --window-min-height: 0px;
 }
 
 #solitaireWindow {
-  left: 180px;
-  top: 40px;
-  width: 700px;
-  height: 540px;
-  min-width: 0;
-  min-height: 0;
+  --window-left: 180px;
+  --window-top: 40px;
+  --window-width: 700px;
+  --window-height: 540px;
+  --window-min-width: 0px;
+  --window-min-height: 0px;
 }
 
 #minecraftWindow {
-  left: 120px;
-  top: 24px;
-  width: 740px;
-  height: 574px;
-  min-width: 0;
-  min-height: 0;
+  --window-left: 120px;
+  --window-top: 24px;
+  --window-width: 740px;
+  --window-height: 574px;
+  --window-min-width: 0px;
+  --window-min-height: 0px;
 }
 
 #virtualboksWindow {
-  left: 140px;
-  top: 32px;
-  width: 720px;
-  height: 520px;
-  min-width: 0;
-  min-height: 0;
+  --window-left: 140px;
+  --window-top: 32px;
+  --window-width: 720px;
+  --window-height: 520px;
+  --window-min-width: 0px;
+  --window-min-height: 0px;
 }
 
 #paintWindow {
-  left: 160px;
-  top: 40px;
-  width: 620px;
-  height: 480px;
-  min-width: 0;
-  min-height: 0;
+  --window-left: 160px;
+  --window-top: 40px;
+  --window-width: 620px;
+  --window-height: 480px;
+  --window-min-width: 0px;
+  --window-min-height: 0px;
 }
 
 .window.maximized {
   position: fixed !important;
   left: 0 !important;
   top: 0 !important;
-  width: 100vw !important;
-  height: calc(100vh - var(--taskbar-height)) !important;
+  width: var(--work-width) !important;
+  height: var(--work-height) !important;
   min-width: 0 !important;
   min-height: 0 !important;
   padding: 0;

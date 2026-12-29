@@ -21,9 +21,10 @@
     padding: 6px 2px;
   }
 
+  /* Touch windows have no minimum size. */
   .window {
-    min-width: 0;
-    min-height: 0;
+    --window-min-width: 0px;
+    --window-min-height: 0px;
   }
 
   .titlebar {
