@@ -40,7 +40,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Wave A (F134 to F141) is merged except F134, the window placement, in repair on PR #311. Wave B runs as F142 to F147; its two window-sheet items (gaps 31 and 33) wait for F134. Then waves C to E in the file's wave table, then the "Later" items one at a time.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up is F148: Paint reopens at its normal size after a narrow launch. Next: F148, then wave B's two window-sheet items (gaps 31 and 33), then waves C to E in the file's wave table, then the "Later" items one at a time.
 
 Owner choices from 2026-12-28:
 
