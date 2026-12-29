@@ -118,7 +118,7 @@ function swallowKeyUntilRelease(code, done) {
 }
 
 // The events a press of a mouse button or a touch brings after it, including
-// the cancel a browser sends when it takes a touch over.
+// further presses and the cancel a browser sends when it takes a touch over.
 const PRESS_EVENTS = [
   'mousedown',
   'mouseup',
@@ -129,42 +129,63 @@ const PRESS_EVENTS = [
   'auxclick',
   'dblclick',
   'contextmenu',
+  'touchstart',
   'touchend',
   'touchcancel',
 ];
 
 /**
  * Swallow the rest of the press that woke the screensaver: its release, the
- * click, auxclick or context menu it brings, and any other button pressed
- * meanwhile. Once every button and finger is up, or the browser cancels the
- * touch, the events the browser sends for that end (in the same task) are
- * swallowed too; then `done` is called. The cover stays in place until then,
- * so none of them reach a window, the desktop or an app frame.
+ * click, auxclick or context menu it brings, and any other button or touch
+ * pressed meanwhile. Once no mouse button and no touch is held, the events
+ * the browser sends for that end (in the same task) are swallowed too; then
+ * `done` is called. The cover stays in place until then, so none of them
+ * reach a window, the desktop or an app frame.
  *
+ * @param {MouseEvent | TouchEvent} wake The `mousedown` or `touchstart` that woke it.
  * @param {() => void} done
  */
-function swallowPressUntilRelease(done) {
+function swallowPressUntilRelease(wake, done) {
   let timeoutId = 0;
+  // What is held now: the mouse buttons as a `buttons` mask, the touch count.
+  let buttons = wake.type === 'mousedown' ? /** @type {MouseEvent} */ (wake).buttons : 0;
+  let touches = wake.type === 'touchstart' ? /** @type {TouchEvent} */ (wake).touches.length : 0;
+  // A touch keeps its first target, the Pipes canvas, which leaves the page
+  // when the press wakes it; that touch's end and cancel then reach only the
+  // canvas, not the window.
+  const targets = [window, wake.target ?? window];
   const finish = () => {
     window.clearTimeout(timeoutId);
-    PRESS_EVENTS.forEach((type) => window.removeEventListener(type, onPress, true));
+    targets.forEach((target) =>
+      PRESS_EVENTS.forEach((type) => target.removeEventListener(type, onPress, { capture: true }))
+    );
     window.removeEventListener('blur', finish);
     done();
   };
   function onPress(/** @type {Event} */ event) {
     event.preventDefault();
     event.stopImmediatePropagation();
-    const released =
-      (event.type === 'mouseup' && /** @type {MouseEvent} */ (event).buttons === 0) ||
-      ((event.type === 'touchend' || event.type === 'touchcancel') &&
-        /** @type {TouchEvent} */ (event).touches.length === 0) ||
-      event.type === 'pointercancel';
-    if (released) {
-      window.clearTimeout(timeoutId);
-      timeoutId = window.setTimeout(finish, 0);
+    // The button mask comes from the pointer events too: cancelling a mouse
+    // `pointerdown` here stops the browser sending its `mousedown`.
+    const mousePointer =
+      event instanceof PointerEvent &&
+      event.pointerType === 'mouse' &&
+      (event.type === 'pointerdown' || event.type === 'pointerup');
+    if (mousePointer || event.type === 'mousedown' || event.type === 'mouseup') {
+      buttons = /** @type {MouseEvent} */ (event).buttons;
+    } else if (event.type.startsWith('touch')) {
+      touches = /** @type {TouchEvent} */ (event).touches.length;
+    } else {
+      return;
     }
+    window.clearTimeout(timeoutId);
+    if (buttons === 0 && touches === 0) timeoutId = window.setTimeout(finish, 0);
   }
-  PRESS_EVENTS.forEach((type) => window.addEventListener(type, onPress, true));
+  targets.forEach((target) =>
+    PRESS_EVENTS.forEach((type) =>
+      target.addEventListener(type, onPress, { capture: true, passive: false })
+    )
+  );
   window.addEventListener('blur', finish);
 }
 
@@ -250,7 +271,7 @@ export default function ScreenSaver() {
       } else if (event.type === 'mousedown' || event.type === 'touchstart') {
         // A press: the pipes go at once, the cover once the press is over.
         setWaking(true);
-        swallowPressUntilRelease(stop);
+        swallowPressUntilRelease(/** @type {MouseEvent | TouchEvent} */ (event), stop);
       } else {
         stop();
       }
