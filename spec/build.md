@@ -36,6 +36,8 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F148-paint-reopens-at-its-normal-size-after-a-narrow-launch` (🟠 ACTIVE): Paint reopens at its normal size after a narrow launch
+
 ## NEXT
 
 The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up is F148: Paint reopens at its normal size after a narrow launch. Next: F148, then wave B's two window-sheet items (gaps 31 and 33), then waves C to E in the file's wave table, then the "Later" items one at a time.
