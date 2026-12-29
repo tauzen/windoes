@@ -13,25 +13,23 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const {
+  blankIe,
+  createAssertTracker,
+  fakeOutsideSites,
+  ieFrameUrl,
+  siteHost,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
-const PAGE_TIMEOUT_MS = 10000;
 
 const tracker = createAssertTracker();
 const { assert } = tracker;
 
-function siteHost(url) {
-  return new URL(url).hostname.replace(/^www\./, '');
-}
-
 async function openPage(browser, viewport) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
-  await ctx.route(
-    (url) => !['localhost', '127.0.0.1'].includes(url.hostname),
-    (route) =>
-      route.fulfill({ status: 200, contentType: 'text/html', body: '<h1>Outside site</h1>' })
-  );
+  await fakeOutsideSites(ctx);
   const page = await ctx.newPage();
   const opened = { tabs: 0 };
   ctx.on('page', () => (opened.tabs += 1));
@@ -44,18 +42,8 @@ async function runTests() {
 
   // The host of the page the frame shows once it leaves the blank page.
   async function frameHost(page) {
-    const deadline = Date.now() + PAGE_TIMEOUT_MS;
-    while (Date.now() < deadline) {
-      const url = (await (await page.$('#browserFrame')).contentFrame()).url();
-      if (url.startsWith('https://')) return siteHost(url);
-      await page.waitForTimeout(100);
-    }
-    return 'timeout';
-  }
-
-  async function blank(page) {
-    await page.evaluate(() => WindoesApp.browser.navigate('about:blank'));
-    await page.waitForFunction(() => !document.getElementById('browserFrame').src);
+    const url = await ieFrameUrl(page);
+    return url.startsWith('https://') ? siteHost(url) : url;
   }
 
   async function openIe(page) {
@@ -78,6 +66,25 @@ async function runTests() {
     return { shown, menu };
   }
 
+  // The names the band draws once the number of hidden links holds for five
+  // frames (the band can measure more than once as it resizes: hiding links
+  // shows the chevron, which takes room from the list).
+  async function settledShown(page) {
+    await page.evaluate(() => (window.__linksSeen = []));
+    await page.waitForFunction(
+      () => {
+        const hidden = document.querySelectorAll('#ieWindow .links-btn-hidden').length;
+        const seen = window.__linksSeen;
+        seen.push(hidden);
+        if (seen.length > 5) seen.shift();
+        return seen.length === 5 && seen.every((count) => count === hidden);
+      },
+      undefined,
+      { polling: 'raf' }
+    );
+    return page.locator('#ieWindow .links-btn:not(.links-btn-hidden):visible').allTextContents();
+  }
+
   try {
     console.log('\nTest 1: at 800x600 each link button opens its page in the frame');
     {
@@ -95,7 +102,7 @@ async function runTests() {
       );
       for (const name of shown) {
         const { url } = links.find((link) => link.name === name);
-        await blank(page);
+        await blankIe(page);
         await page.locator('#ieWindow .links-btn', { hasText: name }).click();
         assert(
           (await frameHost(page)) === siteHost(url),
@@ -113,20 +120,7 @@ async function runTests() {
       await page.evaluate(() => {
         document.getElementById('ieWindow').style.width = '420px';
       });
-      // The band can measure more than once as it narrows: hiding links shows
-      // the chevron, which takes room from the list. Read it once the number
-      // of hidden links has held for five frames.
-      await page.waitForFunction(
-        () => {
-          const hidden = document.querySelectorAll('#ieWindow .links-btn-hidden').length;
-          const seen = (window.__linksSeen ||= []);
-          seen.push(hidden);
-          if (seen.length > 5) seen.shift();
-          return hidden > 0 && seen.length === 5 && seen.every((count) => count === hidden);
-        },
-        undefined,
-        { polling: 'raf' }
-      );
+      await settledShown(page);
       const { shown, menu } = await bandState(page);
       const names = links.map(({ name }) => name);
       assert(menu.length > 0, `the chevron menu lists links (got ${menu.join(', ')})`);
@@ -135,7 +129,7 @@ async function runTests() {
         `the chevron menu lists exactly the hidden links (shown: ${shown.join(', ')}; menu: ${menu.join(', ')})`
       );
       const last = links[links.length - 1];
-      await blank(page);
+      await blankIe(page);
       await page.click('#linksChevron');
       await page.locator('#linksChevronMenu').getByRole('menuitem', { name: last.name }).click();
       assert(
@@ -165,24 +159,6 @@ async function runTests() {
         `Go ends the address row: ${row.x + row.width - (go.x + go.width)} px after it`
       );
       await ctx.close();
-    }
-
-    // The names the band draws once the number of hidden links holds for five
-    // frames (the band can measure twice as it resizes).
-    async function settledShown(page) {
-      await page.evaluate(() => (window.__linksSeen = []));
-      await page.waitForFunction(
-        () => {
-          const hidden = document.querySelectorAll('#ieWindow .links-btn-hidden').length;
-          const seen = window.__linksSeen;
-          seen.push(hidden);
-          if (seen.length > 5) seen.shift();
-          return seen.length === 5 && seen.every((count) => count === hidden);
-        },
-        undefined,
-        { polling: 'raf' }
-      );
-      return page.locator('#ieWindow .links-btn:not(.links-btn-hidden):visible').allTextContents();
     }
 
     console.log('\nTest 4: an open chevron menu closes when the band leaves the screen');

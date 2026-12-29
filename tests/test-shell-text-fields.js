@@ -9,7 +9,12 @@
 
 const path = require('path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
-const { captureColours, createAssertTracker, waitForBoot } = require('./helpers/test-harness');
+const {
+  captureColours,
+  createAssertTracker,
+  fakeOutsideSites,
+  waitForBoot,
+} = require('./helpers/test-harness');
 
 const WINDOES_DIR = path.resolve(__dirname, '..', 'windoes');
 
@@ -22,16 +27,7 @@ async function runTests() {
   const { server, baseUrl } = await startStaticServer(WINDOES_DIR);
   const browser = await launchBrowser();
   const ctx = await browser.newContext({ deviceScaleFactor: 1 });
-  // Outside sites are faked: each page names its own address.
-  await ctx.route(
-    (url) => !['localhost', '127.0.0.1'].includes(url.hostname),
-    (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: `<h1 id="headline">${route.request().url()}</h1>`,
-      })
-  );
+  await fakeOutsideSites(ctx);
   const page = await ctx.newPage();
 
   try {

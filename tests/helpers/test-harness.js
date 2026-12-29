@@ -1,4 +1,5 @@
 const DEFAULT_BOOT_TIMEOUT_MS = 10000;
+const DEFAULT_PAGE_TIMEOUT_MS = 10000;
 
 function createAssertTracker() {
   let passed = 0;
@@ -129,13 +130,70 @@ async function inkRowStarts(page, clip, ink) {
   return starts;
 }
 
+// Fakes every site outside this machine on the context `ctx`: each request to
+// another host gets a page that allows framing and names its own address in
+// `#headline`. The IE tests never depend on a live site.
+function fakeOutsideSites(ctx) {
+  return ctx.route(
+    (url) => !['localhost', '127.0.0.1'].includes(url.hostname),
+    (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: 'text/html',
+        body: `<h1 id="headline">${route.request().url()}</h1>`,
+      })
+  );
+}
+
+// The site a URL names: its host without a leading "www.".
+function siteHost(url) {
+  return new URL(url).hostname.replace(/^www\./, '');
+}
+
+// Opens the blank page in Internet Explorer and waits until the frame has no
+// address.
+async function blankIe(page) {
+  await page.evaluate(() => WindoesApp.browser.navigate('about:blank'));
+  await page.waitForFunction(() => !document.getElementById('browserFrame').src);
+}
+
+// The URL Internet Explorer's frame commits once it leaves the blank page:
+// the site's own address, or the browser's error page when the site refuses.
+// 'timeout' when nothing commits within `timeout` ms. The shell page cannot
+// read a cross-origin frame's URL, so the wait follows Playwright's frame
+// navigations instead of polling in the page.
+async function ieFrameUrl(page, timeout = DEFAULT_PAGE_TIMEOUT_MS) {
+  const left = (url) => !!url && url !== 'about:blank';
+  const isIeFrame = async (frame) => {
+    const element = await frame.frameElement().catch(() => null);
+    return !!element && (await element.getAttribute('id')) === 'browserFrame';
+  };
+  const navigated = page.waitForEvent('framenavigated', {
+    predicate: async (frame) => left(frame.url()) && (await isIeFrame(frame)),
+    timeout,
+  });
+  const current = (await (await page.$('#browserFrame')).contentFrame()).url();
+  if (left(current)) {
+    navigated.catch(() => {});
+    return current;
+  }
+  return navigated.then(
+    (frame) => frame.url(),
+    () => 'timeout'
+  );
+}
+
 module.exports = {
   CHROME_COLOURS,
+  blankIe,
   capturePixelRows,
   captureColours,
+  fakeOutsideSites,
+  ieFrameUrl,
   imagePixelRows,
   inkRowStarts,
   openDisplayProperties,
   createAssertTracker,
+  siteHost,
   waitForBoot,
 };
