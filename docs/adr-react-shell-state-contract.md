@@ -62,6 +62,7 @@ belongs in one of these slices, not in module-level variables or the DOM:
 | `messageBox`  | The shell message box: open flag, title, text, icon, random flag.                                                                                                                                                                                                                                                |
 | `desktop`     | Desktop icon positions, the selected icon, the background (wallpaper and pattern) and the colour scheme (`scheme`).                                                                                                                                                                                              |
 | `cursor`      | Busy-cursor flag, drawn on `body` by `shell/BusyCursor.jsx`.                                                                                                                                                                                                                                                     |
+| `drag`        | Drag-overlay flag (`overlay`), set while a window drag moves and drawn by `shell/DragOverlay.jsx`.                                                                                                                                                                                                               |
 | `screenSaver` | The chosen screensaver and wait (`choice`) and the screensaver that covers the screen now (`running`), drawn by `shell/ScreenSaver.jsx`.                                                                                                                                                                         |
 
 Window focus and z-index are **derived** from `windows.stack` by
@@ -138,6 +139,9 @@ Action types in use today, grouped by slice:
 - **cursor**: `BUSY_CURSOR_SHOW`, `BUSY_CURSOR_HIDE`. `shell/BusyCursor.jsx`
   dispatches `BUSY_CURSOR_HIDE` after `BUSY_CURSOR_MS`; each new
   show restarts that time.
+- **drag**: `DRAG_OVERLAY_SHOW`, `DRAG_OVERLAY_HIDE`; each returns the same
+  state when unchanged. `dragging.js` shows the overlay on the first move of
+  a title bar drag and hides it on release.
 - **screenSaver**: `SCREEN_SAVER_RESTORE` (the saved choice, checked),
   `SCREEN_SAVER_START`, `SCREEN_SAVER_STOP`. `shell/ScreenSaver.jsx` starts
   the chosen screensaver after the wait with no input and stops it on the

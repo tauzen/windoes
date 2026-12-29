@@ -1,12 +1,11 @@
 // ══════════════════════════════════════════════
 // Window Dragging
 // ══════════════════════════════════════════════
+import WindoesApp from './app-state.js';
 import { DRAG_MIN_VISIBLE_PX } from './constants.js';
 
-function setDragOverlayActive(active) {
-  const overlay = document.querySelector('#dragOverlay');
-  if (!overlay) return;
-  overlay.classList.toggle('active', active);
+function hideDragOverlay() {
+  WindoesApp.state.dispatch({ type: 'DRAG_OVERLAY_HIDE' });
 }
 
 export function makeDraggable(titlebarEl, windowEl) {
@@ -23,9 +22,10 @@ export function makeDraggable(titlebarEl, windowEl) {
 
   function pointerDown(e) {
     // Ignore control-button clicks
-    if (e.target.classList.contains('ctrl-btn')) return;
+    if (e.target.closest('.ctrl-btn')) return;
+    const sourceId = windowEl.dataset.windowId || windowEl.id;
     // Don't drag maximized windows
-    if (windowEl.classList.contains('maximized')) return;
+    if (WindoesApp.state.get().windows.byId[sourceId]?.maximized) return;
 
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
@@ -38,12 +38,14 @@ export function makeDraggable(titlebarEl, windowEl) {
     origLeft = rect.left;
     origTop = rect.top;
 
-    // Lowest top that keeps the whole title bar above the rendered taskbar.
-    const taskbarTop =
-      document.querySelector('.taskbar')?.getBoundingClientRect().top ?? window.innerHeight;
+    // Lowest top that keeps the whole title bar above the taskbar, which
+    // sits on the bottom edge, --taskbar-height tall.
+    const taskbarHeight = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--taskbar-height')
+    );
+    const taskbarTop = window.innerHeight - taskbarHeight;
     maxTop = taskbarTop - (titlebarEl.getBoundingClientRect().bottom - rect.top);
 
-    const sourceId = windowEl.dataset.windowId || windowEl.id;
     window.WindoesApp?.WindowManager?.bringToFront?.(sourceId);
     // The overlay waits for the first move: shown on the press, it would take
     // the release, so a click or double-click would miss the title bar.
@@ -55,7 +57,7 @@ export function makeDraggable(titlebarEl, windowEl) {
     if (!isDragging) return;
     // Over the whole screen while moving, so a frame under the pointer
     // cannot take the move events.
-    setDragOverlayActive(true);
+    WindoesApp.state.dispatch({ type: 'DRAG_OVERLAY_SHOW' });
 
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
@@ -80,7 +82,7 @@ export function makeDraggable(titlebarEl, windowEl) {
   function pointerUp() {
     if (!isDragging) return;
     isDragging = false;
-    setDragOverlayActive(false);
+    hideDragOverlay();
   }
 
   // Mouse events
@@ -105,6 +107,6 @@ export function makeDraggable(titlebarEl, windowEl) {
     document.removeEventListener('touchcancel', pointerUp);
 
     isDragging = false;
-    setDragOverlayActive(false);
+    hideDragOverlay();
   };
 }
