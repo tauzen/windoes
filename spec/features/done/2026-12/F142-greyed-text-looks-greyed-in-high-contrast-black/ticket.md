@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-28
+landed: 2026-12-29
 ---
 
 # F142 · Greyed text looks greyed in High Contrast Black
