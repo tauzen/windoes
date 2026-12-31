@@ -587,9 +587,6 @@ function onAppMessage(e) {
   if (e.data.type === 'solitaire-resize') {
     resizeWindowFromIframe(solitaireConfig, e.data.width, e.data.height);
   }
-  if (e.data.type === 'paint-resize') {
-    resizeWindowFromIframe(paintConfig, e.data.width, e.data.height);
-  }
   if (e.data.type === 'paint-close') {
     WindoesApp.WindowManager.close('paint');
   }

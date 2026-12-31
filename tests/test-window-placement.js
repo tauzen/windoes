@@ -6,10 +6,13 @@
 // A window fits by shrinking before it moves: on the desktop layout, a window
 // whose preferred box starts right of the first column of desktop icons stays
 // right of it when it can shrink to fit there. An app that reports a fixed
-// size (Winamp, Minesweeper, Solitaire, Paint) moves rather than shrinks: it
-// is checked after a fresh size report, and its frame shows the reported size
+// size (Winamp, Minesweeper, Solitaire) moves rather than shrinks: it is
+// checked after a fresh size report, and its frame shows the reported size
 // wherever the work area is large enough. Apps that fill their frame (ASCII
-// Runner, Minecraft, VirtualBoks) shrink like shell windows.
+// Runner, Minecraft, Paint, VirtualBoks) shrink like shell windows, and a
+// narrow launch does not shrink a later launch on a wider screen. On the
+// touch layout every window moves before it shrinks, so it takes the whole
+// screen width when its preferred box does not fit.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -41,7 +44,7 @@ const WINDOWS = [
   { id: 'minesweeper', open: () => window.WindoesApp.open.minesweeper(), reports: 'minesweeper' },
   { id: 'solitaire', open: () => window.WindoesApp.open.solitaire(), reports: 'solitaire' },
   { id: 'minecraft', open: () => window.WindoesApp.open.minecraft() },
-  { id: 'paint', open: () => window.WindoesApp.open.paint(), reports: 'paint' },
+  { id: 'paint', open: () => window.WindoesApp.open.paint() },
   { id: 'virtualboks', open: () => window.WindoesApp.open.virtualboks() },
 ];
 
@@ -166,14 +169,43 @@ function placementFaults(box, screen, report) {
         `covers the icon column (left ${box.left}, column ends at ${box.columnRight}, preferred left ${box.preferred.left})`
       );
     }
+  } else {
+    // On the touch layout a window moves before it shrinks: it is as wide as
+    // its preferred box or the whole work area, whichever is narrower.
+    const wanted = Math.min(box.preferred.width, box.workRight);
+    if (box.width < wanted - 0.5) {
+      faults.push(`${box.width} px wide, ${wanted} px fit (preferred ${box.preferred.width})`);
+    }
   }
   return faults;
+}
+
+/**
+ * Paint opened and closed on a narrow screen, then reopened after the screen
+ * widens: its frame width on the wide screen.
+ */
+async function paintWidthAfterNarrowLaunch(browser, baseUrl, narrow, wide) {
+  const page = await browser.newPage({ viewport: narrow, deviceScaleFactor: 1 });
+  try {
+    await page.addInitScript(recordSizeReports);
+    await waitForBoot(page, baseUrl);
+    await page.evaluate(() => window.WindoesApp.open.paint());
+    await settledBox(page, 'paint');
+    await page.evaluate(() => window.WindoesApp.WindowManager.close('paint'));
+    await page.setViewportSize(wide);
+    await page.evaluate(() => window.WindoesApp.open.paint());
+    return (await settledBox(page, 'paint')).width;
+  } finally {
+    await page.close();
+  }
 }
 
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
   const failures = [];
+  const wide = { width: 800, height: 600 };
+  let freshPaintWidth;
   try {
     for (const screen of SCREENS) {
       const page = await browser.newPage({ viewport: screen, deviceScaleFactor: 1 });
@@ -186,9 +218,18 @@ async function run() {
         if (faults.length) {
           failures.push(`${win.id} at ${screen.width}x${screen.height}: ${faults.join(', ')}`);
         }
+        if (win.id === 'paint' && screen.width === wide.width && screen.height === wide.height) {
+          freshPaintWidth = box.width;
+        }
         await page.evaluate((id) => window.WindoesApp.WindowManager.close(id), win.id);
       }
       await page.close();
+    }
+    const reopenedWidth = await paintWidthAfterNarrowLaunch(browser, baseUrl, SCREENS[0], wide);
+    if (reopenedWidth !== freshPaintWidth) {
+      failures.push(
+        `paint reopened at ${wide.width}x${wide.height} after a ${SCREENS[0].width}x${SCREENS[0].height} launch: ${reopenedWidth} px wide, a fresh launch is ${freshPaintWidth} px`
+      );
     }
   } finally {
     await browser.close();

@@ -1343,13 +1343,13 @@ async function runTests() {
     await touchPage.addInitScript(() => {
       window.__appSizes = {};
       window.addEventListener('message', (e) => {
-        const match = /^(minesweeper|solitaire|paint)-resize$/.exec(e.data?.type || '');
+        const match = /^(minesweeper|solitaire)-resize$/.exec(e.data?.type || '');
         if (match) window.__appSizes[match[1]] = [e.data.width, e.data.height];
       });
     });
     await waitForBoot(touchPage, baseUrl);
 
-    for (const app of ['minesweeper', 'solitaire', 'paint']) {
+    for (const app of ['minesweeper', 'solitaire']) {
       await touchPage.evaluate((name) => WindoesApp.open[name](), app);
       await touchPage.waitForFunction((name) => window.__appSizes[name], app);
       await touchPage.waitForTimeout(100);
