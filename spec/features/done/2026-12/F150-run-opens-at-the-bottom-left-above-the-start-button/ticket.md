@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-29
+landed: 2026-12-31
 ---
 
 # F150 · Run opens at the bottom left above the Start button
