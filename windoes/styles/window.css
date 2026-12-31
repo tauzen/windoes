@@ -561,26 +561,33 @@ iframe {
   background: var(--button-face);
 }
 
-.status-left {
-  flex: 1;
-  box-shadow: var(--edge-thin-sunken);
-  padding: 1px 5px;
-  overflow: hidden;
-  white-space: nowrap;
+/* A sunken status panel: My Computer's, Explorer's and IE's. Each panel
+   below sets only its width or flex. */
+.status-left,
+.status-right,
+.ie-status-panel {
   height: 18px;
+  box-shadow: var(--edge-thin-sunken);
+}
+
+/* The text panels: the left status text and the icon-led right panel. */
+.status-left,
+.status-right {
+  padding: 1px 5px;
   display: flex;
   align-items: center;
+}
+
+.status-left {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 /* The right status panel, led by an icon: IE's zone, Explorer's location. */
 .status-right {
   flex-shrink: 0;
   width: 154px;
-  box-shadow: var(--edge-thin-sunken);
-  padding: 1px 5px;
-  height: 18px;
-  display: flex;
-  align-items: center;
 }
 
 /* A status panel's 16 px icon, before its text: IE's zone, Explorer's location. */

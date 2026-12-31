@@ -30,8 +30,6 @@
 .ie-status-panel {
   flex-shrink: 0;
   width: 22px;
-  height: 18px;
-  box-shadow: var(--edge-thin-sunken);
 }
 /* Internet zone globe: our own 16 px glyph (icon-src/internet-zone.txt). */
 .ie-status-zone .status-icon {
