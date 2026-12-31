@@ -3,72 +3,110 @@
    greyed text, tab control, group box, check box, list box, drop-down list,
    spin field, slider and tooltip. Each dialog sheet holds only its dialog. */
 
-/* The Windows 98 combo of Run, Internet Explorer and Explorer: one field edge
-   holds the text and a raised 16x16 drop button with a solid 7x4 down
-   triangle; pressed, the button goes flat and the triangle moves one pixel
-   down and right. */
-.combo {
-  position: relative;
+/* The arrow masks of the arrow buttons. The toolbar drop arrow reads the
+   spin field's down triangle. */
+:root {
+  --mask-combo-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E");
+  --mask-spin-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M2 0h1v1h1v1h1v1h-5v-1h1v-1h1z'/%3E%3C/svg%3E");
+  --mask-spin-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M0 0h5v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E");
+}
+
+/* The text field of the combo and the spin field: one field edge holds the
+   text and the arrow buttons. A focused field draws no focus ring. */
+.combo,
+.spin-field {
   display: flex;
-  min-width: 0;
   padding: 2px;
   box-shadow: var(--edge-field);
   background: var(--window);
 }
-.combo input {
+.combo input,
+.spin-field input {
   flex: 1;
   min-width: 0;
-  border: 0;
   padding: 0 2px;
+  border: 0;
   font: inherit;
   color: var(--window-text);
   background: transparent;
   outline: none;
 }
-.combo-drop {
+
+/* The arrow buttons of the combo and the spin field: raised, with a solid
+   triangle; pressed, the button goes flat and the triangle moves one pixel
+   down and right; disabled, the triangle embosses as the disabled toolbar
+   arrow does, shadow over a highlight one pixel down and right. A disabled
+   colour button's drop arrow greys the same way. Each button sets its size
+   and its mask. */
+.combo-drop,
+.spin-up,
+.spin-down {
   position: relative;
-  flex-shrink: 0;
-  width: 16px;
-  height: 16px;
   padding: 0;
   border: 0;
   background: var(--button-face);
   box-shadow: var(--edge-raised);
 }
 .combo-drop::before,
-.combo-drop::after {
+.combo-drop::after,
+.spin-up::before,
+.spin-up::after,
+.spin-down::before,
+.spin-down::after {
   position: absolute;
-  left: calc(50% - 4px);
-  top: calc(50% - 2px);
-  width: 7px;
-  height: 4px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E")
-    no-repeat;
+  mask: var(--arrow-mask) no-repeat;
 }
-.combo-drop::after {
+.combo-drop::after,
+.spin-up::after,
+.spin-down::after {
   content: '';
   background: var(--button-text);
 }
-/* Disabled, the triangle embosses as the disabled toolbar arrow does: shadow
-   over a highlight one pixel down and right. A disabled colour button's drop
-   arrow greys the same way. */
 .combo-drop:disabled::before,
-:disabled > .combo-drop::before {
+:disabled > .combo-drop::before,
+.spin-up:disabled::before,
+.spin-down:disabled::before {
   content: '';
   transform: translate(1px, 1px);
   background: var(--button-hilight);
 }
 .combo-drop:disabled::after,
-:disabled > .combo-drop::after {
+:disabled > .combo-drop::after,
+.spin-up:disabled::after,
+.spin-down:disabled::after {
   background: var(--button-shadow);
 }
 .combo-drop:active,
-.combo-drop[aria-expanded='true'] {
-  box-shadow: inset 0 0 0 1px var(--button-shadow);
+.combo-drop[aria-expanded='true'],
+.spin-up:active:not(:disabled),
+.spin-down:active:not(:disabled) {
+  box-shadow: var(--edge-flat);
 }
 .combo-drop:active::after,
-.combo-drop[aria-expanded='true']::after {
+.combo-drop[aria-expanded='true']::after,
+.spin-up:active:not(:disabled)::after,
+.spin-down:active:not(:disabled)::after {
   transform: translate(1px, 1px);
+}
+
+/* The Windows 98 combo of Run, Internet Explorer and Explorer: a 16x16 drop
+   button with a solid 7x4 down triangle. */
+.combo {
+  position: relative;
+  min-width: 0;
+}
+.combo-drop {
+  --arrow-mask: var(--mask-combo-down);
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+.combo-drop::before,
+.combo-drop::after {
+  left: calc(50% - 4px);
+  top: calc(50% - 2px);
+  width: 7px;
+  height: 4px;
 }
 
 /* 98 radio (shell/RadioButton.jsx): the input, without its own look, under
@@ -372,28 +410,14 @@
 }
 
 /* ── Spin field: a text field with up and down arrow buttons ──
-   Each button is raised with a solid 5x3 triangle; pressed, it goes flat and
-   the triangle moves one pixel down and right; disabled, the triangle
-   embosses as the combo's drop arrow does. */
+   The field and the buttons are drawn by the combo's rules above; each
+   button holds a 5x3 triangle. */
 .spin-field {
-  display: flex;
   width: 46px;
   height: 20px;
-  padding: 2px;
-  box-shadow: var(--edge-field);
-  background: var(--window);
 }
 .spin-field:has(input:disabled) {
   background: var(--button-face);
-}
-.spin-field input {
-  flex: 1;
-  min-width: 0;
-  padding: 0 2px;
-  border: 0;
-  font: inherit;
-  color: var(--window-text);
-  background: transparent;
 }
 .spin-field input:disabled {
   color: var(--gray-text);
@@ -405,53 +429,23 @@
 }
 .spin-up,
 .spin-down {
-  position: relative;
   flex: 1;
   min-height: 0;
-  padding: 0;
-  border: 0;
-  background: var(--button-face);
-  box-shadow: var(--edge-raised);
 }
 .spin-up::before,
 .spin-up::after,
 .spin-down::before,
 .spin-down::after {
-  position: absolute;
   left: calc(50% - 3px);
   top: calc(50% - 2px);
   width: 5px;
   height: 3px;
-  mask: var(--spin-arrow) no-repeat;
 }
 .spin-up {
-  --spin-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M2 0h1v1h1v1h1v1h-5v-1h1v-1h1z'/%3E%3C/svg%3E");
+  --arrow-mask: var(--mask-spin-up);
 }
 .spin-down {
-  --spin-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3'%3E%3Cpath d='M0 0h5v1h-1v1h-1v1h-1v-1h-1v-1h-1z'/%3E%3C/svg%3E");
-}
-.spin-up::after,
-.spin-down::after {
-  content: '';
-  background: var(--button-text);
-}
-.spin-up:disabled::before,
-.spin-down:disabled::before {
-  content: '';
-  transform: translate(1px, 1px);
-  background: var(--button-hilight);
-}
-.spin-up:disabled::after,
-.spin-down:disabled::after {
-  background: var(--button-shadow);
-}
-.spin-up:active:not(:disabled),
-.spin-down:active:not(:disabled) {
-  box-shadow: inset 0 0 0 1px var(--button-shadow);
-}
-.spin-up:active:not(:disabled)::after,
-.spin-down:active:not(:disabled)::after {
-  transform: translate(1px, 1px);
+  --arrow-mask: var(--mask-spin-down);
 }
 
 /* ── Slider: a sunken groove with a raised thumb ── */

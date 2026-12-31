@@ -4,7 +4,8 @@
 // edge. At 800x600 every page fits the sheet with no sideways scroll. The
 // monitor preview shows the current desktop colour. OK, Cancel, Escape and the
 // close button each close the sheet. Home and End move the wallpaper list and
-// the Display drop-down list to their first and last line.
+// the Display drop-down list to their first and last line. The focused Wait
+// field draws no focus ring.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -180,6 +181,19 @@ async function run() {
     assert.equal(await page.textContent(mode), modes[0], 'The open list keeps the choice');
     await page.keyboard.press('Enter');
     assert.equal(await page.textContent(mode), modes.at(-1), 'Enter chooses the last option');
+
+    // A focused field draws no focus ring, as in 98: the Wait spin field,
+    // turned on by choosing a screensaver.
+    await page.click('#displayProperties-tab-screen-saver');
+    await page.focus('#displayScreenSaver');
+    await page.keyboard.press('End');
+    await page.focus('#displayWait');
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'displayWait');
+    assert.equal(
+      await page.$eval('#displayWait', (field) => getComputedStyle(field).outlineStyle),
+      'none',
+      'The focused Wait field draws no focus ring'
+    );
     await page.click('#displayPropertiesCancelBtn');
     await assertClosed(page, 'Cancel after Home and End');
 
