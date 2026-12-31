@@ -239,6 +239,44 @@ async function run() {
     }
     console.log('Start menu: sits on the taskbar in desktop and touch layouts');
 
+    // On a short screen the whole Start menu is on screen above the taskbar
+    // and its list scrolls, so Programs can be scrolled to and clicked. At
+    // 800x600 the list fits and has no scroll bar.
+    for (const viewport of [
+      { width: 568, height: 320 },
+      { width: 844, height: 390 },
+      { width: 800, height: 600 },
+    ]) {
+      const sized = await browser.newPage({ viewport });
+      await waitForBoot(sized, baseUrl);
+      await sized.click('#startButton');
+      const fit = await sized.evaluate(() => {
+        const menu = document.getElementById('startMenu').getBoundingClientRect();
+        const list = document.querySelector('#startMenu .menu-list');
+        return {
+          taskbarTop: document.querySelector('.taskbar').getBoundingClientRect().top,
+          menuTop: menu.top,
+          menuBottom: menu.bottom,
+          railHeight: document.querySelector('#startMenu .start-rail').offsetHeight,
+          listHeight: list.offsetHeight,
+          scrolls: list.scrollHeight > list.clientHeight,
+        };
+      });
+      const size = `${viewport.width}x${viewport.height}`;
+      assert.ok(fit.menuTop >= 0, `${size}: Start menu top is on screen (${fit.menuTop})`);
+      assert.equal(fit.menuBottom, fit.taskbarTop, `${size}: Start menu meets the taskbar`);
+      assert.equal(fit.railHeight, fit.listHeight, `${size}: the rail runs the full menu height`);
+      assert.equal(fit.scrolls, size !== '800x600', `${size}: the list scrolls only when it must`);
+      if (size === '568x320') {
+        await sized.evaluate(() => document.getElementById('menuPrograms').scrollIntoView());
+        await sized.click('#menuPrograms');
+        await sized.waitForTimeout(50);
+        assert.equal(await isOpenOn(sized, 'programsSubmenu'), true, `${size}: Programs opens`);
+      }
+      await sized.close();
+    }
+    console.log('Start menu: fits a short screen and its list scrolls');
+
     // With the Start menu near the right edge, Programs and Games have no room
     // on the right: each opens to the left of its parent, above the taskbar.
     const edge = await browser.newPage({ viewport: { width: 720, height: 300 } });
