@@ -1,17 +1,25 @@
+/* ── Menu panels ── The Start menu, Start submenus and pop-up menus share one
+   panel look; each panel below keeps its own size, padding and stacking. */
+.start-menu,
+.start-submenu,
+.context-menu {
+  position: fixed;
+  background: var(--menu);
+  color: var(--menu-text);
+  box-shadow: var(--edge-window);
+  padding: 4px 2px;
+  display: none;
+}
+
 /* ── Start Menu ── */
 .start-menu {
-  position: fixed;
   left: 2px;
   bottom: var(--taskbar-height);
   /* A fixed box's percentage height is of the screen: the menu never rises
      above it. The list scrolls instead; the rail stretches to the full height. */
   max-height: calc(100% - var(--taskbar-height));
   width: 220px;
-  background: var(--menu);
-  color: var(--menu-text);
-  box-shadow: var(--edge-window);
   padding: 2px;
-  display: none;
   z-index: 25;
 }
 
@@ -147,14 +155,8 @@
 /* ── Start submenus ── StartMenu.jsx places each panel inline. A child panel
    follows its parent in the DOM, so it stacks above it at the same z-index. */
 .start-submenu {
-  position: fixed;
   width: 200px;
-  background: var(--menu);
-  color: var(--menu-text);
-  box-shadow: var(--edge-window);
-  display: none;
   z-index: 26;
-  padding: 4px 2px;
 }
 .start-submenu.open {
   display: block;
@@ -238,14 +240,8 @@
 
 /* ── Right-click context menu ── */
 .context-menu {
-  position: fixed;
-  background: var(--menu);
-  color: var(--menu-text);
-  box-shadow: var(--edge-window);
   min-width: 160px;
-  padding: 4px 2px;
   z-index: 30;
-  display: none;
 }
 .context-menu.open {
   display: block;
