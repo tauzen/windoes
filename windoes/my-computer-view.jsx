@@ -1,15 +1,9 @@
-import { useSyncExternalStore } from 'react';
 import WindoesApp from './app-state.js';
-import {
-  activateExplorerItem,
-  getExplorerViewState,
-  openExplorerContextMenu,
-  subscribeExplorerView,
-} from './fs-explorer.jsx';
+import { activateExplorerItem, openExplorerContextMenu } from './fs-explorer.jsx';
 import { useLongPressContextMenu } from './shell/long-press.js';
 
 function useExplorerViewState() {
-  return useSyncExternalStore(subscribeExplorerView, getExplorerViewState, getExplorerViewState);
+  return WindoesApp.state.use((s) => s.explorer.view);
 }
 
 export function MyComputerView() {

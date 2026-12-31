@@ -85,11 +85,47 @@ import { NO_SCREEN_SAVER, sameScreenSaver, validScreenSaver } from './screen-sav
  */
 
 /**
+ * @typedef {Object} ExplorerItem
+ * One entry the folder view draws: a My Computer item or a file system entry.
+ * @property {string} key
+ * @property {string} label
+ * @property {string} icon - Icon class.
+ * @property {string} type - 'root-item', 'directory' or 'file'.
+ * @property {string | null} path
+ * @property {boolean} [system] - A shipped entry that cannot be deleted or renamed.
+ * @property {string} [action] - A My Computer item: 'navigate' or 'error'.
+ * @property {string | null} [errorTitle]
+ * @property {string | null} [errorText]
+ * @property {string} [errorIcon]
+ */
+
+/**
+ * @typedef {Object} ExplorerNavigation
+ * Where the Explorer window's history stands; the address bar and Go menu read it.
+ * @property {string | null} path - The folder navigated to; null is My Computer.
+ * @property {boolean} canGoBack
+ * @property {boolean} canGoForward
+ * @property {Array<string | null>} visited - Every folder shown, newest first, each once.
+ */
+
+/**
+ * @typedef {Object} ExplorerView
+ * The folder the Explorer window shows once its listing is read; the caption,
+ * the caption icon, the task button, the folder view and the status bar read it.
+ * @property {string | null} currentPath - null is My Computer.
+ * @property {string} title
+ * @property {string} statusText
+ * @property {ExplorerItem[]} items
+ */
+
+/**
  * @typedef {Object} ExplorerState
  * @property {boolean} contextMenuOpen
  * @property {number} contextMenuX
  * @property {number} contextMenuY
  * @property {string | null} selectedItemKey - Key of the selected folder view item; a click or right-click selects it.
+ * @property {ExplorerNavigation} navigation
+ * @property {ExplorerView} view
  */
 
 /**
@@ -217,6 +253,8 @@ import { NO_SCREEN_SAVER, sameScreenSaver, validScreenSaver } from './screen-sav
  *   | { type: 'EXPLORER_CONTEXT_OPEN', x?: number, y?: number }
  *   | { type: 'EXPLORER_CONTEXT_CLOSE' }
  *   | { type: 'EXPLORER_ITEM_SELECT', key: string | null }
+ *   | { type: 'EXPLORER_NAVIGATE', navigation: ExplorerNavigation }
+ *   | { type: 'EXPLORER_VIEW_SHOW', view: ExplorerView }
  *   | { type: 'WINDOW_MENU_OPEN', windowId: string, index: number, left: number, top: number, viaKeyboard?: boolean }
  *   | { type: 'WINDOW_MENU_CLOSE' }
  *   | { type: 'NOTEPAD_SET_FILE_PATH', path: string }
@@ -314,6 +352,8 @@ export const initialState = {
     contextMenuX: 0,
     contextMenuY: 0,
     selectedItemKey: null,
+    navigation: { path: null, canGoBack: false, canGoForward: false, visited: [] },
+    view: { currentPath: null, title: 'My Computer', statusText: '0 object(s)', items: [] },
   },
   notepad: {
     currentFilePath: '',
@@ -806,6 +846,14 @@ export function reduce(current, action) {
     case 'EXPLORER_ITEM_SELECT':
       if (current.explorer.selectedItemKey === action.key) return current;
       return { ...current, explorer: { ...current.explorer, selectedItemKey: action.key } };
+    // A new location starts with nothing selected.
+    case 'EXPLORER_NAVIGATE':
+      return {
+        ...current,
+        explorer: { ...current.explorer, navigation: action.navigation, selectedItemKey: null },
+      };
+    case 'EXPLORER_VIEW_SHOW':
+      return { ...current, explorer: { ...current.explorer, view: action.view } };
 
     case 'WINDOW_MENU_OPEN':
       return {

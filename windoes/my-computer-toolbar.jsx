@@ -1,38 +1,27 @@
-import { useMemo, useSyncExternalStore } from 'react';
+import { useMemo } from 'react';
 import WindoesApp from './app-state.js';
 import AddressBar from './shell/AddressBar.jsx';
 import ToolbarButton from './shell/ToolbarButton.jsx';
 import {
+  addressIconFor,
   deletablePath,
   deleteSelection,
   displayPath,
-  getExplorerViewState,
   goBack,
   goForward,
   goUp,
-  getNavigationViewState,
   navigateTo,
-  subscribeExplorerView,
-  subscribeNavigationView,
 } from './fs-explorer.jsx';
 
 export default function MyComputerToolbar() {
-  const navigationViewState = useSyncExternalStore(
-    subscribeNavigationView,
-    getNavigationViewState,
-    getNavigationViewState
-  );
-  const explorerView = useSyncExternalStore(
-    subscribeExplorerView,
-    getExplorerViewState,
-    getExplorerViewState
-  );
+  const navigation = WindoesApp.state.use((s) => s.explorer.navigation);
+  const explorerView = WindoesApp.state.use((s) => s.explorer.view);
   const selectedItemKey = WindoesApp.state.use((s) => s.explorer.selectedItemKey);
   const deletePath = deletablePath(explorerView, selectedItemKey);
   // The drop list of the address combo: the folders this window has shown.
   const visitedEntries = useMemo(
-    () => navigationViewState.visited.map((path) => ({ value: path, label: displayPath(path) })),
-    [navigationViewState.visited]
+    () => navigation.visited.map((path) => ({ value: path, label: displayPath(path) })),
+    [navigation.visited]
   );
 
   return (
@@ -44,14 +33,14 @@ export default function MyComputerToolbar() {
             id="explorerBackBtn"
             icon="back"
             label="Back"
-            disabled={!navigationViewState.canGoBack}
+            disabled={!navigation.canGoBack}
             onClick={goBack}
           />
           <ToolbarButton
             id="explorerForwardBtn"
             icon="forward"
             label="Forward"
-            disabled={!navigationViewState.canGoForward}
+            disabled={!navigation.canGoForward}
             onClick={goForward}
           />
           <ToolbarButton id="explorerUpBtn" icon="up" label="Up" onClick={goUp} />
@@ -78,10 +67,10 @@ export default function MyComputerToolbar() {
         inputId="explorerAddress"
         dropId="explorerAddressDropBtn"
         listId="explorerAddressHistoryList"
-        icon={navigationViewState.addressIcon}
+        icon={addressIconFor(navigation.path)}
         entries={visitedEntries}
         onChoose={navigateTo}
-        fieldProps={{ value: navigationViewState.address, readOnly: true }}
+        fieldProps={{ value: displayPath(navigation.path), readOnly: true }}
       />
     </>
   );

@@ -1,6 +1,6 @@
 import { useRef, useSyncExternalStore } from 'react';
 import WindoesApp from '../app-state.js';
-import { appById, appIconStyle } from '../apps.js';
+import { appById, appIconStyle, iconStyle } from '../apps.js';
 import { renderIntoSync } from '../react-view.js';
 import Tooltip from '../shell/Tooltip.jsx';
 import WindowMenuBar from '../shell/WindowMenuBar.jsx';
@@ -18,6 +18,13 @@ import { FrameResizeCorner, SizeGrip } from './size-grip.jsx';
 // `iconFull`, on a template and its task button, is a store
 // `{ subscribe, get }` whose `get()` says whether the icon shows the app's
 // full art (the Recycle Bin while it holds items).
+//
+// `icon`, on a template and its task button, is a selector
+// `(state) => image path | undefined` for a window whose icon follows its
+// content (an Explorer window shows its folder's icon); undefined shows the
+// app's icon.
+
+const NO_ICON = () => undefined;
 
 const NEVER_FULL = { subscribe: () => () => {}, get: () => false };
 
@@ -33,12 +40,12 @@ function templateTitle(template) {
   return template.title ?? appLabel(template.app);
 }
 
-function AppIcon({ app, full = NEVER_FULL, className }) {
+function AppIcon({ app, full = NEVER_FULL, icon = NO_ICON, className }) {
   const appId = WindoesApp.state.use((s) => (typeof app === 'function' ? app(s) : app));
   const isFull = useSyncExternalStore(full.subscribe, full.get, full.get);
-  return (
-    <span className={className} style={appIconStyle(appId, 'small', isFull)} aria-hidden={true} />
-  );
+  const src = WindoesApp.state.use(icon);
+  const style = src ? iconStyle(src) : appIconStyle(appId, 'small', isFull);
+  return <span className={className} style={style} aria-hidden={true} />;
 }
 
 function WindowTitlebar({ windowId, template }) {
@@ -60,7 +67,12 @@ function WindowTitlebar({ windowId, template }) {
     >
       <div className="title-left">
         {template.app && (
-          <AppIcon app={template.app} full={template.iconFull} className="app-title-logo" />
+          <AppIcon
+            app={template.app}
+            full={template.iconFull}
+            icon={template.icon}
+            className="app-title-logo"
+          />
         )}
         <span {...(template.titleSpanId ? { id: template.titleSpanId } : {})}>
           {templateTitle(template)}
@@ -173,7 +185,7 @@ function TaskButtonContent({ button, cfg }) {
 
   return (
     <>
-      <AppIcon app={cfg.app} full={cfg.iconFull} className="task-icon" />
+      <AppIcon app={cfg.app} full={cfg.iconFull} icon={cfg.icon} className="task-icon" />
       <span {...(cfg.labelId ? { id: cfg.labelId } : {})}>{label}</span>
       <Tooltip anchor={buttonRef} text={label} />
     </>

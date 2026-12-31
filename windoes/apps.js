@@ -169,11 +169,19 @@ export function appForRunCommand(command) {
 }
 
 /**
- * Inline style that gives an icon element the app's `--app-icon`.
+ * Inline style that gives an icon element the image `src` as its `--app-icon`.
  *
  * The URL is made absolute against the page. A relative `url()` inside a custom
  * property resolves against the stylesheet that uses the property, and the
  * production build moves the stylesheets into `assets/`.
+ * @param {string} src - Image path relative to the page.
+ */
+export function iconStyle(src) {
+  return { '--app-icon': `url("${new URL(src, document.baseURI).href}")` };
+}
+
+/**
+ * Inline style that gives an icon element the app's `--app-icon`.
  * @param {string | null | undefined} id
  * @param {'large' | 'small'} size
  * @param {boolean} [full] - The Recycle Bin holds items: use its full art.
@@ -184,6 +192,5 @@ export function appIconStyle(id, size, full = false) {
   const art = app.icon ? app : APPLICATION_ICON;
   const large = full && art.fullIcon ? art.fullIcon : art.icon;
   const small = full && art.fullSmallIcon ? art.fullSmallIcon : art.smallIcon;
-  const src = size === 'small' ? small || large : large;
-  return { '--app-icon': `url("${new URL(src, document.baseURI).href}")` };
+  return iconStyle(size === 'small' ? small || large : large);
 }

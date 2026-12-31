@@ -5,7 +5,8 @@
  * cut it with an ellipsis; pointing anywhere on the button shows the whole
  * title as a tooltip. The Recycle Bin window's caption and task button show
  * the full bin while the bin holds items, and the empty bin after Empty
- * Recycle Bin.
+ * Recycle Bin. An Explorer window's caption, caption icon and task button
+ * name and show the folder it is open on.
  */
 
 const path = require('path');
@@ -91,6 +92,26 @@ async function binCall(page, method, ...args) {
       return recycleBin[name](...callArgs);
     },
     [method, args]
+  );
+}
+
+/**
+ * The Explorer window's caption, caption icon, task button label and task
+ * button icon all name and show `name` and `icon` once the folder is listed.
+ */
+async function assertExplorerShows(page, name, icon, when) {
+  await page.waitForFunction(
+    (title) => document.querySelector('#explorerTitleSpan').textContent === title,
+    name
+  );
+  const { text } = await taskButton(page, 'myComputerTaskBtn');
+  assert(text === name, `Explorer ${when}: the task button says "${name}" (got "${text}")`);
+  const captionIcon = await iconFile(page, '#myComputerWindow .app-title-logo');
+  assert(captionIcon === icon, `Explorer ${when}: the caption shows ${icon} (got ${captionIcon})`);
+  const buttonIcon = await iconFile(page, '#myComputerTaskBtn .task-icon');
+  assert(
+    buttonIcon === icon,
+    `Explorer ${when}: the task button shows ${icon} (got ${buttonIcon})`
   );
 }
 
@@ -194,6 +215,17 @@ async function runTests() {
         (await iconFile(page, '#recycleBinWindow .app-title-logo')) === 'recycle-bin-16.png',
       'after Empty Recycle Bin the caption and task button show the empty bin'
     );
+
+    console.log('\nTest 4: the Explorer window names and shows the folder it is open on');
+    await page.evaluate(() => WindoesApp.open.myComputer());
+    await assertExplorerShows(page, 'My Computer', 'my-computer-16.png', 'at My Computer');
+    await page.dblclick('#myComputerWindow .folder-item:has-text("Local Disk (C:)")');
+    await assertExplorerShows(page, 'C:', 'hard-drive-16.png', 'at C:');
+    await page.dblclick('#myComputerWindow .folder-item:has-text("My Documents")');
+    await assertExplorerShows(page, 'My Documents', 'my-documents-16.png', 'at My Documents');
+    await page.click('#explorerBackBtn');
+    await page.click('#explorerBackBtn');
+    await assertExplorerShows(page, 'My Computer', 'my-computer-16.png', 'back at My Computer');
   } finally {
     await browser.close();
     server.close();

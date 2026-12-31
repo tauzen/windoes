@@ -7,7 +7,6 @@ import { createExplorerNavigation } from './explorer-navigation.mjs';
 import { isHtmlFilePath } from './browser-url.mjs';
 import { once } from './once.mjs';
 import { describeFsError } from './fs-errors.mjs';
-import { createListenerSet } from './listener-set.mjs';
 import { RECYCLE_FOLDER, recycleBin, shellFs } from './recycle-bin.js';
 
 const fs = shellFs;
@@ -56,34 +55,12 @@ const MY_COMPUTER_ITEMS = [
   },
 ];
 
-let navigationViewStateCache = {
-  address: 'My Computer',
-  addressIcon: 'address-icon-mycomputer',
-  canGoBack: false,
-  canGoForward: false,
-  visited: [],
-};
-
-let explorerViewState = {
-  currentPath: null,
-  title: 'My Computer',
-  statusText: '0 object(s)',
-  items: [],
-};
-
-const explorerViewListenerSet = createListenerSet();
-
-function emitExplorerView(nextState) {
-  explorerViewState = nextState;
-  explorerViewListenerSet.emit();
+function explorerView() {
+  return WindoesApp.state.get().explorer.view;
 }
 
-function subscribeExplorerView(listener) {
-  return explorerViewListenerSet.subscribe(listener);
-}
-
-function getExplorerViewState() {
-  return explorerViewState;
+function showView(view) {
+  WindoesApp.state.dispatch({ type: 'EXPLORER_VIEW_SHOW', view });
 }
 
 function displayPath(path) {
@@ -91,42 +68,30 @@ function displayPath(path) {
   return path.replace(/^\//, '').replace(/\//g, '\\');
 }
 
-// Pick the address bar icon that matches the current location, mirroring the
-// shell icons used elsewhere (My Computer, drive, My Documents, plain folder).
+// The kind of place a location is, as the shell icons tell them apart: My
+// Computer, a drive, My Documents or a plain folder.
+function locationKind(path) {
+  if (path === null) return 'mycomputer';
+  if (/^\/[A-Za-z]:$/.test(path)) return 'disk';
+  if (path === '/C:/My Documents') return 'mydocs';
+  return 'folder';
+}
+
+// The address bar icon class of a location.
 function addressIconFor(path) {
-  if (path === null) return 'address-icon-mycomputer';
-  if (/^\/[A-Za-z]:$/.test(path)) return 'address-icon-disk';
-  if (path === '/C:/My Documents') return 'address-icon-mydocs';
-  return 'address-icon-folder';
+  return `address-icon-${locationKind(path)}`;
 }
 
-function getNavigationViewState() {
-  const { path, canGoBack, canGoForward, visited } = navigation.getState();
-  const nextAddress = displayPath(path);
-  const nextAddressIcon = addressIconFor(path);
+// The 16 px image the caption and the task button show for a location. My
+// Computer has none of its own here: the window shows its app's icon.
+const LOCATION_ICON = {
+  disk: 'icons/hard-drive-16.png',
+  mydocs: 'icons/my-documents-16.png',
+  folder: 'icons/folder-16.png',
+};
 
-  if (
-    navigationViewStateCache.address === nextAddress &&
-    navigationViewStateCache.addressIcon === nextAddressIcon &&
-    navigationViewStateCache.canGoBack === canGoBack &&
-    navigationViewStateCache.canGoForward === canGoForward &&
-    navigationViewStateCache.visited === visited
-  ) {
-    return navigationViewStateCache;
-  }
-
-  navigationViewStateCache = {
-    address: nextAddress,
-    addressIcon: nextAddressIcon,
-    canGoBack,
-    canGoForward,
-    visited,
-  };
-  return navigationViewStateCache;
-}
-
-function subscribeNavigationView(listener) {
-  return navigation.subscribe(listener);
+function locationIcon(path) {
+  return LOCATION_ICON[locationKind(path)];
 }
 
 const initFS = once(async () => {
@@ -186,7 +151,7 @@ async function refreshExplorerView() {
   const { path: currentPath } = navigation.getState();
 
   if (currentPath === null) {
-    emitExplorerView({
+    showView({
       currentPath: null,
       title: 'My Computer',
       statusText: `${MY_COMPUTER_ITEMS.length} object(s)`,
@@ -212,7 +177,7 @@ async function refreshExplorerView() {
       });
     }
 
-    emitExplorerView({
+    showView({
       currentPath,
       title: basename(currentPath),
       statusText: `${items.length} object(s)`,
@@ -220,7 +185,7 @@ async function refreshExplorerView() {
     });
   } catch (error) {
     console.error('Explorer render failed', error);
-    emitExplorerView({
+    showView({
       currentPath,
       title: basename(currentPath),
       statusText: `Error: ${error?.message || 'Unknown error'}`,
@@ -231,7 +196,7 @@ async function refreshExplorerView() {
 
 // A new location starts with nothing selected.
 function showNewLocation() {
-  WindoesApp.state.dispatch({ type: 'EXPLORER_ITEM_SELECT', key: null });
+  WindoesApp.state.dispatch({ type: 'EXPLORER_NAVIGATE', navigation: navigation.getState() });
   refreshExplorerView();
 }
 
@@ -423,7 +388,7 @@ async function createNewFolder() {
 // asks whether to send the item to the Recycle Bin (`dialogs.deleteQuestion`).
 function deleteSelected(selectedPath) {
   if (!selectedPath) return;
-  const item = explorerViewState.items.find((candidate) => candidate.path === selectedPath);
+  const item = explorerView().items.find((candidate) => candidate.path === selectedPath);
   WindoesApp.state.dispatch({
     type: 'DELETE_QUESTION_SHOW',
     path: selectedPath,
@@ -437,7 +402,7 @@ function deleteSelection() {
 }
 
 function selectedDeletablePath() {
-  return deletablePath(explorerViewState, WindoesApp.state.get().explorer.selectedItemKey);
+  return deletablePath(explorerView(), WindoesApp.state.get().explorer.selectedItemKey);
 }
 
 async function answerDeleteQuestion(yes) {
@@ -474,7 +439,7 @@ function renameSelected(selectedPath) {
 // Commands from the right-click menu act on the selected item.
 function handleExplorerInteraction(command = {}) {
   const item = selectedExplorerItem(
-    explorerViewState,
+    explorerView(),
     WindoesApp.state.get().explorer.selectedItemKey
   );
   const itemPath = item?.path || null;
@@ -519,19 +484,19 @@ async function saveTextFile(path, content) {
 
 export {
   activateExplorerItem,
+  addressIconFor,
   answerDeleteQuestion,
   deletablePath,
   deleteSelection,
   displayPath,
   fileIconKind,
   folderIconClass,
-  getExplorerViewState,
-  getNavigationViewState,
   goBack,
   goForward,
   goUp,
   initFS,
   isListedPath,
+  locationIcon,
   navigateTo,
   openFile,
   openExplorerContextMenu,
@@ -540,6 +505,4 @@ export {
   saveTextFile,
   selectedDeletablePath,
   selectedExplorerItem,
-  subscribeExplorerView,
-  subscribeNavigationView,
 };

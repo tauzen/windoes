@@ -13,11 +13,11 @@ import {
   answerDeleteQuestion,
   deleteSelection,
   folderIconClass,
-  getNavigationViewState,
   goBack,
   goForward,
   goUp,
   initFS,
+  locationIcon,
   navigateTo,
   openFile,
   refreshExplorerView,
@@ -89,12 +89,26 @@ function NotepadTitleText() {
   return <>{notepadTitleFor(currentFilePath)}</>;
 }
 
+// The caption icon and the task button show the folder the window is open on.
+function explorerIcon(state) {
+  return locationIcon(state.explorer.view.currentPath);
+}
+
+function explorerTitle(state) {
+  return state.explorer.view.title;
+}
+
+function explorerCanGo(direction) {
+  return () => WindoesApp.state.get().explorer.navigation[direction];
+}
+
 WindoesApp.WindowManager.register('myComputer', {
   template: {
     id: 'myComputerWindow',
     ariaLabel: appById('myComputer').label,
     title: <MyComputerTitleText />,
     app: 'myComputer',
+    icon: explorerIcon,
     titleSpanId: 'explorerTitleSpan',
     titlebarId: 'myComputerTitlebar',
     minimizeBtnId: 'myComputerMinBtn',
@@ -120,12 +134,8 @@ WindoesApp.WindowManager.register('myComputer', {
       {
         label: '&Go',
         items: [
-          { label: '&Back', onSelect: goBack, enabled: () => getNavigationViewState().canGoBack },
-          {
-            label: '&Forward',
-            onSelect: goForward,
-            enabled: () => getNavigationViewState().canGoForward,
-          },
+          { label: '&Back', onSelect: goBack, enabled: explorerCanGo('canGoBack') },
+          { label: '&Forward', onSelect: goForward, enabled: explorerCanGo('canGoForward') },
           { label: '&Up One Level', onSelect: goUp },
           MENU_SEPARATOR,
           { label: '&Home Page' },
@@ -157,7 +167,12 @@ WindoesApp.WindowManager.register('myComputer', {
       </>
     ),
   },
-  taskButton: { id: 'myComputerTaskBtn', app: 'myComputer' },
+  taskButton: {
+    id: 'myComputerTaskBtn',
+    app: 'myComputer',
+    icon: explorerIcon,
+    label: explorerTitle,
+  },
 });
 
 // Delete in a folder view sends the selected item to the Recycle Bin, after

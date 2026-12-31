@@ -1,12 +1,6 @@
-import { useSyncExternalStore } from 'react';
 import WindoesApp from '../app-state.js';
 import { isHtmlFilePath } from '../browser-url.mjs';
-import {
-  deletablePath,
-  getExplorerViewState,
-  selectedExplorerItem,
-  subscribeExplorerView,
-} from '../fs-explorer.jsx';
+import { deletablePath, selectedExplorerItem } from '../fs-explorer.jsx';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems, { MENU_SEPARATOR } from './PopupMenuItems.jsx';
 
@@ -27,11 +21,7 @@ const HTML_FILE_ITEMS = [
 // The menu acts on the folder view's one selection, which the right-click set.
 export default function ExplorerContextMenu() {
   const explorerState = WindoesApp.state.use((s) => s.explorer || {});
-  const explorerView = useSyncExternalStore(
-    subscribeExplorerView,
-    getExplorerViewState,
-    getExplorerViewState
-  );
+  const explorerView = WindoesApp.state.use((s) => s.explorer.view);
   const isOpen = !!explorerState.contextMenuOpen;
   const selectedItem = selectedExplorerItem(explorerView, explorerState.selectedItemKey);
   // Nothing selected, a My Computer entry or a protected system entry cannot
