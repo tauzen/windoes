@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F160 · An Explorer window's caption and task button follow its folder
