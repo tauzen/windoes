@@ -42,7 +42,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A to C, issue #322 (F155) and the firmware pin (F156) are merged. Wave D is merged except F161 (Ctrl+P in IE), still running. Wave E runs as F162 to F164; F165 shares `ie-window.jsx` with F161 and starts when it merges. Wave E is in PR (#338). The "Later" items run one at a time: F167 (finding 17) now; gap 32 after #338, since both edit `ie-window.jsx`, then gap 38. Issue #337 (a long press selects shell text on iPhone) runs as F166, a hosted doorbell job.
+The December quality pass (`spec/quality/2026-12-6.md`) is merged through wave E, except F165 (Links menu icons, PR #338). Issue #322 (F155) and the firmware pin (F156) are merged; issue #337 (F166, long press selects no text) is PR #339. The "Later" items run one at a time: F167 (finding 17, caption buttons) now; gap 32 after #338, since both edit `ie-window.jsx`; then findings 15, 18 and 23 and gap 37, then gap 38.
 
 Owner choices from 2026-12-28:
 
