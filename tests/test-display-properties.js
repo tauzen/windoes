@@ -4,8 +4,8 @@
 // edge. At 800x600 every page fits the sheet with no sideways scroll. The
 // monitor preview shows the current desktop colour. OK, Cancel, Escape and the
 // close button each close the sheet. Home and End move the wallpaper list and
-// the Display drop-down list to their first and last line. The focused Wait
-// field draws no focus ring.
+// the Display drop-down list to their first and last line. The Wait field
+// shows keyboard focus as 98 does, by selecting its text, with no focus ring.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -182,18 +182,26 @@ async function run() {
     await page.keyboard.press('Enter');
     assert.equal(await page.textContent(mode), modes.at(-1), 'Enter chooses the last option');
 
-    // A focused field draws no focus ring, as in 98: the Wait spin field,
-    // turned on by choosing a screensaver.
+    // A field shows keyboard focus as in 98: Tab into it selects its text,
+    // and no focus ring is drawn. The Wait spin field is turned on by
+    // choosing a screensaver.
     await page.click('#displayProperties-tab-screen-saver');
     await page.focus('#displayScreenSaver');
     await page.keyboard.press('End');
-    await page.focus('#displayWait');
-    assert.equal(await page.evaluate(() => document.activeElement?.id), 'displayWait');
-    assert.equal(
-      await page.$eval('#displayWait', (field) => getComputedStyle(field).outlineStyle),
-      'none',
-      'The focused Wait field draws no focus ring'
-    );
+    await page.focus('#displayScreenSaverPreviewBtn');
+    await page.keyboard.press('Tab');
+    const waitFocus = await page.evaluate(() => {
+      const field = document.activeElement;
+      return {
+        id: field?.id,
+        selected: field?.value.slice(field.selectionStart, field.selectionEnd),
+        value: field?.value,
+        outline: getComputedStyle(field).outlineStyle,
+      };
+    });
+    assert.equal(waitFocus.id, 'displayWait', 'Tab from Preview reaches the Wait field');
+    assert.equal(waitFocus.selected, waitFocus.value, 'Tab into the Wait field selects its text');
+    assert.equal(waitFocus.outline, 'none', 'The focused Wait field draws no focus ring');
     await page.click('#displayPropertiesCancelBtn');
     await assertClosed(page, 'Cancel after Home and End');
 
