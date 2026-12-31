@@ -19,6 +19,7 @@ import { TextField } from './TextField.jsx';
 import { describeFsError } from '../fs-errors.mjs';
 import { fileIconKind, isListedPath } from '../fs-explorer.jsx';
 import Dialog, { DialogLabel } from './Dialog.jsx';
+import DropDownList from './DropDownList.jsx';
 import MessageBoxIcon from './MessageBoxIcon.jsx';
 import Tooltip from './Tooltip.jsx';
 
@@ -51,6 +52,15 @@ const ensureFs = once(async () => {
 function displayDir(path) {
   return path.replace(/^\//, '').replace(/\//g, '\\') || 'C:';
 }
+
+// Look in and Files of type each hold one option, the shown folder or type.
+const SHOWN = 'shown';
+
+function shownOption(name) {
+  return [{ id: SHOWN, name }];
+}
+
+function ignoreChange() {}
 
 const DEFAULT_CONFIG = {
   mode: 'save',
@@ -384,12 +394,20 @@ export default function FileChooserDialog() {
         onInitialFocus={handleInitialFocus}
       >
         <div className="file-chooser-toolbar">
-          <label className="file-chooser-look-label" htmlFor="fileChooserList">
+          <label
+            className="file-chooser-look-label"
+            id="fileChooserLocationLabel"
+            htmlFor="fileChooserLocation"
+          >
             Look in:
           </label>
-          <span className="file-chooser-location" id="fileChooserLocation">
-            {displayDir(currentDir)}
-          </span>
+          <DropDownList
+            id="fileChooserLocation"
+            options={shownOption(displayDir(currentDir))}
+            value={SHOWN}
+            labelledBy="fileChooserLocationLabel"
+            onChange={ignoreChange}
+          />
           <button
             ref={upButtonRef}
             type="button"
@@ -511,18 +529,13 @@ export default function FileChooserDialog() {
               htmlFor="fileChooserFileType"
               label="Files of &type:"
             />
-            {/* 98's read-only type list: it takes focus but has one type. */}
-            <span
-              className="file-chooser-filetype"
+            <DropDownList
               id="fileChooserFileType"
-              role="combobox"
-              aria-readonly="true"
-              aria-expanded="false"
-              aria-labelledby="fileChooserFileTypeLabel"
-              tabIndex={0}
-            >
-              <span className="file-chooser-filetype-text">{filterLabel}</span>
-            </span>
+              options={shownOption(filterLabel)}
+              value={SHOWN}
+              labelledBy="fileChooserFileTypeLabel"
+              onChange={ignoreChange}
+            />
             <button
               type="button"
               className="dialog-btn"
