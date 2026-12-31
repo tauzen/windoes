@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F166 · A long press selects no shell text

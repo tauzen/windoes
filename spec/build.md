@@ -37,7 +37,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F167-caption-buttons-are-styled-by-class-without-hidden-glyph-text` (🟠 ACTIVE): Caption buttons are styled by class, without hidden glyph text
-- `F166-a-long-press-selects-no-shell-text` (🟠 ACTIVE): A long press selects no shell text
 
 ## NEXT
 
@@ -58,6 +57,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F166-a-long-press-selects-no-shell-text` (🟢 PROVEN): A long press selects no shell text; landed 2026-12-31
 - `F165-the-links-chevron-menu-shows-the-page-icon-on-each-link` (🟢 PROVEN): The Links chevron menu shows the page icon on each link; landed 2026-12-31
 - `F164-the-recycle-bin-is-an-explorer-window-with-toolbar-and-address-bands` (🟢 PROVEN): The Recycle Bin is an Explorer window with toolbar and address bands; landed 2026-12-31
 - `F163-the-status-bar-panels-share-one-rule` (🟢 PROVEN): The status bar panels share one rule; landed 2026-12-31
@@ -67,6 +67,5 @@ Owner choices from 2026-12-28:
 - `F159-the-menu-panels-share-one-rule` (🟢 PROVEN): The menu panels share one rule; landed 2026-12-31
 - `F158-flat-toolbar-buttons-share-one-rule-and-quick-launch-buttons-sink-when-pressed` (🟢 PROVEN): Flat toolbar buttons share one rule, and Quick Launch buttons sink when pressed; landed 2026-12-31
 - `F157-the-file-chooser-s-look-in-and-files-of-type-are-drop-down-lists` (🟢 PROVEN): The file chooser's Look in and Files of type are drop-down lists; landed 2026-12-31
-- `F156-virtualboks-firmware-downloads-from-a-pinned-address` (🟢 PROVEN): VirtualBoks firmware downloads from a pinned address; landed 2026-12-31
-- 2026-12: 134 landed. spec/features/done/2026-12/
+- 2026-12: 135 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
