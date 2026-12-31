@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F148-paint-reopens-at-its-normal-size-after-a-narrow-launch` (🟠 ACTIVE): Paint reopens at its normal size after a narrow launch
-
 ## NEXT
 
 The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up is F148: Paint reopens at its normal size after a narrow launch. Next: F148, then wave B's two window-sheet items (gaps 31 and 33), then waves C to E in the file's wave table, then the "Later" items one at a time.
@@ -57,6 +55,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F148-paint-reopens-at-its-normal-size-after-a-narrow-launch` (🟢 PROVEN): Paint reopens at its normal size after a narrow launch; landed 2026-12-31
 - `F147-the-drag-overlay-shows-from-state` (🟢 PROVEN): The drag overlay shows from state; landed 2026-12-29
 - `F146-the-list-box-steps-with-the-shared-list-keys` (🟢 PROVEN): The list box steps with the shared list keys; landed 2026-12-29
 - `F145-the-internet-explorer-tests-share-one-fake-web` (🟢 PROVEN): The Internet Explorer tests share one fake web; landed 2026-12-29
@@ -66,6 +65,5 @@ Owner choices from 2026-12-28:
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟢 PROVEN): Every window opens wholly on screen above the taskbar; landed 2026-12-29
 - `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟢 PROVEN): Dead screensaver code, unused script exports and stale docs go; landed 2026-12-28
 - `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟢 PROVEN): The Start menu rail word reads in every scheme; landed 2026-12-28
-- `F139-internet-explorer-s-back-and-forward-are-greyed-when-there-is-no-page-to-go-to` (🟢 PROVEN): Internet Explorer's Back and Forward are greyed when there is no page to go to; landed 2026-12-28
-- 2026-12: 116 landed. spec/features/done/2026-12/
+- 2026-12: 117 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

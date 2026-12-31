@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-29
+landed: 2026-12-31
 ---
 
 # F148 · Paint reopens at its normal size after a narrow launch
