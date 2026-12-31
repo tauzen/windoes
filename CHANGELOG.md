@@ -40,10 +40,27 @@ All notable changes to this project are documented in this file.
   selected text, so they stay readable in High Contrast Black, and a disabled
   drop-down shows a greyed arrow. In High Contrast Black, Rainy Day and Spruce
   the pressed taskbar button and scroll bar tracks are a solid colour, as in
-  Windows 98, so the pressed button's label is easy to read.
+  Windows 98, so the pressed button's label is easy to read. In High Contrast
+  Black, greyed text (disabled buttons, labels and menu items) is green with
+  no shadow copy, as in Windows 98. The word "Windoes" on the Start menu's
+  side band is drawn in the caption text colour in every scheme, so it reads
+  on every caption gradient.
+- Every window opens wholly on screen, above the taskbar, at every screen
+  size; before, at 800x600, Solitaire, Minecraft, VirtualBoks and ASCII Runner
+  opened with their close button off screen. A window keeps its usual place
+  and shrinks to fit, beside the desktop icons; an app with content of a fixed
+  size (Minesweeper, Solitaire, Winamp) moves instead. On screens below 700 px
+  wide a window that does not fit takes the whole screen width.
 - Every dialog fits a screen smaller than itself: its title bar and buttons
   stay in view and the content between them scrolls. Escape closes every
   dialog, as Cancel does, including the message box, Shut Down and Log Off.
+- Every open menu closes when the screen changes size, as in Windows 98.
+- Notepad's taskbar button shows the whole window title, such as "Untitled -
+  Notepad", as the other windows' buttons do.
+- Internet Explorer's Back and Forward buttons are greyed when there is no
+  page to go back or forward to, as in the View menu.
+- Home and End choose the first and last option of a drop-down list, as they
+  already did in a list box.
 - Double-clicking a window's title bar maximises it, and a second double-click
   restores it; before, a real double-click did nothing.
 - Internet Explorer's Refresh button reloads the page shown, as Internet
