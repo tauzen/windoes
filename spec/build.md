@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F167-caption-buttons-are-styled-by-class-without-hidden-glyph-text` (🟠 ACTIVE): Caption buttons are styled by class, without hidden glyph text
-
 ## NEXT
 
 The December quality pass (`spec/quality/2026-12-6.md`) is merged through wave E, except F165 (Links menu icons, PR #338). Issue #322 (F155) and the firmware pin (F156) are merged; issue #337 (F166, long press selects no text) is PR #339. The "Later" items run one at a time: F167 (finding 17, caption buttons) now; gap 32 after #338, since both edit `ie-window.jsx`; then findings 15, 18 and 23 and gap 37, then gap 38.
@@ -57,6 +55,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F167-caption-buttons-are-styled-by-class-without-hidden-glyph-text` (🟢 PROVEN): Caption buttons are styled by class, without hidden glyph text; landed 2026-12-31
 - `F166-a-long-press-selects-no-shell-text` (🟢 PROVEN): A long press selects no shell text; landed 2026-12-31
 - `F165-the-links-chevron-menu-shows-the-page-icon-on-each-link` (🟢 PROVEN): The Links chevron menu shows the page icon on each link; landed 2026-12-31
 - `F164-the-recycle-bin-is-an-explorer-window-with-toolbar-and-address-bands` (🟢 PROVEN): The Recycle Bin is an Explorer window with toolbar and address bands; landed 2026-12-31
@@ -66,6 +65,5 @@ Owner choices from 2026-12-28:
 - `F160-an-explorer-window-s-caption-and-task-button-follow-its-folder` (🟢 PROVEN): An Explorer window's caption and task button follow its folder; landed 2026-12-31
 - `F159-the-menu-panels-share-one-rule` (🟢 PROVEN): The menu panels share one rule; landed 2026-12-31
 - `F158-flat-toolbar-buttons-share-one-rule-and-quick-launch-buttons-sink-when-pressed` (🟢 PROVEN): Flat toolbar buttons share one rule, and Quick Launch buttons sink when pressed; landed 2026-12-31
-- `F157-the-file-chooser-s-look-in-and-files-of-type-are-drop-down-lists` (🟢 PROVEN): The file chooser's Look in and Files of type are drop-down lists; landed 2026-12-31
-- 2026-12: 135 landed. spec/features/done/2026-12/
+- 2026-12: 136 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

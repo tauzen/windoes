@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F167 · Caption buttons are styled by class, without hidden glyph text
