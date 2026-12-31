@@ -90,41 +90,6 @@
   padding: 8px 16px 12px;
 }
 
-.dialog-btn {
-  min-width: 75px;
-  height: 23px;
-  background: var(--button-face);
-  border: 0;
-  box-shadow: var(--edge-raised);
-  font: inherit;
-  color: var(--button-text);
-  cursor: default;
-  padding: 0 10px;
-}
-/* 98 frames the default push button in black. The frame follows focus: a
-   focused push button takes it, and the default button gives it up. */
-.dialog-btn.default,
-.dialog-btn:focus {
-  box-shadow: var(--edge-default);
-}
-.dialog-box:has(.dialog-btn:focus) .dialog-btn.default:not(:focus) {
-  box-shadow: var(--edge-raised);
-}
-/* Pressed: black and grey frames, label 1 px right and down. */
-.dialog-btn:active {
-  box-shadow: var(--edge-pressed);
-  padding: 2px 9px 0 11px;
-}
-.dialog-btn:disabled:active {
-  box-shadow: var(--edge-raised);
-  padding: 0 10px;
-}
-/* Dotted focus box inside the face, one face pixel clear of the edge. */
-.dialog-btn:focus {
-  outline: 1px dotted var(--button-text);
-  outline-offset: -5px;
-}
-
 /* ── Run Dialog ──
    98 Run is a fixed 347 px box; its Open combo (the shared .combo in
    controls.css) fills the row to the right margin. It opens in the

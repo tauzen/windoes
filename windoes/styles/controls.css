@@ -1,7 +1,8 @@
 /* ── Windows 98 controls ──
-   The controls the shell's windows and dialogs share: combo, radio button,
-   greyed text, tab control, group box, check box, list box, drop-down list,
-   spin field, slider and tooltip. Each dialog sheet holds only its dialog. */
+   The controls the shell's windows and dialogs share: push button, combo,
+   radio button, greyed text, tab control, group box, check box, list box,
+   drop-down list, spin field, slider and tooltip. Each dialog sheet holds
+   only its dialog. */
 
 /* The arrow masks of the arrow buttons. The toolbar drop arrow reads the
    spin field's down triangle. */
@@ -156,6 +157,44 @@
 }
 .radio input:checked + .radio-mark .radio-dot {
   visibility: visible;
+}
+
+/* ── Push button ──
+   The 98 push button of every dialog and message box. */
+
+.dialog-btn {
+  min-width: 75px;
+  height: 23px;
+  background: var(--button-face);
+  border: 0;
+  box-shadow: var(--edge-raised);
+  font: inherit;
+  color: var(--button-text);
+  cursor: default;
+  padding: 0 10px;
+}
+/* 98 frames the default push button in black. The frame follows focus: a
+   focused push button takes it, and the default button gives it up. */
+.dialog-btn.default,
+.dialog-btn:focus {
+  box-shadow: var(--edge-default);
+}
+.dialog-box:has(.dialog-btn:focus) .dialog-btn.default:not(:focus) {
+  box-shadow: var(--edge-raised);
+}
+/* Pressed: black and grey frames, label 1 px right and down. */
+.dialog-btn:active {
+  box-shadow: var(--edge-pressed);
+  padding: 2px 9px 0 11px;
+}
+.dialog-btn:disabled:active {
+  box-shadow: var(--edge-raised);
+  padding: 0 10px;
+}
+/* Dotted focus box inside the face, one face pixel clear of the edge. */
+.dialog-btn:focus {
+  outline: 1px dotted var(--button-text);
+  outline-offset: -5px;
 }
 
 /* ── Greyed controls ──

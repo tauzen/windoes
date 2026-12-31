@@ -14,18 +14,23 @@
   z-index: 20;
 }
 
-.start-btn {
+/* The Start button and the task buttons: a raised 22 px button face. */
+.start-btn,
+.task-button {
   height: 22px;
   background: var(--button-face);
   border: 0;
   box-shadow: var(--edge-raised);
   color: var(--button-text);
   font: inherit;
-  font-weight: bold;
   padding: 0 6px;
   cursor: default;
   display: flex;
   align-items: center;
+}
+
+.start-btn {
+  font-weight: bold;
   gap: 3px;
   flex-shrink: 0;
 }
@@ -98,19 +103,9 @@
    WindowMetrics MinWidth value) while all fit, then all shrink by the same
    amount to share the task area, down to the icon and an ellipsis. */
 .task-button {
-  height: 22px;
-  background: var(--button-face);
-  border: 0;
-  box-shadow: var(--edge-raised);
   flex: 0 1 154px;
   min-width: 40px;
   text-align: left;
-  padding: 0 6px;
-  font: inherit;
-  color: var(--button-text);
-  cursor: default;
-  display: flex;
-  align-items: center;
   gap: 4px;
   overflow: hidden;
   white-space: nowrap;
