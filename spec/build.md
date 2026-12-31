@@ -36,6 +36,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F154-the-combo-box-and-the-spin-field-share-one-field-rule` (🟠 ACTIVE): The combo box and the spin field share one field rule
 - `F153-three-tests-check-the-rule-they-name` (🟠 ACTIVE): Three tests check the rule they name
 - `F152-one-rule-decides-that-a-message-comes-from-an-app-frame` (🟠 ACTIVE): One rule decides that a message comes from an app frame
 - `F151-the-start-menu-fits-a-short-screen` (🟠 ACTIVE): The Start menu fits a short screen
