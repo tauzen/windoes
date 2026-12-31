@@ -36,9 +36,12 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F150-run-opens-at-the-bottom-left-above-the-start-button` (🟠 ACTIVE): Run opens at the bottom left above the Start button
+- `F149-a-window-caption-that-does-not-fit-ends-in-an-ellipsis` (🟠 ACTIVE): A window caption that does not fit ends in an ellipsis
+
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up is F148: Paint reopens at its normal size after a narrow launch. Next: F148, then wave B's two window-sheet items (gaps 31 and 33), then waves C to E in the file's wave table, then the "Later" items one at a time.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up, F148 (Paint reopens at its normal size; touch windows take the whole screen width), is merged. Wave B's last two items run now: F149 (gap 31) and F150 (gap 33). Then waves C to E in the file's wave table, then the "Later" items one at a time.
 
 Owner choices from 2026-12-28:
 
