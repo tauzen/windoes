@@ -41,22 +41,31 @@ function screenPoint(/** @type {MouseEvent} */ event) {
 }
 
 /**
- * Call `handler` for each `windoes-activity` message from an app frame on the
- * page. A sandboxed app frame has an opaque origin ("null"); a message from
- * anything else is ignored. Returns the unsubscribe.
+ * Call `handler` for each `windoes-activity` message that `appFrameOfMessage`
+ * (`app-windows.jsx`) says came from an app frame; a message from anything
+ * else is ignored. Returns the unsubscribe.
+ *
+ * `app-windows.jsx` registers its windows when it loads, after the window
+ * manager, so this module cannot import it statically. Call this only after
+ * boot, when the shell has loaded it; the import then resolves to that module.
  *
  * @param {() => void} handler
  */
 function watchAppActivity(handler) {
-  const onMessage = (/** @type {MessageEvent} */ event) => {
-    if (event.data?.type !== 'windoes-activity' || event.origin !== 'null') return;
-    const fromFrame = [...document.querySelectorAll('iframe')].some(
-      (frame) => frame.contentWindow === event.source
-    );
-    if (fromFrame) handler();
+  let unwatch = () => {};
+  let stopped = false;
+  import('../app-windows.jsx').then(({ appFrameOfMessage }) => {
+    if (stopped) return;
+    const onMessage = (/** @type {MessageEvent} */ event) => {
+      if (event.data?.type === 'windoes-activity' && appFrameOfMessage(event)) handler();
+    };
+    window.addEventListener('message', onMessage);
+    unwatch = () => window.removeEventListener('message', onMessage);
+  });
+  return () => {
+    stopped = true;
+    unwatch();
   };
-  window.addEventListener('message', onMessage);
-  return () => window.removeEventListener('message', onMessage);
 }
 
 /**
