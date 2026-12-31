@@ -312,6 +312,20 @@ body {
   overflow: hidden;
   color: var(--window-text);
   font-size: 11px;
+  /* Windows 98 shell text is not selectable, and a long press on a phone
+     shows no selection or Copy bar over it. Safari needs the prefixes. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Text in fields stays selectable and copyable. */
+input,
+textarea,
+[contenteditable]:not([contenteditable='false']) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
 }
 
 /* Selected text draws in Selected Items, as 98 does in every scheme. */
