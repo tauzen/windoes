@@ -275,8 +275,15 @@ async function runTests() {
       send({ type: 'solitaire-resize', width: 11, height: 11 });
     });
     // Messages from one frame are handled in order, so once the shell answers
-    // a later request from Minecraft, it has handled every forged message.
-    await frameRequest(frames.Minecraft, 'app-storage-load', { key: 'ms_best' });
+    // a later request from Minecraft (it has no saved state, so the answer is
+    // a refusal), it has handled every forged message.
+    const minecraftReply = await frameRequest(frames.Minecraft, 'app-storage-load', {
+      key: 'ms_best',
+    });
+    assert(
+      minecraftReply?.ok === false,
+      `The shell answers Minecraft's later request with a refusal (got ${JSON.stringify(minecraftReply)})`
+    );
     const afterForged = await windowState();
     assert(
       JSON.stringify(afterForged) === JSON.stringify(beforeForged),
