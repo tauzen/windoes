@@ -36,11 +36,14 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F164-the-recycle-bin-is-an-explorer-window-with-toolbar-and-address-bands` (🟠 ACTIVE): The Recycle Bin is an Explorer window with toolbar and address bands
+- `F163-the-status-bar-panels-share-one-rule` (🟠 ACTIVE): The status bar panels share one rule
+- `F162-the-push-button-lives-in-the-controls-sheet` (🟠 ACTIVE): The push button lives in the controls sheet
 - `F161-ctrl-p-in-internet-explorer-shows-the-no-printer-message` (🟠 ACTIVE): Ctrl+P in Internet Explorer shows the no-printer message
 
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A to C, issue #322 (F155) and the firmware pin (F156) are merged. Wave D runs as F157 to F161, one PR each, on disjoint files. Then wave E, then the "Later" items one at a time, then gap 38.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A to C, issue #322 (F155) and the firmware pin (F156) are merged. Wave D is merged except F161 (Ctrl+P in IE), still running. Wave E runs as F162 to F164; F165 shares `ie-window.jsx` with F161 and starts when it merges. Then then the "Later" items one at a time, then gap 38.
 
 Owner choices from 2026-12-28:
 
