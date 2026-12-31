@@ -36,6 +36,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F155-a-long-press-works-as-a-right-click-on-touch-screens` (🟠 ACTIVE): A long press works as a right-click on touch screens
 - `F154-the-combo-box-and-the-spin-field-share-one-field-rule` (🟠 ACTIVE): The combo box and the spin field share one field rule
 - `F153-three-tests-check-the-rule-they-name` (🟠 ACTIVE): Three tests check the rule they name
 - `F152-one-rule-decides-that-a-message-comes-from-an-app-frame` (🟠 ACTIVE): One rule decides that a message comes from an app frame
@@ -43,7 +44,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up, F148 (Paint reopens at its normal size; touch windows take the whole screen width), is merged. Wave B's last two items are PRs #320 (F149, gap 31) and #321 (F150, gap 33). Wave C runs as F151 to F153; F154 (finding 10) shares `window.css` with #320 and starts when it merges. F153 bundles findings 6 and 8 (tests only). Then waves D and E in the file's wave table, then the "Later" items one at a time.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up, F148 (Paint reopens at its normal size; touch windows take the whole screen width), is merged. Wave B's last two items are PRs #320 (F149, gap 31) and #321 (F150, gap 33). Wave C runs as F151 to F153; F154 (finding 10) shares `window.css` with #320 and starts when it merges. F153 bundles findings 6 and 8 (tests only). Issue #322 (long press as right-click on touch) runs as F155, a hosted doorbell job. Then waves D and E in the file's wave table, then the "Later" items one at a time.
 
 Owner choices from 2026-12-28:
 
