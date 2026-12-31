@@ -36,12 +36,13 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F167-caption-buttons-are-styled-by-class-without-hidden-glyph-text` (🟠 ACTIVE): Caption buttons are styled by class, without hidden glyph text
 - `F166-a-long-press-selects-no-shell-text` (🟠 ACTIVE): A long press selects no shell text
 - `F165-the-links-chevron-menu-shows-the-page-icon-on-each-link` (🟠 ACTIVE): The Links chevron menu shows the page icon on each link
 
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A to C, issue #322 (F155) and the firmware pin (F156) are merged. Wave D is merged except F161 (Ctrl+P in IE), still running. Wave E runs as F162 to F164; F165 shares `ie-window.jsx` with F161 and starts when it merges. Then then the "Later" items one at a time, then gap 38. Issue #337 (a long press selects shell text on iPhone) runs as F166, a hosted doorbell job.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A to C, issue #322 (F155) and the firmware pin (F156) are merged. Wave D is merged except F161 (Ctrl+P in IE), still running. Wave E runs as F162 to F164; F165 shares `ie-window.jsx` with F161 and starts when it merges. Wave E is in PR (#338). The "Later" items run one at a time: F167 (finding 17) now; gap 32 after #338, since both edit `ie-window.jsx`, then gap 38. Issue #337 (a long press selects shell text on iPhone) runs as F166, a hosted doorbell job.
 
 Owner choices from 2026-12-28:
 
