@@ -1,7 +1,8 @@
 // File > Page Setup and File > Print in Notepad and Internet Explorer are
 // enabled, as in Windows 98. Windoes has no printers, so each one, and
-// Notepad's Ctrl+P, shows a warning message box titled with the app's name
-// that says no printer is installed. OK and Escape close it.
+// Ctrl+P in Notepad and Internet Explorer, shows a warning message box titled
+// with the app's name that says no printer is installed. OK and Escape close
+// it.
 
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -76,6 +77,19 @@ async function run() {
     await page.locator('#ieWindow').waitFor({ state: 'visible' });
     await checkFileItem(page, 'ieWindow', 'Page Setup...', 'Internet Explorer', 'Escape');
     await checkFileItem(page, 'ieWindow', 'Print...', 'Internet Explorer', 'OK');
+
+    await page.evaluate(() => {
+      window.ctrlPKeydown = null;
+    });
+    await page.focus('#addressInput');
+    await page.keyboard.press('Control+p');
+    assert.equal((await messageBox(page)).title, 'Internet Explorer', 'Ctrl+P in IE');
+    assert.deepEqual(
+      await page.evaluate(() => window.ctrlPKeydown),
+      { trusted: true, prevented: true },
+      'Ctrl+P in IE is a trusted key whose default is prevented'
+    );
+    await closedBy(page, 'OK');
 
     console.log('PASS: Page Setup and Print show the no-printer message');
   } finally {

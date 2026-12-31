@@ -892,8 +892,18 @@ function onFrameLoad() {
   WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
+// Ctrl+P with focus in Internet Explorer's chrome opens Print, which says no
+// printer is installed, instead of the browser's print of the shell page.
+function onIeKeyDown(event) {
+  if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
+  if (event.key.toLowerCase() !== 'p') return;
+  event.preventDefault();
+  showNoPrinterMessage(appById('internetExplorer').label);
+}
+
 function setupIEWindowListeners() {
   frame.addEventListener('load', onFrameLoad);
+  ieConfig.el.addEventListener('keydown', onIeKeyDown);
   const refusals = watchFramingRefusals();
 
   return () => {
@@ -904,6 +914,7 @@ function setupIEWindowListeners() {
 
 function cleanupIEWindowListeners() {
   frame.removeEventListener('load', onFrameLoad);
+  ieConfig.el.removeEventListener('keydown', onIeKeyDown);
   WindoesApp.state.dispatch({ type: 'BUSY_CURSOR_HIDE' });
 }
 
