@@ -5,6 +5,7 @@ import { APPS, appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
 import { recycleBin } from '../recycle-bin.js';
 import { DesktopPattern, DesktopWallpaper } from './DesktopBackground.jsx';
+import { useLongPressContextMenu } from './long-press.js';
 
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
@@ -109,6 +110,7 @@ export default function Desktop({ onOpenMenu }) {
   const dragRef = useRef(null);
   const suppressClickRef = useRef(false);
   const [draggingId, setDraggingId] = useState(null);
+  const longPressHandlers = useLongPressContextMenu();
   const [areaSize, setAreaSize] = useState(null);
   // Where each icon is drawn, by id: `x`/`y` from the icon area's corner and
   // `dx`/`dy`, the translate away from its default place.
@@ -276,6 +278,7 @@ export default function Desktop({ onOpenMenu }) {
       style={{ display: bootDone ? '' : 'none' }}
       onClick={onDesktopClick}
       onContextMenu={openMenu}
+      {...longPressHandlers}
     >
       <DesktopPattern pattern={background.pattern} />
       <DesktopWallpaper wallpaper={background.wallpaper} display={background.display} />
