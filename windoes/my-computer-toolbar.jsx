@@ -13,6 +13,95 @@ import {
   navigateTo,
 } from './fs-explorer.jsx';
 
+/**
+ * The Standard Buttons and Address bands of a Windows 98 folder window. A
+ * button without its handler is greyed.
+ *
+ * @param {object} props
+ * @param {string} props.idPrefix - Starts the id of every button and of the address combo.
+ * @param {() => void} [props.onBack]
+ * @param {() => void} [props.onForward]
+ * @param {() => void} [props.onUp]
+ * @param {() => void} [props.onDelete]
+ * @param {string} props.addressIcon - Class that picks the location's icon.
+ * @param {string} props.addressText - The location the address field shows.
+ * @param {{ value: unknown, label: string }[]} props.addressEntries - The address drop list.
+ * @param {(value: unknown) => void} props.onAddressChoose - Opens a chosen place.
+ */
+export function FolderBands({
+  idPrefix,
+  onBack,
+  onForward,
+  onUp,
+  onDelete,
+  addressIcon,
+  addressText,
+  addressEntries,
+  onAddressChoose,
+}) {
+  return (
+    <>
+      <div className="toolbar-band">
+        <div className="toolbar explorer-toolbar">
+          <div className="toolbar-grip"></div>
+          <ToolbarButton
+            id={`${idPrefix}BackBtn`}
+            icon="back"
+            label="Back"
+            disabled={!onBack}
+            onClick={onBack}
+          />
+          <ToolbarButton
+            id={`${idPrefix}ForwardBtn`}
+            icon="forward"
+            label="Forward"
+            disabled={!onForward}
+            onClick={onForward}
+          />
+          <ToolbarButton
+            id={`${idPrefix}UpBtn`}
+            icon="up"
+            label="Up"
+            disabled={!onUp}
+            onClick={onUp}
+          />
+          <div className="tb-sep"></div>
+          <ToolbarButton id={`${idPrefix}CutBtn`} icon="cut" label="Cut" disabled />
+          <ToolbarButton id={`${idPrefix}CopyBtn`} icon="copy" label="Copy" disabled />
+          <ToolbarButton id={`${idPrefix}PasteBtn`} icon="paste" label="Paste" disabled />
+          <ToolbarButton id={`${idPrefix}UndoBtn`} icon="undo" label="Undo" disabled />
+          <div className="tb-sep"></div>
+          <ToolbarButton
+            id={`${idPrefix}DeleteBtn`}
+            icon="delete"
+            label="Delete"
+            disabled={!onDelete}
+            onClick={onDelete}
+          />
+          <ToolbarButton
+            id={`${idPrefix}PropertiesBtn`}
+            icon="properties"
+            label="Properties"
+            disabled
+          />
+          <ToolbarButton id={`${idPrefix}ViewsBtn`} icon="views" label="Views" disabled drop />
+        </div>
+        {/* Explorer's brand box shows the still flag; only Internet Explorer animates it. */}
+        <div className="brand-box" aria-hidden="true" />
+      </div>
+      <AddressBar
+        inputId={`${idPrefix}Address`}
+        dropId={`${idPrefix}AddressDropBtn`}
+        listId={`${idPrefix}AddressHistoryList`}
+        icon={addressIcon}
+        entries={addressEntries}
+        onChoose={onAddressChoose}
+        fieldProps={{ value: addressText, readOnly: true }}
+      />
+    </>
+  );
+}
+
 export default function MyComputerToolbar() {
   const navigation = WindoesApp.state.use((s) => s.explorer.navigation);
   const explorerView = WindoesApp.state.use((s) => s.explorer.view);
@@ -25,53 +114,16 @@ export default function MyComputerToolbar() {
   );
 
   return (
-    <>
-      <div className="toolbar-band">
-        <div className="toolbar explorer-toolbar">
-          <div className="toolbar-grip"></div>
-          <ToolbarButton
-            id="explorerBackBtn"
-            icon="back"
-            label="Back"
-            disabled={!navigation.canGoBack}
-            onClick={goBack}
-          />
-          <ToolbarButton
-            id="explorerForwardBtn"
-            icon="forward"
-            label="Forward"
-            disabled={!navigation.canGoForward}
-            onClick={goForward}
-          />
-          <ToolbarButton id="explorerUpBtn" icon="up" label="Up" onClick={goUp} />
-          <div className="tb-sep"></div>
-          <ToolbarButton id="explorerCutBtn" icon="cut" label="Cut" disabled />
-          <ToolbarButton id="explorerCopyBtn" icon="copy" label="Copy" disabled />
-          <ToolbarButton id="explorerPasteBtn" icon="paste" label="Paste" disabled />
-          <ToolbarButton id="explorerUndoBtn" icon="undo" label="Undo" disabled />
-          <div className="tb-sep"></div>
-          <ToolbarButton
-            id="explorerDeleteBtn"
-            icon="delete"
-            label="Delete"
-            disabled={!deletePath}
-            onClick={deleteSelection}
-          />
-          <ToolbarButton id="explorerPropertiesBtn" icon="properties" label="Properties" disabled />
-          <ToolbarButton id="explorerViewsBtn" icon="views" label="Views" disabled drop />
-        </div>
-        {/* Explorer's brand box shows the still flag; only Internet Explorer animates it. */}
-        <div className="brand-box" aria-hidden="true" />
-      </div>
-      <AddressBar
-        inputId="explorerAddress"
-        dropId="explorerAddressDropBtn"
-        listId="explorerAddressHistoryList"
-        icon={addressIconFor(navigation.path)}
-        entries={visitedEntries}
-        onChoose={navigateTo}
-        fieldProps={{ value: displayPath(navigation.path), readOnly: true }}
-      />
-    </>
+    <FolderBands
+      idPrefix="explorer"
+      onBack={navigation.canGoBack ? goBack : undefined}
+      onForward={navigation.canGoForward ? goForward : undefined}
+      onUp={goUp}
+      onDelete={deletePath ? deleteSelection : undefined}
+      addressIcon={addressIconFor(navigation.path)}
+      addressText={displayPath(navigation.path)}
+      addressEntries={visitedEntries}
+      onAddressChoose={navigateTo}
+    />
   );
 }
