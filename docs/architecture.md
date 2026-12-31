@@ -96,11 +96,14 @@ Embedded apps (standalone, in iframes)
 
 Apps under `windoes/public/applications/` are standalone bundles loaded in
 sandboxed iframes and managed as an npm workspace. They talk to the shell via
-`postMessage`; the shell validates both `event.origin` and `event.source`
-before acting (`app-windows.jsx`). Every app also posts a `windoes-activity`
-message on its mouse and key input (`public/applications/shared/activity.js`);
-`shell/ScreenSaver.jsx` has its own listener for it, with the same checks, so
-input in an app counts as activity for the screensaver. These apps are now
+`postMessage`. One function, `appFrameOfMessage` in `app-windows.jsx`, decides
+that a message comes from an app: its origin is `"null"` (the opaque sandbox
+origin) and its `event.source` is the window of one of the app frames the
+shell loaded. Internet Explorer's frame is not an app frame. Both message
+listeners use it: the app bridge in `app-windows.jsx`, and the screensaver in
+`shell/ScreenSaver.jsx`, which takes the `windoes-activity` message every app
+posts on its mouse and key input (`public/applications/shared/activity.js`),
+so input in an app counts as activity for the screensaver. These apps are now
 covered by the shared ESLint config (the former `public/applications/**`
 ignore was removed); they remain outside the TypeScript configuration
 (tracked in the code-quality roadmap).

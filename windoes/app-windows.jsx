@@ -3,8 +3,8 @@
 // ══════════════════════════════════════════════
 // Every app frame is sandboxed without `allow-same-origin`, so the app runs in
 // an opaque origin: it cannot read the shell's DOM or storage, or call into
-// `WindoesApp`. It reaches the shell only through the messages that
-// `onAppMessage` validates (sender frame identity, origin "null").
+// `WindoesApp`. It reaches the shell only through messages that pass
+// `appFrameOfMessage` (sender frame identity, origin "null").
 import WindoesApp from './app-state.js';
 import { appById } from './apps.js';
 import { makeDraggable } from './dragging.js';
@@ -213,7 +213,7 @@ function openSolitaire() {
 // ══════════════════════════════════════════════
 // The Minecraft iframe sizes itself to whatever the window provides (its
 // canvas resyncs every frame), so the window stays resizable and maximizable.
-WindoesApp.WindowManager.register('minecraft', {
+const minecraftConfig = WindoesApp.WindowManager.register('minecraft', {
   template: {
     id: 'minecraftWindow',
     app: 'minecraft',
@@ -439,34 +439,43 @@ function blobToDataUrl(blob) {
   });
 }
 
-// Frames whose messages the shell handles. Minecraft sends none.
-const messagingFrames = [
+// The frames of the apps the shell loads. Each one posts `windoes-activity`
+// (`public/applications/shared/activity.js`); all but Minecraft also use the
+// bridge below. Internet Explorer's frame is not here: it shows web pages.
+const appFrames = [
   appFrame,
   winampFrame,
   minesweeperFrame,
   solitaireFrame,
+  minecraftConfig.el.querySelector('#minecraftFrame'),
   paintFrame,
   virtualboksFrame,
 ];
 
-function frameOfSource(source) {
-  if (!source) return null;
-  return messagingFrames.find((iframe) => iframe?.contentWindow === source) || null;
+/**
+ * The app frame that sent `event`, or null when an app frame did not send it.
+ * This is the one rule for a message from an app: the shell's message
+ * listeners (the bridge below and the screensaver) trust nothing else.
+ *
+ * The sender is identified by its window (`event.source`), never by the
+ * payload. App frames are sandboxed without `allow-same-origin`, so their
+ * messages carry origin "null"; anything else did not come from a sandboxed
+ * app document.
+ *
+ * Invariant: trust follows the frame, not the document. Any document loaded in
+ * an app frame inherits that app's bridge rights (its storage key, Paint
+ * grants, Winamp track fetch), so an app document must never navigate to
+ * foreign content: no outbound links, redirects or `location` assignments.
+ *
+ * @param {MessageEvent} event
+ * @returns {HTMLIFrameElement | null}
+ */
+export function appFrameOfMessage(event) {
+  if (event.origin !== 'null' || !event.source) return null;
+  return appFrames.find((iframe) => iframe?.contentWindow === event.source) || null;
 }
 
-// The sender is identified by its window (`e.source`), never by the payload.
-// App frames have an opaque origin, so their messages carry origin "null";
-// anything else did not come from a sandboxed app document.
-//
-// Invariant: trust follows the frame, not the document. Any document loaded in
-// an app frame inherits that app's bridge rights (its storage key, Paint
-// grants, Winamp track fetch), so an app document must never navigate to
-// foreign content: no outbound links, redirects or `location` assignments.
-function isTrustedMessageEvent(e) {
-  return e.origin === 'null' && !!frameOfSource(e.source);
-}
-
-// Replies go to the sender window that `isTrustedMessageEvent` verified. Its
+// Replies go to the sender window that `appFrameOfMessage` verified. Its
 // origin is opaque and postMessage cannot target "null", so the target is '*'.
 function replyToApp(e, message, transfer = []) {
   e.source?.postMessage(message, { targetOrigin: '*', transfer });
@@ -561,8 +570,8 @@ function handleWinampTrackFetch(e) {
 }
 
 function onAppMessage(e) {
-  if (!isTrustedMessageEvent(e) || !e.data) return;
-  const iframe = frameOfSource(e.source);
+  const iframe = appFrameOfMessage(e);
+  if (!iframe || !e.data) return;
 
   if (e.data.type === 'app-storage-load' || e.data.type === 'app-storage-save') {
     handleAppStorage(e, iframe);
