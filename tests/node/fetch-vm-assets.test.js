@@ -7,7 +7,8 @@ const path = require('node:path');
 
 const GOOD = Buffer.from('pinned firmware bytes');
 const FILE = { name: 'seabios.bin', sha256: createHash('sha256').update(GOOD).digest('hex') };
-const URL = 'https://raw.githubusercontent.com/copy/v86/master/bios/seabios.bin';
+const URL =
+  'https://raw.githubusercontent.com/copy/v86/b8a39b11dd2076870699e6cac053556271b9bfab/bios/seabios.bin';
 
 /** Answers each fetch with the next entry: a Response, or an Error to throw. */
 function stubFetch(answers) {
