@@ -28,14 +28,15 @@ All notable changes to this project are documented in this file.
   choose Pipes and a wait in minutes, then Apply or OK. After that many
   minutes with no mouse or key input, anywhere in the shell or its apps,
   shaded pipes in bright colours grow across a black screen, turn at ball
-  joints, and start again when the screen is full. Any mouse move, click, tap
-  or key ends it, goes no further, and leaves the desktop as it was. Preview
-  shows it at once, and the monitor on the tab shows it small. The choice and
-  the wait survive a reload (#296).
+  joints, and start again when the screen is full. Input in a web page in
+  Internet Explorer does not count, since it is not an app. Any mouse move,
+  click, tap or key ends it, goes no further, and leaves the desktop as it
+  was. Preview shows it at once, and the monitor on the tab shows it small.
+  The choice and the wait survive a reload (#296).
 - File > Page Setup and File > Print in Notepad and Internet Explorer are no
   longer greyed: each says that no printer is installed, so Windoes cannot
-  print. Ctrl+P in Notepad shows the same message instead of the browser's
-  print dialog.
+  print. Ctrl+P in Notepad and in Internet Explorer shows the same message
+  instead of the browser's print dialog.
 - Every colour scheme reaches the shell's text fields, the Go button and
   selected text, so they stay readable in High Contrast Black, and a disabled
   drop-down shows a greyed arrow. In High Contrast Black, Rainy Day and Spruce
@@ -50,17 +51,39 @@ All notable changes to this project are documented in this file.
   opened with their close button off screen. A window keeps its usual place
   and shrinks to fit, beside the desktop icons; an app with content of a fixed
   size (Minesweeper, Solitaire, Winamp) moves instead. On screens 700 px wide
-  or narrower, a window that does not fit takes the whole screen width.
+  or narrower, a window that does not fit takes the whole screen width. A
+  caption too long for its title bar ends in "..." before the caption buttons.
 - Every dialog fits a screen smaller than itself: its title bar and buttons
   stay in view and the content between them scrolls. Escape closes every
   dialog, as Cancel does, including the message box, Shut Down and Log Off.
-- Every open menu closes when the screen changes size, as in Windows 98.
+- Every open menu closes when the screen changes size, as in Windows 98. On a
+  short screen the Start menu stays wholly above the taskbar, and its list
+  scrolls.
 - Notepad's taskbar button shows the whole window title, such as "Untitled -
   Notepad", as the other windows' buttons do.
 - Internet Explorer's Back and Forward buttons are greyed when there is no
   page to go back or forward to, as in the View menu.
 - Home and End choose the first and last option of a drop-down list, as they
   already did in a list box.
+- On a phone or tablet, a long press opens the right-click menu at the finger
+  on the desktop, the taskbar and its buttons, and in folder windows, as a
+  right-click does (#322). Shell text cannot be selected, as in Windows 98, so
+  a long press no longer selects a word or shows the phone's Copy bar; text in
+  fields stays selectable (#337).
+- Start > Run opens in the bottom-left corner, just above the Start button, as
+  in Windows 98. On screens 700 px wide or narrower it stays centred.
+- An Explorer window's caption icon and taskbar button show and name the
+  folder it is open on, such as C:, instead of always My Computer.
+- The Recycle Bin opens as a folder window with the Standard Buttons and
+  Address bands, like My Computer; its buttons are greyed, and its Address
+  field reads "Recycle Bin".
+- The Open and Save As dialogs draw Look in and Files of type as drop-down
+  lists with an arrow button.
+- A pressed Quick Launch button sinks, as the other flat toolbar buttons do.
+- An embedded app can act only on its own window: no app can close, rename or
+  resize another app's window.
+- VirtualBoks downloads its BIOS from a fixed v86 commit, so a fresh install
+  can boot a guest again after upstream rebuilt its firmware.
 - Double-clicking a window's title bar maximises it, and a second double-click
   restores it; before, a real double-click did nothing.
 - Internet Explorer's Refresh button reloads the page shown, as Internet
@@ -76,8 +99,9 @@ All notable changes to this project are documented in this file.
   bar: the band grip, the label "Links", and a flat button with the page icon
   for each link (FrogFind, Internet Archive, Wiby, Wikipedia). A link opens in
   the Internet Explorer window. Links that do not fit go to the » menu at the
-  end of the band. On small screens the band is hidden, so the address field
-  keeps the row; the same links are on the Favorites menu.
+  end of the band, each with its page icon. On small screens the band is
+  hidden, so the address field keeps the row; the same links are on the
+  Favorites menu.
 - The My Computer and Explorer status bar shows the 16 px My Computer icon
   before "My Computer", laid out like Internet Explorer's zone panel.
 - Quick Launch, taskbar, caption (Minimize, Maximize, Restore, Close) and file
