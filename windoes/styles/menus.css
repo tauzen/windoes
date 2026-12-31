@@ -3,6 +3,9 @@
   position: fixed;
   left: 2px;
   bottom: var(--taskbar-height);
+  /* A fixed box's percentage height is of the screen: the menu never rises
+     above it. The list scrolls instead; the rail stretches to the full height. */
+  max-height: calc(100% - var(--taskbar-height));
   width: 220px;
   background: var(--menu);
   color: var(--menu-text);
@@ -38,6 +41,7 @@
 .menu-list {
   flex: 1;
   padding: 2px 0;
+  overflow-y: auto;
 }
 
 /* One rule for every menu row: Start menu, Start submenu and pop-up menu
