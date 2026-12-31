@@ -7,6 +7,8 @@
 // `&` marks the item's access letter (`AccessLabel.jsx`); while the menu is
 // open, that letter chooses the item.
 // `action` becomes the item's `data-action`. `isDefault` draws the item bold.
+// `icon` names a small icon drawn before the label, by the Start submenu icon
+// rule (`submenu-icon-<icon>` in `menus.css`).
 // An item with `submenu: { id, items }` draws the cascade mark and opens a nested
 // list: on click or Right at once, on hover after the menu show delay. Left in
 // the nested list closes it. Activating any other enabled item calls `onSelect`.
@@ -23,9 +25,21 @@ import { firstMenuItem, menuKeyDown, placeSubmenu, useMenuHoverDelay } from './p
 export const MENU_SEPARATOR = Object.freeze({ separator: true });
 
 function itemClass(item) {
-  return `context-menu-item${item.submenu ? ' context-menu-item-arrow' : ''}${
-    item.isDefault ? ' default-action' : ''
-  }`;
+  return `context-menu-item${item.icon ? ' context-menu-item-icon' : ''}${
+    item.submenu ? ' context-menu-item-arrow' : ''
+  }${item.isDefault ? ' default-action' : ''}`;
+}
+
+// The item's icon, if it has one, then its label.
+function ItemContent({ item }) {
+  return (
+    <>
+      {item.icon && (
+        <span className={`submenu-icon submenu-icon-${item.icon}`} aria-hidden="true"></span>
+      )}
+      <AccessLabel label={item.label} />
+    </>
+  );
 }
 
 function MenuBranch({ item, onSelect }) {
@@ -118,7 +132,7 @@ function MenuBranch({ item, onSelect }) {
           openNow();
         }}
       >
-        <AccessLabel label={item.label} />
+        <ItemContent item={item} />
       </button>
       <div
         ref={panelRef}
@@ -159,7 +173,7 @@ export default function PopupMenuItems({ items, onSelect }) {
         aria-disabled={item.disabled ? 'true' : undefined}
         onClick={item.disabled ? undefined : () => onSelect(item)}
       >
-        <AccessLabel label={item.label} />
+        <ItemContent item={item} />
       </button>
     );
   });

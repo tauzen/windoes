@@ -272,6 +272,7 @@ function IeLinksBand() {
 
   const hidden = LINKS.slice(shown).map((link) => ({
     label: favoriteLabel(link),
+    icon: 'html-document',
     url: link.url,
   }));
 

@@ -131,6 +131,29 @@ async function runTests() {
       const last = links[links.length - 1];
       await blankIe(page);
       await page.click('#linksChevron');
+      // Each line draws the page icon the band draws, 16 by 16, before its name.
+      const icons = await page.$$eval('#linksChevronMenu [role="menuitem"]', (items) => {
+        const bandIcon = getComputedStyle(document.querySelector('.links-icon')).backgroundImage;
+        return items.map((item) => {
+          const icon = item.firstElementChild;
+          if (!icon || icon.textContent !== '') return `${item.textContent}: no icon`;
+          const box = icon.getBoundingClientRect();
+          const after = document.createRange();
+          after.setStartAfter(icon);
+          after.setEndAfter(item.lastChild);
+          const label = after.getBoundingClientRect();
+          const ok =
+            getComputedStyle(icon).backgroundImage === bandIcon &&
+            box.width === 16 &&
+            box.height === 16 &&
+            box.right <= label.left;
+          return ok ? 'ok' : `${item.textContent}: ${getComputedStyle(icon).backgroundImage}`;
+        });
+      });
+      assert(
+        icons.length === menu.length && icons.every((icon) => icon === 'ok'),
+        `each chevron menu line shows the page icon before its name (got ${icons.join('; ')})`
+      );
       await page.locator('#linksChevronMenu').getByRole('menuitem', { name: last.name }).click();
       assert(
         (await frameHost(page)) === siteHost(last.url),
