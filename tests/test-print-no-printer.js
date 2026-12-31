@@ -53,9 +53,23 @@ async function run() {
     await checkFileItem(page, 'notepadWindow', 'Page Setup...', 'Notepad', 'OK');
     await checkFileItem(page, 'notepadWindow', 'Print', 'Notepad', 'Escape');
 
+    // A bubble-phase window listener runs after the shell's handlers, so it
+    // sees whether the browser's own print dialog was stopped.
+    await page.evaluate(() => {
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+          window.ctrlPKeydown = { trusted: e.isTrusted, prevented: e.defaultPrevented };
+        }
+      });
+    });
     await page.focus('#notepadText');
     await page.keyboard.press('Control+p');
     assert.equal((await messageBox(page)).title, 'Notepad', 'Ctrl+P in Notepad');
+    assert.deepEqual(
+      await page.evaluate(() => window.ctrlPKeydown),
+      { trusted: true, prevented: true },
+      'Ctrl+P in Notepad is a trusted key whose default is prevented'
+    );
     await closedBy(page, 'OK');
 
     await page.evaluate(() => window.WindoesApp.open.internetExplorer());

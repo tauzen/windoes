@@ -28,8 +28,8 @@ async function chooseScheme(page, name) {
   await page.locator('#displayScheme-list [role="option"]', { hasText: name }).click();
 }
 
-// The colours the sample draws: desktop, active caption, window face and
-// Selected Items.
+// The colours the sample draws: desktop, active caption, window face, menu
+// bar and Selected Items.
 function sampleColours(page) {
   return page.evaluate(() => {
     const style = (selector) => getComputedStyle(document.querySelector(selector));
@@ -37,6 +37,7 @@ function sampleColours(page) {
       desktop: style('.appearance-preview').backgroundColor,
       caption: style('.sample-active .sample-caption').backgroundImage,
       face: style('.sample-window').backgroundColor,
+      menu: style('.sample-menu').backgroundColor,
       selected: style('.sample-menu-selected').backgroundColor,
     };
   });
@@ -342,7 +343,8 @@ async function run() {
         sample.caption,
         `${name}: the dialog caption takes the scheme`
       );
-      for (const surface of ['menu', 'dialog', 'taskbar']) {
+      assert.equal(shell.menu, sample.menu, `${name}: the Start menu takes the scheme's Menu`);
+      for (const surface of ['dialog', 'taskbar']) {
         assert.equal(shell[surface], sample.face, `${name}: the ${surface} takes the scheme`);
       }
       for (const [surface, colour] of Object.entries(shell)) {
