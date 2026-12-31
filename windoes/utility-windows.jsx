@@ -26,7 +26,7 @@ import {
   selectedDeletablePath,
 } from './fs-explorer.jsx';
 import { MyComputerStatusLeft, MyComputerTitleText, MyComputerView } from './my-computer-view.jsx';
-import MyComputerToolbar from './my-computer-toolbar.jsx';
+import MyComputerToolbar, { FolderBands } from './my-computer-toolbar.jsx';
 import { openWindowBoilerplate } from './launch-helpers.js';
 import { DEFAULT_NOTEPAD_SAVE_PATH } from './constants.js';
 import { describeFsError } from './fs-errors.mjs';
@@ -643,6 +643,22 @@ function RecycleBinStatusLeft() {
   return <span className="status-left">{items.length} object(s)</span>;
 }
 
+// The bin is not a place in the file system and has no history: only the
+// address drop list, which holds the bin itself, does anything.
+function RecycleBinToolbar() {
+  const { items } = useRecycleBinView();
+  const label = appById('recycleBin').label;
+  return (
+    <FolderBands
+      idPrefix="recycleBin"
+      addressIcon={items.length > 0 ? 'address-icon-recyclebin-full' : 'address-icon-recyclebin'}
+      addressText={label}
+      addressEntries={[{ value: 'recycleBin', label }]}
+      onAddressChoose={refreshRecycleBin}
+    />
+  );
+}
+
 WindoesApp.WindowManager.register('recycleBin', {
   template: {
     id: 'recycleBinWindow',
@@ -678,6 +694,7 @@ WindoesApp.WindowManager.register('recycleBin', {
       folderViewMenu(refreshRecycleBin),
       FOLDER_HELP_MENU,
     ],
+    toolbar: <RecycleBinToolbar />,
     view: (
       <>
         <RecycleBinView />

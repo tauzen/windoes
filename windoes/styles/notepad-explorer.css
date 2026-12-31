@@ -154,3 +154,11 @@
 .address-icon-folder {
   background-image: url('/icons/folder-16.png');
 }
+
+.address-icon-recyclebin {
+  background-image: url('/icons/recycle-bin-16.png');
+}
+
+.address-icon-recyclebin-full {
+  background-image: url('/icons/recycle-bin-full-16.png');
+}

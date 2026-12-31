@@ -1,5 +1,6 @@
 /**
- * Playwright tests for the Recycle Bin: items sent through the recycle module
+ * Playwright tests for the Recycle Bin: the window has the Standard Buttons and
+ * Address bands of a folder window, items sent through the recycle module
  * survive a reload, the window lists them with their original location, and
  * File > Restore and File > Empty Recycle Bin work.
  */
@@ -80,6 +81,46 @@ async function runTests() {
       !(await fsCall(page, 'exists', '/C:/RECYCLED')),
       'opening the empty Recycle Bin leaves no storage folder'
     );
+
+    console.log(
+      '\nTest 0b: the Recycle Bin has the Standard Buttons and Address bands of a folder window'
+    );
+    const bands = await page.$eval('#recycleBinWindow', (win) => {
+      const menubar = win.querySelector('.menubar');
+      const toolbar = win.querySelector('.toolbar-band .explorer-toolbar');
+      const address = win.querySelector('.address-row');
+      const follows = (a, b) =>
+        !!a && !!b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+      return {
+        toolbar: !!toolbar && toolbar.getBoundingClientRect().height > 0,
+        address: !!address && address.getBoundingClientRect().height > 0,
+        order: follows(menubar, toolbar) && follows(toolbar, address),
+        buttons: [...win.querySelectorAll('.explorer-toolbar .tb-btn')].map((b) => [
+          b.textContent.trim(),
+          b.disabled,
+        ]),
+        field: win.querySelector('#recycleBinAddress')?.value,
+        icon: address && getComputedStyle(address.querySelector('.address-icon')).backgroundImage,
+      };
+    });
+    assert(bands.toolbar, 'the Standard Buttons band is shown');
+    assert(bands.address, 'the Address band is shown');
+    assert(
+      bands.order,
+      'the menu bar, the Standard Buttons band and the Address band come in that order'
+    );
+    assert(
+      bands.field === 'Recycle Bin',
+      `the Address field reads "Recycle Bin" (got ${bands.field})`
+    );
+    assert(
+      bands.buttons.length === 10 && bands.buttons.every(([, disabled]) => disabled),
+      `every toolbar button is greyed in the bin (got ${JSON.stringify(bands.buttons)})`
+    );
+    assert(
+      /recycle-bin-16\.png/.test(bands.icon),
+      `the address shows the empty bin icon (got ${bands.icon})`
+    );
     await page.evaluate(() => WindoesApp.WindowManager.close('recycleBin'));
 
     console.log('\nTest 1: a file and a folder sent through the module survive a reload');
@@ -122,6 +163,15 @@ async function runTests() {
     assert(
       (await page.locator('#recycleBinWindow .recycle-bin-empty-text').count()) === 0,
       'the empty text is hidden while the bin has items'
+    );
+    assert(
+      /recycle-bin-full-16\.png/.test(
+        await page.$eval(
+          '#recycleBinWindow .address-icon',
+          (el) => getComputedStyle(el).backgroundImage
+        )
+      ),
+      'the address shows the full bin icon while the bin has items'
     );
 
     console.log('\nTest 2: restoring onto a taken path refuses and changes nothing');
