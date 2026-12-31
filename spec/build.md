@@ -40,7 +40,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F152-one-rule-decides-that-a-message-comes-from-an-app-frame` (🟠 ACTIVE): One rule decides that a message comes from an app frame
 - `F151-the-start-menu-fits-a-short-screen` (🟠 ACTIVE): The Start menu fits a short screen
 - `F150-run-opens-at-the-bottom-left-above-the-start-button` (🟠 ACTIVE): Run opens at the bottom left above the Start button
-- `F149-a-window-caption-that-does-not-fit-ends-in-an-ellipsis` (🟠 ACTIVE): A window caption that does not fit ends in an ellipsis
 
 ## NEXT
 
@@ -61,6 +60,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F149-a-window-caption-that-does-not-fit-ends-in-an-ellipsis` (🟢 PROVEN): A window caption that does not fit ends in an ellipsis; landed 2026-12-31
 - `F148-paint-reopens-at-its-normal-size-after-a-narrow-launch` (🟢 PROVEN): Paint reopens at its normal size after a narrow launch; landed 2026-12-31
 - `F147-the-drag-overlay-shows-from-state` (🟢 PROVEN): The drag overlay shows from state; landed 2026-12-29
 - `F146-the-list-box-steps-with-the-shared-list-keys` (🟢 PROVEN): The list box steps with the shared list keys; landed 2026-12-29
@@ -70,6 +70,5 @@ Owner choices from 2026-12-28:
 - `F142-greyed-text-looks-greyed-in-high-contrast-black` (🟢 PROVEN): Greyed text looks greyed in High Contrast Black; landed 2026-12-29
 - `F134-every-window-opens-wholly-on-screen-above-the-taskbar` (🟢 PROVEN): Every window opens wholly on screen above the taskbar; landed 2026-12-29
 - `F141-dead-screensaver-code-unused-script-exports-and-stale-docs-go` (🟢 PROVEN): Dead screensaver code, unused script exports and stale docs go; landed 2026-12-28
-- `F140-the-start-menu-rail-word-reads-in-every-scheme` (🟢 PROVEN): The Start menu rail word reads in every scheme; landed 2026-12-28
-- 2026-12: 117 landed. spec/features/done/2026-12/
+- 2026-12: 118 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

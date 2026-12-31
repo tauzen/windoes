@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-29
+landed: 2026-12-31
 ---
 
 # F149 · A window caption that does not fit ends in an ellipsis
