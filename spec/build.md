@@ -37,7 +37,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
 - `F164-the-recycle-bin-is-an-explorer-window-with-toolbar-and-address-bands` (🟠 ACTIVE): The Recycle Bin is an Explorer window with toolbar and address bands
-- `F163-the-status-bar-panels-share-one-rule` (🟠 ACTIVE): The status bar panels share one rule
 - `F162-the-push-button-lives-in-the-controls-sheet` (🟠 ACTIVE): The push button lives in the controls sheet
 
 ## NEXT
@@ -59,6 +58,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F163-the-status-bar-panels-share-one-rule` (🟢 PROVEN): The status bar panels share one rule; landed 2026-12-31
 - `F161-ctrl-p-in-internet-explorer-shows-the-no-printer-message` (🟢 PROVEN): Ctrl+P in Internet Explorer shows the no-printer message; landed 2026-12-31
 - `F160-an-explorer-window-s-caption-and-task-button-follow-its-folder` (🟢 PROVEN): An Explorer window's caption and task button follow its folder; landed 2026-12-31
 - `F159-the-menu-panels-share-one-rule` (🟢 PROVEN): The menu panels share one rule; landed 2026-12-31
@@ -68,6 +68,5 @@ Owner choices from 2026-12-28:
 - `F155-a-long-press-works-as-a-right-click-on-touch-screens` (🟢 PROVEN): A long press works as a right-click on touch screens; landed 2026-12-31
 - `F154-the-combo-box-and-the-spin-field-share-one-field-rule` (🟢 PROVEN): The combo box and the spin field share one field rule; landed 2026-12-31
 - `F153-three-tests-check-the-rule-they-name` (🟢 PROVEN): Three tests check the rule they name; landed 2026-12-31
-- `F152-one-rule-decides-that-a-message-comes-from-an-app-frame` (🟢 PROVEN): One rule decides that a message comes from an app frame; landed 2026-12-31
-- 2026-12: 130 landed. spec/features/done/2026-12/
+- 2026-12: 131 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
