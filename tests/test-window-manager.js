@@ -1333,8 +1333,50 @@ async function runTests() {
     await page.evaluate(() => WindoesApp.open.internetExplorer());
     await page.waitForTimeout(100);
 
-    // ── Test 31: Sizes read from CSS on the touch layout ────────────────────
-    console.log('\nTest 31: Touch layout keeps dragged title bars clear; apps open at size');
+    // ── Test 31: Caption buttons carry their glyph by class, not by text ────
+    console.log('\nTest 31: Caption buttons hold no glyph text and keep their names');
+
+    const captionButtons = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.ctrl-btn')].map((btn) => ({
+          where: btn.closest('.window')?.id || btn.id,
+          label: btn.getAttribute('aria-label'),
+          className: btn.className,
+          text: btn.textContent,
+        }))
+      );
+    const glyphClass = {
+      Minimize: 'ctrl-min',
+      Maximize: 'ctrl-max',
+      Restore: 'ctrl-restore',
+      Close: 'ctrl-close',
+    };
+    const checkCaptionButtons = (buttons, when) => {
+      assert(buttons.length > 0, `${when}: caption buttons are in the page`);
+      for (const btn of buttons) {
+        assert(btn.text === '', `${when}: ${btn.where} ${btn.label} button has empty textContent`);
+        assert(
+          btn.label in glyphClass && btn.className.split(' ').includes(glyphClass[btn.label]),
+          `${when}: ${btn.where} ${btn.label} button has class ${glyphClass[btn.label]} (got "${btn.className}")`
+        );
+      }
+    };
+    checkCaptionButtons(await captionButtons(), 'restored');
+
+    await page.evaluate(() => WindoesApp.WindowManager.bringToFront('ie'));
+    await page.click('#ieWindow .ctrl-max');
+    await page.waitForFunction(() => WindoesApp.state.get().windows.byId.ie?.maximized);
+    const maximizedButtons = await captionButtons();
+    checkCaptionButtons(maximizedButtons, 'maximised');
+    assert(
+      maximizedButtons.some((btn) => btn.where === 'ieWindow' && btn.label === 'Restore'),
+      'maximised IE window shows a Restore button'
+    );
+    await page.click('#ieWindow .ctrl-restore');
+    await page.waitForFunction(() => !WindoesApp.state.get().windows.byId.ie?.maximized);
+
+    // ── Test 32: Sizes read from CSS on the touch layout ────────────────────
+    console.log('\nTest 32: Touch layout keeps dragged title bars clear; apps open at size');
 
     // The widest touch screen: Solitaire's reported 680 px fits it, and every
     // window is capped to the screen.

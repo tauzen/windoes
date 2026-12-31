@@ -104,9 +104,12 @@ export default function Dialog({
       >
         <div className="dialog-titlebar">
           <span id={titleId}>{title}</span>
-          <button className="ctrl-btn" id={closeId} aria-label="Close" onClick={onClose}>
-            ×
-          </button>
+          <button
+            className="ctrl-btn ctrl-close"
+            id={closeId}
+            aria-label="Close"
+            onClick={onClose}
+          />
         </div>
         <div className="dialog-content">{children}</div>
         {buttons.length > 0 && (
