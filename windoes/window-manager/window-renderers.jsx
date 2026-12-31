@@ -82,36 +82,31 @@ function WindowTitlebar({ windowId, template }) {
         {template.minimizeBtnId && (
           <button
             ref={minimizeRef}
-            className="ctrl-btn"
+            className="ctrl-btn ctrl-min"
             id={template.minimizeBtnId}
             aria-label="Minimize"
             type="button"
-          >
-            _
-          </button>
+          />
         )}
         {template.minimizeBtnId && <Tooltip anchor={minimizeRef} text="Minimize" />}
         {hasMaxBtn && (
           <button
             ref={maximizeRef}
-            className="ctrl-btn ctrl-max"
+            // ctrl-max stays in both states: the click listener finds the button by it.
+            className={maximized ? 'ctrl-btn ctrl-max ctrl-restore' : 'ctrl-btn ctrl-max'}
             type="button"
             aria-label={maximized ? 'Restore' : 'Maximize'}
-          >
-            {maximized ? '⧉' : '□'}
-          </button>
+          />
         )}
         {hasMaxBtn && <Tooltip anchor={maximizeRef} text={maximized ? 'Restore' : 'Maximize'} />}
         {template.closeBtnId && (
           <button
             ref={closeRef}
-            className="ctrl-btn"
+            className="ctrl-btn ctrl-close"
             id={template.closeBtnId}
             aria-label="Close"
             type="button"
-          >
-            ×
-          </button>
+          />
         )}
         {template.closeBtnId && <Tooltip anchor={closeRef} text="Close" />}
       </div>
