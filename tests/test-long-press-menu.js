@@ -128,6 +128,10 @@ async function runTests() {
     await touch.longPress(iconAt.x, iconAt.y);
     await sleep(300);
     assert(!(await page.isVisible('#myComputerWindow')), 'the lifted finger does not open it');
+    assert(
+      !(await isOpen(page, desktopMenu, 300)),
+      'a long press on an icon opens no desktop menu, as a right-click there does not'
+    );
     await closeMenus(page);
 
     console.log('\nTest 4: a touch drag still moves a desktop icon');
