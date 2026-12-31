@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F164 · The Recycle Bin is an Explorer window with toolbar and address bands
