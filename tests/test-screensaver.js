@@ -77,6 +77,7 @@ function shellSnapshot(page) {
 }
 
 async function run(jobDir) {
+  const { SCREEN_SAVERS } = await import('../windoes/screen-savers.mjs');
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
   const page = await browser.newPage({
@@ -84,25 +85,24 @@ async function run(jobDir) {
     deviceScaleFactor: 1,
   });
   try {
-    // The shell's random crash timers draw their delays from Math.random; at
-    // its top they wait 25 minutes or more, longer than this test's minutes,
-    // so no random message box or blue screen takes focus. Pipes has its own
-    // seeded generator.
+    // No random message box or blue screen takes focus within this test's
+    // minutes of page time.
     await page.addInitScript(() => {
-      Math.random = () => 0.999;
+      const quiet = { quietMs: 24 * 60 * 60 * 1000, spreadMs: 0 };
+      window.WIN_ME_SIMULATOR_CONFIG = { bsodTiming: quiet, errorTiming: quiet };
     });
     await page.clock.install();
     await waitForBoot(page, baseUrl);
 
-    // The tab offers (None) and Pipes; under (None) Preview and Wait are greyed.
+    // The tab offers every screensaver; under (None) Preview and Wait are greyed.
     await openScreenSaverTab(page);
     await page.click('#displayScreenSaver');
     assert.deepEqual(
       await page.$$eval('#displayScreenSaver-list [role="option"]', (options) =>
         options.map((option) => option.textContent)
       ),
-      ['(None)', 'Pipes'],
-      'The list offers (None) and Pipes'
+      SCREEN_SAVERS.map((saver) => saver.name),
+      'The list offers every screensaver'
     );
     await page.keyboard.press('Escape');
     let tab = await tabState(page);
@@ -139,7 +139,10 @@ async function run(jobDir) {
     await page.keyboard.press('ArrowDown');
     assert.equal((await tabState(page)).wait, '1', 'Down takes a minute away');
     assert.equal(await page.isEnabled('#displayPropertiesApplyBtn'), true, 'Apply is offered');
-    await page.waitForTimeout(1500);
+    // The monitor draws for a moment of page time; then the clock runs on its
+    // own again, so the reload boots as usual.
+    await pauseClock(page);
+    await page.clock.runFor(1500);
     const monitor = await page.locator('#displayProperties .monitor-screen').boundingBox();
     if (jobDir) {
       await page.screenshot({
@@ -150,6 +153,7 @@ async function run(jobDir) {
     const monitorColours = await mainColours(page, monitor, 5);
     assert(monitorColours.includes('000000'), 'The monitor shows the black screen');
     assert(monitorColours.length >= 4, `The monitor shows pipes (${monitorColours.join(' ')})`);
+    await page.clock.resume();
 
     // OK saves Pipes and one minute; both survive a reload.
     await page.click('#displayPropertiesOkBtn');
@@ -379,10 +383,19 @@ async function run(jobDir) {
     // Check after every step: a move over a running screensaver would end it
     // and hide that it had started.
     let startedAt = null;
+    await page.evaluate(() => {
+      window.activityMessages = 0;
+      window.addEventListener('message', (event) => {
+        if (event.data?.type === 'windoes-activity') window.activityMessages++;
+      });
+    });
+    const MOVE_STEPS = 2;
     for (let step = 0; step < 5 && startedAt === null; step++) {
-      await page.mouse.move(frameBox.x + 20 + step * 7, frameBox.y + 30, { steps: 2 });
-      // The app's message reaches the shell before the clock moves on.
-      await page.waitForTimeout(100);
+      const sent = await page.evaluate(() => window.activityMessages);
+      await page.mouse.move(frameBox.x + 20 + step * 7, frameBox.y + 30, { steps: MOVE_STEPS });
+      // The app's message for each step reaches the shell before the clock
+      // moves on.
+      await page.waitForFunction((count) => window.activityMessages >= count, sent + MOVE_STEPS);
       await page.clock.runFor(20_000);
       if (await screenSaverShows(page)) startedAt = (step + 1) * 20;
     }
