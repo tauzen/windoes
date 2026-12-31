@@ -127,7 +127,14 @@
 
 /* ── Run Dialog ──
    98 Run is a fixed 347 px box; its Open combo (the shared .combo in
-   controls.css) fills the row to the right margin. */
+   controls.css) fills the row to the right margin. It opens in the
+   bottom-left corner, just above the Start button; the touch layout in
+   responsive.css centres it. */
+.run-dialog.dialog-overlay.active {
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-bottom: var(--taskbar-height);
+}
 .run-dialog .dialog-box {
   width: 347px;
 }

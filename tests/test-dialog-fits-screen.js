@@ -4,6 +4,9 @@
 // Run dialog and the file dialog keep the close button and OK whole on
 // screen, and the part between the title bar and the buttons scrolls to
 // every control while the close button stays in view.
+// On the desktop layout Run opens in the bottom-left corner above the Start
+// button, as in 98, and the other dialogs stay centred; on the touch layout
+// Run is centred too.
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { launchBrowser, startStaticServer } = require('./launch-browser');
@@ -98,6 +101,82 @@ async function assertFits(page, dialog, screen) {
   }
 }
 
+/** The dialog box's edges, the screen size and the taskbar's top edge. */
+async function placement(page, id) {
+  return page.evaluate((id) => {
+    const box = document.querySelector(`#${id} .dialog-box`).getBoundingClientRect();
+    return {
+      left: box.left,
+      right: box.right,
+      top: box.top,
+      bottom: box.bottom,
+      width: window.innerWidth,
+      height: window.innerHeight,
+      taskbarTop: document.querySelector('.taskbar').getBoundingClientRect().top,
+    };
+  }, id);
+}
+
+function assertCentred(box, where) {
+  assert(box.left >= 0 && box.top >= 0, `${where}: the box is whole on screen`);
+  assert(
+    box.right <= box.width && box.bottom <= box.height,
+    `${where}: the box is whole on screen`
+  );
+  assert(Math.abs(box.left - (box.width - box.right)) <= 1, `${where}: centred across`);
+  assert(Math.abs(box.top - (box.height - box.bottom)) <= 1, `${where}: centred down`);
+}
+
+const PLACED = [
+  {
+    name: 'Run',
+    id: 'runDialog',
+    closeId: 'runCloseBtn',
+    open: { type: 'RUN_DIALOG_OPEN' },
+    corner: true,
+  },
+  {
+    name: 'Shut Down',
+    id: 'shutdownDialog',
+    closeId: 'shutdownCloseBtn',
+    open: { type: 'SHUTDOWN_DIALOG_OPEN' },
+  },
+  {
+    name: 'Message box',
+    id: 'messageBox',
+    closeId: 'messageBoxCloseBtn',
+    open: { type: 'MESSAGE_BOX_SHOW', title: 'Test', text: 'A message.', icon: 'info' },
+  },
+];
+
+async function assertPlacement(browser, baseUrl) {
+  const screens = [
+    { width: 800, height: 600, touch: false },
+    { width: 320, height: 568, touch: true },
+    { width: 568, height: 320, touch: true },
+  ];
+  for (const screen of screens) {
+    const page = await browser.newPage({ viewport: screen, deviceScaleFactor: 1 });
+    await waitForBoot(page, baseUrl);
+    for (const dialog of PLACED) {
+      if (screen.touch && !dialog.corner) continue;
+      const where = `${dialog.name} at ${screen.width}x${screen.height}`;
+      await page.evaluate((action) => window.WindoesApp.state.dispatch(action), dialog.open);
+      await page.waitForSelector(`#${dialog.id}.active`);
+      const box = await placement(page, dialog.id);
+      if (dialog.corner && !screen.touch) {
+        assert.equal(box.left, 0, `${where}: the left edge is at the screen's left edge`);
+        assert.equal(box.bottom, box.taskbarTop, `${where}: the bottom edge touches the taskbar`);
+      } else {
+        assertCentred(box, where);
+      }
+      await page.click(`#${dialog.closeId}`);
+      await page.waitForSelector(`#${dialog.id}.active`, { state: 'detached' });
+    }
+    await page.close();
+  }
+}
+
 async function run() {
   const { server, baseUrl } = await startStaticServer(path.resolve(__dirname, '..', 'windoes'));
   const browser = await launchBrowser();
@@ -128,7 +207,9 @@ async function run() {
       }
       await page.close();
     }
+    await assertPlacement(browser, baseUrl);
     console.log('Dialogs fit short and narrow screens: close, OK and every control reachable');
+    console.log('Run opens bottom left above Start on the desktop, centred on touch');
   } finally {
     await browser.close();
     server.close();
