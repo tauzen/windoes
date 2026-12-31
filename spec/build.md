@@ -40,7 +40,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 - `F160-an-explorer-window-s-caption-and-task-button-follow-its-folder` (🟠 ACTIVE): An Explorer window's caption and task button follow its folder
 - `F159-the-menu-panels-share-one-rule` (🟠 ACTIVE): The menu panels share one rule
 - `F158-flat-toolbar-buttons-share-one-rule-and-quick-launch-buttons-sink-when-pressed` (🟠 ACTIVE): Flat toolbar buttons share one rule, and Quick Launch buttons sink when pressed
-- `F157-the-file-chooser-s-look-in-and-files-of-type-are-drop-down-lists` (🟠 ACTIVE): The file chooser's Look in and Files of type are drop-down lists
 
 ## NEXT
 
@@ -61,6 +60,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F157-the-file-chooser-s-look-in-and-files-of-type-are-drop-down-lists` (🟢 PROVEN): The file chooser's Look in and Files of type are drop-down lists; landed 2026-12-31
 - `F156-virtualboks-firmware-downloads-from-a-pinned-address` (🟢 PROVEN): VirtualBoks firmware downloads from a pinned address; landed 2026-12-31
 - `F155-a-long-press-works-as-a-right-click-on-touch-screens` (🟢 PROVEN): A long press works as a right-click on touch screens; landed 2026-12-31
 - `F154-the-combo-box-and-the-spin-field-share-one-field-rule` (🟢 PROVEN): The combo box and the spin field share one field rule; landed 2026-12-31
@@ -70,6 +70,5 @@ Owner choices from 2026-12-28:
 - `F150-run-opens-at-the-bottom-left-above-the-start-button` (🟢 PROVEN): Run opens at the bottom left above the Start button; landed 2026-12-31
 - `F149-a-window-caption-that-does-not-fit-ends-in-an-ellipsis` (🟢 PROVEN): A window caption that does not fit ends in an ellipsis; landed 2026-12-31
 - `F148-paint-reopens-at-its-normal-size-after-a-narrow-launch` (🟢 PROVEN): Paint reopens at its normal size after a narrow launch; landed 2026-12-31
-- `F147-the-drag-overlay-shows-from-state` (🟢 PROVEN): The drag overlay shows from state; landed 2026-12-29
-- 2026-12: 125 landed. spec/features/done/2026-12/
+- 2026-12: 126 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/

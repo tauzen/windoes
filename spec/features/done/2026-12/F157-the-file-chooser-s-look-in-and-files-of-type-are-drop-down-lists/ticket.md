@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F157 · The file chooser's Look in and Files of type are drop-down lists
