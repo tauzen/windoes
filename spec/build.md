@@ -36,8 +36,6 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
-- `F156-virtualboks-firmware-downloads-from-a-pinned-address` (🟠 ACTIVE): VirtualBoks firmware downloads from a pinned address
-
 ## NEXT
 
 The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up, F148 (Paint reopens at its normal size; touch windows take the whole screen width), is merged. Wave B's last two items are PRs #320 (F149, gap 31) and #321 (F150, gap 33). Wave C runs as F151 to F153; F154 (finding 10) shares `window.css` with #320 and starts when it merges. F153 bundles findings 6 and 8 (tests only). Issue #322 (long press as right-click on touch) runs as F155, a hosted doorbell job. F156 pins the VirtualBoks firmware download, whose upstream files changed. Then waves D and E in the file's wave table, then the "Later" items one at a time.
@@ -57,6 +55,7 @@ Owner choices from 2026-12-28:
 
 <!-- Generated from spec/features/done/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F156-virtualboks-firmware-downloads-from-a-pinned-address` (🟢 PROVEN): VirtualBoks firmware downloads from a pinned address; landed 2026-12-31
 - `F155-a-long-press-works-as-a-right-click-on-touch-screens` (🟢 PROVEN): A long press works as a right-click on touch screens; landed 2026-12-31
 - `F154-the-combo-box-and-the-spin-field-share-one-field-rule` (🟢 PROVEN): The combo box and the spin field share one field rule; landed 2026-12-31
 - `F153-three-tests-check-the-rule-they-name` (🟢 PROVEN): Three tests check the rule they name; landed 2026-12-31
@@ -66,6 +65,5 @@ Owner choices from 2026-12-28:
 - `F149-a-window-caption-that-does-not-fit-ends-in-an-ellipsis` (🟢 PROVEN): A window caption that does not fit ends in an ellipsis; landed 2026-12-31
 - `F148-paint-reopens-at-its-normal-size-after-a-narrow-launch` (🟢 PROVEN): Paint reopens at its normal size after a narrow launch; landed 2026-12-31
 - `F147-the-drag-overlay-shows-from-state` (🟢 PROVEN): The drag overlay shows from state; landed 2026-12-29
-- `F146-the-list-box-steps-with-the-shared-list-keys` (🟢 PROVEN): The list box steps with the shared list keys; landed 2026-12-29
-- 2026-12: 124 landed. spec/features/done/2026-12/
+- 2026-12: 125 landed. spec/features/done/2026-12/
 - 2026-11: 31 landed. spec/features/done/2026-11/
