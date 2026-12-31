@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import WindoesApp from '../app-state.js';
 import { appIconStyle } from '../apps.js';
 import { launchApp } from '../launch-helpers.js';
+import { useLongPressContextMenu } from './long-press.js';
 import { usePopupMenu } from './popup-menu.js';
 import PopupMenuItems from './PopupMenuItems.jsx';
 import Tooltip from './Tooltip.jsx';
@@ -46,7 +47,10 @@ export default function Taskbar({ startButtonRef }) {
   const ieButtonRef = useRef(null);
   const desktopButtonRef = useRef(null);
   const clockRef = useRef(null);
+  const longPressHandlers = useLongPressContextMenu();
 
+  // Task buttons are separate React roots the window manager appends here, so
+  // the task area listens natively.
   useEffect(() => {
     const area = taskAreaRef.current;
     function onContextMenu(event) {
@@ -59,11 +63,19 @@ export default function Taskbar({ startButtonRef }) {
     }
     area.addEventListener('contextmenu', onContextMenu);
     area.addEventListener('keydown', onKeyDown);
+    area.addEventListener('touchstart', longPressHandlers.onTouchStart);
+    area.addEventListener('touchmove', longPressHandlers.onTouchMove);
+    area.addEventListener('touchend', longPressHandlers.onTouchEnd);
+    area.addEventListener('touchcancel', longPressHandlers.onTouchCancel);
     return () => {
       area.removeEventListener('contextmenu', onContextMenu);
       area.removeEventListener('keydown', onKeyDown);
+      area.removeEventListener('touchstart', longPressHandlers.onTouchStart);
+      area.removeEventListener('touchmove', longPressHandlers.onTouchMove);
+      area.removeEventListener('touchend', longPressHandlers.onTouchEnd);
+      area.removeEventListener('touchcancel', longPressHandlers.onTouchCancel);
     };
-  }, []);
+  }, [longPressHandlers]);
 
   function openWindowMenu(event, keyboard = false) {
     const button = event.target.closest('.task-button');

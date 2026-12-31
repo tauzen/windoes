@@ -535,7 +535,6 @@ export {
   navigateTo,
   openFile,
   openExplorerContextMenu,
-  openExplorerContextMenuAt,
   refreshExplorerView,
   resetNavigationState,
   saveTextFile,
