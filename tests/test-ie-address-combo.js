@@ -2,7 +2,8 @@
  * Playwright tests for Internet Explorer's address combo and status bar.
  *
  * The drop button at the end of the address field lists the pages this window
- * has visited; choosing one loads it, and Escape or an outside press closes the
+ * has visited, each with the page icon, and opens with the page shown
+ * highlighted; choosing one loads it, and Escape or an outside press closes the
  * list. Go carries its arrow and the status bar has IE5's four panels.
  */
 
@@ -87,14 +88,15 @@ async function runTests() {
       `the list opens under the combo at its width (${JSON.stringify({ combo, listBox })})`
     );
     // The address list is a drop list like every dialog drop-down: its lines
-    // are as tall as the UI line, not a taller line of its own.
+    // are as tall as the UI line, or as the 16 px icon each line starts with
+    // when that is taller, as Windows 98's combo box with icons draws them.
     const lines = await page.$eval('#addressHistoryList', (el) => ({
       line: el.firstElementChild.getBoundingClientRect().height,
       ui: parseFloat(getComputedStyle(el).getPropertyValue('--ui-line-height')),
     }));
     assert(
-      lines.line === lines.ui,
-      `each line is one UI line tall, as in a drop-down list (${JSON.stringify(lines)})`
+      lines.line === Math.max(lines.ui, 16),
+      `each line is one UI line or one icon tall (${JSON.stringify(lines)})`
     );
 
     console.log('\nTest 2: Escape closes the list');
@@ -178,6 +180,33 @@ async function runTests() {
     await page.click('#backBtn');
     assert(await pageLoads(2), 'Back loads the page before');
     assert((await fieldValue()) === PAGES[1].address, 'after Back the field shows the page');
+
+    // After Back the page shown is the older one: the second line.
+    await page.click('#addressDropBtn');
+    await page.waitForSelector('#addressHistoryList');
+    const pageLines = await page.$$eval('#addressHistoryList .address-item', (els) =>
+      els.map((el) => ({
+        label: el.textContent,
+        selected: el.getAttribute('aria-selected') === 'true',
+        icon: el.querySelector('.address-icon')
+          ? getComputedStyle(el.querySelector('.address-icon')).backgroundImage
+          : 'no icon',
+      }))
+    );
+    assert(
+      JSON.stringify(pageLines.map((line) => line.label)) ===
+        JSON.stringify([PAGES[0].address, PAGES[1].address]) &&
+        !pageLines[0].selected &&
+        pageLines[1].selected,
+      `after Back the list opens on the page shown (got: ${JSON.stringify(pageLines)})`
+    );
+    assert(
+      pageLines.every((line) => line.icon.includes('html-document-16.png')),
+      `every line shows the page icon (got: ${pageLines.map((line) => line.icon)})`
+    );
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(50);
+    assert(!(await listOpen()), 'Escape closes the list');
 
     await page.click('#forwardBtn');
     assert(await pageLoads(1), 'Forward loads the page after');

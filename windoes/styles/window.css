@@ -439,12 +439,24 @@ body:has(.dialog-overlay.active) .titlebar,
   z-index: 30;
   display: flex;
   flex-direction: column;
-  min-height: var(--ui-line-height);
-  max-height: calc(11 * var(--ui-line-height) + 2px);
+  min-height: var(--address-line, var(--ui-line-height));
+  max-height: calc(11 * var(--address-line, var(--ui-line-height)) + 2px);
   overflow-y: auto;
 }
 .address-item {
   flex-shrink: 0;
+}
+/* Each line of the address drop list starts with its place's 16 px icon,
+   which makes the line at least that tall. */
+.address-history {
+  --address-line: max(var(--ui-line-height), 16px);
+}
+.address-history .address-icon {
+  position: static;
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: middle;
+  transform: none;
 }
 
 /* The page icon of the current location; Explorer windows set their own. */
