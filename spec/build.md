@@ -36,6 +36,7 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F165-the-links-chevron-menu-shows-the-page-icon-on-each-link` (🟠 ACTIVE): The Links chevron menu shows the page icon on each link
 - `F164-the-recycle-bin-is-an-explorer-window-with-toolbar-and-address-bands` (🟠 ACTIVE): The Recycle Bin is an Explorer window with toolbar and address bands
 - `F162-the-push-button-lives-in-the-controls-sheet` (🟠 ACTIVE): The push button lives in the controls sheet
 
