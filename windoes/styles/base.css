@@ -274,6 +274,8 @@
   /* 1 px edges: hot toolbar buttons, status bar panels. */
   --edge-thin-raised: inset -1px -1px var(--button-shadow), inset 1px 1px var(--button-hilight);
   --edge-thin-sunken: inset -1px -1px var(--button-hilight), inset 1px 1px var(--button-shadow);
+  /* A 1 px grey frame: a pressed arrow button, a colour swatch. */
+  --edge-flat: inset 0 0 0 1px var(--button-shadow);
   /* 1 px lines across a band, each reserved with 1 px of padding. A band:
      hilight above, shadow below, so two bands meet in an etched line. */
   --edge-band: inset 0 1px var(--button-hilight), inset 0 -1px var(--button-shadow);
