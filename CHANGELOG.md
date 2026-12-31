@@ -49,8 +49,8 @@ All notable changes to this project are documented in this file.
   size; before, at 800x600, Solitaire, Minecraft, VirtualBoks and ASCII Runner
   opened with their close button off screen. A window keeps its usual place
   and shrinks to fit, beside the desktop icons; an app with content of a fixed
-  size (Minesweeper, Solitaire, Winamp) moves instead. On screens below 700 px
-  wide a window that does not fit takes the whole screen width.
+  size (Minesweeper, Solitaire, Winamp) moves instead. On screens 700 px wide
+  or narrower, a window that does not fit takes the whole screen width.
 - Every dialog fits a screen smaller than itself: its title bar and buttons
   stay in view and the content between them scrolls. Escape closes every
   dialog, as Cancel does, including the message box, Shut Down and Log Off.
