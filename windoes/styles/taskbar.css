@@ -62,19 +62,15 @@
   margin-left: 2px;
 }
 
+/* The flat look and the hover and pressed edges are the shared flat-button
+   rule in window.css. */
 .ql-btn {
   width: 20px;
   height: 20px;
-  background: transparent;
-  border: 0;
   padding: 0;
-  cursor: default;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.ql-btn:hover {
-  box-shadow: var(--edge-thin-raised);
 }
 
 /* Quick Launch shows the app's --app-icon from the app table (apps.js). */

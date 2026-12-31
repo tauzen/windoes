@@ -304,6 +304,37 @@ body:has(.dialog-overlay.active) .titlebar,
   translate: 1px 1px;
 }
 
+/* Flat buttons: menu bar items, Links band buttons and chevron, toolbar
+   buttons and Quick Launch buttons. Flat at rest, the thin raised edge under
+   the pointer, the thin sunken edge while pressed or open, as in Windows 98.
+   Each class sets its own size below (and in taskbar.css for Quick Launch). */
+.menubar-item,
+.links-btn,
+.links-chevron,
+.tb-btn,
+.ql-btn {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--button-text);
+  cursor: default;
+}
+.menubar-item:hover,
+.links-btn:hover,
+.links-chevron:hover,
+.tb-btn:hover,
+.ql-btn:hover {
+  box-shadow: var(--edge-thin-raised);
+}
+.menubar-item[aria-expanded='true'],
+.links-btn:active,
+.links-chevron:active,
+.links-chevron[aria-expanded='true'],
+.tb-btn:active,
+.ql-btn:active {
+  box-shadow: var(--edge-thin-sunken);
+}
+
 /* Menu bar. In a window with toolbar bands (IE and Explorer) it is a band
    too, with a grip and the band edge; elsewhere a shadow line sits below it.
    It draws in the scheme's Menu colours, as the menus it opens do. */
@@ -322,17 +353,7 @@ body:has(.dialog-overlay.active) .titlebar,
 }
 .menubar .menubar-item {
   padding: 2px 6px;
-  cursor: default;
-  border: 0;
-  background: transparent;
-  font: inherit;
   color: inherit;
-}
-.menubar .menubar-item:hover {
-  box-shadow: var(--edge-thin-raised);
-}
-.menubar .menubar-item[aria-expanded='true'] {
-  box-shadow: var(--edge-thin-sunken);
 }
 
 /* Toolbar band: the buttons, then the brand box at the right end. The band
@@ -480,18 +501,7 @@ body:has(.dialog-overlay.active) .titlebar,
   gap: 3px;
   height: 20px;
   padding: 0 4px 0 3px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: var(--button-text);
   white-space: nowrap;
-  cursor: default;
-}
-.links-btn:hover {
-  box-shadow: var(--edge-thin-raised);
-}
-.links-btn:active {
-  box-shadow: var(--edge-thin-sunken);
 }
 /* A link that does not fit whole keeps its place but is not drawn. */
 .links-btn-hidden {
@@ -510,9 +520,6 @@ body:has(.dialog-overlay.active) .titlebar,
   width: 14px;
   height: 20px;
   padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: default;
 }
 .links-chevron[hidden] {
   display: none;
@@ -526,13 +533,6 @@ body:has(.dialog-overlay.active) .titlebar,
   background: var(--button-text);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7'%3E%3Cpath d='M0 0h2v1h-2z M4 0h2v1h-2z M1 1h2v1h-2z M5 1h2v1h-2z M2 2h2v1h-2z M6 2h2v1h-2z M3 3h2v1h-2z M7 3h2v1h-2z M2 4h2v1h-2z M6 4h2v1h-2z M1 5h2v1h-2z M5 5h2v1h-2z M0 6h2v1h-2z M4 6h2v1h-2z'/%3E%3C/svg%3E")
     no-repeat;
-}
-.links-chevron:hover {
-  box-shadow: var(--edge-thin-raised);
-}
-.links-chevron[aria-expanded='true'],
-.links-chevron:active {
-  box-shadow: var(--edge-thin-sunken);
 }
 
 /* Client area: field edge, contents (and their scrollbars) inside it. */
@@ -597,21 +597,10 @@ iframe {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  border: 0;
   min-width: 40px;
   height: 36px;
   padding: 2px 5px;
-  cursor: default;
-  font: inherit;
-  color: var(--button-text);
   gap: 0;
-}
-.tb-btn:hover {
-  box-shadow: var(--edge-thin-raised);
-}
-.tb-btn:active {
-  box-shadow: var(--edge-thin-sunken);
 }
 .tb-btn:disabled:hover,
 .tb-btn:disabled:active {
