@@ -254,6 +254,35 @@ async function runTests() {
       'Refused writes left the shell storage unchanged'
     );
 
+    // An app acts only on its own window: messages that name another app's
+    // window, sent from Minecraft, change nothing.
+    const windowState = () =>
+      page.evaluate(() => ({
+        paintOpen: window.WindoesApp.WindowManager.get('paint').el.checkVisibility(),
+        paintTitle: window.WindoesApp.state.get().paint.title,
+        sizes: ['winamp', 'minesweeper', 'solitaire'].map((id) => {
+          const el = window.WindoesApp.WindowManager.get(id).el;
+          return [el.style.getPropertyValue('--window-width'), el.style.width];
+        }),
+      }));
+    const beforeForged = await windowState();
+    await frames.Minecraft.evaluate(() => {
+      const send = (message) => window.parent.postMessage(message, '*');
+      send({ type: 'paint-title', title: 'forged - Paint' });
+      send({ type: 'paint-close' });
+      send({ type: 'winamp-resize', width: 11, height: 11 });
+      send({ type: 'minesweeper-resize', width: 11, height: 11 });
+      send({ type: 'solitaire-resize', width: 11, height: 11 });
+    });
+    // Messages from one frame are handled in order, so once the shell answers
+    // a later request from Minecraft, it has handled every forged message.
+    await frameRequest(frames.Minecraft, 'app-storage-load', { key: 'ms_best' });
+    const afterForged = await windowState();
+    assert(
+      JSON.stringify(afterForged) === JSON.stringify(beforeForged),
+      `Minecraft cannot close, rename or resize another app's window (before ${JSON.stringify(beforeForged)}, after ${JSON.stringify(afterForged)})`
+    );
+
     // ── Test 5: Saved state written by the apps ────────────────────────────
     console.log('\nTest 5: Apps save state through the shell');
     const runner = frames['ASCII Runner'];

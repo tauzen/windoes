@@ -573,6 +573,8 @@ function onAppMessage(e) {
   const iframe = appFrameOfMessage(e);
   if (!iframe || !e.data) return;
 
+  // Which app sent the message decides which actions it may take: an app acts
+  // only on its own window, storage, files and fetches.
   if (e.data.type === 'app-storage-load' || e.data.type === 'app-storage-save') {
     handleAppStorage(e, iframe);
   }
@@ -587,19 +589,24 @@ function onAppMessage(e) {
   if (e.data.type === 'winamp-close' && iframe === winampFrame) {
     WindoesApp.WindowManager.close('winamp');
   }
-  if (e.data.type === 'winamp-resize' && e.data.width > 0 && e.data.height > 0) {
+  if (
+    e.data.type === 'winamp-resize' &&
+    iframe === winampFrame &&
+    e.data.width > 0 &&
+    e.data.height > 0
+  ) {
     setPreferredSize(winampConfig.el, e.data.width, e.data.height);
   }
-  if (e.data.type === 'minesweeper-resize') {
+  if (e.data.type === 'minesweeper-resize' && iframe === minesweeperFrame) {
     resizeWindowFromIframe(minesweeperConfig, e.data.width, e.data.height);
   }
-  if (e.data.type === 'solitaire-resize') {
+  if (e.data.type === 'solitaire-resize' && iframe === solitaireFrame) {
     resizeWindowFromIframe(solitaireConfig, e.data.width, e.data.height);
   }
-  if (e.data.type === 'paint-close') {
+  if (e.data.type === 'paint-close' && iframe === paintFrame) {
     WindoesApp.WindowManager.close('paint');
   }
-  if (e.data.type === 'paint-title') {
+  if (e.data.type === 'paint-title' && iframe === paintFrame) {
     const title =
       typeof e.data.title === 'string' && e.data.title ? e.data.title : 'untitled - Paint';
     WindoesApp.state.dispatch({ type: 'PAINT_SET_TITLE', title });
