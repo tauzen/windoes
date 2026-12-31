@@ -233,6 +233,12 @@ body:has(.dialog-overlay.active) .titlebar,
   white-space: nowrap;
 }
 
+/* A caption too long for its title bar ends in an ellipsis, as on Windows 98. */
+.title-left > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* The window sets its caption --app-icon from the app table (apps.js). */
 .app-title-logo {
   width: 16px;
