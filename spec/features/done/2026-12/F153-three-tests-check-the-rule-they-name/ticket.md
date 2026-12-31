@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F153 · Three tests check the rule they name
