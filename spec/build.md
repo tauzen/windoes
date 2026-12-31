@@ -36,9 +36,11 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F168-the-address-list-highlights-the-current-place-and-shows-an-icon-per-line` (🟠 ACTIVE): The address list highlights the current place and shows an icon per line
+
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is merged through wave E, except F165 (Links menu icons, PR #338). Issue #322 (F155) and the firmware pin (F156) are merged; issue #337 (F166, long press selects no text) is PR #339. The "Later" items run one at a time: F167 (finding 17, caption buttons) now; gap 32 after #338, since both edit `ie-window.jsx`; then findings 15, 18 and 23 and gap 37, then gap 38.
+The December quality pass (`spec/quality/2026-12-6.md`) is merged through wave E. Issue #322 (F155) and the firmware pin (F156) are merged; issue #337 (F166) is merged. The changelog is current through #341. The "Later" items run one at a time: F167 (finding 17) is merged; F168 (gap 32, the address list) now; then findings 15, 18 and 23 and gap 37, then gap 38.
 
 Owner choices from 2026-12-28:
 
