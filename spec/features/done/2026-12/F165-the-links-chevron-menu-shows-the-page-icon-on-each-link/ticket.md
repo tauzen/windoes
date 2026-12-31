@@ -1,5 +1,6 @@
 ---
 opened: 2026-12-31
+landed: 2026-12-31
 ---
 
 # F165 · The Links chevron menu shows the page icon on each link
