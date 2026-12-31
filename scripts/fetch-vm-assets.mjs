@@ -24,11 +24,14 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const VENDOR_DIR = path.join(ROOT, 'windoes/public/applications/virtualboks/vendor');
 const V86_BUILD_DIR = path.join(ROOT, 'node_modules/v86/build');
 
-// Upstream commit-independent pin: the firmware is fetched from the v86 default
-// branch and rejected unless it hashes to exactly these bytes. If upstream
-// rebuilds its firmware the download fails loudly with the new digest, which is
-// the signal to review the change and update the pin here.
-const BIOS_BASE_URL = 'https://raw.githubusercontent.com/copy/v86/master/bios';
+// The firmware is fetched from a fixed v86 commit, so an upstream rebuild on the
+// default branch cannot change the bytes this script downloads. The commit is
+// "Update SeaBIOS to 1.16.2" (copy/v86#890), the last one whose seabios.bin and
+// vgabios.bin hash to the pins below. A download is still rejected unless it
+// hashes to exactly these bytes. To move to newer firmware, review the upstream
+// change, then update the commit and both pins together.
+const BIOS_COMMIT = 'b8a39b11dd2076870699e6cac053556271b9bfab';
+const BIOS_BASE_URL = `https://raw.githubusercontent.com/copy/v86/${BIOS_COMMIT}/bios`;
 const BIOS_FILES = [
   {
     name: 'seabios.bin',
