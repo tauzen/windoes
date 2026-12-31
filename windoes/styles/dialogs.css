@@ -175,16 +175,17 @@
 .file-chooser-look-label {
   white-space: nowrap;
 }
-.file-chooser-location {
+.file-chooser-toolbar .combo,
+.file-chooser-row .combo {
   flex: 1;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  box-shadow: var(--edge-field);
-  background: var(--window);
-  padding: 2px 8px;
+}
+/* A deep folder path is cut short with an ellipsis and does not widen the
+   dialog: the combo's zero width keeps the path out of the box's size. */
+.file-chooser-toolbar .combo {
+  width: 0;
+}
+.file-chooser-toolbar .combo-field {
   overflow: hidden;
-  white-space: nowrap;
   text-overflow: ellipsis;
 }
 .file-chooser-tool-btn {
@@ -312,23 +313,6 @@
   color: var(--window-text);
   background: var(--window);
   outline: none;
-}
-.file-chooser-filetype {
-  flex: 1;
-  height: 22px;
-  display: flex;
-  align-items: center;
-  box-shadow: var(--edge-field);
-  background: var(--window);
-  padding: 2px 8px;
-}
-/* Focused, as a 98 drop-down list: the chosen type is highlighted. */
-.file-chooser-filetype:focus {
-  outline: none;
-}
-.file-chooser-filetype:focus .file-chooser-filetype-text {
-  background: var(--highlight);
-  color: var(--highlight-text);
 }
 .file-chooser-row .dialog-btn {
   min-width: 75px;
