@@ -36,9 +36,15 @@ Status marks are prose only: 🟠 ACTIVE · 🔴 PLANNED · 🟢 PROVEN · ⚪ D
 
 <!-- Generated from spec/features/active/ by limen land, limen ticket done and limen board --write. Edit the tickets, not these lines. -->
 
+- `F161-ctrl-p-in-internet-explorer-shows-the-no-printer-message` (🟠 ACTIVE): Ctrl+P in Internet Explorer shows the no-printer message
+- `F160-an-explorer-window-s-caption-and-task-button-follow-its-folder` (🟠 ACTIVE): An Explorer window's caption and task button follow its folder
+- `F159-the-menu-panels-share-one-rule` (🟠 ACTIVE): The menu panels share one rule
+- `F158-flat-toolbar-buttons-share-one-rule-and-quick-launch-buttons-sink-when-pressed` (🟠 ACTIVE): Flat toolbar buttons share one rule, and Quick Launch buttons sink when pressed
+- `F157-the-file-chooser-s-look-in-and-files-of-type-are-drop-down-lists` (🟠 ACTIVE): The file chooser's Look in and Files of type are drop-down lists
+
 ## NEXT
 
-The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A and B are merged except F134, the window placement (PR #311). The owner merges #311 as it is after its second bot block. Its follow-up, F148 (Paint reopens at its normal size; touch windows take the whole screen width), is merged. Wave B's last two items are PRs #320 (F149, gap 31) and #321 (F150, gap 33). Wave C runs as F151 to F153; F154 (finding 10) shares `window.css` with #320 and starts when it merges. F153 bundles findings 6 and 8 (tests only). Issue #322 (long press as right-click on touch) runs as F155, a hosted doorbell job. F156 pins the VirtualBoks firmware download, whose upstream files changed. Then waves D and E in the file's wave table, then the "Later" items one at a time.
+The December quality pass (`spec/quality/2026-12-6.md`) is on main. Waves A to C, issue #322 (F155) and the firmware pin (F156) are merged. Wave D runs as F157 to F161, one PR each, on disjoint files. Then wave E, then the "Later" items one at a time, then gap 38.
 
 Owner choices from 2026-12-28:
 
