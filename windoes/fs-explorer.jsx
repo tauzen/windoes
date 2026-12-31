@@ -147,7 +147,13 @@ function readRootItems() {
   }));
 }
 
+// Each refresh takes the next number. A listing that comes back after a newer
+// refresh has started is dropped, so the view, the caption and the task button
+// show the latest location, however the reads finish.
+const refreshes = { started: 0 };
+
 async function refreshExplorerView() {
+  const refresh = ++refreshes.started;
   const { path: currentPath } = navigation.getState();
 
   if (currentPath === null) {
@@ -160,6 +166,7 @@ async function refreshExplorerView() {
     return;
   }
 
+  let view;
   try {
     const entries = await fs.readdir(currentPath);
     const items = [];
@@ -176,22 +183,23 @@ async function refreshExplorerView() {
         icon: folderIconClass(entry.type, childPath),
       });
     }
-
-    showView({
+    view = {
       currentPath,
       title: basename(currentPath),
       statusText: `${items.length} object(s)`,
       items,
-    });
+    };
   } catch (error) {
+    if (refresh !== refreshes.started) return;
     console.error('Explorer render failed', error);
-    showView({
+    view = {
       currentPath,
       title: basename(currentPath),
       statusText: `Error: ${error?.message || 'Unknown error'}`,
       items: [],
-    });
+    };
   }
+  if (refresh === refreshes.started) showView(view);
 }
 
 // A new location starts with nothing selected.

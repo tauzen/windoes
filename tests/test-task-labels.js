@@ -226,6 +226,19 @@ async function runTests() {
     await page.click('#explorerBackBtn');
     await page.click('#explorerBackBtn');
     await assertExplorerShows(page, 'My Computer', 'my-computer-16.png', 'back at My Computer');
+
+    // Two Backs in one go: the read of C: that the first starts finishes after
+    // My Computer shows, and must not bring C: back.
+    await page.dblclick('#myComputerWindow .folder-item:has-text("Local Disk (C:)")');
+    await page.dblclick('#myComputerWindow .folder-item:has-text("My Documents")');
+    await assertExplorerShows(page, 'My Documents', 'my-documents-16.png', 'at My Documents again');
+    await page.evaluate(() => {
+      document.querySelector('#explorerBackBtn').click();
+      document.querySelector('#explorerBackBtn').click();
+    });
+    // A folder read takes a few milliseconds; this is far longer than one.
+    await page.waitForTimeout(500);
+    await assertExplorerShows(page, 'My Computer', 'my-computer-16.png', 'after two quick Backs');
   } finally {
     await browser.close();
     server.close();
