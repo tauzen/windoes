@@ -1,37 +1,51 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { listKey } from './drop-list.js';
+import { listKey, useChosenLineInView } from './drop-list.js';
 import { usePopupMenu } from './popup-menu.js';
 import { TextField } from './TextField.jsx';
 
 // The drop list of the address combo: a plain window-frame box under the
-// combo, one line per visited place, newest first.
-function AddressHistoryList({ id, open, entries, onClose, onChoose, getAnchors }) {
+// combo, one line per place with its small icon. The current place carries
+// `aria-current="location"` and draws highlighted while no line has focus;
+// once focus is in the list, the keys and the pointer move it, and only the
+// focused line draws highlighted.
+function AddressHistoryList({ id, open, entries, current, onClose, onChoose, getAnchors }) {
+  const currentIndex = entries.findIndex((entry) => entry.value === current);
   const listRef = usePopupMenu({
     open,
     x: open.left,
     y: open.top,
     onClose,
     getAnchors,
-    focusFirst: open.viaKeyboard,
+    focusFirst: open.viaKeyboard && currentIndex < 0,
   });
+  // After the menu hook's own effect, so Escape still returns focus to the field.
+  useEffect(() => {
+    if (open.viaKeyboard && currentIndex >= 0) listRef.current?.children[currentIndex]?.focus();
+  }, [open]);
+  useChosenLineInView(listRef, open, '[aria-current="location"]');
   return (
     <div
       ref={listRef}
-      className="drop-list address-list"
+      className="drop-list address-list address-history"
       id={id}
       role="menu"
       aria-label="Address history"
       style={{ width: open.width }}
     >
-      {entries.map((entry) => (
+      {entries.map((entry, index) => (
         <button
           key={entry.label}
           type="button"
           role="menuitem"
           className="address-item"
+          aria-current={index === currentIndex ? 'location' : undefined}
           onClick={() => onChoose(entry.value)}
         >
+          <span
+            className={entry.icon ? `address-icon ${entry.icon}` : 'address-icon'}
+            aria-hidden="true"
+          ></span>
           {entry.label}
         </button>
       ))}
@@ -49,8 +63,10 @@ function AddressHistoryList({ id, open, entries, onClose, onChoose, getAnchors }
  * @param {string} props.inputId - Id of the address field.
  * @param {string} props.dropId - Id of the drop button.
  * @param {string} props.listId - Id of the drop list.
- * @param {string} [props.icon] - Class that picks the location's icon.
- * @param {{ value: unknown, label: string }[]} props.entries - Visited places, newest first.
+ * @param {string} [props.icon] - Class that picks the location's icon; the page icon without it.
+ * @param {{ value: unknown, label: string, icon?: string }[]} props.entries - Places of the
+ *   drop list, each with the class of its icon; the page icon without it.
+ * @param {unknown} [props.current] - Value of the entry the list opens highlighted.
  * @param {(value: unknown) => void} props.onChoose - Opens a chosen place.
  * @param {object} props.fieldProps - Props of the address field.
  * @param {string} [props.goId] - Id of a Go button after the combo; none without it.
@@ -68,6 +84,7 @@ export default function AddressBar({
   listId,
   icon,
   entries,
+  current,
   onChoose,
   fieldProps,
   goId,
@@ -140,6 +157,7 @@ export default function AddressBar({
               id={listId}
               open={list}
               entries={entries}
+              current={current}
               onClose={closeList}
               onChoose={choose}
               getAnchors={() => [dropRef.current]}

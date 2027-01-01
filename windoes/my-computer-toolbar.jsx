@@ -25,7 +25,9 @@ import {
  * @param {() => void} [props.onDelete]
  * @param {string} props.addressIcon - Class that picks the location's icon.
  * @param {string} props.addressText - The location the address field shows.
- * @param {{ value: unknown, label: string }[]} props.addressEntries - The address drop list.
+ * @param {{ value: unknown, label: string, icon?: string }[]} props.addressEntries - The
+ *   address drop list. The entry whose label is `addressText` is the current place: the
+ *   list opens on it, and it shows `addressIcon` when it names no icon of its own.
  * @param {(value: unknown) => void} props.onAddressChoose - Opens a chosen place.
  */
 export function FolderBands({
@@ -39,6 +41,14 @@ export function FolderBands({
   addressEntries,
   onAddressChoose,
 }) {
+  const current = addressEntries.find((entry) => entry.label === addressText);
+  const entries = useMemo(
+    () =>
+      addressEntries.map((entry) =>
+        entry === current && !entry.icon ? { ...entry, icon: addressIcon } : entry
+      ),
+    [addressEntries, current, addressIcon]
+  );
   return (
     <>
       <div className="toolbar-band">
@@ -94,7 +104,8 @@ export function FolderBands({
         dropId={`${idPrefix}AddressDropBtn`}
         listId={`${idPrefix}AddressHistoryList`}
         icon={addressIcon}
-        entries={addressEntries}
+        entries={entries}
+        current={current?.value}
         onChoose={onAddressChoose}
         fieldProps={{ value: addressText, readOnly: true }}
       />
@@ -109,7 +120,12 @@ export default function MyComputerToolbar() {
   const deletePath = deletablePath(explorerView, selectedItemKey);
   // The drop list of the address combo: the folders this window has shown.
   const visitedEntries = useMemo(
-    () => navigation.visited.map((path) => ({ value: path, label: displayPath(path) })),
+    () =>
+      navigation.visited.map((path) => ({
+        value: path,
+        label: displayPath(path),
+        icon: addressIconFor(path),
+      })),
     [navigation.visited]
   );
 

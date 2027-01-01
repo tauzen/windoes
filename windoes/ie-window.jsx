@@ -108,6 +108,8 @@ function AddressSuggestList({ open, onChoose, listRef }) {
 function IeAddressBar() {
   const historyStack = WindoesApp.state.use((s) => s.browser.historyStack);
   const address = WindoesApp.state.use((s) => s.browser.address);
+  // The page shown: the drop list opens with its line highlighted.
+  const page = WindoesApp.state.use((s) => s.browser.historyStack[s.browser.historyIndex]);
   const entries = useMemo(() => addressHistoryEntries(historyStack), [historyStack]);
   const listEntries = useMemo(() => entries.map((url) => ({ value: url, label: url })), [entries]);
   const comboRef = useRef(null);
@@ -178,6 +180,7 @@ function IeAddressBar() {
       goId="goBtn"
       onGo={() => navigate(address)}
       entries={listEntries}
+      current={page}
       onChoose={choose}
       comboRef={comboRef}
       expanded={!!suggest}
