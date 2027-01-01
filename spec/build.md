@@ -48,6 +48,10 @@ Owner choices from 2026-12-28:
 - The Start rail word is `--caption-text` in every scheme (F140).
 - Display Properties must fit 320 px with no sideways scroll (gap 38). It runs after wave E.
 
+Owner choice from 2027-01-01:
+
+- Every coordinator reply to the owner ends with its send time in Warsaw time, as its own last line: `[14:07 CET (Warsaw), 1 January 2027]`. Use CEST in summer.
+
 ## PARKED
 
 - Menu slide and window zoom animations (finding 19): low gain at the 800x600 reference.
