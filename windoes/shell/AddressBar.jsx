@@ -5,12 +5,12 @@ import { usePopupMenu } from './popup-menu.js';
 import { TextField } from './TextField.jsx';
 
 // The drop list of the address combo: a plain window-frame box under the
-// combo, one line per place with its small icon. It opens with the current
-// place highlighted; the keys and the pointer move the highlight, which is
-// the focused line once focus is in the list.
+// combo, one line per place with its small icon. The current place carries
+// `aria-current="location"` and draws highlighted while no line has focus;
+// once focus is in the list, the keys and the pointer move it, and only the
+// focused line draws highlighted.
 function AddressHistoryList({ id, open, entries, current, onClose, onChoose, getAnchors }) {
   const currentIndex = entries.findIndex((entry) => entry.value === current);
-  const [highlight, setHighlight] = useState(currentIndex);
   const listRef = usePopupMenu({
     open,
     x: open.left,
@@ -23,7 +23,7 @@ function AddressHistoryList({ id, open, entries, current, onClose, onChoose, get
   useEffect(() => {
     if (open.viaKeyboard && currentIndex >= 0) listRef.current?.children[currentIndex]?.focus();
   }, [open]);
-  useChosenLineInView(listRef, open);
+  useChosenLineInView(listRef, open, '[aria-current="location"]');
   return (
     <div
       ref={listRef}
@@ -39,8 +39,7 @@ function AddressHistoryList({ id, open, entries, current, onClose, onChoose, get
           type="button"
           role="menuitem"
           className="address-item"
-          aria-selected={index === highlight ? 'true' : 'false'}
-          onFocus={() => setHighlight(index)}
+          aria-current={index === currentIndex ? 'location' : undefined}
           onClick={() => onChoose(entry.value)}
         >
           <span

@@ -45,22 +45,23 @@ export function stepLine(key, index, count) {
 }
 
 /**
- * Scrolls a list so that its chosen line (`aria-selected="true"`) shows,
- * after every change of `chosen`. Only the list scrolls, not the page or
- * the window round it.
+ * Scrolls a list so that its chosen line (`aria-selected="true"`, or the line
+ * `selector` finds) shows, after every change of `chosen`. Only the list
+ * scrolls, not the page or the window round it.
  *
  * @param {import('react').RefObject<HTMLElement | null>} listRef - The list.
  * @param {unknown} chosen - The chosen line; the list scrolls when it changes.
+ * @param {string} [selector] - Finds the chosen line.
  */
-export function useChosenLineInView(listRef, chosen) {
+export function useChosenLineInView(listRef, chosen, selector = '[aria-selected="true"]') {
   useEffect(() => {
     const list = listRef.current;
-    const line = list?.querySelector('[aria-selected="true"]');
+    const line = list?.querySelector(selector);
     if (!list || !line) return;
     const top =
       line.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientTop;
     const bottom = top + line.getBoundingClientRect().height;
     if (top < 0) list.scrollTop += top;
     else if (bottom > list.clientHeight) list.scrollTop += bottom - list.clientHeight;
-  }, [listRef, chosen]);
+  }, [listRef, chosen, selector]);
 }

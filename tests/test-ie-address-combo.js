@@ -187,7 +187,7 @@ async function runTests() {
     const pageLines = await page.$$eval('#addressHistoryList .address-item', (els) =>
       els.map((el) => ({
         label: el.textContent,
-        selected: el.getAttribute('aria-selected') === 'true',
+        selected: el.getAttribute('aria-current') === 'location',
         icon: el.querySelector('.address-icon')
           ? getComputedStyle(el.querySelector('.address-icon')).backgroundImage
           : 'no icon',

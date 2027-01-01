@@ -33,17 +33,24 @@ async function runTests() {
       page.$$eval(`${LIST} .address-item`, (els) => els.map((el) => el.textContent));
     const listOpen = () => page.evaluate((id) => !!document.querySelector(id), LIST);
     const address = () => page.inputValue('#explorerAddress');
-    // Each line's text, whether it is highlighted, and its icon's image.
+    // Each line's text, whether it draws in the highlight colour, whether it
+    // is the current place for assistive technology, and its icon's image.
     const listLines = () =>
-      page.$$eval(`${LIST} .address-item`, (els) =>
-        els.map((el) => ({
+      page.$$eval(`${LIST} .address-item`, (els) => {
+        const probe = document.createElement('div');
+        probe.style.background = 'var(--highlight)';
+        document.body.append(probe);
+        const highlight = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return els.map((el) => ({
           label: el.textContent,
-          selected: el.getAttribute('aria-selected') === 'true',
+          selected: getComputedStyle(el).backgroundColor === highlight,
+          current: el.getAttribute('aria-current') === 'location',
           icon: el.querySelector('.address-icon')
             ? getComputedStyle(el.querySelector('.address-icon')).backgroundImage
             : 'no icon',
-        }))
-      );
+        }));
+      });
     const selectedLabels = async () =>
       (await listLines()).filter((line) => line.selected).map((line) => line.label);
     const ICONS = {
@@ -94,6 +101,10 @@ async function runTests() {
     );
     const lines = await listLines();
     assert(lines.length === 3, `three folders are listed (got: ${lines.length})`);
+    assert(
+      JSON.stringify(lines.filter((line) => line.current).map((line) => line.label)) === '["C:"]',
+      `only the C: line is the current location (aria-current) (got: ${JSON.stringify(lines)})`
+    );
     for (const line of lines) {
       const want = ICONS[line.label];
       assert(
@@ -104,6 +115,22 @@ async function runTests() {
     await page.click('#explorerAddressDropBtn');
     await page.waitForTimeout(50);
     assert(!(await listOpen()), 'the drop button closes the list');
+
+    console.log('\nTest 4b: a pointer at rest over a line draws no second highlight');
+    await page.click('#explorerAddressDropBtn');
+    await page.waitForSelector(LIST);
+    const cLine = await page.locator(`${LIST} .address-item:text-is("C:")`).boundingBox();
+    await page.mouse.move(cLine.x + 20, cLine.y + cLine.height / 2);
+    await page.keyboard.press('ArrowDown');
+    const afterKey = await selectedLabels();
+    assert(
+      afterKey.length === 1 &&
+        afterKey[0] === (await page.evaluate(() => document.activeElement?.textContent)),
+      `with the pointer over C:, Down leaves one highlight, on the focused line (got: ${JSON.stringify(afterKey)})`
+    );
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(50);
+    assert(!(await listOpen()), 'Escape closes the list');
 
     console.log('\nTest 5: F4 opens the list on C:, Down and Enter choose the next line');
     await page.focus('#explorerAddress');

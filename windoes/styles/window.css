@@ -458,6 +458,16 @@ body:has(.dialog-overlay.active) .titlebar,
   vertical-align: middle;
   transform: none;
 }
+/* One highlight: the focused line, or the current place while no line has
+   focus. A pointer at rest over another line draws no second one. */
+.address-history > button:hover:not(:focus) {
+  background: none;
+  color: inherit;
+}
+.address-history:not(:focus-within) > button[aria-current='location'] {
+  background: var(--highlight);
+  color: var(--highlight-text);
+}
 
 /* The page icon of the current location; Explorer windows set their own. */
 .address-icon {
